@@ -15,6 +15,7 @@ import {listingsCopy} from '../src/listings-copy.ts';
 import {publicationCopy} from '../src/publication-copy.ts';
 import {compareNewest} from '../src/lib/catalogue-order.ts';
 import {cardPhotoSources,cardSizes} from '../src/lib/card-photo.ts';
+import {virtualTour} from '../src/lib/virtual-tour.ts';
 
 const frontend=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.resolve(frontend,'../dist');
@@ -157,6 +158,8 @@ async function generate(lang,kind,item,type,city){
       (summary!==title?`<p class="property-summary">${escape(summary)}</p>`:'')+`<p class="publication-description">${escape(item.descriptionTranslations?.[lang]||item.description)}</p>`+
       `<section class="listing-overview">${heading('h2',overviewTitle[lang])}${propertyOverview(lang,item).map(text=>heading('p',text)).join('')}</section>`+
       '<dl>'+(p.features||[]).map(f=>heading('dt',f.label[lang])+heading('dd',f.value[lang])).join('')+'</dl>';
+    const media=!item.confidential&&virtualTour(p.virtualTourUrl);
+    if(media)body+=`<section class="static-property-video">${heading('h2',media.provider==='YouTube'?{en:'Property video',fr:'Vidéo de la propriété',zh:'房屋视频'}[lang]:{en:'360° virtual tour',fr:'Visite virtuelle 360°',zh:'360° 实景看房'}[lang])}<a href="${escape(media.url)}" target="_blank" rel="noopener noreferrer">${escape(media.provider==='YouTube'?{en:'Watch on YouTube',fr:'Voir sur YouTube',zh:'在 YouTube 观看'}[lang]:{en:'Open the tour',fr:'Ouvrir la visite',zh:'打开实景看房'}[lang])}</a></section>`;
     const related=relatedListings(item,items);
     if(related.length)body+=`<section class="detail-related">${heading('h2',{en:'Keep exploring',fr:'Continuez à explorer',zh:'继续浏览'}[lang])}${cards(lang,undefined,related)}</section>`;
   }

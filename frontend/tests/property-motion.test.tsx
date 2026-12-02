@@ -114,6 +114,41 @@ it('preserves verified provider links in broker imports and ignores malformed op
   expect(parseImportedProperty({...property,virtualTourUrl:'https://www.kuula.co/share/collection/7abcd?autoplay=1'}).virtualTourUrl).toBe('https://kuula.co/share/collection/7abcd');
   expect(parseImportedProperty({...property,virtualTourUrl:'javascript:alert(1)'}).virtualTourUrl).toBeUndefined();
 });
+it.each([
+  'https://www.youtube.com/shorts/KcWoFaU7ij8?si=tracking',
+  'https://www.youtube.com/watch?v=KcWoFaU7ij8&autoplay=1&list=unrelated',
+  'https://youtu.be/KcWoFaU7ij8?t=8',
+  'https://www.youtube-nocookie.com/embed/KcWoFaU7ij8',
+])('normalizes a verified property video without tracking or autoplay: %s',url=>{
+  expect(virtualTour(url)).toEqual({url:'https://www.youtube.com/watch?v=KcWoFaU7ij8',provider:'YouTube',embedUrl:'https://www.youtube-nocookie.com/embed/KcWoFaU7ij8'});
+  expect(parseImportedProperty({...importRecords[0].property,virtualTourUrl:url}).virtualTourUrl).toBe('https://www.youtube.com/watch?v=KcWoFaU7ij8');
+});
+it.each([
+  'http://www.youtube.com/watch?v=KcWoFaU7ij8',
+  'https://www.youtube.com.evil.test/watch?v=KcWoFaU7ij8',
+  'https://user:secret@www.youtube.com/watch?v=KcWoFaU7ij8',
+  'https://www.youtube.com:8443/watch?v=KcWoFaU7ij8',
+  'https://www.youtube.com/watch?v=KcWoFaU7ij8&v=other123456',
+  'https://www.youtube.com/playlist?list=KcWoFaU7ij8',
+  'https://www.youtube.com/shorts/short',
+  'https://youtu.be/KcWoFaU7ij8/other',
+])('rejects an invalid or misleading video URL: %s',url=>expect(virtualTour(url)).toBeNull());
+it.each([['fr','Vidéo de la propriété'],['en','Property video'],['zh','房屋视频']] as const)('uses video labels and loads YouTube only on request in %s',async(lang,title)=>{
+  await act(async()=>root.render(<PropertyTour url="https://www.youtube.com/shorts/KcWoFaU7ij8" lang={lang}/>));
+  expect(host.querySelector('h2')?.textContent).toBe(title);
+  expect(host.textContent).not.toMatch(/360/);
+  expect(host.querySelector('iframe')).toBeNull();
+  expect(host.querySelector('a')?.getAttribute('href')).toBe('https://www.youtube.com/watch?v=KcWoFaU7ij8');
+  await act(async()=>host.querySelector<HTMLButtonElement>('.catalogue-cta')!.click());
+  expect(host.querySelector('iframe')?.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/KcWoFaU7ij8');
+  expect(host.querySelector('iframe')?.getAttribute('referrerpolicy')).toBe('strict-origin-when-cross-origin');
+  expect(document.activeElement).toBe(host.querySelector('.property-tour-heading button'));
+  await act(async()=>host.querySelector<HTMLButtonElement>('.property-tour-heading button')!.click());
+  expect(host.querySelector('iframe')).toBeNull();
+});
+it('does not expose a provider video for a confidential imported record',()=>{
+  expect(parseImportedProperty({...importRecords[0].property,confidential:true,virtualTourUrl:'https://www.youtube.com/shorts/KcWoFaU7ij8'}).virtualTourUrl).toBeUndefined();
+});
 it('keeps content visible with reduced motion and cancels an entrance when the preference changes',async()=>{
   const animate=vi.fn(()=>({cancel:vi.fn()}));
   const original=HTMLElement.prototype.animate;HTMLElement.prototype.animate=animate as any;

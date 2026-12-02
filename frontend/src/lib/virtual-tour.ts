@@ -1,4 +1,4 @@
-export type VirtualTour={url:string;provider:'Matterport'|'Kuula'};
+export type VirtualTour={url:string;provider:'Matterport'|'Kuula'|'YouTube';embedUrl?:string};
 
 /** Accept a real provider share URL, never HTML, script URLs, or arbitrary frames.
  * The broker/importer must verify that the tour belongs to this property.
@@ -9,6 +9,15 @@ export function virtualTour(value:unknown):VirtualTour|null {
   try{
     const url=new URL(value);
     if(url.protocol!=='https:'||url.username||url.password||url.port)return null;
+    let video:string|undefined;
+    if(['youtube.com','www.youtube.com','m.youtube.com'].includes(url.hostname)){
+      if(url.pathname==='/watch'){
+        const ids=url.searchParams.getAll('v');
+        if(ids.length===1)video=ids[0];
+      }else video=/^\/(?:shorts|embed)\/([A-Za-z0-9_-]{11})\/?$/.exec(url.pathname)?.[1];
+    }else if(url.hostname==='youtu.be')video=/^\/([A-Za-z0-9_-]{11})\/?$/.exec(url.pathname)?.[1];
+    else if(url.hostname==='www.youtube-nocookie.com')video=/^\/embed\/([A-Za-z0-9_-]{11})\/?$/.exec(url.pathname)?.[1];
+    if(video&&/^[A-Za-z0-9_-]{11}$/.test(video))return {url:`https://www.youtube.com/watch?v=${video}`,provider:'YouTube',embedUrl:`https://www.youtube-nocookie.com/embed/${video}`};
     if(url.hostname==='my.matterport.com'&&/^\/show\/?$/.test(url.pathname)){
       const model=url.searchParams.getAll('m');
       if(model.length!==1||!/^[A-Za-z0-9]{11}$/.test(model[0]))return null;
