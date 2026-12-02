@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {isImportedPhotoPath,parseImportedProperty} from './imported-listings';
+import {parsePublishedCopy} from './published-copy';
 import {backendConfigured} from './backend-config';
 import {compareNewest} from './catalogue-order';
 import {parseProperty} from '../../../supabase/functions/_shared/listing-input';
@@ -38,6 +39,7 @@ export function loadPublicListings():Promise<Listing[]>{
     const values=await Promise.all(rows.map(async row=>{
       const imported=['centris','editorial'].includes(row.property?.source?.provider);
       const p=imported?parseImportedProperty(row.property):parseProperty(row.property);
+      const reviewedCopy=imported?{}:parsePublishedCopy(row.property);
       const photos=(p.confidential?[]:row.photo_paths as string[]).map(path=>{
         // Staff may replace a submitted listing's photos with reviewed public assets.
         if(isImportedPhotoPath(path)){
@@ -50,7 +52,7 @@ export function loadPublicListings():Promise<Listing[]>{
       let video:string|undefined;
       if(row.video_path&&!p.confidential){const signed=await client.storage.from('listing-videos').createSignedUrl(row.video_path,300);if(!signed.error)video=signed.data.signedUrl;}
       const reference=/^\d+$/.test(String(row.listing_number))?String(row.listing_number):undefined;
-      return {...p,video,id:row.id,reference,keywords:readListingKeywords(row.search_keywords),district:p.title||p.district,neighbourhood:imported?(p as Listing).neighbourhood:p.district,aliases:`${p.title} ${p.district} ${p.city} ${reference||''}`,date:row.published_at.slice(0,10),image:photos[0]||listingFallback,photos,real:true} satisfies Listing;
+      return {...p,...reviewedCopy,video,id:row.id,reference,keywords:readListingKeywords(row.search_keywords),district:p.title||p.district,neighbourhood:imported?(p as Listing).neighbourhood:p.district,aliases:`${p.title} ${p.district} ${p.city} ${reference||''}`,date:row.published_at.slice(0,10),image:photos[0]||listingFallback,photos,real:true} satisfies Listing;
     }));
     if(requestedGeneration===generation)snapshot={items:values,expires:Date.now()+refreshMs};return values;
   })().catch(error=>{if(requestedGeneration===generation)snapshot=null;throw error;}).finally(()=>{if(requestedGeneration===generation)pending=null;});

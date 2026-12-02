@@ -9,7 +9,8 @@ select public.reserve_confidential_listing(
   '00000000-0000-4000-8000-000000000072', repeat('a',64),
   '{"confidential":true,"type":"daycare","title":"Confidential daycare","city":"Québec","postal":"G1K 3A1","price":500000,
     "daycareSubsidy":"subsidized","commercial":{"scope":"both","capacity":60,"reviewAddress":"18 Private Street"},
-    "coordinates":{"latitude":46,"longitude":-71},"features":[{"key":"address","value":"18 Private Street"}]}',
+    "coordinates":{"latitude":46,"longitude":-71},"features":[{"key":"address","value":"18 Private Street"}],
+    "description":"Public description","descriptionTranslations":{"fr":"Description publique","en":"Public description","zh":"公开介绍","reviewAddress":"18 Private Street"}}',
   '{"email":"private@example.test","reviewAddress":"18 Private Street"}',
   array['00000000-0000-4000-8000-000000000072/0.png'], repeat('b',64)
 );
@@ -65,11 +66,23 @@ do $$ begin
     where property @> '{"commercial":{"scope":"both","capacity":60},"confidential":true,"daycareSubsidy":"subsidized"}'
       and not (property ?| array['postal','coordinates','features','reviewAddress'])
       and not (property->'commercial' ? 'reviewAddress')
+      and property->'descriptionTranslations'='{"fr":"Description publique","en":"Public description","zh":"公开介绍"}'::jsonb
       and cardinality(photo_paths)=0 and video_path is null
   ) then raise exception 'published summary is missing or leaks private fields'; end if;
   if public.can_read_listing_photo('00000000-0000-4000-8000-000000000072/0.png')
      or public.can_read_listing_video('00000000-0000-4000-8000-000000000072/video.mp4') then
     raise exception 'published confidential media is readable';
   end if;
+end $$;
+reset role;
+-- Incomplete translations never replace the safe base description.
+update public.listing_submissions set property=jsonb_set(property,'{descriptionTranslations}','{"fr":"Seul"}')
+where id='00000000-0000-4000-8000-000000000072';
+update public.published_listings set property=property where id='00000000-0000-4000-8000-000000000072';
+set local role anon;
+do $$ begin
+  if not exists(select 1 from public.published_listings where id='00000000-0000-4000-8000-000000000072'
+    and property->>'description'='Public description' and not (property ? 'descriptionTranslations'))
+  then raise exception 'invalid translations were published or base description was lost'; end if;
 end $$;
 rollback;
