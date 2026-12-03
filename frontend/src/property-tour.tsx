@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useImperativeHandle,useRef,useState,type Ref} from 'react';
 import {ExternalLink,Play,Rotate3D,X} from 'lucide-react';
 import {virtualTour} from './lib/virtual-tour';
 import type {Language} from './seller-copy';
@@ -14,14 +14,17 @@ const videoCopy={
   en:{title:'Property video',start:'Watch video',close:'Close video',external:'Watch on YouTube',hint:'Watch a video of this property.',loading:'Loading video…',fallback:'If the video cannot play here, open it on YouTube.'},
   zh:{title:'房屋视频',start:'观看视频',close:'关闭视频',external:'在 YouTube 观看',hint:'通过视频了解这套房屋。',loading:'正在加载视频…',fallback:'如果无法在此播放，可以在 YouTube 观看。'},
 };
-export function PropertyTour({url,lang}:{url?:string;lang:Language}) {
+export type PropertyTourControls={open:()=>void};
+export function PropertyTour({url,lang,controls}:{url?:string;lang:Language;controls?:Ref<PropertyTourControls>}) {
   const tour=virtualTour(url),isVideo=tour?.provider==='YouTube',c=isVideo?videoCopy[lang]:copy[lang],Icon=isVideo?Play:Rotate3D;
   const [started,setStarted]=useState(false),[loaded,setLoaded]=useState(false);
   const start=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null);
+  const section=useRef<HTMLElement>(null);
   useEffect(()=>{setStarted(false);setLoaded(false);},[url]);
+  useImperativeHandle(controls,()=>({open(){if(!tour)return;setStarted(true);section.current?.scrollIntoView({block:'start',behavior:'instant'});close.current?.focus({preventScroll:true});}}),[tour?.url]);
   useEffect(()=>{if(started)close.current?.focus({preventScroll:true});},[started]);
   if(!tour)return null;
-  return <section className="property-tour" aria-label={c.title}>
+  return <section ref={section} id="property-tour" className="property-tour" aria-label={c.title}>
     <div className="property-tour-heading"><div><span className="eyebrow">{tour.provider}</span><h2><Icon aria-hidden="true"/>{c.title}</h2></div>
       {started&&<button ref={close} type="button" onClick={()=>{setStarted(false);setLoaded(false);requestAnimationFrame(()=>start.current?.focus({preventScroll:true}));}}><X aria-hidden="true"/>{c.close}</button>}</div>
     {started?<><div className="property-tour-frame">{!loaded&&<p role="status">{c.loading}</p>}<iframe src={tour.embedUrl||tour.url} title={c.title} onLoad={()=>setLoaded(true)} allow={isVideo?'fullscreen; picture-in-picture; encrypted-media':'fullscreen; xr-spatial-tracking; gyroscope; accelerometer'} allowFullScreen referrerPolicy={isVideo?'strict-origin-when-cross-origin':'no-referrer'}/></div><p>{c.fallback}</p></>:<><p>{c.hint}</p><button className="catalogue-cta" ref={start} type="button" onClick={()=>setStarted(true)}><Icon aria-hidden="true"/>{c.start}</button></>}

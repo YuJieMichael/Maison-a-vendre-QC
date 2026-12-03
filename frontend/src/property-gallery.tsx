@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {ArrowLeft, ArrowRight, Grid2X2, LoaderCircle, X} from 'lucide-react';
+import {ArrowLeft, ArrowRight, Grid2X2, LoaderCircle, Play, X} from 'lucide-react';
 import type {Language} from './seller-copy';
 import {listingFallback} from './listings-data';
 import './photo-viewer.css';
@@ -22,7 +22,7 @@ function GalleryImage({src,alt,lang}:{src:string;alt:string;lang:Language}) {
   </div>;
 }
 
-export function PropertyGallery({photos, title, lang, illustration=false}: {photos:string[];title:string;lang:Language;illustration?:boolean}) {
+export function PropertyGallery({photos, title, lang, illustration=false,onVideo}: {photos:string[];title:string;lang:Language;illustration?:boolean;onVideo?:()=>void}) {
   const images = [...new Set(photos.filter(Boolean))];
   if (!images.length) images.push(listingFallback);
   const c=copy[lang];
@@ -35,7 +35,10 @@ export function PropertyGallery({photos, title, lang, illustration=false}: {phot
         <ViewerPhoto src={src} alt={`${title} · ${c.photos} ${index+1}`} eager={index===0}/>
         {index===0&&illustration&&<span className="gallery-disclosure">{c.illustration}</span>}
       </button>)}
-      <button type="button" className="gallery-all" onClick={event=>open(0,event.currentTarget)}><Grid2X2 aria-hidden="true"/>{c.open}<span>{images.length}</span></button>
+      <div className="gallery-media-actions">
+        {onVideo&&<button type="button" className="gallery-video" aria-controls="property-tour" onClick={onVideo}><Play aria-hidden="true"/>{{fr:'Vidéo',en:'Video tour',zh:'视频看房'}[lang]}</button>}
+        <button type="button" className="gallery-all" aria-label={`${c.open} ${images.length}`} onClick={event=>open(0,event.currentTarget)}><Grid2X2 aria-hidden="true"/>{onVideo?c.photos:c.open}<span>{images.length}</span></button>
+      </div>
     </section>
     {active!==null&&<PhotoViewer images={images} start={active} title={title} lang={lang} illustration={illustration} opener={opener.current} onClose={()=>setActive(null)}/>}
   </>;

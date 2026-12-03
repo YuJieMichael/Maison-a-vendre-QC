@@ -33,6 +33,14 @@ available, including in the static page before JavaScript loads. Existing
 Matterport and Kuula behaviour is unchanged. Adding a video link does not upload
 or replace any listing photo or private video file.
 
+Verified YouTube videos also have a labelled play control beside the photo count.
+It opens the existing player, scrolls it into view and focuses its close control.
+Missing or invalid URLs, sample properties and confidential listings do not show
+this control. The photo viewer and photo order are unchanged.
+The public catalogue validates reviewed provider URLs on both imported and
+submitted listing records, without copying arbitrary source fields or changing
+the public submission validator.
+
 Les annonces importées peuvent inclure `property.virtualTourUrl`. Vérifiez la
 visite sur la source Centris ou le site du courtier et son association à la
 propriété avant de l’ajouter. Sans lien valide, aucune entrée de visite n’est
