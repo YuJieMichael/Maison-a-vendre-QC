@@ -149,6 +149,47 @@ it.each([['fr','Vidéo de la propriété'],['en','Property video'],['zh','房屋
 it('does not expose a provider video for a confidential imported record',()=>{
   expect(parseImportedProperty({...importRecords[0].property,confidential:true,virtualTourUrl:'https://www.youtube.com/shorts/KcWoFaU7ij8'}).virtualTourUrl).toBeUndefined();
 });
+it.each([['en','Video tour'],['fr','Vidéo'],['zh','视频看房']] as const)('opens the correct video from the photo controls in %s without changing photos or navigation',async(lang,label)=>{
+  live.items[0]={...live.items[0],virtualTourUrl:'https://www.youtube.com/watch?v=KcWoFaU7ij8',photos:['/one.webp','/two.webp']};
+  const scroll=vi.fn();Element.prototype.scrollIntoView=scroll;
+  await act(async()=>root.render(<ListingsPage lang={lang} hash="#propriete/id-1"/>));
+  const button=host.querySelector<HTMLButtonElement>('.gallery-video')!;
+  expect(button.textContent).toBe(label);
+  expect(button.getAttribute('aria-controls')).toBe('property-tour');
+  const photoSources=Array.from(host.querySelectorAll('.gallery-tile img')).map(p=>p.getAttribute('src'));
+  const locationBefore=location.href;
+  expect(host.querySelector('iframe[src*="youtube"]')).toBeNull();
+  await act(async()=>button.click());
+  expect(host.querySelector('#property-tour iframe')?.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/KcWoFaU7ij8');
+  expect(scroll).toHaveBeenCalledWith({block:'start',behavior:'instant'});
+  expect(document.activeElement).toBe(host.querySelector('.property-tour-heading button'));
+  await act(async()=>host.querySelector<HTMLIFrameElement>('#property-tour iframe')!.dispatchEvent(new Event('load')));
+  await act(async()=>button.click());
+  expect(host.querySelector('#property-tour [role="status"]')).toBeNull();
+  await act(async()=>host.querySelector<HTMLButtonElement>('.property-tour-heading button')!.click());
+  expect(host.querySelector('#property-tour iframe')).toBeNull();
+  await act(async()=>button.click());
+  expect(host.querySelectorAll('#property-tour iframe')).toHaveLength(1);
+  expect(Array.from(host.querySelectorAll('.gallery-tile img')).map(p=>p.getAttribute('src'))).toEqual(photoSources);
+  expect(location.href).toBe(locationBefore);
+  await act(async()=>root.render(<ListingsPage lang={lang} hash="#propriete/id-2"/>));
+  expect(host.querySelector('.gallery-video')).toBeNull();
+  expect(host.querySelector('#property-tour iframe')).toBeNull();
+  await act(async()=>root.render(<ListingsPage lang={lang} hash="#propriete/id-1"/>));
+  expect(host.querySelector('#property-tour iframe')).toBeNull();
+});
+it.each([undefined,'https://www.youtube.com/watch?v=invalid','javascript:alert(1)','https://kuula.co/share/7abcd'])('does not advertise a video in the photo controls for %s',async(url)=>{
+  live.items[0].virtualTourUrl=url;
+  await act(async()=>root.render(<ListingsPage lang="en" hash="#propriete/id-1"/>));
+  expect(host.querySelector('.gallery-video')).toBeNull();
+  expect(host.querySelector('.gallery-all')).not.toBeNull();
+});
+it('withholds the gallery and video together for confidential property details',async()=>{
+  live.items[0]={...live.items[0],confidential:true,virtualTourUrl:'https://www.youtube.com/watch?v=KcWoFaU7ij8'};
+  await act(async()=>root.render(<ListingsPage lang="en" hash="#propriete/id-1"/>));
+  expect(host.querySelector('.property-gallery')).toBeNull();
+  expect(host.querySelector('#property-tour')).toBeNull();
+});
 it('keeps content visible with reduced motion and cancels an entrance when the preference changes',async()=>{
   const animate=vi.fn(()=>({cancel:vi.fn()}));
   const original=HTMLElement.prototype.animate;HTMLElement.prototype.animate=animate as any;

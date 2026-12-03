@@ -5,7 +5,8 @@ import {PaybackEstimator} from './payback-estimator';
 import {PropertyGallery} from './property-gallery';
 import {cardPhotoSources,cardSizes,fallBackToFullPhoto} from './lib/card-photo';
 import {ShareProperty} from './property-share';
-import {PropertyTour} from './property-tour';
+import {PropertyTour,type PropertyTourControls} from './property-tour';
+import {virtualTour} from './lib/virtual-tour';
 import {PropertyModels} from './property-models';
 import {listingModels} from './generated-listing-models';
 import {motelExample} from './property-model-example-data';
@@ -262,6 +263,7 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
   const [expanded, setExpanded] = useState(false);
   const [view, setView] = useState<"grid" | "list" | "map" | "swipe">("grid");
   const [compared,setCompared]=useState<string[]>([]);
+  const propertyTour=useRef<PropertyTourControls>(null);
   const [comparing,setComparing]=useState(false);
   const [initialSentence,setInitialSentence]=useState('');
   const [initialType,setInitialType]=useState<PropertyType|undefined>(undefined);
@@ -387,9 +389,9 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
         {summary&&summary!==title&&<p className="property-summary">{summary}</p>}
         {item.transaction==="sale-rent"&&<p>{({fr:"Également à louer",en:"Also for rent",zh:"也可出租"}[lang])} : {money(item.rentPrice!,lang)}{({fr:"/mois",en:"/month",zh:"/月"}[lang])}</p>}{reference&&<p className="listing-reference">{c.reference} : {reference}</p>}
         <div className="detail-actions"><SaveProperty id={item.reference||item.id} lang={lang} label/><ShareProperty url={origin+propertyPath(lang,reference||item.id)} title={title} lang={lang}/><a href={cataloguePath(lang)+'?collection=saved'}>{libraryCopy.saved}</a>{!!listingModels(item)?.length&&<button className="property-3d-entry" type="button" onClick={()=>{const fold=document.getElementById('property-models-fold') as HTMLDetailsElement|null;if(fold)fold.open=true;const section=document.getElementById('property-models');section?.scrollIntoView({block:'start',behavior:'instant'});section?.focus({preventScroll:true});}}><Rotate3D aria-hidden="true"/>{{fr:'Voir en 3D',en:'View in 3D',zh:'3D看房'}[lang]}</button>}{item.real&&<a className="catalogue-cta" href={`#acheter?listing=${encodeURIComponent(reference||item.id)}`}>{pub.enquire}<ArrowRight aria-hidden="true"/></a>}</div>
-        {item.confidential?<p className="confidential-detail-media"><Building2 aria-hidden="true"/>{commercialIntakeCopy[lang].withheld}</p>:<PropertyGallery key={item.id} photos={item.real?[item.image,...(item.photos||[])]:[item.image]} title={title} lang={lang} illustration={item.source?.placeholder||!item.real}/>}
+        {item.confidential?<p className="confidential-detail-media"><Building2 aria-hidden="true"/>{commercialIntakeCopy[lang].withheld}</p>:<PropertyGallery key={item.id} photos={item.real?[item.image,...(item.photos||[])]:[item.image]} title={title} lang={lang} illustration={item.source?.placeholder||!item.real} onVideo={item.real&&virtualTour(item.virtualTourUrl)?.provider==='YouTube'?()=>propertyTour.current?.open():undefined}/>}
+        <PropertyTour key={`tour-${item.id}`} url={item.real&&!item.confidential?item.virtualTourUrl:undefined} lang={lang} controls={propertyTour}/>
         <PropertyMetrics item={item} lang={lang}/>
-        <PropertyTour key={`tour-${item.id}`} url={item.real?item.virtualTourUrl:undefined} lang={lang}/>
         {item.video&&<section className="detail-section"><h2>{lang==='fr'?'Vidéo de la propriété':lang==='en'?'Property video':'房屋视频'}</h2><video src={item.video} controls playsInline preload="metadata" style={{width:'100%',maxHeight:560}}/></section>}
         <div className="detail-columns"><div>
         <details className="decision-card-entry" key={`decision-${lang}-${item.id}`}><summary><span>{{en:'Property decision card · compare your needs and prepare questions',fr:'Carte de décision · comparer vos besoins et préparer vos questions',zh:'房源决策卡 · 对照需求，准备要问的问题'}[lang]}</span><ChevronRight aria-hidden="true"/></summary>
