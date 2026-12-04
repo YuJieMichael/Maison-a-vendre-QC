@@ -1,7 +1,6 @@
 import {BusinessInformation,NdaRequestLink} from './business-information';
 import {commercialSummaryCopy,commercialSummaryRows,daycareTransactionFacts} from './commercial-summary';
 import {commercialIntakeCopy} from './commercial-listing-copy';
-import {PaybackEstimator} from './payback-estimator';
 import {PropertyGallery} from './property-gallery';
 import {cardPhotoSources,cardSizes,fallBackToFullPhoto} from './lib/card-photo';
 import {ShareProperty} from './property-share';
@@ -56,10 +55,9 @@ function transactionLabel(item:Listing,lang:Language){
 }
 function listingPrice(item:Listing,lang:Language,transaction?:Filters['transaction']){
   const month={fr:'/mois',en:'/month',zh:'/月'}[lang];
-  const taxes=item.taxExtra?({fr:' + TPS/TVQ',en:' + GST/QST',zh:' + GST/QST'}[lang]):'';
   const price=listingSearchPrice(item,transaction);
   if(price===null)return {en:'Price to confirm',fr:'Prix à confirmer',zh:'价格待确认'}[lang];
-  return money(price,lang)+(transaction==='rent'||item.transaction==='rent'?month:'')+taxes;
+  return money(price,lang)+(transaction==='rent'||item.transaction==='rent'?month:'');
 }
 // Photos fade in from a soft blur once loaded; the frame shimmers until then.
 function ListingPhoto({ item, lang, eager = false }: { item: Listing; lang: Language; eager?: boolean }) {
@@ -407,7 +405,6 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
           }}/>
         </details>
           <BusinessInformation item={item} lang={lang}/>
-          <PaybackEstimator key={`payback-${item.id}`} item={item} lang={lang}/>
         </div>
           {item.real?<PropertyContact reference={reference||item.id} lang={lang} price={listingPrice(item,lang)}/>:<aside className="detail-contact"><h2>{c.contactTitle}</h2><p>{c.contactText}</p><a href="#vendre" className="catalogue-cta">{c.contactLink}</a></aside>}
         </div>

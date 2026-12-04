@@ -1,0 +1,39 @@
+{
+  "verifiedOn": "2026-12-04",
+  "appliedRemoteVersions": [
+    "20260925165351",
+    "20260925165358",
+    "20260926182924",
+    "20260926194127",
+    "20260926194707",
+    "20260927003112",
+    "20260928142549",
+    "20260928145152",
+    "20260928150018",
+    "20260928154814",
+    "20260928155252",
+    "20261016153217",
+    "20261016153220",
+    "20261016162735",
+    "20261023160618",
+    "20261025143837",
+    "20261028190418",
+    "20261028204245",
+    "20261030154059",
+    "20261102041858",
+    "20261109153000",
+    "20261112170333",
+    "20261202150632"
+  ],
+  "legacyBootstrapVersions": [
+    "202609230001",
+    "202609230002",
+    "202609230003",
+    "202609230004",
+    "202609230005",
+    "202609250007",
+    "202609250008"
+  ],
+  "effectiveSchemaObjectsCompared": 110,
+  "comparison": "Tables, columns, constraints, RLS, policies and function bodies matched after whitespace/token normalization; PostgreSQL-version-specific NOT NULL constraint catalog entries were ignored because column nullability matched."
+}

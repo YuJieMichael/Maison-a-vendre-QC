@@ -1,6 +1,6 @@
 import {Reveal} from './reveal';
 import {CategoryLinks} from "./category-guide";
-import {homePath, cataloguePath, welcomeTaxPath, languageHref, pathLanguage, routeHash, normalizePublicLocation, updateSeo} from "./seo";
+import {homePath, cataloguePath, languageHref, pathLanguage, routeHash, normalizePublicLocation, updateSeo} from "./seo";
 import {readCalculatorAmount} from "./lib/calculator-handoff";
 import {HomeSearchHero} from './home-search-hero';
 import {captureAcquisitionSource} from './lib/acquisition-source';
@@ -60,7 +60,6 @@ const PublicationEntry = lazy(() => loadEnquiry().then(module => ({ default: mod
 const ListingsPage = lazy(() => loadListings().then(module => ({ default: module.ListingsPage })));
 const FeaturedProperties = lazy(() => loadListings().then(module => ({ default: module.FeaturedProperties })));
 const WantedBoard = lazy(() => loadWanted().then(module=>({default:module.WantedBoard})));
-const WelcomeTaxPage = lazy(() => import('./welcome-tax').then(module=>({default:module.WelcomeTaxPage})));
 const PropertyModelDemo = lazy(() => import('./property-model-demo').then(module=>({default:module.PropertyModelDemo})));
 
 const labels = { en: "EN", fr: "FR", zh: "中文" };
@@ -162,7 +161,6 @@ function App({initialPage}: {initialPage: InitialPage}) {
   const [hash, setHash] = useState(()=>{captureAcquisitionSource();return normalizePublicLocation();});
   const publishing = hash.startsWith("#publier");
   const wanted = hash.startsWith('#recherches');
-  const welcomeTax = hash.startsWith('#taxe-de-bienvenue');
   const modelDemo = hash==='#visite-3d';
   const catalogue = hash.startsWith("#proprietes") || hash.startsWith("#propriete/");
   const selling = hash.startsWith("#vendre");
@@ -194,9 +192,9 @@ function App({initialPage}: {initialPage: InitialPage}) {
   const [signingOut, setSigningOut] = useState(false);
   const d = homeCopy[lang];
   useEffect(()=>{
-    const publicView=!hash||['#top','#approche','#processus','#parcours'].includes(hash)||catalogue||welcomeTax;
+    const publicView=!hash||['#top','#approche','#processus','#parcours'].includes(hash)||catalogue;
     if(!auth.loading&&!auth.error&&!authRoute&&!auth.staffRole&&publicView)void trackSiteVisit();
-  },[auth.loading,auth.error,auth.staffRole,authRoute,hash,catalogue,welcomeTax]);
+  },[auth.loading,auth.error,auth.staffRole,authRoute,hash,catalogue]);
   const restoreScroll=useRef<number|null>(null);
   const previousHash=useRef(hash);
   useEffect(() => {
@@ -226,13 +224,13 @@ function App({initialPage}: {initialPage: InitialPage}) {
     if(restore!==null){window.scrollTo({top:restore,behavior:"instant"});return;}
     // Changing filters keeps the visitor where they are in the results.
     if(from!==hash&&from.startsWith("#proprietes")&&hash.startsWith("#proprietes"))return;
-    if (publishing || wanted || welcomeTax || modelDemo || catalogue || selling || browsing || dashboard || !hash || hash === "#top")
+    if (publishing || wanted || modelDemo || catalogue || selling || browsing || dashboard || !hash || hash === "#top")
       window.scrollTo({ top: 0, behavior: "instant" });
     else
       document
         .getElementById(hash.slice(1))
         ?.scrollIntoView({ block: "start" });
-  }, [hash, publishing, wanted, welcomeTax, modelDemo, catalogue, selling, browsing, dashboard]);
+  }, [hash, publishing, wanted, modelDemo, catalogue, selling, browsing, dashboard]);
   return (
     <>
       {signingOut && <p className="account-session" role="status">{{ fr: "Enregistrement et déconnexion…", en: "Saving and signing out…", zh: "正在保存并退出…" }[lang]}</p>}
@@ -310,7 +308,7 @@ function App({initialPage}: {initialPage: InitialPage}) {
         <SiteUpdate lang={lang}/>
         <main>
           <WorkspaceErrorBoundary key={initialPage.property && listingPreview ? "initial-property" : undefined} lang={lang} fallback={listingPreview}><Suspense fallback={listingPreview ?? <LoadingWorkspace lang={lang} />}>
-          {authRoute ? <AuthPage lang={lang} /> : admin ? <AdminPage lang={lang} /> : legalPage ? <LegalPage lang={lang} kind={hash === "#privacy" ? "privacy" : "terms"} /> : wanted ? <WantedBoard lang={lang}/> : welcomeTax ? <WelcomeTaxPage lang={lang} hash={hash}/> : modelDemo ? <PropertyModelDemo lang={lang}/> : demo ? <ProjectProvider mode="demo"><Dashboard lang={lang} /></ProjectProvider> : publishing ? <PublishProperty lang={lang} /> : catalogue ? <ListingsPage lang={lang} hash={hash} handoffReady={!auth.loading} metricsReady={!auth.loading&&!auth.error&&!auth.staffRole&&!authRoute} loadingPreview={listingPreview} /> : selling ? <PublicationEntry lang={lang} /> : projects ? (
+          {authRoute ? <AuthPage lang={lang} /> : admin ? <AdminPage lang={lang} /> : legalPage ? <LegalPage lang={lang} kind={hash === "#privacy" ? "privacy" : "terms"} /> : wanted ? <WantedBoard lang={lang}/> : modelDemo ? <PropertyModelDemo lang={lang}/> : demo ? <ProjectProvider mode="demo"><Dashboard lang={lang} /></ProjectProvider> : publishing ? <PublishProperty lang={lang} /> : catalogue ? <ListingsPage lang={lang} hash={hash} handoffReady={!auth.loading} metricsReady={!auth.loading&&!auth.error&&!auth.staffRole&&!authRoute} loadingPreview={listingPreview} /> : selling ? <PublicationEntry lang={lang} /> : projects ? (
             auth.loading ? <LoadingWorkspace lang={lang} /> : !auth.user ? <AuthPage lang={lang} /> : !projectId ? <Projects lang={lang}/> : <PrivateWorkspace lang={lang}>{editingProject?<SellerFlow key={projectId} lang={lang}/>:<Dashboard key={projectId} lang={lang} />}</PrivateWorkspace>
           ) : browsing ? auth.loading ? <LoadingWorkspace lang={lang}/> : <EnquiryForm key={`buyer-${enquiryReference}-${enquiryPreset}-${confidentialRequest}-${viewingRequest}-${documentRequest}-${readCalculatorAmount(hash,"buyer")}`} kind="buyer" lang={lang} initialAmount={readCalculatorAmount(hash,"buyer")} listingReference={enquiryReference} initialPropertyType={enquiryPreset} confidentialRequest={confidentialRequest} viewingRequest={viewingRequest} documentRequest={documentRequest} onContinue={() => {location.hash="proprietes";}} /> : <Home lang={lang} initialPage={initialRoute ? initialPage : undefined} />}
           </Suspense></WorkspaceErrorBoundary>
@@ -324,7 +322,6 @@ function App({initialPage}: {initialPage: InitialPage}) {
         <p>{d.footer}</p>
         <CategoryLinks lang={lang} />
         <a className="wanted-footer-link" href={`${homePath(lang)}#recherches`}>{{en:'Anonymous property wanted cards',fr:'Recherches immobilières anonymes',zh:'匿名求购卡'}[lang]}</a>
-        <a className="wanted-footer-link" href={welcomeTaxPath(lang)}>{{en:'Welcome tax calculator',fr:'Calculateur de taxe de bienvenue',zh:'欢迎税计算器'}[lang]}</a>
         <a className="wanted-footer-link" href={`${homePath(lang)}#visite-3d`}>{{en:'Explore 3D viewing',fr:'Découvrir la visite 3D',zh:'体验3D看房'}[lang]}</a>
         <nav className="footer-legal" aria-label={{en:"Legal links",fr:"Liens juridiques",zh:"法律链接"}[lang]}>
           {!(projects || admin || demo || authRoute) && <AdsMeasurementSettings />}

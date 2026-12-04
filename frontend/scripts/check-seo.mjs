@@ -101,7 +101,7 @@ for(const lang of ['en','fr','zh']){
   assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
 }
 const redirects=(await readFile(new URL('_redirects',dist),'utf8')).trim().split(/\r?\n/);
-assert.deepEqual(redirects,['en','fr','zh'].map(lang=>`/${lang}/proprietes/07427f6d-a560-5b37-9bd4-b0fe0644dc7f/ /${lang}/proprietes/100011/ 301`));
+assert.deepEqual(redirects,[...['en','fr','zh'].map(lang=>`/${lang}/proprietes/07427f6d-a560-5b37-9bd4-b0fe0644dc7f/ /${lang}/proprietes/100011/ 301`),...['en','fr','zh'].flatMap(lang=>['/',''].map(suffix=>`/${lang}/taxe-de-bienvenue${suffix} /${lang}/proprietes/ 301`))]);
 for(const rule of redirects){
   const [source,target,status]=rule.split(/\s+/);
   assert(source.startsWith('/')&&!source.startsWith('//'));

@@ -3,7 +3,7 @@
 Optional MP4/WebM upload (one video, maximum 10 MiB) on the property submission form. Videos are stored in a private `listing-videos` bucket and become accessible through short-lived signed URLs only after the existing staff review publishes the listing. Staff can preview the video before approval. Explicit video publication consent is required.
 
 Deployment order:
-1. Apply `supabase/migrations/202609230006_listing_videos.sql`.
+1. Apply `supabase/migrations/20260926194127_listing_videos.sql`.
 2. Deploy `submit-listing` with its shared dependencies.
 3. Build and deploy the frontend.
 

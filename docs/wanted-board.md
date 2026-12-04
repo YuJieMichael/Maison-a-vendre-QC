@@ -4,7 +4,7 @@
 
 `<WantedBoard lang={lang}/>` is the public `#recherches` route. `<WantedReview lang={lang}/>` belongs inside the verified staff workspace. Both use the existing Supabase client and authentication provider; no additional environment flag or browser secret is needed.
 
-Apply `supabase/migrations/20261023155201_anonymous_wanted_board.sql` before deploying the frontend. The file was generated with the official Supabase CLI `migration new anonymous_wanted_board` command. The CLI-generated timestamp is not hand-written.
+Apply `supabase/migrations/20261023160618_anonymous_wanted_board.sql` before deploying the frontend. The file was generated with the official Supabase CLI `migration new anonymous_wanted_board` command. The CLI-generated timestamp is not hand-written.
 
 The first version supports a structured request, a preview and an unchecked publication consent. Database-verified email sign-in is required to submit or respond. Staff must satisfy the existing `private.is_staff()` session step-up before moderation. Cards remain pending until staff publishes them, expire from the public board after 90 days, and can be withdrawn by their owner. Withdrawal blocks new responses. Existing private responses remain available to their participants and verified staff; expiry is not automatic deletion of private records.
 

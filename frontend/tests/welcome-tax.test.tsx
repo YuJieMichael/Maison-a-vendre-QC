@@ -32,9 +32,9 @@ describe('transfer duty scales',()=>{
 });
 
 describe('welcome tax pages',()=>{
-  it('maps the public path to its route and back in every language',()=>{
-    expect(routeHash('/fr/taxe-de-bienvenue/','?prix=500000')).toBe('#taxe-de-bienvenue?prix=500000');
-    expect(languageHref('zh','/fr/taxe-de-bienvenue/','?prix=500000')).toBe('/zh/taxe-de-bienvenue/?prix=500000');
+  it('retires the calculator route to the property catalogue without carrying estimate inputs',()=>{
+    expect(routeHash('/fr/taxe-de-bienvenue/','?prix=500000')).toBe('#proprietes');
+    expect(languageHref('zh','/fr/taxe-de-bienvenue/','?prix=500000')).toBe('/zh/proprietes/');
   });
   it('shows the estimate only when asked, with a link to the calculator',async()=>{
     await act(async()=>root.render(<WelcomeTaxCard item={listing()} lang="fr"/>));

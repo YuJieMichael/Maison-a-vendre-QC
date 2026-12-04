@@ -1,0 +1,11 @@
+import {readFile,readdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const history=JSON.parse(await readFile(path.join(root,'supabase/migration-history.json'),'utf8'));
+const files=(await readdir(path.join(root,'supabase/migrations'))).filter(file=>file.endsWith('.sql'));
+const versions=files.map(file=>file.split('_')[0]);
+if(new Set(versions).size!==versions.length)throw Error('Duplicate migration versions');
+const missing=[...history.appliedRemoteVersions,...history.legacyBootstrapVersions].filter(version=>!versions.includes(version));
+if(missing.length)throw Error('Verified applied migrations are missing from the repository: '+missing.join(', '));
+console.log(`Verified migration history: ${versions.length} files; every reconciled production version is present.`);
