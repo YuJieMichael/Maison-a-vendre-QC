@@ -19,7 +19,11 @@ export function readViewingRequest(hash:string):boolean{
  return hasListingIntent(hash,'viewing');
 }
 
-function hasListingIntent(hash:string,intent:'nda'|'viewing'):boolean{
+export function readDocumentRequest(hash:string):boolean{
+  return hasListingIntent(hash,'documents');
+}
+
+function hasListingIntent(hash:string,intent:'nda'|'viewing'|'documents'):boolean{
  if(!hash.startsWith('#acheter?'))return false;
  const params=new URLSearchParams(hash.slice(hash.indexOf('?')+1));
  return params.getAll('listing').length===1&&params.getAll('intent').length===1&&params.get('intent')===intent

@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {readEnquiryPreset,readViewingRequest} from '../src/lib/enquiry-route';
+import {readEnquiryPreset,readViewingRequest,readDocumentRequest} from '../src/lib/enquiry-route';
 import {hotelAcquisitionHref} from '../src/hotel-acquisition-copy';
 
 describe('hotel enquiry route',()=>{
@@ -28,4 +28,10 @@ describe('confidential property request route',()=>{
   expect(readConfidentialRequest('#acheter?listing=00000000-0000-5000-8000-000000000024&intent=nda')).toBe(true);
   for(const hash of ['#acheter?intent=nda','#vendre?listing=100024&intent=nda','#acheter?listing=100024','#acheter?listing=100024&intent=nda&intent=other','#acheter?listing=100024&listing=100025&intent=nda','#acheter?listing=bad&intent=nda'])expect(readConfidentialRequest(hash)).toBe(false);
  });
+});
+
+it('keeps document requests distinct from NDA and rejects ambiguous property links',()=>{
+ expect(readDocumentRequest('#acheter?listing=100024&intent=documents')).toBe(true);
+ expect(readDocumentRequest('#acheter?listing=00000000-0000-5000-8000-000000000024&intent=documents')).toBe(true);
+ for(const hash of ['#acheter?intent=documents','#acheter?listing=100024&intent=nda','#acheter?listing=100024&intent=documents&intent=viewing','#acheter?listing=100024&listing=100025&intent=documents','#vendre?listing=100024&intent=documents'])expect(readDocumentRequest(hash)).toBe(false);
 });

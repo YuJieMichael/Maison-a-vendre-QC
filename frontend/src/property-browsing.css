@@ -145,3 +145,18 @@
 .nda-request-link:hover{background:#f0f4ee}
 .nda-request-link:focus-visible{outline:2px solid #547f44;outline-offset:3px}
 @media(max-width:760px){.detail-price .nda-request-link{flex-basis:100%;margin-top:0}}
+
+/* Supplemental information opens on demand, keeping the overview and enquiry easy to find. */
+.property-details-fold{margin:0 0 24px;border-block:1px solid #dce2d8}
+.property-details-fold>summary{cursor:pointer;min-height:48px;padding:16px 4px;font-size:1rem;font-weight:600;line-height:1.5}
+.property-details-fold>summary:focus-visible{outline:2px solid #547f44;outline-offset:3px}
+.property-details-body{padding:0 4px 20px;min-width:0}
+.property-details-body .detail-facts{margin:0 0 16px}
+.property-details-body dt{font-size:.875rem}
+.property-details-body dd{overflow-wrap:anywhere}
+.property-full-description h3{font-size:1rem;margin:20px 0 10px}
+.property-full-description .publication-description{white-space:pre-line}
+.property-document-request{padding:22px 0 28px;margin-bottom:22px;border-bottom:1px solid #dce2d8}
+.property-document-request h2{font-size:1.25rem;margin:0 0 12px}
+.property-document-request p{font-size:1rem;line-height:1.7;color:#5b6857;margin:0 0 16px}
+.property-document-request>a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;box-sizing:border-box}

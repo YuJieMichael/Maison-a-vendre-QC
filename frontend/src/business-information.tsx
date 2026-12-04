@@ -30,12 +30,13 @@ export function BusinessInformation({item,lang}:{item:Listing;lang:Language}){
  const title=acceptingRequests?t.title:t.public;
  const {capacity,building}=daycareTransactionFacts(item,lang);
  const number=(n:number)=>new Intl.NumberFormat(lang==='zh'?'zh-CN':`${lang}-CA`).format(n);
- const fields=daycare?[[t.capacity,capacity||t.unknown],[t.subsidy,item.daycareSubsidy==='subsidized'?t.subsidized:item.daycareSubsidy==='non-subsidized'?t.unsubsidized:t.unknown],[t.building,building||t.unknown]]:
- [[t.rooms,hotelGuestRooms(lang,item)?.value||t.unknown],[t.parking,item.parkingSpaces!=null?number(item.parkingSpaces):t.unknown],[t.area,item.lotArea?`${number(item.lotArea)} ${lang==='zh'?'平方英尺':lang==='fr'?'pi²':'sq. ft.'}`:t.unknown]];
+ const fields=(daycare?[[t.capacity,capacity||t.unknown],[t.subsidy,item.daycareSubsidy==='subsidized'?t.subsidized:item.daycareSubsidy==='non-subsidized'?t.unsubsidized:t.unknown],[t.building,building||t.unknown]]:
+ [[t.rooms,hotelGuestRooms(lang,item)?.value||t.unknown],[t.parking,item.parkingSpaces!=null?number(item.parkingSpaces):t.unknown],[t.area,item.lotArea?`${number(item.lotArea)} ${lang==='zh'?'平方英尺':lang==='fr'?'pi²':'sq. ft.'}`:t.unknown]]).filter(([,value])=>value!==t.unknown);
+ if(!fields.length&&!acceptingRequests)return null;
  return <section className="business-information" aria-label={title}>
   <details><summary>{title}</summary><div className="business-information-body">
    {acceptingRequests&&<h3>{t.public}</h3>}
-   <dl>{fields.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+   {!!fields.length&&<dl>{fields.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
    {acceptingRequests&&<><h3>{t.documents}</h3><ul>{(daycare?t.daycare:t.hotel).map(label=><li key={label}>{label}</li>)}</ul><p>{ndaRequestCopy[lang].note}</p></>}
   </div></details>
  </section>;

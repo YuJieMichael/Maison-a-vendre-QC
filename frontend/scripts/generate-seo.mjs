@@ -6,6 +6,7 @@ import {createClient} from '@supabase/supabase-js';
 import {origin,languages,homePath,cataloguePath,propertyPath,pageSeo,pageSocialMetadata,seoCopy,categories,categoryPath,categoryCopy,propertyHeading,propertySummary,cityPages,cityPath,citySlug,cityCopy,cityPageSeo,structuredData,structuredDataTags,welcomeTaxPath,welcomeTaxSeo,propertyShareImage} from '../src/seo.ts';
 import {taxScales,welcomeTaxYear} from '../src/lib/welcome-tax.ts';
 import {overviewTitle,propertyOverview} from '../src/property-overview.ts';
+import {compactPropertyDescription,propertyDetailCopy} from '../src/property-detail-copy.ts';
 import {relatedListings} from '../src/listing-navigation.ts';
 import {isImportedPhotoPath} from '../src/lib/imported-photo-path.ts';
 import {hotelAcquisitionCopy,hotelAcquisitionHref} from '../src/hotel-acquisition-copy.ts';
@@ -155,9 +156,10 @@ async function generate(lang,kind,item,type,city){
       propertyPreview(item,lang,title)+
       (deal.length?heading('h2',commercialSummaryCopy[lang].title)+'<dl>'+deal.map(([label,value])=>heading('dt',label)+heading('dd',value)).join('')+'</dl>':'')+
       (item.transaction==='sale-rent'&&priceText(item,lang,true)?heading('p',`${{en:'Also for rent',fr:'Également à louer',zh:'也可出租'}[lang]} : ${priceText(item,lang,true)}`):'')+
-      (summary!==title?`<p class="property-summary">${escape(summary)}</p>`:'')+`<p class="publication-description">${escape(item.descriptionTranslations?.[lang]||item.description)}</p>`+
-      `<section class="listing-overview">${heading('h2',overviewTitle[lang])}${propertyOverview(lang,item).map(text=>heading('p',text)).join('')}</section>`+
-      '<dl>'+(p.features||[]).map(f=>heading('dt',f.label[lang])+heading('dd',f.value[lang])).join('')+'</dl>';
+      (summary!==title?`<p class="property-summary">${escape(summary)}</p>`:'')+
+      `<section class="listing-overview">${heading('h2',overviewTitle[lang])}<p class="publication-description">${escape(compactPropertyDescription(item.descriptionTranslations?.[lang]||item.description||propertyOverview(lang,item)[0],lang))}</p></section>`+
+      `<details class="property-details-fold"><summary>${escape(propertyDetailCopy[lang].details)}</summary><div class="property-details-body"><dl>`+(p.features||[]).filter(f=>!['guestRooms','capacity','Genre de commerce'].includes(f.key)).map(f=>heading('dt',f.label[lang])+heading('dd',f.value[lang])).join('')+'</dl>'+heading('h3',propertyDetailCopy[lang].description)+heading('p',item.descriptionTranslations?.[lang]||item.description)+'</div></details>'+
+      `<section class="property-document-request">${heading('h2',propertyDetailCopy[lang].documents)}${heading('p',propertyDetailCopy[lang].intro)}${link(homePath(lang)+'#acheter?listing='+encodeURIComponent(item.reference)+'&intent=documents',propertyDetailCopy[lang].documents)}</section>`;
     const media=!item.confidential&&virtualTour(p.virtualTourUrl);
     if(media)body+=`<section class="static-property-video">${heading('h2',media.provider==='YouTube'?{en:'Property video',fr:'Vidéo de la propriété',zh:'房屋视频'}[lang]:{en:'360° virtual tour',fr:'Visite virtuelle 360°',zh:'360° 实景看房'}[lang])}<a href="${escape(media.url)}" target="_blank" rel="noopener noreferrer">${escape(media.provider==='YouTube'?{en:'Watch on YouTube',fr:'Voir sur YouTube',zh:'在 YouTube 观看'}[lang]:{en:'Open the tour',fr:'Ouvrir la visite',zh:'打开实景看房'}[lang])}</a></section>`;
     const related=relatedListings(item,items);
