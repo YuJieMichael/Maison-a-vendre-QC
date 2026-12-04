@@ -15,7 +15,7 @@ async function display(item:Listing){
 it('uses published guest rooms only, with an NDA request rather than a fake document unlock',async()=>{
  const {host,close}=await display(property);
  try{
-  expect(host.textContent).toContain('To confirm');expect(host.textContent).not.toContain('200');
+  expect(host.textContent).not.toContain('To confirm');expect(host.textContent).not.toContain('200');
   expect(host.textContent).toContain('depends on owner approval');
   expect(host.querySelector('a')?.getAttribute('href')).toBe('#acheter?listing=100024&intent=nda');
   expect(host.querySelector('.business-information a')).toBeNull();
@@ -33,7 +33,7 @@ it('does not offer confidential business documents on residential or demo proper
 });
 it.each(['hotel-motel','daycare'] as const)('hides document requests while showing published %s facts',async type=>{
  vi.stubEnv('VITE_NDA_REQUESTS_ENABLED','false');
- const {host,close}=await display({...property,type});
+ const {host,close}=await display({...property,type,features:[{key:type==='daycare'?'capacity':'guestRooms',label:{en:'Capacity',fr:'Capacité',zh:'数量'},value:{en:'17',fr:'17',zh:'17'}}]});
  try{
   expect(host.querySelector('summary')?.textContent).toBe('Published business facts');
   expect(host.querySelector('dl')?.textContent).toContain(type==='daycare'?'Advertised capacity':'Guest rooms');

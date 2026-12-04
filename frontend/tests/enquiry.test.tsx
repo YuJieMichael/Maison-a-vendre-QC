@@ -12,10 +12,10 @@ import { enquiriesSummaryCsv } from '../../supabase/functions/_shared/enquiry-cs
 vi.mock('../src/lib/supabase',()=>({backendConfigured:true}));
 let root: ReturnType<typeof createRoot>;
 afterEach(async()=>{if(root)await act(async()=>root.unmount());document.body.innerHTML='';localStorage.clear();auth.user=null;metrics.source='facebook';vi.unstubAllEnvs();vi.unstubAllGlobals();});
-async function render(kind:'buyer'|'seller', choose = true, initialAmount='', lang:'en'|'fr'|'zh'='en', listingReference='',initialPropertyType='',confidentialRequest=false,viewingRequest=false){
+async function render(kind:'buyer'|'seller', choose = true, initialAmount='', lang:'en'|'fr'|'zh'='en', listingReference='',initialPropertyType='',confidentialRequest=false,viewingRequest=false,documentRequest=false){
   Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});
   document.body.innerHTML='<div id="test"></div>';root=createRoot(document.getElementById('test')!);
-  await act(async()=>root.render(<EnquiryForm kind={kind} lang={lang} initialAmount={initialAmount} listingReference={listingReference} initialPropertyType={initialPropertyType} confidentialRequest={confidentialRequest} viewingRequest={viewingRequest} />));
+  await act(async()=>root.render(<EnquiryForm kind={kind} lang={lang} initialAmount={initialAmount} listingReference={listingReference} initialPropertyType={initialPropertyType} confidentialRequest={confidentialRequest} viewingRequest={viewingRequest} documentRequest={documentRequest} />));
   if (kind === 'seller' && choose) await act(async()=>document.querySelector<HTMLButtonElement>('.selling-option')!.click());
   return document.querySelector('form')!;
 }
@@ -290,4 +290,22 @@ it('exports a compact staff CSV: contact, property of interest and budget',()=>{
  expect(rows[3]).toContain('"700000"');
  expect(rows.join('\n')).not.toContain('internal');
  expect(enquiriesSummaryCsv([],'zh').split('\r\n')[0]).toBe('﻿"日期","姓名","电话","邮箱","联系偏好","意向房源","挂牌价","房源链接","预算 / 报价","留言"');
+});
+
+it.each(['en','fr','zh'] as const)('submits a short %s document request with its reference without enabling the NDA flow',async lang=>{
+  vi.stubEnv('VITE_ENQUIRY_ENABLED','true');vi.stubEnv('VITE_NDA_REQUESTS_ENABLED','false');
+  const send=vi.fn().mockResolvedValue({ok:true,json:async()=>({ok:true})});vi.stubGlobal('fetch',send);
+  const form=await render('buyer',true,'',lang,'100024','',false,false,true);
+  expect(form.elements.namedItem('listingReference')).toHaveProperty('value','100024');
+  expect([...form.querySelectorAll('[required]')].map(field=>field.getAttribute('name'))).toEqual(['name','email']);
+  expect(form.elements.namedItem('financingStage')).toBeNull();
+  expect(form.elements.namedItem('budgetMin')).toBeNull();
+  expect((form.elements.namedItem('requirements') as HTMLTextAreaElement).value).not.toBe('');
+  expect(send).not.toHaveBeenCalled();
+  await fill(form,'name','Test Buyer');await fill(form,'email','test@example.com');
+  await act(async()=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+  expect(send).toHaveBeenCalledOnce();
+  const payload=JSON.parse(send.mock.calls[0][1].body);
+  expect(parseEnquiry(payload)).toMatchObject({kind:'buyer',language:lang,listingReference:'100024'});
+  expect(payload.requirements).toContain({en:'Request property documents',fr:'Demander le dossier',zh:'申请房源资料'}[lang]);
 });

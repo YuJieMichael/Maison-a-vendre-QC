@@ -1,3 +1,4 @@
+import {propertyDetailCopy} from './property-detail-copy';
 import {ndaRequestCopy} from './nda-request-copy';
 import {ndaRequestsEnabled} from './lib/enquiry-route';
 import {cataloguePath,propertyPath} from "./seo";
@@ -74,7 +75,7 @@ const viewingCopy = {
 };
 const ndaDocumentsLimit=2600;
 
-type EnquiryFormProps = { kind: 'buyer' | 'seller'; lang: Language; onContinue?: () => void; listingReference?: string; initialAmount?: string; initialPropertyType?:string; confidentialRequest?:boolean; viewingRequest?:boolean };
+type EnquiryFormProps = { kind: 'buyer' | 'seller'; lang: Language; onContinue?: () => void; listingReference?: string; initialAmount?: string; initialPropertyType?:string; confidentialRequest?:boolean; viewingRequest?:boolean; documentRequest?:boolean };
 
 export function EnquiryForm(props: EnquiryFormProps) {
   const { kind, lang, confidentialRequest, listingReference } = props;
@@ -87,14 +88,15 @@ export function EnquiryForm(props: EnquiryFormProps) {
   return <ActiveEnquiryForm {...props} />;
 }
 
-function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', initialAmount = '', initialPropertyType='', confidentialRequest=false, viewingRequest=false }: EnquiryFormProps) {
+function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', initialAmount = '', initialPropertyType='', confidentialRequest=false, viewingRequest=false, documentRequest=false }: EnquiryFormProps) {
   const { user } = useAuth();
   const t = copy[lang];
   const nda=kind==='buyer'&&listingReference&&confidentialRequest?ndaRequestCopy[lang]:null;
   const viewing=kind==='buyer'&&listingReference&&viewingRequest&&!nda?viewingCopy[lang]:null;
-  const propertyRequest=!!(nda||viewing);
   const referenceLabel={en:'Property reference',fr:'Référence de la propriété',zh:'房源编号'}[lang];
-  const propertyEnquiry = kind === 'buyer' && listingReference ? propertyEnquiryCopy[lang] : null;
+  const documents=kind==='buyer'&&listingReference&&documentRequest&&!nda&&!viewing?propertyDetailCopy[lang]:null;
+  const propertyRequest=!!(nda||viewing||documents);
+  const propertyEnquiry = kind === 'buyer' && listingReference ? documents?{title:documents.documents,intro:documents.intro,needs:documents.needs,submit:documents.submit}:propertyEnquiryCopy[lang] : null;
   const selling = sellingCopy[lang];
   const options = enquiryOptions[lang];
   const [assistance, setAssistance] = useState<string[]>([]);
@@ -111,7 +113,7 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
     fr:{title:'Décrivez votre recherche d’hôtel ou de motel',intro:'Précisez votre budget d’acquisition, vos régions et votre échéancier. Aucun compte nécessaire; l’équipe fera le suivi en privé.',needs:'Votre projet hôtelier / questions à confirmer'},
     zh:{title:'告诉我们您的酒店或汽车旅馆收购需求',intro:'请说明收购预算、目标地区和计划时间。无需创建账号，团队会私密跟进本次需求。',needs:'您的酒店收购计划 / 待确认问题'},
   }[lang]:null;
-  const [initialQuestions]=useState(()=>kind==='buyer'?takePropertyQuestions(listingReference,lang):'');
+  const [initialQuestions]=useState(()=>kind==='buyer'?takePropertyQuestions(listingReference,lang)||(documents?.message||''):'');
   const emailEdited = useRef(false);
   const attempt = useRef({ body: '', id: '', source:'unknown' });
   const busy = useRef(false);
@@ -173,6 +175,7 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
       values.requirements=[nda.prefix,`${nda.financing}: ${financing}`,`${nda.documents}: ${documents}`].join('\n');
       delete values.financingStage;
     }
+    if(documents)values.requirements=[documents.documents,values.requirements].filter(Boolean).join('\n').slice(0,3000);
     if(viewing)values.requirements=[viewing.title,values.requirements].filter(Boolean).join('\n').slice(0,3000);
     if (!String(values.name).trim()) { setError('error'); return; }
     if (values.budgetMin && values.budgetMax && Number(values.budgetMin) > Number(values.budgetMax)) { setError('range'); return; }
@@ -245,6 +248,7 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
             {dateField}
             <label className="enquiry-full">{viewing.notes}<textarea name="requirements" rows={2} maxLength={3000-viewing.title.length-1} placeholder={viewing.example} /></label>
           </div></fieldset>}
+          {documents&&<fieldset disabled={state === 'sending'}><div className="enquiry-grid"><label className="enquiry-full">{documents.needs}<textarea name="requirements" rows={3} maxLength={3000-documents.documents.length-1} defaultValue={initialQuestions}/></label></div></fieldset>}
           <details className="enquiry-viewing-options">
             <summary>{options.contact}</summary>
             {contactPreferences}
