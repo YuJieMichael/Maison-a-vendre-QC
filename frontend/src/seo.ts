@@ -1,3 +1,4 @@
+import {publicPropertyDescription} from './lib/public-property-copy.ts';
 import categoryContent from './seo-content.json' with {type:'json'};
 export type SeoLanguage = 'en' | 'fr' | 'zh';
 export const categorySlugs = {'hotel-motel':'hotels-motels',daycare:'garderies',land:'terrains',business:'entreprises'} as const;
@@ -30,8 +31,8 @@ export function pathLanguage(path: string): SeoLanguage {
   return /^\/(en|fr|zh)(?:\/|$)/.exec(path)?.[1] as SeoLanguage || 'fr';
 }
 export function routeHash(path: string, search = '', hash = '') {
+  if (hash.startsWith('#taxe-de-bienvenue') || /^\/(en|fr|zh)\/taxe-de-bienvenue\/?$/.test(path)) return '#proprietes';
   if (hash && hash !== '#top') return hash;
-  if (/^\/(en|fr|zh)\/taxe-de-bienvenue\/?$/.test(path)) return `#taxe-de-bienvenue${search}`;
   const city = /^\/(en|fr|zh)\/proprietes\/ville\/([a-z0-9-]+)\/?$/.exec(path)?.[2];
   if(city&&validCitySlug(city)){const params=new URLSearchParams(search);params.set('ville',city);return `#proprietes?${params}`;}
   const match = /^\/(en|fr|zh)\/proprietes(?:\/([^/]+))?\/?$/.exec(path);
@@ -163,7 +164,7 @@ function shortenText(value:string,limit:number) {
 /** Concise metadata reserves the reference even when a long introduction is cut. */
 export function propertyDescription(lang:SeoLanguage,item:SeoListing) {
   const facts=propertyFacts(lang,item);
-  const intro=cleanText(item.descriptionTranslations?.[lang])||cleanText(item.description);
+  const intro=publicPropertyDescription(cleanText(item.descriptionTranslations?.[lang])||cleanText(item.description));
   const content=[propertyHeading(lang,item),...facts,intro].filter(Boolean).join('. ');
   const suffix=` · ${referenceText(lang,item)}`;
   return shortenText(content,Math.max(0,170-Array.from(suffix).length))+suffix;

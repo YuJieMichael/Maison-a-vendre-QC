@@ -1,15 +1,16 @@
 import type {Listing} from './listings-data';
 import type {Language} from './seller-copy';
 import {compactPropertyDescription,propertyDetailCopy} from './property-detail-copy';
+import {publicPropertyDescription,publicPropertyFeatures} from './lib/public-property-copy';
 
 const unavailable = /^(?:à confirmer|to confirm|unknown|not published|待确认|待核实|未公开|待经纪确认)[.!。]?$/i;
 
 export function PropertyDetails({item,lang,facts}:{item:Listing;lang:Language;facts:string[][]}) {
   const c=propertyDetailCopy[lang];
-  const description=item.descriptionTranslations?.[lang]||item.description||'';
+  const description=publicPropertyDescription(item.descriptionTranslations?.[lang]||item.description);
   const fullDescription=description && compactPropertyDescription(description,lang)!==description.replace(/\s+/g,' ').trim();
   const seen=new Set<string>();
-  const features=(item.features||[]).filter(feature=>{
+  const features=publicPropertyFeatures(item.features).filter(feature=>{
     const value=feature.value[lang]?.trim();
     // These already appear in the heading, primary metrics or transaction summary.
     if(!value||unavailable.test(value)||['guestRooms','capacity','Genre de commerce'].includes(feature.key))return false;

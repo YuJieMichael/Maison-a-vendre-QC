@@ -1,10 +1,10 @@
+import {publicListingCopy} from '../src/lib/public-property-copy.ts';
 import {access,readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEnv} from 'vite';
 import {createClient} from '@supabase/supabase-js';
 import {origin,languages,homePath,cataloguePath,propertyPath,pageSeo,pageSocialMetadata,seoCopy,categories,categoryPath,categoryCopy,propertyHeading,propertySummary,cityPages,cityPath,citySlug,cityCopy,cityPageSeo,structuredData,structuredDataTags,welcomeTaxPath,welcomeTaxSeo,propertyShareImage} from '../src/seo.ts';
-import {taxScales,welcomeTaxYear} from '../src/lib/welcome-tax.ts';
 import {overviewTitle,propertyOverview} from '../src/property-overview.ts';
 import {compactPropertyDescription,propertyDetailCopy} from '../src/property-detail-copy.ts';
 import {relatedListings} from '../src/listing-navigation.ts';
@@ -44,6 +44,7 @@ if(env.VITE_LISTING_PUBLICATION_ENABLED==='true'){
 function publicPhoto(row){const first=row.photo_paths?.[0];return row.property?.confidential!==true&&first&&isImportedPhotoPath(first)?first:undefined;}
 const assetExists=asset=>access(path.join(output,asset.split('?')[0])).then(()=>true,()=>false);
 const items=await Promise.all(rows.sort(compareNewest).map(async row=>{
+  row={...row,property:publicListingCopy(row.property)};
   const photo=publicPhoto(row);
   const image=photo&&await assetExists(photo)?photo+(photoVersions[photo]?`?v=${photoVersions[photo]}`:''):undefined;
   const sources=image?cardPhotoSources(image,cardSizes):{};
@@ -64,8 +65,7 @@ function priceText(item,lang,rent=false){
   if(typeof value!=='number'||!Number.isFinite(value))return '';
   const monthly=rent||item.transaction==='rent';
   return new Intl.NumberFormat(lang==='zh'?'zh-CN':`${lang}-CA`,{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(value)
-    +(monthly?{en:'/month',fr:'/mois',zh:'/月'}[lang]:'')
-    +(item.taxExtra?{en:' + GST/QST',fr:' + TPS/TVQ',zh:' + GST/QST'}[lang]:'');
+    +(monthly?{en:'/month',fr:'/mois',zh:'/月'}[lang]:'');
 }
 const illustrationLabel={en:'Illustration — property photo not published',fr:'Illustration — photo réelle non publiée',zh:'示意图 · 未公开实拍照片'};
 function propertyPreview(item,lang,title){
@@ -135,11 +135,6 @@ async function generate(lang,kind,item,type,city){
     if(guide)body+=heading('h2',type==='hotel-motel'?hotelAcquisitionCopy[lang].guideTitle:{en:'Prepare your purchase',fr:'Préparer votre achat',zh:'购前准备'}[lang])+heading('p',guide.intro)+guide.questions.map(([q,a])=>`<details><summary>${escape(q)}</summary>${heading('p',a)}</details>`).join('');
     if(type!=='hotel-motel')body+=link(homePath(lang)+'#acheter',{en:'Tell us about your search',fr:'Préciser ma recherche',zh:'填写购买需求'}[lang]);
   }
-  else if(kind==='welcome-tax') {
-    const names={montreal:{en:'Montréal',fr:'Montréal',zh:'蒙特利尔'},quebec:{en:'Québec City',fr:'Ville de Québec',zh:'魁北克市'},provincial:{en:'Provincial minimum',fr:'Barème provincial minimal',zh:'全省最低税率'}};
-    const amount=value=>Number.isFinite(value)?new Intl.NumberFormat(lang==='zh'?'zh-CN':`${lang}-CA`,{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(value):'∞';
-    body=heading('h1',welcomeTaxSeo[lang].heading)+heading('p',welcomeTaxSeo[lang].description)+Object.entries(taxScales).map(([scale,brackets])=>heading('h2',`${names[scale][lang]} · ${welcomeTaxYear}`)+'<ul>'+brackets.map((bracket,index)=>`<li>${escape(amount(index?brackets[index-1].upTo:0))} – ${escape(amount(bracket.upTo))} : ${bracket.rate*100} %</li>`).join('')+'</ul>').join('')+link(cataloguePath(lang),seoCopy[lang].catalogue);
-  }
   else if(kind==='city') {
     const guide=cityCopy(lang,city);
     const breadcrumb=`<nav aria-label="${{en:'Breadcrumb',fr:'Fil d’Ariane',zh:'位置导航'}[lang]}">${link(cataloguePath(lang),seoCopy[lang].catalogue)}</nav>`;
@@ -168,7 +163,7 @@ async function generate(lang,kind,item,type,city){
   const nav=previewKind
     ? `<nav><a class="static-public-brand" href="${homePath(lang)}"><img src="/favicon.svg" width="37" height="37" alt="" />Propriété En Vente</a>${link(cataloguePath(lang),listingsCopy[lang].browse)}<div class="static-public-languages">${languages.map(l=>`<a href="${escape(route(l))}" lang="${l}"${l===lang?' aria-current="page"':''}>${l==='zh'?'中文':l.toUpperCase()}</a>`).join('')}</div></nav>`
     : `<nav>${link(homePath(lang),'Propriété En Vente')} · ${link(cataloguePath(lang),seoCopy[lang].catalogue)} · ${languages.map(l=>link(route(l),l==='zh'?'中文':l.toUpperCase())).join(' · ')}</nav>`;
-  const footer=`<footer class="static-page"><nav>${categories.map(type=>link(categoryPath(lang,type),categoryCopy(lang,type).title)).join(' · ')} · ${link(welcomeTaxPath(lang),welcomeTaxSeo[lang].heading)}</nav>${cities.length?`<nav>${cities.map(other=>link(cityPath(lang,other.slug),cityCopy(lang,other).title)).join(' · ')}</nav>`:''}</footer>`;
+  const footer=`<footer class="static-page"><nav>${categories.map(type=>link(categoryPath(lang,type),categoryCopy(lang,type).title)).join(' · ')}</nav>${cities.length?`<nav>${cities.map(other=>link(cityPath(lang,other.slug),cityCopy(lang,other).title)).join(' · ')}</nav>`:''}</footer>`;
   const html=template.replace(/<html lang="[^"]*"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(meta.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${escape(meta.description)}" />`)
@@ -179,7 +174,7 @@ async function generate(lang,kind,item,type,city){
   paths.push(route(lang));
   if(lang==='fr'&&kind==='home')await writeFile(path.join(output,'index.html'),html);
 }
-for(const lang of languages){await generate(lang,'home');await generate(lang,'catalogue');await generate(lang,'welcome-tax');for(const type of categories)await generate(lang,'catalogue',undefined,type);for(const city of cities)await generate(lang,'city',undefined,undefined,city);for(const item of items)await generate(lang,'property',item);}
+for(const lang of languages){await generate(lang,'home');await generate(lang,'catalogue');for(const type of categories)await generate(lang,'catalogue',undefined,type);for(const city of cities)await generate(lang,'city',undefined,undefined,city);for(const item of items)await generate(lang,'property',item);}
 await writeFile(path.join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`<url><loc>${origin}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(path.join(output,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 await writeFile(path.join(output,'404.html'),`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Page introuvable | Propriété En Vente</title></head><body><h1>Page introuvable / Page not found / 页面不存在</h1>${link('/fr/','Accueil')} · ${link('/en/','Home')} · ${link('/zh/','首页')}</body></html>`);

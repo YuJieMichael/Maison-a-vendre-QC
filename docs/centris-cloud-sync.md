@@ -4,7 +4,7 @@ The `Daily Centris sync` GitHub Actions workflow runs at 09:00 America/Toronto o
 
 ## Activation and operation
 
-1. Deploy migration `20261030152735_centris_cloud_sync.sql` and the `centris-cloud-sync` Edge Function.
+1. Deploy migration `20261030154059_centris_cloud_sync.sql` and the `centris-cloud-sync` Edge Function.
 2. Merge the implementation and workflow into `main`, the production source watched by Cloudflare Workers Builds.
 3. Run the workflow with **apply unchecked**. This reads all Centris pages, authenticates using GitHub OIDC, compares the database, and verifies the published pages, cover photos and sitemap. No listing is changed.
 4. After a successful cloud rehearsal, allow GitHub Actions to create pull requests in this repository and set the repository Actions variable `CENTRIS_AUTO_SYNC_ENABLED=true`.

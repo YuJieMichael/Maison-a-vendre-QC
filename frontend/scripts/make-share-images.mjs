@@ -18,6 +18,7 @@ const frontend=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.join(frontend,'public/social/properties');
 const env={...loadEnv('production',frontend,''),...process.env};
 const refresh=process.argv.includes('--refresh');
+const refreshCostLabels=process.argv.includes('--refresh-cost-labels');
 const client=createClient(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 const {data,error}=await client.from('published_listings').select('listing_number,property,photo_paths').order('listing_number').limit(1000);
 if(error)throw Error(`Public catalogue could not be read: ${error.message}`);
@@ -30,8 +31,7 @@ function price(property,lang){
   const value=property.transaction==='rent'?property.rentPrice??property.price:property.price;
   if(typeof value!=='number'||!(value>0))return '';
   return new Intl.NumberFormat(locale(lang),{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(value)
-    +(property.transaction==='rent'?{en:'/month',fr:'/mois',zh:'/月'}[lang]:'')
-    +(property.taxExtra?{en:' + GST/QST',fr:' + TPS/TVQ',zh:' + GST/QST'}[lang]:'');
+    +(property.transaction==='rent'?{en:'/month',fr:'/mois',zh:'/月'}[lang]:'');
 }
 // SVG text does not wrap. Break on spaces (or anywhere in Chinese), at most two lines.
 function lines(text,max){
@@ -73,7 +73,7 @@ for(const row of data){
   const property={...row.property,district:row.property.title||row.property.district};
   for(const lang of languages){
     const target=path.join(output,`${reference}-${lang}.jpg`);
-    if(!refresh&&await access(target).then(()=>true,()=>false)){kept++;continue;}
+    if(!refresh&&!(refreshCostLabels&&row.property.taxExtra)&&await access(target).then(()=>true,()=>false)){kept++;continue;}
     // Illustrations carry their own large caption; soften them so the text stays readable.
     const placeholder=row.property?.source?.placeholder===true;
     const base=sharp(source).resize(1200,630,{fit:'cover',position:'attention'});
