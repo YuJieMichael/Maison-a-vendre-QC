@@ -10,7 +10,7 @@ const pending=new Set<string>();
 
 /** Aggregate event counts, never unique visitors. No URL, account ID or form text is sent. */
 export function automaticMetricsAllowed(){
-  return backendConfigured&&location.origin==='https://proprieteenvente.ca'
+  return backendConfigured&&location.origin==='https://maisonavendreqc.ca'
     &&navigator.doNotTrack!=='1'&&navigator.doNotTrack!=='yes'
     &&!(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl;
 }

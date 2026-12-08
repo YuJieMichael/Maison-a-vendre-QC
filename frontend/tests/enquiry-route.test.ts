@@ -4,7 +4,7 @@ import {hotelAcquisitionHref} from '../src/hotel-acquisition-copy';
 
 describe('hotel enquiry route',()=>{
   it.each(['en','fr','zh'] as const)('keeps a public %s intent across a full page reload',lang=>{
-    const url=new URL(hotelAcquisitionHref(lang),'https://proprieteenvente.ca');
+    const url=new URL(hotelAcquisitionHref(lang),'https://maisonavendreqc.ca');
     expect(readEnquiryPreset(url.hash)).toBe('hotel-motel');
     expect(readEnquiryPreset(url.hash)).toBe('hotel-motel');
   });

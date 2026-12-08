@@ -18,7 +18,7 @@ const {data,error}=await client.from('published_listings').select('listing_numbe
 if(error)throw Error(`Public catalogue could not be read: ${error.message}`);
 await mkdir(output,{recursive:true});
 // Overpass asks clients to identify themselves and to send one request at a time.
-const headers={'User-Agent':'Propriete-En-Vente nearby-places/1.0 (+https://proprieteenvente.ca)'};
+const headers={'User-Agent':'Propriete-En-Vente nearby-places/1.0 (+https://maisonavendreqc.ca)'};
 async function query(lat,lon){
   for(let attempt=1;attempt<=3;attempt++){
     try{

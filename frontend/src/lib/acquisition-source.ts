@@ -105,7 +105,7 @@ export function captureAcquisitionSource():AcquisitionAttribution {
     if(!['http:','https:'].includes(parsed.protocol))return current?sanitized(current):remember({...unknown},now);
     referrerHost=hostname(parsed);
   }catch{return current?sanitized(current):remember({...unknown},now);}
-  if(referrerHost===hostname(page)||hostMatches(referrerHost,'proprieteenvente.ca'))return current?sanitized(current):remember({source:'direct',medium:null,campaign:null},now);
+  if(referrerHost===hostname(page)||hostMatches(referrerHost,'maisonavendreqc.ca')||hostMatches(referrerHost,'proprieteenvente.ca'))return current?sanitized(current):remember({source:'direct',medium:null,campaign:null},now);
   for(const channel of referrerHosts)if(channel.hosts.some(host=>hostMatches(referrerHost,host)))return remember({source:channel.source,medium:channel.medium,campaign:null},now);
   return remember({source:'other',medium:'referral',campaign:null},now);
 }

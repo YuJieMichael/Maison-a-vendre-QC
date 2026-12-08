@@ -24,10 +24,10 @@ describe('city pages',()=>{
   it('indexes a city page under its own address, but not with extra filters',()=>{
     const city={slug:'brossard',name:'Brossard',count:4,types:['house','land']};
     updateSeo('fr','#proprietes?ville=brossard',undefined,false,city);
-    expect(document.title).toBe('Propriétés à vendre et à louer à Brossard | Propriété En Vente');
-    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://proprieteenvente.ca/fr/proprietes/ville/brossard/');
+    expect(document.title).toBe('Propriétés à vendre et à louer à Brossard | Maison à vendre QC');
+    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://maisonavendreqc.ca/fr/proprietes/ville/brossard/');
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('index,follow');
-    expect(document.querySelector<HTMLLinkElement>('link[hreflang="en"]')!.href).toBe('https://proprieteenvente.ca/en/proprietes/ville/brossard/');
+    expect(document.querySelector<HTMLLinkElement>('link[hreflang="en"]')!.href).toBe('https://maisonavendreqc.ca/en/proprietes/ville/brossard/');
     updateSeo('fr','#proprietes?ville=brossard&type=land',undefined,false,city);
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('noindex,follow');
   });
@@ -39,7 +39,7 @@ describe('structured data',()=>{
     const [crumbs,listing]=structuredData('fr',{kind:'property',item}) as Record<string,any>[];
     expect(crumbs['@type']).toBe('BreadcrumbList');
     expect(crumbs.itemListElement.map((entry:{name:string})=>entry.name)).toEqual(['Accueil','Propriétés à vendre et à louer au Québec','Maison à vendre — 1898, Rue du Bois-des-Caryers, Montréal (LaSalle)']);
-    expect(listing).toMatchObject({'@type':'RealEstateListing',url:'https://proprieteenvente.ca/fr/proprietes/100029/',datePosted:'2026-09-28',image:['https://proprieteenvente.ca/centris/12345678/001.webp'],offers:{price:1059000,priceCurrency:'CAD'}});
+    expect(listing).toMatchObject({'@type':'RealEstateListing',url:'https://maisonavendreqc.ca/fr/proprietes/100029/',datePosted:'2026-09-28',image:['https://maisonavendreqc.ca/centris/12345678/001.webp'],offers:{price:1059000,priceCurrency:'CAD'}});
     expect(listing.contentLocation.address).toEqual({'@type':'PostalAddress',addressLocality:'Montréal',addressRegion:'QC',addressCountry:'CA'});
     expect(JSON.stringify(listing)).not.toContain('streetAddress');
   });

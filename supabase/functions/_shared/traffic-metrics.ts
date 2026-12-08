@@ -52,9 +52,10 @@ type TrafficDependencies = {
 
 export function createTrafficMetricsHandler(deps: TrafficDependencies) {
   return async (request: Request): Promise<Response> => {
-    const origin = 'https://proprieteenvente.ca';
+    const origin = 'https://maisonavendreqc.ca';
     const requestOrigin = request.headers.get('origin');
-    const allowedOrigins = [origin, 'http://127.0.0.1:5173'];
+    const productionOrigins = [origin, 'https://proprieteenvente.ca'];
+    const allowedOrigins = [...productionOrigins, 'http://127.0.0.1:5173'];
     const headers = {
       'Access-Control-Allow-Origin': allowedOrigins.includes(requestOrigin || '') ? requestOrigin! : origin,
       'Access-Control-Allow-Headers': 'content-type,apikey',
@@ -73,7 +74,7 @@ export function createTrafficMetricsHandler(deps: TrafficDependencies) {
     if (!event) return reply(400);
     // Local previews can exercise the API contract without creating production
     // traffic. Production QA uses rejected/non-writing requests only.
-    if (requestOrigin !== origin) return reply(200);
+    if (!productionOrigins.includes(requestOrigin || '')) return reply(200);
     const url = deps.env('SUPABASE_URL');
     const secret = deps.env('SUPABASE_SERVICE_ROLE_KEY');
     if (!url || !secret) return reply(503);

@@ -1,4 +1,4 @@
-# Propriété En Vente
+# Maison à vendre QC
 
 English · Français · 中文
 
@@ -10,7 +10,7 @@ Une plateforme immobilière québécoise trilingue avec annonces de vente et de 
 
 ## Production source / Source de production / 正式网站源码
 
-[proprieteenvente.ca](https://proprieteenvente.ca) is built automatically from **`main`** by Cloudflare Workers Builds. Create feature branches from the latest `main`, open PRs against `main`, and verify the Cloudflare deployment for the merge commit. The former `deploy/cloudflare` branch is retained as history and is no longer the production source. See [Cloudflare deployment](CLOUDFLARE-DEPLOYMENT.txt).
+[maisonavendreqc.ca](https://maisonavendreqc.ca) is built automatically from **`main`** by Cloudflare Workers Builds. Create feature branches from the latest `main`, open PRs against `main`, and verify the Cloudflare deployment for the merge commit. The former `deploy/cloudflare` branch is retained as history and is no longer the production source. See [Cloudflare deployment](CLOUDFLARE-DEPLOYMENT.txt).
 
 Le site est compilé et déployé automatiquement depuis **`main`**. Créez vos branches et PR à partir de `main`, puis vérifiez le déploiement Cloudflare du commit fusionné. L’ancienne branche `deploy/cloudflare` est conservée comme historique.
 

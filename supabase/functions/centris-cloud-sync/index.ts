@@ -33,7 +33,7 @@ Deno.serve(async request=>{
     const paths=[...new Set(body.snapshot.cards.flatMap((c:{photoPaths?:string[]})=>c.photoPaths??[]))] as string[];
     // Photos must be deployed before a new record can become public.
     for(let start=0;start<paths.length;start+=10)await Promise.all(paths.slice(start,start+10).map(async path=>{
-      const response=await fetch(`https://proprieteenvente.ca${path}`,{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(15000)});
+      const response=await fetch(`https://maisonavendreqc.ca${path}`,{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(15000)});
       if(response.status!==200||!response.headers.get('Content-Type')?.startsWith('image/webp'))throw Error('New photos are not deployed');
     }));
     const {data,error}=await db.rpc('apply_centris_cloud_snapshot',{payload:{snapshot:body.snapshot,runId,expectedVersion:body.expectedVersion}});

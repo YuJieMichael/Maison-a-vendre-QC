@@ -46,9 +46,9 @@ for(const url of urls){
   const reference=/\/proprietes\/(\d+)\/$/.exec(route)?.[1];
   const own=reference?`social/properties/${reference}-${lang}.jpg`:'';
   const hasOwn=own&&await readFile(new URL(own,dist)).then(jpeg=>{assertShareJpeg(jpeg,own);return true;},()=>false);
-  const image=hasOwn?`https://proprieteenvente.ca/${own}`:`https://proprieteenvente.ca/social/og-${lang}.png`;
+  const image=hasOwn?`https://maisonavendreqc.ca/${own}`:`https://maisonavendreqc.ca/social/og-${lang}.png`;
   if(hasOwn)ownImages++;
-  for(const [property,value] of Object.entries({'og:type':'website','og:site_name':'Propriété En Vente','og:title':doc.title,'og:description':description,'og:url':url,'og:locale':{en:'en_CA',fr:'fr_CA',zh:'zh_CN'}[lang],'og:image':image,'og:image:type':hasOwn?'image/jpeg':'image/png','og:image:width':'1200','og:image:height':'630'})){
+  for(const [property,value] of Object.entries({'og:type':'website','og:site_name':'Maison à vendre QC','og:title':doc.title,'og:description':description,'og:url':url,'og:locale':{en:'en_CA',fr:'fr_CA',zh:'zh_CN'}[lang],'og:image':image,'og:image:type':hasOwn?'image/jpeg':'image/png','og:image:width':'1200','og:image:height':'630'})){
     assert.equal(doc.querySelectorAll(`meta[property="${property}"]`).length,1);
     assert.equal(doc.querySelector(`meta[property="${property}"]`).content,value);
   }
@@ -107,7 +107,7 @@ for(const rule of redirects){
   assert(source.startsWith('/')&&!source.startsWith('//'));
   assert(target.startsWith('/')&&!target.startsWith('//'));
   assert.equal(status,'301');
-  assert(urls.includes(`https://proprieteenvente.ca${target}`),`Redirect target missing from sitemap: ${target}`);
+  assert(urls.includes(`https://maisonavendreqc.ca${target}`),`Redirect target missing from sitemap: ${target}`);
 }
 assert((await readFile(new URL('robots.txt',dist),'utf8')).includes('Allow: /'));
 assert((await readFile(new URL('404.html',dist),'utf8')).includes('noindex,follow'));

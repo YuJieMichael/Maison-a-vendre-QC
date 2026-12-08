@@ -64,7 +64,7 @@ test('each notification contains one enquiry, the fixed recipient and a stable r
   const emails=calls.filter(call=>call.name==='email');
   assert.equal(emails.length,2);
   for(const email of emails){
-    assert.deepEqual(email.args.body.to,['info@proprieteenvente.ca']);
+    assert.deepEqual(email.args.body.to,['info@maisonavendreqc.ca']);
     assert.equal(email.args.headers['Idempotency-Key'],`enquiry-batch/${batch.id}`);
     assert.match(email.args.body.subject,/New enquiry/);
     assert.doesNotMatch(email.args.body.subject,/10 (demandes|enquiries)/);
@@ -104,7 +104,7 @@ test('notification worker checks private authorization and sender before claimin
 
 test('CSV includes trusted property fields separately from buyer preferences and escapes spreadsheet formulas', async()=>{
   const {enquiriesCsv}=await import('./enquiry.ts');
-  const csv=enquiriesCsv([{...buyer,city:'Montréal',listingReference:'100024',listingStatus:'linked',listingNumber:'100024',listingCity:'Saint-Sauveur',listingAddress:'',listingAddressStatus:'unpublished',listingPrice:'4890000',listingUrl:'https://proprieteenvente.ca/fr/proprietes/100024/',listingTitle:'=HYPERLINK("bad")'}]);
+  const csv=enquiriesCsv([{...buyer,city:'Montréal',listingReference:'100024',listingStatus:'linked',listingNumber:'100024',listingCity:'Saint-Sauveur',listingAddress:'',listingAddressStatus:'unpublished',listingPrice:'4890000',listingUrl:'https://maisonavendreqc.ca/fr/proprietes/100024/',listingTitle:'=HYPERLINK("bad")'}]);
   const [header,row]=csv.split('\r\n');
   for(const column of ['listingStatus','listingNumber','listingCity','listingAddress','listingAddressStatus','listingPrice','listingUrl','listingSnapshotSource'])assert.ok(header.includes(`"${column}"`),column);
   assert.match(row,/Saint-Sauveur/);assert.match(row,/Montréal/);assert.match(row,/4890000/);assert.match(row,/'=HYPERLINK/);

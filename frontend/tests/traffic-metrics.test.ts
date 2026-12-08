@@ -8,7 +8,7 @@ const ledgerKey='propriete-en-vente:metric-window:v1';
 const windowMs=30*60*1000;
 const successful=()=>({ok:true,json:async()=>({ok:true})});
 let send:ReturnType<typeof vi.fn>;
-function at(origin='https://proprieteenvente.ca'){vi.stubGlobal('location',new URL(`${origin}/fr/?email=private%40example.com&q=private-search#access_token=private-token`));}
+function at(origin='https://maisonavendreqc.ca'){vi.stubGlobal('location',new URL(`${origin}/fr/?email=private%40example.com&q=private-search#access_token=private-token`));}
 function privacy(doNotTrack:string|null='0',globalPrivacyControl=false){vi.stubGlobal('navigator',{doNotTrack,globalPrivacyControl});}
 async function api(){return import('../src/lib/traffic-metrics');}
 function ledger(){return JSON.parse(sessionStorage.getItem(ledgerKey)||'null') as {started:number;visit:boolean;properties:string[]}|null;}
@@ -23,7 +23,7 @@ beforeEach(()=>{
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals();vi.unstubAllEnvs();sessionStorage.clear();});
 
 describe('production-only aggregate traffic events',()=>{
-  it.each(['http://proprieteenvente.ca','https://www.proprieteenvente.ca','http://localhost:4173','http://127.0.0.1:4173','https://preview.workers.dev','https://proprieteenvente.ca.evil.example'])('does not record on a non-production origin: %s',async(origin)=>{
+  it.each(['http://maisonavendreqc.ca','https://www.maisonavendreqc.ca','http://localhost:4173','http://127.0.0.1:4173','https://preview.workers.dev','https://maisonavendreqc.ca.evil.example'])('does not record on a non-production origin: %s',async(origin)=>{
     at(origin);const metrics=await api();
     expect(metrics.automaticMetricsAllowed()).toBe(false);
     await metrics.trackSiteVisit();await metrics.trackPropertyView('100001');

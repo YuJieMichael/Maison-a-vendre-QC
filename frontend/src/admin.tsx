@@ -676,7 +676,7 @@ export function AdminPage({ lang }: { lang: Language }) {
         <div className="admin-brand">
           <ShieldCheck size={30} />
           <strong>
-            Propriété En Vente<small>{t.title}</small>
+            Maison à vendre QC<small>{t.title}</small>
           </strong>
         </div>
         <nav aria-label={t.title}>

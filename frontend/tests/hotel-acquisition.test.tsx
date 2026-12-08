@@ -37,7 +37,7 @@ it('keeps the existing category routes and shared static metadata focused on the
   for(const lang of ['fr','en','zh'] as const){
     expect(categoryPath(lang,'hotel-motel')).toBe(`/${lang}/proprietes/hotels-motels/`);
     const copy=categoryCopy(lang,'hotel-motel')!,meta=pageSeo(lang,'catalogue',undefined,'hotel-motel');
-    expect(meta.title).toBe(`${copy.title} | Propriété En Vente`);expect(meta.description).toBe(copy.description);
+    expect(meta.title).toBe(`${copy.title} | Maison à vendre QC`);expect(meta.description).toBe(copy.description);
     expect(copy.questions).toHaveLength(3);
     expect(copy.questions[0][1]).toContain({fr:'budget',en:'budget',zh:'预算'}[lang]);
     expect(copy.questions[2][1]).toContain({fr:'privé',en:'privately',zh:'私密'}[lang]);

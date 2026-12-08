@@ -35,7 +35,7 @@ describe('traffic reporting read contract',()=>{
   it('uses the shared fixed link builder and the collector platform allowlist',()=>{
     for(const lang of ['en','fr','zh'] as const)for(const channel of hotelCampaignChannels){
       const url=new URL(hotelCampaignLink(lang,channel));
-      expect(url.origin).toBe('https://proprieteenvente.ca');expect(url.pathname).toBe(`/${lang}/proprietes/hotels-motels/`);
+      expect(url.origin).toBe('https://maisonavendreqc.ca');expect(url.pathname).toBe(`/${lang}/proprietes/hotels-motels/`);
       expect(url.searchParams.get('utm_source')).toBe(channel==='partner'?'other':channel);
       expect(url.searchParams.get('utm_medium')).toBe(channel==='partner'?'referral':'social');expect(url.searchParams.get('utm_campaign')).toBe('hotel-20261028');
       expect([...url.searchParams.keys()]).toEqual(['utm_source','utm_medium','utm_campaign']);
