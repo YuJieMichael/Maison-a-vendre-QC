@@ -6,7 +6,7 @@ export type SeoCategory = keyof typeof categorySlugs;
 export const categories = Object.keys(categorySlugs) as SeoCategory[];
 export const categoryCopy = (lang: SeoLanguage, type: string) => categories.includes(type as SeoCategory) ? categoryContent[lang][type as SeoCategory] : undefined;
 export const languages: SeoLanguage[] = ['en', 'fr', 'zh'];
-export const origin = 'https://proprieteenvente.ca';
+export const origin = 'https://maisonavendreqc.ca';
 export const homePath = (lang: SeoLanguage) => `/${lang}/`;
 export const cataloguePath = (lang: SeoLanguage) => `/${lang}/proprietes/`;
 export const categoryPath = (lang: SeoLanguage, type: SeoCategory) => `${cataloguePath(lang)}${categorySlugs[type]}/`;
@@ -23,9 +23,9 @@ export function catalogueHref(lang: SeoLanguage, search = '') {
 export const propertyPath = (lang: SeoLanguage, id: string) => `${cataloguePath(lang)}${encodeURIComponent(id)}/`;
 export const welcomeTaxPath = (lang: SeoLanguage) => `/${lang}/taxe-de-bienvenue/`;
 export const welcomeTaxSeo = {
-  en: {title: 'Québec welcome tax calculator 2026 | Propriété En Vente', description: 'Estimate Québec property transfer duties (welcome tax) with the 2026 brackets for Montréal, Québec City and the provincial minimum, bracket by bracket.', heading: 'Québec welcome tax calculator'},
-  fr: {title: 'Calculateur de taxe de bienvenue 2026 au Québec | Propriété En Vente', description: 'Estimez les droits de mutation (taxe de bienvenue) avec les tranches 2026 de Montréal, de la Ville de Québec et le barème provincial minimal.', heading: 'Calculateur de taxe de bienvenue au Québec'},
-  zh: {title: '2026 魁北克欢迎税计算器 | Propriété En Vente', description: '按蒙特利尔、魁北克市 2026 年分档税率和全省最低税率，逐档估算魁北克房产过户税（欢迎税）。', heading: '魁北克欢迎税计算器'},
+  en: {title: 'Québec welcome tax calculator 2026 | Maison à vendre QC', description: 'Estimate Québec property transfer duties (welcome tax) with the 2026 brackets for Montréal, Québec City and the provincial minimum, bracket by bracket.', heading: 'Québec welcome tax calculator'},
+  fr: {title: 'Calculateur de taxe de bienvenue 2026 au Québec | Maison à vendre QC', description: 'Estimez les droits de mutation (taxe de bienvenue) avec les tranches 2026 de Montréal, de la Ville de Québec et le barème provincial minimal.', heading: 'Calculateur de taxe de bienvenue au Québec'},
+  zh: {title: '2026 魁北克欢迎税计算器 | Maison à vendre QC', description: '按蒙特利尔、魁北克市 2026 年分档税率和全省最低税率，逐档估算魁北克房产过户税（欢迎税）。', heading: '魁北克欢迎税计算器'},
 };
 export function pathLanguage(path: string): SeoLanguage {
   return /^\/(en|fr|zh)(?:\/|$)/.exec(path)?.[1] as SeoLanguage || 'fr';
@@ -172,25 +172,25 @@ export function propertyDescription(lang:SeoLanguage,item:SeoListing) {
 export function pageSeo(lang: SeoLanguage, kind: 'home' | 'catalogue' | 'property', item?: SeoListing, type = '') {
   const copy = seoCopy[lang];
   const category = kind === 'catalogue' ? categoryCopy(lang,type) : undefined;
-  if(category)return {title:`${category.title} | Propriété En Vente`,description:category.description};
+  if(category)return {title:`${category.title} | Maison à vendre QC`,description:category.description};
   const heading = kind === 'property' ? (item ? `${propertyHeading(lang,item)} · ${referenceText(lang,item)}` : copy.unavailable) : copy[kind];
   // The page title already names the place; repeating it here pushed the text past the snippet limit.
   const description = kind === 'property' && item ? propertyDescription(lang,item) : kind === 'catalogue' ? copy.catalogueDescription : copy.description;
-  return {title: `${heading} | Propriété En Vente`, description: kind==='property'&&item?description:shortenText(cleanText(description),170)};
+  return {title: `${heading} | Maison à vendre QC`, description: kind==='property'&&item?description:shortenText(cleanText(description),170)};
 }
 /** Made by scripts/make-share-images.mjs; the build uses it only when the file exists. */
 export const propertyShareImage = (lang: SeoLanguage, reference: string) => `/social/properties/${reference}-${lang}.jpg`;
 export function pageSocialMetadata(lang: SeoLanguage, url: string, meta: {title: string; description: string}, shared?: {path: string; alt: string}) {
   const image = shared ? origin + shared.path : `${origin}/social/og-${lang}.png`;
   const alt = shared?.alt ?? {
-    en: 'Propriété En Vente — Property listings in Montréal and Québec',
-    fr: 'Propriété En Vente — Annonces immobilières à Montréal et au Québec',
-    zh: 'Propriété En Vente — 蒙特利尔及魁北克房源发布平台',
+    en: 'Maison à vendre QC — Property listings in Montréal and Québec',
+    fr: 'Maison à vendre QC — Annonces immobilières à Montréal et au Québec',
+    zh: 'Maison à vendre QC — 蒙特利尔及魁北克房源发布平台',
   }[lang];
   return {
     property: {
       'og:type': 'website',
-      'og:site_name': 'Propriété En Vente',
+      'og:site_name': 'Maison à vendre QC',
       'og:title': meta.title,
       'og:description': meta.description,
       'og:url': url,
@@ -284,7 +284,7 @@ export function cityCopy(lang: SeoLanguage, city: CityPage) {
 }
 export function cityPageSeo(lang: SeoLanguage, city: CityPage) {
   const copy = cityCopy(lang, city);
-  return {title: `${copy.title} | Propriété En Vente`, description: shortenText(copy.description, 170)};
+  return {title: `${copy.title} | Maison à vendre QC`, description: shortenText(copy.description, 170)};
 }
 
 /* Structured data (schema.org JSON-LD) ---------------------------------------- */
@@ -302,7 +302,7 @@ export type StructuredListing = SeoListing & {image?: string; price?: number | n
 export function structuredData(lang: SeoLanguage, page: {kind: 'home'} | {kind: 'welcome-tax'} | {kind: 'catalogue'; type?: string} | {kind: 'city'; city: CityPage} | {kind: 'property'; item: StructuredListing}) {
   const catalogue: Crumb = [seoCopy[lang].catalogue, cataloguePath(lang)];
   const home: Crumb = [homeName[lang], homePath(lang)];
-  if (page.kind === 'home') return [{'@context': 'https://schema.org', '@type': 'WebSite', name: 'Propriété En Vente', url: absolute(homePath(lang)), inLanguage: lang === 'zh' ? 'zh-Hans' : `${lang}-CA`}];
+  if (page.kind === 'home') return [{'@context': 'https://schema.org', '@type': 'WebSite', name: 'Maison à vendre QC', url: absolute(homePath(lang)), inLanguage: lang === 'zh' ? 'zh-Hans' : `${lang}-CA`}];
   if (page.kind === 'catalogue') {
     const category = page.type ? categoryCopy(lang, page.type) : undefined;
     return [breadcrumbs(category ? [home, catalogue, [category.title, categoryPath(lang, page.type as SeoCategory)]] : [home, catalogue])];

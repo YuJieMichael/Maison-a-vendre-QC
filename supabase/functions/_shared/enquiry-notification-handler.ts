@@ -22,9 +22,9 @@ export function createEnquiryNotificationHandler(runtime: Runtime) {
       const content=btoa(Array.from(new TextEncoder().encode(enquiriesCsv(batch.rows,{includeListing:batch.csvVersion===2})),b=>String.fromCharCode(b)).join(''));
       const response=await runtime.fetch('https://api.resend.com/emails',{
         method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json','Idempotency-Key':`enquiry-batch/${batch.id}`},
-        body:JSON.stringify({from,to:[RECIPIENT],subject:`Propriété En Vente — Nouvelle demande / New enquiry — ${batch.id}`,
+        body:JSON.stringify({from,to:[RECIPIENT],subject:`Maison à vendre QC — Nouvelle demande / New enquiry — ${batch.id}`,
           text:`A new buyer/seller enquiry is attached as a CSV spreadsheet.\nUne nouvelle demande d’achat/vente est jointe au format CSV.\n附件是 1 条新的买卖需求，可用 Excel 打开。\nReference: ${batch.id}`,
-          attachments:[{filename:`Propriété En Vente-${batch.id}.csv`,content}]}),signal:AbortSignal.timeout(15000),
+          attachments:[{filename:`Maison à vendre QC-${batch.id}.csv`,content}]}),signal:AbortSignal.timeout(15000),
       });
       if(!response.ok) throw Error('provider_error');
       const result=await response.json();

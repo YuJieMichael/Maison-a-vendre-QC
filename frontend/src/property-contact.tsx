@@ -4,9 +4,9 @@ import {publicationCopy} from './publication-copy';
 
 export function PropertyContact({reference,lang,price,mobile=false}:{reference:string;lang:Language;price:string;mobile?:boolean}){
   const c={
-    fr:{team:'Équipe Propriété En Vente',caption:'Votre demande, au bon endroit.',visit:'Demander une visite',note:'Sans compte. Votre demande inclut la référence du bien. La date de visite sera confirmée avec vous.',languages:'Français · English · 中文'},
-    en:{team:'Propriété En Vente team',caption:'Let’s talk about this property.',visit:'Request a viewing',note:'No account needed. Your request includes this property’s reference. The viewing time will be confirmed with you.',languages:'Français · English · 中文'},
-    zh:{team:'Propriété En Vente 团队',caption:'从这套房源，开始下一步。',visit:'申请看房',note:'无需注册，咨询会自动附上房源编号。看房时间需由团队与您确认。',languages:'Français · English · 中文'},
+    fr:{team:'Équipe Maison à vendre QC',caption:'Votre demande, au bon endroit.',visit:'Demander une visite',note:'Sans compte. Votre demande inclut la référence du bien. La date de visite sera confirmée avec vous.',languages:'Français · English · 中文'},
+    en:{team:'Maison à vendre QC team',caption:'Let’s talk about this property.',visit:'Request a viewing',note:'No account needed. Your request includes this property’s reference. The viewing time will be confirmed with you.',languages:'Français · English · 中文'},
+    zh:{team:'Maison à vendre QC 团队',caption:'从这套房源，开始下一步。',visit:'申请看房',note:'无需注册，咨询会自动附上房源编号。看房时间需由团队与您确认。',languages:'Français · English · 中文'},
   }[lang];
   const href=`#acheter?listing=${encodeURIComponent(reference)}`;
   const viewingHref=`${href}&intent=viewing`;

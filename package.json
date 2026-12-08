@@ -7,12 +7,13 @@
     "dev": "npm --prefix frontend run dev --",
     "build": "npm --prefix frontend run build",
     "preview": "npm --prefix frontend run preview --",
-    "test": "npm run test:ui && npm run test:database && npm run test:functions && npm run test:merge-count",
+    "test": "npm run test:ui && npm run test:database && npm run test:functions && npm run test:merge-count && npm run test:domains",
     "test:ui": "npm --prefix frontend test",
     "test:database": "node scripts/check-migration-history.mjs && node supabase/tests/run-database.mjs && node supabase/tests/run-enquiry-context.mjs && node supabase/tests/run-wanted-board.mjs",
     "test:functions": "node --test supabase/functions/_shared/invitation.test.ts supabase/functions/_shared/staff-email.test.ts supabase/functions/_shared/enquiry.test.ts supabase/functions/_shared/traffic-metrics.test.ts supabase/functions/_shared/listing-notice.test.ts",
     "test:merge-count": "node --test .github/tests/merge-count.test.mjs",
-    "test:backend": "npm --prefix backend test"
+    "test:backend": "npm --prefix backend test",
+    "test:domains": "node --test scripts/domain-migration.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.0",

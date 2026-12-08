@@ -13,7 +13,7 @@ export class CentrisClient {
   async request(path,body) {
     const url=new URL(path,origin);
     if(url.origin!==origin)throw Error('Unexpected source host');
-    const response=await fetch(url,{headers:{'User-Agent':'ProprieteEnVenteCatalogueSync/1.0 (+https://proprieteenvente.ca)',
+    const response=await fetch(url,{headers:{'User-Agent':'ProprieteEnVenteCatalogueSync/1.0 (+https://maisonavendreqc.ca)',
       Cookie:[...this.cookies].map(([k,v])=>`${k}=${v}`).join('; '),
       ...(body?{'Content-Type':'application/json; charset=utf-8','X-Requested-With':'XMLHttpRequest'}:{})},
       ...(body?{method:'POST',body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(30000)});

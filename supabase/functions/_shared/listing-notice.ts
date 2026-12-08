@@ -1,4 +1,4 @@
-export const NOTICE_REPLY_TO = 'info@proprieteenvente.ca';
+export const NOTICE_REPLY_TO = 'info@maisonavendreqc.ca';
 export const NOTICE_PHONE = '514-758-8358';
 
 export type ListingNotice = {
@@ -36,17 +36,17 @@ export function noticeEmail(n: ListingNotice): { subject: string; text: string }
       subject: `Votre annonce gratuite ${ref} expire le ${day(n.expiresAt, 'fr-CA')} / Your free listing expires soon / 您的免费房源即将到期`,
       text: [
         `Bonjour ${n.name},`,
-        `Votre annonce${title} (référence ${ref}) sur Proprieteenvente.ca est publiée gratuitement jusqu’au ${day(n.expiresAt, 'fr-CA')}.`,
+        `Votre annonce${title} (référence ${ref}) sur maisonavendreqc.ca est publiée gratuitement jusqu’au ${day(n.expiresAt, 'fr-CA')}.`,
         `À cette date, elle sera retirée automatiquement. Aucun paiement ne sera prélevé.`,
         `Pour la prolonger, répondez à ce courriel ou appelez le ${NOTICE_PHONE}.`,
         '',
         `Hello ${n.name},`,
-        `Your listing${n.title ? ` "${n.title}"` : ''} (reference ${ref}) on Proprieteenvente.ca is published free of charge until ${day(n.expiresAt, 'en-CA')}.`,
+        `Your listing${n.title ? ` "${n.title}"` : ''} (reference ${ref}) on maisonavendreqc.ca is published free of charge until ${day(n.expiresAt, 'en-CA')}.`,
         `It will then be removed automatically. Nothing will be charged.`,
         `To extend it, reply to this email or call ${NOTICE_PHONE}.`,
         '',
         `${n.name}，您好：`,
-        `您在 Proprieteenvente.ca 上的房源${n.title ? `「${n.title}」` : ''}（编号 ${ref}）免费展示至 ${day(n.expiresAt, 'zh-CN')}。`,
+        `您在 maisonavendreqc.ca 上的房源${n.title ? `「${n.title}」` : ''}（编号 ${ref}）免费展示至 ${day(n.expiresAt, 'zh-CN')}。`,
         `到期后房源会自动下架，不会收取任何费用。`,
         `如需续期，请直接回复本邮件或致电 ${NOTICE_PHONE}。`,
       ].join('\n'),

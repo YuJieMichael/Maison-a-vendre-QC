@@ -88,7 +88,7 @@ it('refreshes a cached blurry gallery photo without changing its identity, order
  const {loadPublicListings}=await import('../src/lib/public-listings');
  const [listing]=await loadPublicListings();
  expect(listing.photos?.[0]).toBe(paths[0]);
- const refreshed=new URL(listing.photos![1],'https://proprieteenvente.ca');
+ const refreshed=new URL(listing.photos![1],'https://maisonavendreqc.ca');
  expect(refreshed.pathname).toBe(paths[1]);expect(refreshed.searchParams.get('v')).toMatch(/^[a-f0-9]{12}$/);
  expect(listing.photos?.[1]).not.toBe(paths[1]);
  expect(listing.photos?.[2]).toBe('https://photos.test/original.jpg?token=private');

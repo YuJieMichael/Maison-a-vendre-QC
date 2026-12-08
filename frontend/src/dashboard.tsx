@@ -310,7 +310,7 @@ export function Dashboard({ lang }: { lang: Language }) {
         <div className="workspace-label">
           <span className="workspace-monogram">M</span>
           <div>
-            <strong>Propriété En Vente</strong>
+            <strong>Maison à vendre QC</strong>
             <small>
               {t("ESPACE VENDEUR", "SELLER WORKSPACE", "卖家工作台")}
             </small>

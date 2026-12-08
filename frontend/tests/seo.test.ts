@@ -8,13 +8,13 @@ describe('public search routes',()=>{
     const path='/fr/proprietes/hotels-motels/';
     updateSeo('fr',routeHash(path,'?utm_source=facebook&utm_medium=social&utm_campaign=hotel-20261028'));
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('index,follow');
-    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe(`https://proprieteenvente.ca${path}`);
+    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe(`https://maisonavendreqc.ca${path}`);
     updateSeo('fr',routeHash(path,'?utm_source=facebook&q=Montréal'));
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('noindex,follow');
   });
   it('round trips every language/category with subsidy filters',()=>{
     for(const lang of languages)for(const type of categories){
-      const url=new URL(catalogueHref(lang,`?type=${type}&q=Québec${type==='daycare'?'&daycareSubsidy=subsidized':''}`),'https://proprieteenvente.ca');
+      const url=new URL(catalogueHref(lang,`?type=${type}&q=Québec${type==='daycare'?'&daycareSubsidy=subsidized':''}`),'https://maisonavendreqc.ca');
       expect(url.pathname).toBe(categoryPath(lang,type));
       const filters=readFilters(routeHash(url.pathname,url.search));
       expect(filters.type).toBe(type);expect(filters.q).toBe('Québec');
@@ -31,10 +31,10 @@ describe('public search routes',()=>{
   });
   it('canonicalizes filters and legacy detail ids, and excludes private or missing pages',()=>{
     updateSeo('fr','#proprietes?type=daycare&daycareSubsidy=subsidized');
-    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://proprieteenvente.ca/fr/proprietes/garderies/');
+    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://maisonavendreqc.ca/fr/proprietes/garderies/');
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('noindex,follow');
     updateSeo('en','#propriete/legacy-uuid',{id:'legacy-uuid',reference:'100031',city:'Mont-Tremblant',title:'Motel',real:true});
-    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://proprieteenvente.ca/en/proprietes/100031/');
+    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://maisonavendreqc.ca/en/proprietes/100031/');
     expect(document.querySelectorAll('link[hreflang]')).toHaveLength(4);
     updateSeo('en','#propriete/missing',undefined,true);
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('noindex,follow');
@@ -42,23 +42,23 @@ describe('public search routes',()=>{
   });
   it('keeps the property share image from the static page',()=>{
     const content=(selector:string)=>document.querySelector<HTMLMetaElement>(selector)?.content;
-    const meta=document.createElement('meta');meta.setAttribute('property','og:image');meta.content='https://proprieteenvente.ca/social/properties/100031-fr.jpg';document.head.append(meta);
+    const meta=document.createElement('meta');meta.setAttribute('property','og:image');meta.content='https://maisonavendreqc.ca/social/properties/100031-fr.jpg';document.head.append(meta);
     updateSeo('fr','#propriete/100031',{id:'100031',reference:'100031',city:'Mont-Tremblant',title:'Motel',real:true});
-    expect(content('meta[property="og:image"]')).toBe('https://proprieteenvente.ca/social/properties/100031-fr.jpg');
+    expect(content('meta[property="og:image"]')).toBe('https://maisonavendreqc.ca/social/properties/100031-fr.jpg');
     expect(content('meta[property="og:image:type"]')).toBe('image/jpeg');
-    expect(content('meta[name="twitter:image"]')).toBe('https://proprieteenvente.ca/social/properties/100031-fr.jpg');
+    expect(content('meta[name="twitter:image"]')).toBe('https://maisonavendreqc.ca/social/properties/100031-fr.jpg');
     updateSeo('fr','#propriete/100032',{id:'100032',reference:'100032',city:'Laval',title:'Condo',real:true});
-    expect(content('meta[property="og:image"]')).toBe('https://proprieteenvente.ca/social/og-fr.png');
+    expect(content('meta[property="og:image"]')).toBe('https://maisonavendreqc.ca/social/og-fr.png');
   });
   it('updates shared previews across languages and clears them on private or unavailable routes',()=>{
     const content=(selector:string)=>document.querySelector<HTMLMetaElement>(selector)?.content;
     for(const lang of languages){
       updateSeo(lang,'#propriete/legacy-uuid',{id:'legacy-uuid',reference:'100031',city:'Mont-Tremblant',title:'Motel',real:true});
-      expect(content('meta[property="og:url"]')).toBe(`https://proprieteenvente.ca/${lang}/proprietes/100031/`);
+      expect(content('meta[property="og:url"]')).toBe(`https://maisonavendreqc.ca/${lang}/proprietes/100031/`);
       expect(content('meta[property="og:title"]')).toBe(document.title);
       expect(content('meta[name="twitter:title"]')).toBe(document.title);
-      expect(content('meta[property="og:image"]')).toBe(`https://proprieteenvente.ca/social/og-${lang}.png`);
-      expect(content('meta[name="twitter:image"]')).toBe(`https://proprieteenvente.ca/social/og-${lang}.png`);
+      expect(content('meta[property="og:image"]')).toBe(`https://maisonavendreqc.ca/social/og-${lang}.png`);
+      expect(content('meta[name="twitter:image"]')).toBe(`https://maisonavendreqc.ca/social/og-${lang}.png`);
       expect(document.querySelectorAll('meta[property="og:title"]')).toHaveLength(1);
     }
     updateSeo('en','#projects');
@@ -96,7 +96,7 @@ describe('truthful property search content',()=>{
       const meta=pageSeo(lang,'property',condo);
       expect(meta.title.startsWith(propertyHeading(lang,condo))).toBe(true);
       expect(meta.title).toContain('100001');
-      expect(meta.title.endsWith(' | Propriété En Vente')).toBe(true);
+      expect(meta.title.endsWith(' | Maison à vendre QC')).toBe(true);
       expect(meta.description).toContain('2320, Rue Tupper');
     }
   });
@@ -107,7 +107,8 @@ describe('truthful property search content',()=>{
       const rentLabel={en:'for rent',fr:'à louer',zh:'出租'}[lang];
       const saleLabel={en:'for sale',fr:'à vendre',zh:'出售'}[lang];
       expect(pageSeo(lang,'property',rental).title).toContain(rentLabel);
-      expect(pageSeo(lang,'property',rental).title).not.toContain(saleLabel);
+      // The brand contains « à vendre »; only the property heading describes its transaction.
+      expect(pageSeo(lang,'property',rental).title.split(' | ')[0]).not.toContain(saleLabel);
       expect(pageSeo(lang,'property',combined).title).toContain({en:'for sale or rent',fr:'à vendre ou à louer',zh:'出售或出租'}[lang]);
     }
     expect(propertyHeading('fr',{...condo,transaction:undefined})).toContain('à vendre');
@@ -118,7 +119,7 @@ describe('truthful property search content',()=>{
     expect(propertyHeading('fr',unknown)).toBe('Propriété');
     expect(propertyHeading('zh',unknown)).toBe('物业');
     const meta=pageSeo('en','property',unknown);
-    expect(meta.title).toBe('Property · Ref. 100099 | Propriété En Vente');
+    expect(meta.title).toBe('Property · Ref. 100099 | Maison à vendre QC');
     expect(meta.description).not.toMatch(/undefined|null|NaN/);
     expect(propertyHeading('en',{...unknown,title:'Montréal',city:'Montréal'})).toBe('Property — Montréal');
   });
@@ -158,7 +159,7 @@ describe('truthful property search content',()=>{
     updateSeo('fr','#propriete/listing-uuid',rental);
     expect(document.title).toBe(pageSeo('fr','property',rental).title);
     expect(document.querySelector<HTMLMetaElement>('meta[property="og:description"]')!.content).toBe(pageSeo('fr','property',rental).description);
-    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://proprieteenvente.ca/fr/proprietes/100001/');
+    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://maisonavendreqc.ca/fr/proprietes/100001/');
     expect(document.querySelector('link[hreflang="x-default"]')).not.toBeNull();
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('index,follow');
     updateSeo('fr','#propriete/demo-01',{...rental,id:'demo-01',reference:undefined,real:false});

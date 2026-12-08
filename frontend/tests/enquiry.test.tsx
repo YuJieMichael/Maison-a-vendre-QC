@@ -280,12 +280,12 @@ it.each(['en','fr','zh'] as const)('records an NDA request in %s without claimin
 });
 it('exports a compact staff CSV: contact, property of interest and budget',()=>{
  const rows=enquiriesSummaryCsv([
-  {created_at:'2026-10-29T14:05:00Z',kind:'buyer',name:'=Lee',phone:'5145550000',email:'lee@example.com',contactMethod:'WeChat',contactTime:'Evenings',contactLanguage:'中文',budgetMin:'400000',budgetMax:'650000',requirements:'Two bedrooms',listingStatus:'linked',listingNumber:'100025',listingAddress:'12 Test Street',listingCity:'Québec',listingPrice:'500000',listingUrl:'https://proprieteenvente.ca/fr/proprietes/100025/',listingSnapshotSource:'internal'},
+  {created_at:'2026-10-29T14:05:00Z',kind:'buyer',name:'=Lee',phone:'5145550000',email:'lee@example.com',contactMethod:'WeChat',contactTime:'Evenings',contactLanguage:'中文',budgetMin:'400000',budgetMax:'650000',requirements:'Two bedrooms',listingStatus:'linked',listingNumber:'100025',listingAddress:'12 Test Street',listingCity:'Québec',listingPrice:'500000',listingUrl:'https://maisonavendreqc.ca/fr/proprietes/100025/',listingSnapshotSource:'internal'},
   {created_at:'2026-10-29T15:00:00Z',kind:'buyer',name:'Ana',email:'ana@example.com',budgetMax:'300000',listingReference:'100099',listingStatus:'unavailable'},
   {created_at:'2026-10-29T16:00:00Z',kind:'seller',name:'Sam',email:'sam@example.com',expectedPrice:'700000'},
  ],'en').replace(/^﻿/,'').trim().split('\r\n');
  expect(rows).toHaveLength(4);
- expect(rows[1]).toBe(`"2026-10-29 14:05","'=Lee","5145550000","lee@example.com","WeChat · Evenings · 中文","100025 · 12 Test Street · Québec","500000","https://proprieteenvente.ca/fr/proprietes/100025/","400000 – 650000","Two bedrooms"`);
+ expect(rows[1]).toBe(`"2026-10-29 14:05","'=Lee","5145550000","lee@example.com","WeChat · Evenings · 中文","100025 · 12 Test Street · Québec","500000","https://maisonavendreqc.ca/fr/proprietes/100025/","400000 – 650000","Two bedrooms"`);
  expect(rows[2]).toBe(`"2026-10-29 15:00","Ana","","ana@example.com","","100099","","","300000",""`);
  expect(rows[3]).toContain('"700000"');
  expect(rows.join('\n')).not.toContain('internal');

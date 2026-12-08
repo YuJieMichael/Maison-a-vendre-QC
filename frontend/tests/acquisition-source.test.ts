@@ -52,7 +52,7 @@ describe('bounded client acquisition context',()=>{
     window.history.replaceState(null,'','/fr/?utm_source=wx&utm_medium=qr&utm_campaign=hotel-20261028');
     const api=await subject();api.captureAcquisitionSource();
     window.history.replaceState(null,'','/fr/proprietes/100001/');
-    vi.spyOn(document,'referrer','get').mockReturnValue('https://www.proprieteenvente.ca/fr/?q=private');
+    vi.spyOn(document,'referrer','get').mockReturnValue('https://www.maisonavendreqc.ca/fr/?q=private');
     vi.mocked(Date.now).mockReturnValue(start+20*60*1000);
     expect(api.captureAcquisitionSource().source).toBe('wechat');
     expect(api.readSourceForEvent().source).toBe('wechat');

@@ -14,7 +14,7 @@ export const hotelAcquisitionCopy={
     criteriaTitle:'Les trois repères pour commencer',
     criteria:[['Budget d’acquisition','Un montant ou une fourchette à préciser.'],['Régions recherchées','Les villes ou régions qui vous intéressent.'],['Échéancier','Votre horizon d’achat, même approximatif.']],
     cta:'Décrire mon projet hôtelier',
-    privacy:'Sans création de compte. Votre demande est transmise en privé à l’équipe Propriété En Vente pour le suivi.',
+    privacy:'Sans création de compte. Votre demande est transmise en privé à l’équipe Maison à vendre QC pour le suivi.',
     guideTitle:'Avant de préciser votre projet',
   },
   en:{
@@ -24,7 +24,7 @@ export const hotelAcquisitionCopy={
     criteriaTitle:'Three details to start with',
     criteria:[['Acquisition budget','An amount or range to clarify.'],['Preferred regions','The cities or regions you are considering.'],['Timeline','Your intended purchase timing, even if approximate.']],
     cta:'Describe my hotel search',
-    privacy:'No account needed. Your request is shared privately with the Propriété En Vente team for follow-up.',
+    privacy:'No account needed. Your request is shared privately with the Maison à vendre QC team for follow-up.',
     guideTitle:'Before describing your project',
   },
   zh:{
@@ -34,7 +34,7 @@ export const hotelAcquisitionCopy={
     criteriaTitle:'先明确这三个条件',
     criteria:[['收购预算','预计金额，或仍需讨论的预算范围。'],['目标地区','您考虑的城市或地区。'],['计划时间','希望何时购买，大致时间即可。']],
     cta:'填写酒店收购需求',
-    privacy:'无需创建账号。需求将私密提交给 Propriété En Vente 团队，用于后续跟进。',
+    privacy:'无需创建账号。需求将私密提交给 Maison à vendre QC 团队，用于后续跟进。',
     guideTitle:'填写需求前，先了解这些',
   },
 };

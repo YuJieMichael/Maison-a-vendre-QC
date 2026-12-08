@@ -252,7 +252,7 @@ export function useAuth() {
 const copy = {
   fr: {
     waitingTitle: "Prochaine étape", waitingText: "Pour un nouveau compte, consultez votre boîte courriel et les courriers indésirables, puis ouvrez le dernier lien de confirmation. Connectez-vous ensuite avec le mot de passe choisi lors de l’inscription.", waitingOther: "Vous avez déjà un compte ? Connectez-vous avec votre mot de passe habituel ou utilisez « Mot de passe oublié ».", waitingPrivacy: "Pour protéger votre vie privée, cette page ne précise pas si cette adresse possède déjà un compte.", verifiedLogin: "Se connecter", resend: "Renvoyer le courriel", resent: "Demande reçue. Si cette adresse doit être confirmée, consultez votre boîte courriel pour le nouveau lien.", changeEmail: "Modifier l’adresse courriel",
-    eyebrow: "VOTRE ESPACE PROPRIÉTÉ EN VENTE", title: "Votre projet,\nà votre rythme.",
+    eyebrow: "VOTRE ESPACE MAISON À VENDRE QC", title: "Votre projet,\nà votre rythme.",
     intro: "Un seul compte pour préparer votre vente, retrouver vos documents et choisir l’aide dont vous avez besoin.",
     benefit1: "Vos projets sauvegardés", benefit2: "Des services à la carte", benefit3: "Un accès personnel sécurisé",
     login: "Retrouver mon espace", register: "Créer mon compte", forgot: "Mot de passe oublié", reset: "Choisir un nouveau mot de passe", invite: "Activer votre accès",
@@ -268,7 +268,7 @@ const copy = {
   },
   en: {
     waitingTitle: "Next steps", waitingText: "For a new account, check your inbox and spam folder, then open the latest confirmation link. After confirming, sign in with the password you chose when registering.", waitingOther: "Already have an account? Sign in with your existing password, or use “Forgot your password?”.", waitingPrivacy: "To protect your privacy, this page does not disclose whether this address already has an account.", verifiedLogin: "Sign in", resend: "Resend confirmation email", resent: "Request received. If this address needs confirmation, check your inbox for the new link.", changeEmail: "Change email address",
-    eyebrow: "YOUR PROPRIÉTÉ EN VENTE SPACE", title: "Your project,\nat your own pace.",
+    eyebrow: "YOUR MAISON À VENDRE QC SPACE", title: "Your project,\nat your own pace.",
     intro: "One account to prepare your sale, keep your documents together and choose the help you need.",
     benefit1: "Your projects, saved", benefit2: "Services when you need them", benefit3: "Secure, personal access",
     login: "Welcome back", register: "Create your account", forgot: "Forgot your password?", reset: "Choose a new password", invite: "Activate your access",
@@ -283,7 +283,7 @@ const copy = {
   },
   zh: {
     waitingTitle: "下一步", waitingText: "如果这是新账号，请检查收件箱和垃圾邮件，并打开最新的验证链接。完成验证后，使用注册时设置的密码登录。", waitingOther: "已经有账号？请使用原密码登录，或点击“找回密码”。", waitingPrivacy: "为保护隐私，此页面不会透露该邮箱是否已有账号。", verifiedLogin: "登录", resend: "重新发送验证邮件", resent: "请求已受理。如果此邮箱需要验证，请查收新的验证链接。", changeEmail: "修改邮箱地址",
-    eyebrow: "PROPRIÉTÉ EN VENTE · 您的专属空间", title: "您的卖房计划，\n由您掌握节奏。",
+    eyebrow: "MAISON À VENDRE QC · 您的专属空间", title: "您的卖房计划，\n由您掌握节奏。",
     intro: "一个账号，保存房屋资料、管理卖房进度，在需要时选择专业帮助。",
     benefit1: "项目资料持续保存", benefit2: "按需选择专业服务", benefit3: "独立且安全的个人空间",
     login: "欢迎回来", register: "创建您的账号", forgot: "找回密码", reset: "设置新密码", invite: "激活您的访问权限",

@@ -7,7 +7,7 @@ import {ShareProperty} from '../src/property-share';
 let root:Root;
 beforeEach(()=>{Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});document.body.innerHTML='<div id="test"></div>';root=createRoot(document.getElementById('test')!);});
 afterEach(async()=>{await act(async()=>root.unmount());vi.unstubAllGlobals();Reflect.deleteProperty(navigator,'share');Reflect.deleteProperty(navigator,'clipboard');});
-const url='https://proprieteenvente.ca/fr/proprietes/100029/';
+const url='https://maisonavendreqc.ca/fr/proprietes/100029/';
 
 it('uses the device share sheet with the property title and link',async()=>{
   const share=vi.fn().mockResolvedValue(undefined);

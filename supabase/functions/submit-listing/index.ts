@@ -11,9 +11,9 @@ function hasValidAppKey(request:Request){
   return allowed.includes(supplied);
 }
 Deno.serve(async request=>{
-  const origin='https://proprieteenvente.ca';
+  const origin='https://maisonavendreqc.ca';
   const requestOrigin=request.headers.get('origin');
-  const allowed=[origin,'http://127.0.0.1:5173'];
+  const allowed=[origin,'https://proprieteenvente.ca','http://127.0.0.1:5173'];
   const headers={'Access-Control-Allow-Origin':allowed.includes(requestOrigin||'')?requestOrigin!:origin,'Access-Control-Allow-Headers':'content-type,apikey','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store','Vary':'Origin'};
   const reply=(status:number,body:unknown)=>Response.json(body,{status,headers});
   if(!allowed.includes(requestOrigin||''))return reply(403,{error:'forbidden'});
