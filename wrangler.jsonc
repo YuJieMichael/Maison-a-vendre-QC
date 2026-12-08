@@ -13,12 +13,12 @@
       "custom_domain": true
     },
     {
-      "pattern": "maisonavendreqc.ca",
-      "custom_domain": true
+      "pattern": "maisonavendreqc.ca/*",
+      "zone_name": "maisonavendreqc.ca"
     },
     {
-      "pattern": "www.maisonavendreqc.ca",
-      "custom_domain": true
+      "pattern": "www.maisonavendreqc.ca/*",
+      "zone_name": "maisonavendreqc.ca"
     }
   ],
   "assets": {

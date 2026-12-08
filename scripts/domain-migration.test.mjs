@@ -23,3 +23,11 @@ test('the new apex and Workers preview retain static asset responses', async () 
     assert.equal(response, assetResponse);
   }
 });
+
+test('HTTP on the canonical domain upgrades to HTTPS with its path and query', async () => {
+  const response = await worker.fetch(new Request('http://maisonavendreqc.ca/zh/proprietes/100024/?source=qr'), {
+    ASSETS: {fetch() { throw Error('HTTPS redirect must happen before asset handling'); }},
+  });
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), 'https://maisonavendreqc.ca/zh/proprietes/100024/?source=qr');
+});
