@@ -188,6 +188,13 @@ function App({initialPage}: {initialPage: InitialPage}) {
     listingPreview = <StaticPreview content={initialPage.catalogue} className="static-catalogue" />;
   }
   const [menu, setMenu] = useState(false);
+  const menuButton=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    if(!menu)return;
+    const close=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);menuButton.current?.focus();}};
+    document.addEventListener('keydown',close);
+    return()=>document.removeEventListener('keydown',close);
+  },[menu]);
   const scrolled = useScrolled();
   const [signingOut, setSigningOut] = useState(false);
   const d = homeCopy[lang];
@@ -276,7 +283,7 @@ function App({initialPage}: {initialPage: InitialPage}) {
           </a>
         </nav>
         <div className="header-actions">
-          <div className="language-switch" aria-label="Language">
+          <div className="language-switch" aria-label={{en:'Language',fr:'Langue',zh:'语言'}[lang]}>
             <Earth aria-hidden="true" />
             {(Object.keys(labels) as Language[]).map((l) => (
               <a
@@ -293,10 +300,11 @@ function App({initialPage}: {initialPage: InitialPage}) {
           {auth.user ? <HeaderAccount lang={lang} onLeavingChange={setSigningOut} /> : <a className="header-login" href="#login" onClick={() => setMenu(false)}><KeyRound size={17} aria-hidden="true" />{{ fr: "Mon compte", en: "My account", zh: "用户中心" }[lang]}</a>}
           {!(projects || admin || demo) && <SocialLinks lang={lang} placement="header" />}
           <button
+            ref={menuButton}
             className="menu-button"
             type="button"
             onClick={() => setMenu(!menu)}
-            aria-label="Menu"
+            aria-label={menu?{en:'Close menu',fr:'Fermer le menu',zh:'关闭菜单'}[lang]:{en:'Open menu',fr:'Ouvrir le menu',zh:'打开菜单'}[lang]}
             aria-expanded={menu}
             aria-controls="main-navigation"
           >

@@ -1041,7 +1041,7 @@ html[lang="zh-Hans"] h2 {
   .route-section .home-steps p{font-size:.8rem;line-height:1.5}
 }
 @media(max-width:760px){
-  body:has(.hero-section) .site-header:not(.workspace-header){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 20px;height:auto}
+  body:has(.hero-section) .site-header:not(.workspace-header){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px 20px;height:auto}
   body:has(.hero-section) .site-header:not(.workspace-header) .brand{grid-column:1;grid-row:1}
   body:has(.hero-section) .site-header:not(.workspace-header) .header-actions{display:contents}
   body:has(.hero-section) .site-header:not(.workspace-header) .menu-button{grid-area:auto;grid-column:2;grid-row:1}
@@ -1069,7 +1069,7 @@ html[lang="zh-Hans"] h2 {
 /* Compact mobile header on every public page. It used to apply only once the
    catalogue (and its stylesheet) had loaded, which made the page jump. */
 @media(max-width:760px){
-  .site-header:not(.workspace-header){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 16px;}
+  .site-header:not(.workspace-header){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px 16px;}
   .site-header:not(.workspace-header) .brand{grid-column:1;grid-row:1;}
   .site-header:not(.workspace-header) .header-actions{display:contents;}
   .site-header:not(.workspace-header) .menu-button{grid-area:auto;grid-column:2;grid-row:1;}
@@ -1097,7 +1097,10 @@ html[lang="zh-Hans"] h2 {
 
 @media(max-width:760px){
   .site-header:not(.workspace-header){height:auto}
-  .header-social{grid-column:1/-1;grid-row:3;justify-self:start}
-  .header-account + .header-social{grid-row:4}
-  .compact-mobile-header .header-social{display:none}
+  /* The same profiles remain in the footer; keep the phone header for navigation. */
+  .header-social{display:none}
+  .site-header .menu-button{min-width:44px;min-height:44px}
+  .site-header .language-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  .site-header:not(.workspace-header) .language-switch{padding:0 3px;box-sizing:border-box}
+  .site-header .header-login{min-height:44px;box-sizing:border-box}
 }

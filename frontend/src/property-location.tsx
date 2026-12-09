@@ -2,6 +2,7 @@ import {ExternalLink} from 'lucide-react';
 import type {Listing} from './listings-data';
 import type {Language} from './seller-copy';
 import {PropertyMap} from './property-map';
+import {propertyPlace} from './seo';
 
 export function propertyMapLinks(item:Listing){
   // Keep the embedded map on the precise coordinates, but open Google Maps
@@ -23,9 +24,9 @@ export function PropertyLocation({item,lang}:{item:Listing;lang:Language}){
   return <section className="detail-section property-location" aria-labelledby="property-location-title">
     <h2 id="property-location-title">{t.title}</h2>
     {item.coordinates&&!unverified?<>
-      <p>{item.title||item.district}, {item.city}</p>
+      <p>{propertyPlace(lang,item)}, {item.city}</p>
       {item.source?.locationStatus==='approximate'&&<p className="location-notice">{notice.approximate}</p>}
-      <PropertyMap latitude={item.coordinates.latitude} longitude={item.coordinates.longitude} address={`${item.title||item.district}, ${item.city}`} lang={lang}/>
+      <PropertyMap latitude={item.coordinates.latitude} longitude={item.coordinates.longitude} address={`${propertyPlace(lang,item)}, ${item.city}`} lang={lang}/>
       <nav className="detail-map-links"><a href={links.google} target="_blank" rel="noopener noreferrer">{t.google}<ExternalLink aria-hidden="true"/></a><a href={links.apple} target="_blank" rel="noopener noreferrer">{t.apple}<ExternalLink aria-hidden="true"/></a></nav>
     </>:<p>{unverified?notice.unverified:t.missing}</p>}
   </section>;

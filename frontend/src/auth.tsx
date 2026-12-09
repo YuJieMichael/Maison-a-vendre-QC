@@ -465,7 +465,7 @@ export function AuthPage({ lang }: { lang: Language }) {
       <h1>{c.title.split("\n").map((line, index) => <span key={index}>{line}</span>)}</h1>
       <p>{c.intro}</p>
       <ul>{[c.benefit1, c.benefit2, c.benefit3].map(text => <li key={text}><CheckCircle2 size={19} />{text}</li>)}</ul>
-      <div className="auth-story-mark"><House size={35} /><span>La technologie pour avancer.<br />Un humain pour décider.</span></div>
+      <div className="auth-story-mark"><House size={35} /><span>{{en:'Technology to move forward.',fr:'La technologie pour avancer.',zh:'科技助您向前。'}[lang]}<br />{{en:'A person to help you decide.',fr:'Un humain pour décider.',zh:'专业人士助您决策。'}[lang]}</span></div>
     </section>
     <section className="auth-card" aria-labelledby="auth-title">
       <div className="auth-symbol"><LockKeyhole size={25} /></div>

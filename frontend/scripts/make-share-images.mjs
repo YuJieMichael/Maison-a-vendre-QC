@@ -18,6 +18,7 @@ const frontend=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.join(frontend,'public/social/properties');
 const env={...loadEnv('production',frontend,''),...process.env};
 const refresh=process.argv.includes('--refresh');
+const references=new Set((process.argv.find(arg=>arg.startsWith('--references='))?.slice('--references='.length)||'').split(',').filter(Boolean));
 const refreshCostLabels=process.argv.includes('--refresh-cost-labels');
 const client=createClient(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 const {data,error}=await client.from('published_listings').select('listing_number,property,photo_paths').order('listing_number').limit(1000);
@@ -66,6 +67,7 @@ function overlay(property,reference,lang){
 let made=0,kept=0,skipped=0;
 for(const row of data){
   const reference=String(row.listing_number),photo=row.photo_paths?.[0];
+  if(references.size&&!references.has(reference))continue;
   // Only permanent public photos; uploaded photos are private and signed per visit.
   if(!photo||!isImportedPhotoPath(photo)){skipped++;continue;}
   const source=path.join(frontend,'public',photo);

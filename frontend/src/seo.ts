@@ -105,6 +105,23 @@ const propertyCopy = {
   },
 };
 const cleanText = (value: unknown) => typeof value === 'string' ? value.replace(/\s+/g,' ').trim() : '';
+/** Translate editorial placeholders, never actual street addresses or stored source data. */
+export function propertyPlace(lang:SeoLanguage,item:Pick<SeoListing,'title'|'district'>) {
+  const value=cleanText(item.title)||cleanText(item.district);
+  const key=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.!]+$/,'');
+  if(['adresse non publiee','address not published','address undisclosed'].includes(key))
+    return {en:'Address not disclosed',fr:'Adresse non publiée',zh:'地址未公开'}[lang];
+  if(['adresse a confirmer','address to confirm'].includes(key))
+    return {en:'Address to confirm',fr:'Adresse à confirmer',zh:'地址待确认'}[lang];
+  // Retain the supplied name instead of guessing a corrected business name.
+  if(key==='montesorri daycare preschool for sale')
+    return {en:'Montesorri · Daycare and preschool',fr:'Montesorri · Garderie et prématernelle',zh:'Montesorri · 托儿及学前教育机构'}[lang];
+  return value;
+}
+/** A short city label for phone cards; full municipality/borough stays in the detail and accessible label. */
+export function compactCity(value:string) {
+  return cleanText(value).replace(/\s*\([^)]*\)\s*$/,'').trim()||cleanText(value);
+}
 const referenceText = (lang:SeoLanguage,item:SeoListing) => `${propertyCopy[lang].reference} ${cleanText(item.reference)||cleanText(item.id)}`.trim();
 const knownCount = (value:unknown):value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0 && Number.isInteger(value);
 const knownArea = (value:unknown):value is number => typeof value === 'number' && Number.isFinite(value) && value > 0;
@@ -143,7 +160,7 @@ export function propertyHeading(lang:SeoLanguage,item:SeoListing) {
   const transaction=item.transaction===undefined?'sale':item.transaction;
   const action=transaction==='sale'||transaction==='rent'||transaction==='sale-rent'?copy[transaction]:'';
   const label=[type,action].filter(Boolean).join(lang==='zh'?'':' ');
-  const places=[cleanText(item.title)||cleanText(item.district),cleanText(item.city)].filter(Boolean);
+  const places=[propertyPlace(lang,item),cleanText(item.city)].filter(Boolean);
   const uniquePlaces=places.filter((value,index)=>places.findIndex(other=>other.toLocaleLowerCase()===value.toLocaleLowerCase())===index);
   return uniquePlaces.length?`${label} — ${uniquePlaces.join(', ')}`:label;
 }
