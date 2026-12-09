@@ -14,7 +14,7 @@ export function PropertyContact({reference,lang,price,mobile=false}:{reference:s
   return <aside className="detail-contact">
     <p className="contact-eyebrow">{c.caption}</p>
     <h2>{publicationCopy[lang].contact}</h2>
-    <div className="contact-team"><span aria-hidden="true">PV</span><div><strong>{c.team}</strong><small>{c.languages}</small></div></div>
+    <div className="contact-team"><span aria-hidden="true">MQ</span><div><strong>{c.team}</strong><small>{c.languages}</small></div></div>
     <a href={href} className="catalogue-cta"><MessageCircle aria-hidden="true"/>{publicationCopy[lang].enquire}<ArrowRight aria-hidden="true"/></a>
     <a href={viewingHref} className="contact-viewing"><CalendarDays aria-hidden="true"/>{c.visit}</a>
     <p className="contact-footnote">{c.note}</p>

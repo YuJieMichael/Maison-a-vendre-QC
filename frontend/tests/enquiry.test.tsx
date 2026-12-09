@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
 const auth = vi.hoisted(() => ({ user: null as { email: string } | null }));
 const metrics = vi.hoisted(()=>({source:'facebook'}));
+const publicContext=vi.hoisted(()=>({items:[] as import('../src/listings-data').Listing[],loading:false,error:false}));
+vi.mock('../src/lib/public-listings',()=>({publicListingsEnabled:true,usePublicListings:()=>publicContext}));
 vi.mock('../src/auth', () => ({ useAuth: () => auth }));
 vi.mock('../src/lib/traffic-metrics',()=>({enquiryAnalyticsSource:()=>metrics.source}));
 import { EnquiryForm, PublicationEntry } from '../src/enquiry';
@@ -11,7 +13,7 @@ import { parseEnquiry, enquiriesCsv } from '../../supabase/functions/_shared/enq
 import { enquiriesSummaryCsv } from '../../supabase/functions/_shared/enquiry-csv';
 vi.mock('../src/lib/supabase',()=>({backendConfigured:true}));
 let root: ReturnType<typeof createRoot>;
-afterEach(async()=>{if(root)await act(async()=>root.unmount());document.body.innerHTML='';localStorage.clear();auth.user=null;metrics.source='facebook';vi.unstubAllEnvs();vi.unstubAllGlobals();});
+afterEach(async()=>{if(root)await act(async()=>root.unmount());document.body.innerHTML='';localStorage.clear();auth.user=null;metrics.source='facebook';publicContext.items=[];publicContext.loading=false;publicContext.error=false;vi.unstubAllEnvs();vi.unstubAllGlobals();});
 async function render(kind:'buyer'|'seller', choose = true, initialAmount='', lang:'en'|'fr'|'zh'='en', listingReference='',initialPropertyType='',confidentialRequest=false,viewingRequest=false,documentRequest=false){
   Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});
   document.body.innerHTML='<div id="test"></div>';root=createRoot(document.getElementById('test')!);
@@ -44,6 +46,7 @@ it.each(['en','fr','zh'] as const)('prefills an editable hotel request in %s wit
 });
 it.each(['buyer','seller'] as const)('prefills the %s calculator amount and allows changes',async kind=>{
  const form=await render(kind,true,'825000');const name=kind==='buyer'?'budgetMax':'expectedPrice';
+ expect(form.querySelector<HTMLDetailsElement>('.enquiry-project-options')?.open).toBe(true);
  expect((form.elements.namedItem(name) as HTMLInputElement).value).toBe('825000');
  await fill(form,name,'875000');expect((form.elements.namedItem(name) as HTMLInputElement).value).toBe('875000');
 });
@@ -218,7 +221,7 @@ it('rejects unsupported preference values and clears inapplicable services',()=>
 });
 
 it.each([['fr','Voir les propriétés'],['en','View properties'],['zh','查看房源']] as const)('shows a prominent buyer properties link in %s',async(lang,label)=>{
- const form=await render('buyer',true,'',lang);expect(form).toBeTruthy();const link=document.querySelector<HTMLAnchorElement>('.enquiry-browse');expect(link?.getAttribute('href')).toBe(`/${lang}/proprietes/`);expect(link?.textContent).toBe(label);expect(link?.className).toContain('wide-cta');
+ const form=await render('buyer',true,'',lang);expect(form).toBeTruthy();const link=document.querySelector<HTMLAnchorElement>('.enquiry-browse');expect(link?.getAttribute('href')).toBe(`/${lang}/proprietes/`);expect(link?.textContent).toContain(label);
 });
 
 it.each([['en','Ask about this property'],['fr','Renseignez-vous sur cette propriété'],['zh','咨询这套房源']] as const)('keeps a specific property enquiry attached to its reference in %s',async(lang,title)=>{

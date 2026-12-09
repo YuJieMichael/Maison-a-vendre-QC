@@ -9,6 +9,7 @@ const icons = {
   </svg>,
   Facebook: () => <Facebook aria-hidden="true" />,
 };
+// Keep the real profiles until their owner supplies renamed account destinations.
 const profiles: Record<keyof typeof icons, string> = {
   Instagram: "https://www.instagram.com/proprieteenvente/",
   X: "https://x.com/ProprieteVente",

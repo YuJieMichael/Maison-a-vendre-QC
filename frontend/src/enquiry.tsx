@@ -13,6 +13,7 @@ import { useAuth } from './auth';
 import {takePropertyQuestions} from './lib/discovery-handoff';
 import {enquiryAnalyticsSource} from './lib/traffic-metrics';
 import {trackGoogleAdsLead} from './lib/google-ads-measurement.mjs';
+import {EnquiryProperty} from './enquiry-property';
 
 type ContactMemory = { name: string; email: string; phone: string; contactLanguage: string; contactMethod: string; contactTime: string };
 const contactMemoryKey = 'propriete-en-vente:last-contact:v1';
@@ -63,9 +64,9 @@ export function PublicationEntry({ lang }: { lang: Language }) {
 }
 
 const propertyEnquiryCopy = {
-  fr: { title: 'Renseignez-vous sur cette propriété', intro: 'Demandez des précisions ou indiquez vos disponibilités pour une visite. La plateforme recueille votre demande avec la référence de l’annonce pour le suivi.', needs: 'Votre question / disponibilités pour une visite', submit: 'Envoyer ma demande sur ce bien' },
-  en: { title: 'Ask about this property', intro: 'Ask for details or share your availability for a viewing. The platform collects your enquiry with the listing reference for follow-up.', needs: 'Your question / availability for a viewing', submit: 'Send my property enquiry' },
-  zh: { title: '咨询这套房源', intro: '询问房屋详情，或说明您方便看房的时间。平台会收集您的需求，并保留所咨询的房源编号，方便后续跟进。', needs: '您的问题 / 方便看房的时间', submit: '发送这套房源的咨询' },
+  fr: { title: 'Renseignez-vous sur cette propriété', intro: 'Posez votre question ou proposez un créneau de visite. Aucun compte nécessaire. L’équipe fera le suivi avec les coordonnées fournies.', needs: 'Votre question / disponibilités pour une visite', submit: 'Envoyer ma demande sur ce bien' },
+  en: { title: 'Ask about this property', intro: 'Ask a question or suggest a viewing time. No account needed. The team will follow up using your contact details.', needs: 'Your question / availability for a viewing', submit: 'Send my property enquiry' },
+  zh: { title: '咨询这套房源', intro: '无需注册。留下您的问题或方便看房的时间，团队会通过您填写的联系方式跟进。', needs: '您的问题 / 方便看房的时间', submit: '发送这套房源的咨询' },
 };
 
 const viewingCopy = {
@@ -74,6 +75,11 @@ const viewingCopy = {
   zh: { title: '申请看房', intro: '团队会联系您确认看房时间。无需注册。', back: '返回房源', date: '希望看房的日期（选填）', notes: '方便看房的时段或留言（选填）', example: '例如：东部时间工作日下午 5 点后。', submit: '发送看房申请' },
 };
 const ndaDocumentsLimit=2600;
+const enquiryFlowCopy={
+  en:{message:'Your question or message (optional)',project:'Search preferences · optional',preferences:'Phone and contact preferences · optional',next:'The team will follow up using the contact details you provided. A viewing or document request is confirmed only after the team contacts you.',back:'Back to property'},
+  fr:{message:'Votre question ou message (facultatif)',project:'Critères de recherche · facultatifs',preferences:'Téléphone et préférences de contact · facultatifs',next:'L’équipe fera le suivi avec les coordonnées fournies. Une visite ou une demande de documents sera confirmée après cet échange.',back:'Retour à la propriété'},
+  zh:{message:'您的问题或留言（选填）',project:'补充找房条件 · 选填',preferences:'电话及联系偏好 · 选填',next:'团队会通过您留下的联系方式跟进。看房时间或资料提供安排，将在与您联系后确认。',back:'返回房源'},
+};
 
 type EnquiryFormProps = { kind: 'buyer' | 'seller'; lang: Language; onContinue?: () => void; listingReference?: string; initialAmount?: string; initialPropertyType?:string; confidentialRequest?:boolean; viewingRequest?:boolean; documentRequest?:boolean };
 
@@ -93,9 +99,11 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
   const t = copy[lang];
   const nda=kind==='buyer'&&listingReference&&confidentialRequest?ndaRequestCopy[lang]:null;
   const viewing=kind==='buyer'&&listingReference&&viewingRequest&&!nda?viewingCopy[lang]:null;
-  const referenceLabel={en:'Property reference',fr:'Référence de la propriété',zh:'房源编号'}[lang];
   const documents=kind==='buyer'&&listingReference&&documentRequest&&!nda&&!viewing?propertyDetailCopy[lang]:null;
   const propertyRequest=!!(nda||viewing||documents);
+  const buyer=kind==='buyer';
+  const linkedBuyer=buyer&&!!listingReference;
+  const flow=enquiryFlowCopy[lang];
   const propertyEnquiry = kind === 'buyer' && listingReference ? documents?{title:documents.documents,intro:documents.intro,needs:documents.needs,submit:documents.submit}:propertyEnquiryCopy[lang] : null;
   const selling = sellingCopy[lang];
   const options = enquiryOptions[lang];
@@ -118,10 +126,11 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
   const attempt = useRef({ body: '', id: '', source:'unknown' });
   const busy = useRef(false);
   const timelineInput = useRef<HTMLInputElement>(null);
+  const projectOptions = useRef<HTMLDetailsElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const receipt = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (propertyRequest) heading.current?.focus({ preventScroll: true }); }, [propertyRequest]);
-  useEffect(() => { if (nda && state === 'done') receipt.current?.focus(); }, [nda, state]);
+  useEffect(() => { if (linkedBuyer) heading.current?.focus({ preventScroll: true }); }, [linkedBuyer]);
+  useEffect(() => { if (state === 'done') receipt.current?.focus(); }, [state]);
   useEffect(() => { clearContactMemory(); }, []);
   useEffect(() => {
     if (!user?.email || emailEdited.current) return;
@@ -178,7 +187,10 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
     if(documents)values.requirements=[documents.documents,values.requirements].filter(Boolean).join('\n').slice(0,3000);
     if(viewing)values.requirements=[viewing.title,values.requirements].filter(Boolean).join('\n').slice(0,3000);
     if (!String(values.name).trim()) { setError('error'); return; }
-    if (values.budgetMin && values.budgetMax && Number(values.budgetMin) > Number(values.budgetMax)) { setError('range'); return; }
+    if (values.budgetMin && values.budgetMax && Number(values.budgetMin) > Number(values.budgetMax)) {
+      if(projectOptions.current){projectOptions.current.open=true;projectOptions.current.querySelector<HTMLInputElement>('[name="budgetMax"]')?.focus();}
+      setError('range'); return;
+    }
     if (!intakeEnabled) { setError('unavailable'); return; }
     const body = JSON.stringify({ ...values, kind, language: lang, service: kind === 'seller' ? service : '', assistance: kind === 'seller' && service === 'hybrid' ? assistance.join(',') : '' });
     if (body !== attempt.current.body) attempt.current = { body, id: crypto.randomUUID(), source:enquiryAnalyticsSource() };
@@ -190,7 +202,7 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
       });
       const result = await response.json();
       if (!response.ok || result.ok !== true) {
-        setError(response.status === 429 ? 'rate' : [404, 503].includes(response.status) ? 'unavailable' : 'error');
+        setError(response.status === 429 ? 'rate' : response.status === 404 ? 'unavailable' : 'error');
         setState('idle'); return;
       }
       setState('done');
@@ -202,18 +214,18 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
   const rememberField=<label className="enquiry-remember"><input name="rememberContact" type="checkbox" disabled={state==='sending'} checked={rememberContact} onChange={updateContact} /><span><strong>{t.remember}</strong><small>{t.rememberHint}</small></span></label>;
   const dateField=<label>{nda?.closing||viewing?.date||t.timing}<span className="enquiry-date-control"><input ref={timelineInput} name="timeline" type="date" min={minimumDate} max={maximumDate} /><button type="button" aria-label={lang === 'zh' ? '选择日期' : lang === 'fr' ? 'Choisir une date' : 'Choose a date'} onClick={openTimelinePicker}><CalendarDays aria-hidden="true" size={19} /></button></span></label>;
   const contactPreferences=<fieldset disabled={state === 'sending'}>{!propertyRequest&&<legend>{options.contact}</legend>}<div className="enquiry-grid">
-    {propertyRequest&&phoneField}
+    {buyer&&phoneField}
     <label>{options.language}<select name="contactLanguage" value={contact.contactLanguage} onChange={updateContact}><option value="">{options.none}</option><option value="en">English</option><option value="fr">Français</option><option value="zh">中文</option></select></label>
     <label>{options.method}<select name="contactMethod" value={contact.contactMethod} onChange={updateContact}><option value="">{options.none}</option><option value="email">{options.email}</option><option value="phone">{options.phone}</option></select></label>
     <label className="enquiry-full">{options.availability}<input name="contactTime" maxLength={200} placeholder={options.timeHint} value={contact.contactTime} onChange={updateContact} /></label>
   </div><p className="enquiry-privacy">{options.phoneHint}</p></fieldset>;
-  return <section className={`enquiry-shell${nda?' enquiry-nda':viewing?' enquiry-viewing':''}`}>
-    {propertyRequest ? <a className="enquiry-property-back" href={`${propertyPath(lang,listingReference)}${location.search}`}>← {viewingCopy[lang].back}</a> : <p className="eyebrow">Maison à vendre QC · {kind === 'buyer' ? ({en:'Buy',fr:'Acheter',zh:'买房'}[lang]) : ({en:'Sell',fr:'Vendre',zh:'卖房'}[lang])}</p>}
+  return <section className={`enquiry-shell${nda?' enquiry-nda':viewing?' enquiry-viewing':buyer?' enquiry-buyer':''}`}>
+    {linkedBuyer ? <a className="enquiry-property-back" href={`${propertyPath(lang,listingReference)}${location.search}`}>← {viewingCopy[lang].back}</a> : <p className="eyebrow">Maison à vendre QC · {kind === 'buyer' ? ({en:'Buy',fr:'Acheter',zh:'买房'}[lang]) : ({en:'Sell',fr:'Vendre',zh:'卖房'}[lang])}</p>}
     {kind === 'seller' && <div className="publication-entry"><span>{publicationCopy[lang].listings}</span><a href="#publier">{publicationCopy[lang].publish} →</a></div>}
-    <h1 ref={heading} tabIndex={propertyRequest?-1:undefined}>{nda?.request || viewing?.title || propertyEnquiry?.title || hotelEnquiry?.title || (kind === 'buyer' ? t.buy : choosing ? selling.title : t.sell)}</h1>
-    {propertyRequest && <p className="enquiry-reference">{referenceLabel} #{listingReference}</p>}
-    {kind === 'buyer' && !propertyRequest && <a className="wide-cta enquiry-browse" href={cataloguePath(lang)}>{t.browse}</a>}
-    {state === 'done' ? <div className="enquiry-card" role="status"><h2 ref={nda?receipt:undefined} tabIndex={nda?-1:undefined}>{t.done}</h2><p>{nda?.receipt||t.receipt}</p>{onContinue && <button className="wide-cta" onClick={onContinue}>{t.browse}</button>}<a href="#top">{t.home}</a></div> : <>
+    <h1 ref={heading} tabIndex={linkedBuyer?-1:undefined}>{nda?.request || viewing?.title || propertyEnquiry?.title || hotelEnquiry?.title || (kind === 'buyer' ? t.buy : choosing ? selling.title : t.sell)}</h1>
+    {linkedBuyer && <EnquiryProperty reference={listingReference} lang={lang}/>}
+    {buyer && !linkedBuyer && <a className="enquiry-browse" href={cataloguePath(lang)}>{t.browse} →</a>}
+    {state === 'done' ? <div className="enquiry-card" role="status"><h2 ref={receipt} tabIndex={-1}>{t.done}</h2><p>{nda?.receipt||(buyer?flow.next:t.receipt)}</p><div className="enquiry-receipt-actions">{linkedBuyer&&<a className="wide-cta" href={propertyPath(lang,listingReference)}>{flow.back}</a>}{onContinue ? <button className={linkedBuyer?'enquiry-receipt-browse':'wide-cta'} onClick={onContinue}>{t.browse}</button> : <a href={cataloguePath(lang)}>{t.browse}</a>}<a href="#top">{t.home}</a></div></div> : <>
       {kind === 'seller' && choosing ? <>
         <p>{selling.intro}</p>
         <div className="selling-options">
@@ -228,11 +240,11 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
       </> : <><p>{nda?.intro || viewing?.intro || propertyEnquiry?.intro || hotelEnquiry?.intro || t.intro}</p><p className={propertyRequest?'enquiry-required':undefined}>{t.required}</p></>}
       {kind === 'seller' && !choosing && service && <div className="selling-selection"><div><span>{selling.selected}</span><strong>{selling[service]}</strong></div><button type="button" disabled={state === 'sending'} onClick={() => setChoosing(true)}>{selling.change}</button></div>}
       {!intakeEnabled && <p className="enquiry-preview" role="status">{{en:'Form preview · collection and email summaries will be enabled after setup.',fr:'Aperçu du formulaire · la collecte et les récapitulatifs par courriel seront activés après configuration.',zh:'表单预览 · 资料收集和邮件汇总将在配置完成后启用。'}[lang]}</p>}
-      <form className="enquiry-card" onSubmit={submit} hidden={choosing}>
+      <form className="enquiry-card" onSubmit={submit} hidden={choosing} aria-busy={state==='sending'} onInvalidCapture={event=>{const fold=(event.target as HTMLElement).closest('details');if(fold)fold.open=true;}}>
         <fieldset disabled={state === 'sending'}><legend>{t.basic}</legend><div className="enquiry-grid">
           <label>{t.name} *<input name="name" required maxLength={120} autoComplete="name" value={contact.name} onChange={updateContact} /></label>
           <label>{t.email} *<input name="email" required type="email" maxLength={254} autoComplete="email" value={contact.email} onChange={updateContact} /></label>
-          {!propertyRequest&&phoneField}
+          {!buyer&&phoneField}
         </div></fieldset>
         {propertyRequest ? <>
           <input type="hidden" name="listingReference" value={listingReference} />
@@ -255,18 +267,22 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
             {rememberField}
           </details>
         </> : <>
-        {rememberField}
+        {buyer&&<fieldset disabled={state==='sending'}><div className="enquiry-grid"><label className="enquiry-full">{propertyEnquiry?.needs||hotelEnquiry?.needs||flow.message}<textarea name="requirements" rows={3} maxLength={3000} defaultValue={initialQuestions}/></label></div></fieldset>}
+        {!buyer&&rememberField}
+        {buyer&&listingReference&&<input type="hidden" name="listingReference" value={listingReference} readOnly/>}
+        <details ref={projectOptions} className="enquiry-viewing-options enquiry-project-options" open={buyer?(initialAmount||initialPropertyType?true:undefined):true}>
+        <summary>{buyer?flow.project:t.optional}</summary>
         <fieldset disabled={state === 'sending'}><legend>{t.optional}</legend><div className="enquiry-grid">
-          {listingReference && kind === 'buyer' && <label>{referenceLabel}<input name="listingReference" value={listingReference} readOnly /></label>}
           <label>{kind === 'buyer' ? t.city : t.sellerCity}<input name="city" maxLength={200} /></label>
           <label>{t.type}<select name="propertyType" value={propertyType} onChange={event => setPropertyType(event.target.value)}>{(kind === 'buyer' ? buyerPropertyTypes[lang] : ['','house','condo','plex','commercial'].map((value,index)=>[value,t.types[index]])).map(([value,label])=><option key={value} value={value}>{kind === 'seller' && value === 'commercial' ? t.types[4] : label}</option>)}</select></label>
           {kind === 'buyer' && propertyType === 'daycare' && <fieldset className="enquiry-daycare"><legend>{daycareCopy[lang].title}</legend><div className="enquiry-daycare-choices"><label><input type="radio" name="daycareSubsidy" value="subsidized" required /><span>{daycareCopy[lang].subsidized}</span></label><label><input type="radio" name="daycareSubsidy" value="non-subsidized" required /><span>{daycareCopy[lang].unsubsidized}</span></label></div></fieldset>}
           {kind === 'buyer' ? <><label>{t.min}<input name="budgetMin" type="number" min="0" max="1000000000" step="1" /></label><label>{t.max}<input name="budgetMax" defaultValue={initialAmount} type="number" min="0" max="1000000000" step="1" /></label></> : <><label>{t.address}<input name="address" maxLength={300} autoComplete="street-address" /></label><label>{t.price}<input name="expectedPrice" defaultValue={initialAmount} type="number" min="0" max="1000000000" step="1" /></label></>}
           {dateField}
-          <label className="enquiry-full">{propertyEnquiry?.needs || hotelEnquiry?.needs || t.needs}<textarea name="requirements" rows={4} maxLength={3000} defaultValue={initialQuestions} /></label>
+          {!buyer&&<label className="enquiry-full">{t.needs}<textarea name="requirements" rows={4} maxLength={3000} defaultValue={initialQuestions} /></label>}
         </div></fieldset>
+        </details>
         {kind === 'seller' && service === 'hybrid' && <fieldset disabled={state === 'sending'}><legend>{options.assistance}</legend><p className="enquiry-privacy">{options.hint}</p><div className="enquiry-services">{assistanceIds.map((id, index) => <label key={id}><input type="checkbox" name="assistanceChoice" value={id} checked={assistance.includes(id)} onChange={event => setAssistance(current => event.target.checked ? id === 'unsure' ? ['unsure'] : [...current.filter(value => value !== 'unsure'), id] : current.filter(value => value !== id))} /><span>{options.services[index]}</span></label>)}</div></fieldset>}
-        {contactPreferences}
+        <details className="enquiry-viewing-options" open={buyer?undefined:true}><summary>{buyer?flow.preferences:options.contact}</summary>{contactPreferences}{buyer&&rememberField}</details>
         </>}
         <div className="enquiry-trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <p className="enquiry-privacy">{t.privacy}</p>

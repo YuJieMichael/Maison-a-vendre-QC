@@ -1,7 +1,31 @@
 // @vitest-environment jsdom
 import {describe,it,expect} from 'vitest';
-import {languages,categories,categoryCopy,categoryPath,catalogueHref,routeHash,languageHref,normalizePublicLocation,updateSeo,pageSeo,propertyHeading,propertySummary,propertyDescription,type SeoListing} from '../src/seo';
+import {languages,categories,categoryCopy,categoryPath,catalogueHref,routeHash,languageHref,normalizePublicLocation,updateSeo,pageSeo,propertyHeading,propertyPlace,compactCity,propertySummary,propertyDescription,type SeoListing} from '../src/seo';
 import {readFilters} from '../src/listings-data';
+
+it('localises public address placeholders without altering actual addresses or source records',()=>{
+  const source={id:'original',title:'Adresse non publiée',district:'Original district',city:'Brossard',type:'business'};
+  expect(propertyHeading('zh',source)).toBe('企业出售 — 地址未公开, Brossard');
+  expect(propertyPlace('en',source)).toBe('Address not disclosed');
+  expect(propertyPlace('fr',source)).toBe('Adresse non publiée');
+  expect(propertyPlace('zh',{title:'Adresse à confirmer'})).toBe('地址待确认');
+  for(const lang of languages)expect(propertyPlace(lang,{title:'7180, Rue Liege'})).toBe('7180, Rue Liege');
+  expect(source.title).toBe('Adresse non publiée');
+  expect(pageSeo('zh','property',source).title).not.toContain('Adresse non publiée');
+});
+it('translates the editorial daycare caption while retaining its supplied name',()=>{
+  const item={title:'Montesorri daycare preschool for sale.'};
+  expect(propertyPlace('fr',item)).toBe('Montesorri · Garderie et prématernelle');
+  expect(propertyPlace('zh',item)).toBe('Montesorri · 托儿及学前教育机构');
+  expect(propertyPlace('en',item)).toBe('Montesorri · Daycare and preschool');
+  expect(item.title).toBe('Montesorri daycare preschool for sale.');
+});
+it('shortens city labels without changing the original full city',()=>{
+  const city='Montréal (Côte-des-Neiges/Notre-Dame-de-Grâce)';
+  expect(compactCity(city)).toBe('Montréal');
+  expect(compactCity('Brossard')).toBe('Brossard');
+  expect(city).toBe('Montréal (Côte-des-Neiges/Notre-Dame-de-Grâce)');
+});
 
 describe('public search routes',()=>{
   it('keeps campaign-only category URLs indexable with a clean canonical, while real filters remain noindex',()=>{
