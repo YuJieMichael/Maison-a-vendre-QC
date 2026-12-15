@@ -6,7 +6,7 @@ export const FREE_LISTING_DAYS = 30;
 
 export const freeListingCopy: Record<Language, {
   promo: string; promoCta: string;
-  badge: string; bannerTitle: string; bannerText: string; termsLink: string;
+  badge: string; bannerTitle: string; bannerText: string; bannerReminder: string; termsLink: string;
   savedNote: string; expires: string; expired: string; renew: string; renewing: string;
   renewed: string; renewFailed: string; renewHint: string;
   termsTitle: string; terms: string[];
@@ -16,7 +16,8 @@ export const freeListingCopy: Record<Language, {
     promoCta: 'Publier gratuitement',
     badge: '1er mois gratuit',
     bannerTitle: 'Premier mois gratuit',
-    bannerText: 'Après approbation, votre annonce est affichée gratuitement pendant 30 jours. Aucune carte de crédit n’est demandée. Nous vous écrivons 7 jours avant la fin; sans prolongation, l’annonce est retirée automatiquement, sans frais.',
+    bannerText: 'Votre annonce est affichée gratuitement pendant 30 jours après approbation. Aucune carte de crédit n’est requise.',
+    bannerReminder: 'Nous vous envoyons un courriel 7 jours avant l’expiration. Sans prolongation, l’annonce est retirée automatiquement, sans frais.',
     termsLink: 'Conditions de l’offre',
     savedNote: 'Les 30 jours gratuits commencent le jour de l’approbation.',
     expires: 'Gratuit jusqu’au',
@@ -26,7 +27,7 @@ export const freeListingCopy: Record<Language, {
     renewed: 'Annonce prolongée de 30 jours.',
     renewFailed: 'La prolongation n’a pas été enregistrée. Actualisez et réessayez.',
     renewHint: 'Prolongez seulement après entente avec le vendeur. Aucun paiement n’est traité sur le site.',
-    termsTitle: 'Annonces gratuites — premier mois',
+    termsTitle: 'Annonces gratuites · premier mois',
     terms: [
       'Les propriétaires et vendeurs peuvent soumettre une propriété au Québec. Chaque annonce est examinée avant publication; nous pouvons demander des précisions, refuser ou retirer une annonce inexacte, en double ou non conforme.',
       'Une annonce approuvée est affichée gratuitement pendant 30 jours à compter de l’approbation. Aucun moyen de paiement n’est demandé et aucun montant n’est prélevé automatiquement.',
@@ -39,7 +40,8 @@ export const freeListingCopy: Record<Language, {
     promoCta: 'List for free',
     badge: 'First month free',
     bannerTitle: 'First month free',
-    bannerText: 'Once approved, your listing is displayed free for 30 days. No credit card is required. We email you 7 days before it ends; if it is not extended, the listing is removed automatically at no charge.',
+    bannerText: 'Your listing is displayed free for 30 days after approval. No credit card is required.',
+    bannerReminder: 'We email you 7 days before expiry. If you don’t extend the listing, it comes down automatically at no charge.',
     termsLink: 'Offer terms',
     savedNote: 'The 30 free days start on the day of approval.',
     expires: 'Free until',
@@ -49,7 +51,7 @@ export const freeListingCopy: Record<Language, {
     renewed: 'Listing extended by 30 days.',
     renewFailed: 'The extension was not saved. Refresh and try again.',
     renewHint: 'Extend only after agreeing with the seller. No payment is processed on the site.',
-    termsTitle: 'Free listings — first month',
+    termsTitle: 'Free listings · first month',
     terms: [
       'Owners and sellers can submit a property located in Québec. Every listing is reviewed before publication; we may ask for details, decline or remove a listing that is inaccurate, duplicated or non-compliant.',
       'An approved listing is displayed free for 30 days from approval. No payment method is requested and nothing is charged automatically.',
@@ -62,7 +64,8 @@ export const freeListingCopy: Record<Language, {
     promoCta: '免费挂房',
     badge: '首月免费',
     bannerTitle: '首月免费挂房',
-    bannerText: '房源审核通过后，免费展示 30 天，不需要绑定信用卡。到期前 7 天我们会发邮件提醒；如不续期，房源到期自动下架，不收任何费用。',
+    bannerText: '房源审核通过后免费展示 30 天，无需提供信用卡。',
+    bannerReminder: '到期前 7 天，我们会发送邮件提醒。若未续期，房源到期后会自动下架，不收取任何费用。',
     termsLink: '优惠条款',
     savedNote: '30 天免费期从审核通过当天开始计算。',
     expires: '免费至',

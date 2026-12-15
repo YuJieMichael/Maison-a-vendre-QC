@@ -9,7 +9,86 @@
 @media(max-width:600px){.listing-review .listing-review-summary{grid-template-columns:64px minmax(0,1fr) 18px;gap:12px;padding:10px}.listing-review-summary>img,.listing-review-thumb{width:64px;height:64px}.listing-review-detail{padding:4px 14px 16px}.listing-review .publication-photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
 @media(prefers-reduced-motion:reduce){.listing-review-summary>svg{transition:none}}
 /* Free first month offer (#publier, catalogue, admin): warm amber promo, distinct from the green brand. */
-.free-listing-banner{margin:20px 0 28px;padding:20px 22px;border:1px solid #ecc9b5;border-left:4px solid #5d7350;border-radius:12px;background:#fbeee6;color:#3b3228}.free-listing-banner h2{margin:4px 0 8px;font-size:1.2rem;color:#3d5335}.free-listing-banner p{margin:0 0 10px;line-height:1.65}.free-listing-banner a{font-weight:650;color:#4f6644}.free-listing-badge{display:inline-block;margin:0;padding:2px 10px;border-radius:999px;background:#5d7350;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.02em}
+.publication-form { max-width: 55rem; color: var(--site-navy); }
+.publication-form > p { max-width: var(--site-reading); color: var(--site-muted); }
+.publication-form > h1 { font-weight: 680; letter-spacing: -.035em; }
+.publication-form > a { color: var(--site-blue-deep); text-underline-offset: .22em; }
+.publication-form .enquiry-card { margin-top: 1.35rem; padding: clamp(1rem, 3vw, 1.8rem); border-radius: var(--site-radius); box-shadow: none; }
+.publication-form .enquiry-card legend { margin-bottom: .9rem; font-size: 1.15rem; font-weight: 650; }
+.publication-form .enquiry-grid :is(input,select,textarea) { border-radius: var(--site-radius-sm); color: var(--site-navy); }
+.publication-form .enquiry-grid :is(input,select,textarea):not([type=checkbox],[type=radio]) { font-size: 1rem; }
+.publication-form .wide-cta { min-height: var(--site-control); border-radius: var(--site-radius-sm); background: var(--account-action, var(--site-blue)); color: #fff; }
+.publication-form .wide-cta:hover:not(:disabled) { background: var(--site-blue-deep); }
+.free-listing-banner {
+  display: grid;
+  align-items: start;
+  gap: .9rem;
+  margin-block: 1.5rem;
+  padding: clamp(1.2rem, 3vw, 2.3rem);
+  border-radius: var(--site-radius);
+  background: var(--site-navy);
+  color: #dbe3e5;
+  text-align: center;
+}
+.free-listing-banner h2 {
+  margin: 0;
+  color: var(--site-paper);
+  font: 560 clamp(2rem, 4vw, 3.25rem)/1.05 var(--font-editorial);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.free-listing-banner h2:lang(zh) {
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.free-listing-details {
+  border-block-start: 1px solid #f8f4ec42;
+  padding-block-start: .85rem;
+}
+.free-listing-banner p {
+  max-inline-size: 54ch;
+  margin: 0 auto .55rem;
+  font-size: .93rem;
+  line-height: 1.55;
+}
+.free-listing-banner .free-listing-benefit {
+  color: var(--site-paper);
+  font-weight: 600;
+}
+#root .free-listing-banner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--site-paper);
+  font-size: .87rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--site-champagne);
+  text-underline-offset: .26em;
+}
+#root .free-listing-banner a:hover { text-decoration-color: currentColor; }
+.free-listing-banner a:focus-visible { outline: 2px solid var(--site-champagne); outline-offset: 3px; }
+@media (min-width: 720px) {
+  .free-listing-banner { grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); align-items: center; gap: clamp(1.2rem, 3vw, 2.1rem); }
+  .free-listing-details { border-block-start: 0; border-inline-start: 1px solid #f8f4ec42; padding: 0 clamp(1rem, 2.5vw, 1.75rem); }
+}
+#root .public-page-content .publication-form {
+  width: min(100%, 60rem); margin-inline: auto;
+}
+#root .public-page-content .publication-form > :is(.enquiry-card,.free-listing-banner) { max-inline-size: none; }
+#root .publication-form .enquiry-card { padding-inline: 0; box-shadow: none; background: transparent; }
+#root .publication-form form.enquiry-card { border: 0; }
+.publication-form .enquiry-card > fieldset + fieldset { padding-top: 1.05rem; }
+.publication-form form.enquiry-card > fieldset { border: 0; padding-bottom: 1.6rem; }
+.publication-form .enquiry-card > fieldset > legend { font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--site-navy); }
+.publication-form .enquiry-grid label { gap: .4rem; }
+.publication-form .enquiry-grid :is(input,select,textarea) { border-radius: var(--site-radius-sm); }
+
 .catalogue-free-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#f6e0d3;color:#4f6644;font-size:.75rem;font-weight:700;vertical-align:middle}
 .listing-review-status.is-expired{background:#f3e3e1;color:#8a2f24}.listing-review-expiry{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 14px;margin:12px 0;border-radius:10px;background:#fbeee6}.listing-review-expiry p{margin:0}.listing-review-expiry small{flex-basis:100%;color:#6b5a45}
 .legal-page .free-listing-terms{margin-top:28px}.legal-page .free-listing-terms li{margin:8px 0;line-height:1.7}
+
+.publication-form .publication-photos img { border-radius: var(--site-radius); }
+.publication-form button:not(.wide-cta) { border-color: var(--site-control-line); border-radius: var(--site-radius-sm); color: var(--site-blue-deep); }
+.publication-form button:not(.wide-cta):hover { background: var(--site-neutral); }
