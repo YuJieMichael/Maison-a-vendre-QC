@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import type {Language} from './seller-copy';
 import type {Anchor} from './lib/commute';
 
-export type MapPoint={id:string;latitude:number;longitude:number;price:string;title:string;href:string;image:string;approximate:boolean};
+export type MapPoint={id:string;latitude:number;longitude:number;price:string;suffix:string;title:string;city:string;href:string;image?:string;disclosure:string;approximate:boolean};
 
 const copy={
   fr:{label:'Carte des propriétés',approximate:'Emplacement indicatif',open:'Voir la propriété',anchor:'Votre point de départ'},
@@ -41,10 +41,15 @@ export default function CatalogueMap({points,lang,anchor=null,radiusKm=0,picking
     const instance=map.current,layer=pins.current;
     if(!instance||!layer)return;
     layer.clearLayers();
-    const markers=points.map(point=>L.marker([point.latitude,point.longitude],{
-      icon:L.divIcon({className:'map-price-pin',html:`<span>${escape(point.price)}</span>`,iconSize:undefined}),
-      title:point.title,keyboard:true,
-    }).bindPopup(`<a class="map-popup" href="${escape(point.href)}"><img src="${escape(point.image)}" alt="" loading="lazy"><strong>${escape(point.price)}</strong><span>${escape(point.title)}</span>${point.approximate?`<small>${escape(c.approximate)}</small>`:''}<em>${escape(c.open)} →</em></a>`,{maxWidth:240,minWidth:200}).addTo(layer));
+    const markers=points.map(point=>{
+      const price=escape(point.price), suffix=escape(point.suffix);
+      const media=point.image ? `<img src="${escape(point.image)}" alt="${escape(point.disclosure||'')}" loading="lazy">`
+        : `<div class="map-popup-placeholder">${escape(point.disclosure)}</div>`;
+      return L.marker([point.latitude,point.longitude],{
+        icon:L.divIcon({className:'map-price-pin',html:`<span>${price}${suffix}</span>`,iconSize:undefined}),
+        title:[point.title,point.city].filter(Boolean).join(', '),keyboard:true,
+      }).bindPopup(`<a class="map-popup" href="${escape(point.href)}">${media}<strong>${price}${suffix?` <small>${suffix}</small>`:''}</strong><span>${escape(point.title)}</span>${point.city?`<small>${escape(point.city)}</small>`:''}${point.approximate?`<small>${escape(c.approximate)}</small>`:''}<em>${escape(c.open)} →</em></a>`,{maxWidth:240,minWidth:200}).addTo(layer);
+    });
     if(!fitted.current&&markers.length){instance.fitBounds(L.latLngBounds(markers.map(marker=>marker.getLatLng())).pad(.15),{maxZoom:13});fitted.current=true;}
   },[points,c]);
   useEffect(()=>{

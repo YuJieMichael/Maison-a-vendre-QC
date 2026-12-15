@@ -1,0 +1,626 @@
+[
+    {
+        "date":  "2026-12-10",
+        "slug":  "loyer-et-electricite",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Deux logements à louer au Québec : lequel coûte moins cher avec l’électricité?",
+                                    "audience":  "Locataires",
+                                    "summary":  "Un loyer de 1 450 $ peut revenir plus cher qu’un loyer de 1 510 $. Voici comment comparer deux adresses avant de signer.",
+                                    "imageAlt":  "Clés de logement posées sur une table"
+                                },
+                         "en":  {
+                                    "title":  "Which Québec apartment costs less once you add electricity?",
+                                    "audience":  "Renters",
+                                    "summary":  "A $1,450 apartment can cost more than one listed at $1,510. Here’s how to compare two addresses before signing a lease.",
+                                    "imageAlt":  "House keys on a tabletop"
+                                },
+                         "zh":  {
+                                    "title":  "在魁北克租房，加上电费后哪套更便宜？",
+                                    "audience":  "租客",
+                                    "summary":  "月租 1,450 加元的房子，算上电费后可能比月租 1,510 加元的还贵。签约前，可以按地址估算，再把两套房放在一起比较。",
+                                    "imageAlt":  "桌上的房门钥匙"
+                                }
+                     }
+    },
+    {
+        "slug":  "fenetres-maison",
+        "propertyType":  "house",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Avant d’acheter une maison, combien de fenêtres faut-il vraiment remplacer?",
+                                    "audience":  "Acheteurs de maisons à rénover",
+                                    "summary":  "Une soumission pour huit fenêtres répond mal à une visite où seulement six ouvertures ont été examinées. Numérotez chaque ouverture sur un croquis et demandez une ventilation par dimension, accès et finition.",
+                                    "imageAlt":  "Fenêtre à cadre blanc dans un mur de briques grises"
+                                },
+                         "en":  {
+                                    "title":  "Buying a house with aging windows: how many actually need replacing?",
+                                    "audience":  "Buyers of older houses",
+                                    "summary":  "An eight-window quote tells you little if only six openings were inspected. Number each opening on a floor sketch and ask for pricing by size, accessibility and finish.",
+                                    "imageAlt":  "White-trimmed window in a gray brick wall"
+                                },
+                         "zh":  {
+                                    "title":  "买带旧窗的独立屋，究竟要换几扇窗？",
+                                    "audience":  "计划翻修的独立屋买家",
+                                    "summary":  "报价写着八扇窗，看房时却只核对了六处。先在户型草图上给每个窗洞编号，再按尺寸、施工难度和收口方式拆分报价。",
+                                    "imageAlt":  "灰砖墙上的白框窗户"
+                                }
+                     }
+    },
+    {
+        "slug":  "maison-chauffee-hiver",
+        "propertyType":  "house",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Louer une maison chauffée à l’électricité : budgéter le premier hiver",
+                                    "audience":  "Familles locataires",
+                                    "summary":  "Isolez la consommation de base du supplément saisonnier. Deux maisons au même loyer peuvent présenter des profils très différents si un garage est chauffé ou si le sous-sol sert de bureau.",
+                                    "imageAlt":  "Maison entourée d’arbres enneigés"
+                                },
+                         "en":  {
+                                    "title":  "Renting an electrically heated house: budgeting for the first winter",
+                                    "audience":  "Families renting houses",
+                                    "summary":  "Separate baseline consumption from seasonal heating. Two houses at the same rent can behave quite differently if one has a heated garage or a basement office.",
+                                    "imageAlt":  "House surrounded by snow-covered trees"
+                                },
+                         "zh":  {
+                                    "title":  "租电暖独立屋：怎样做第一个冬天的预算",
+                                    "audience":  "租住独立屋的家庭",
+                                    "summary":  "把全年基础用电和冬季额外取暖分开。同样的租金，如果车库要供暖，或地下室用作办公室，家庭预算可能很不一样。",
+                                    "imageAlt":  "被积雪树木环绕的住宅"
+                                }
+                     }
+    },
+    {
+        "slug":  "preparer-maison-vente",
+        "propertyType":  "house",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Préparer une maison à vendre : quels travaux de peinture retenir?",
+                                    "audience":  "Propriétaires vendeurs",
+                                    "summary":  "Faites le tour avec une liste des surfaces et une date de photographie. Un mur marqué dans le vestibule et une fissure humide au sous-sol appellent deux décisions différentes.",
+                                    "imageAlt":  "Une personne peint un mur intérieur au rouleau"
+                                },
+                         "en":  {
+                                    "title":  "Preparing a house for sale: which rooms are worth repainting?",
+                                    "audience":  "Home sellers",
+                                    "summary":  "Walk the house with a surface list and a photography date. Scuffed paint in the entrance and a damp crack downstairs call for different decisions.",
+                                    "imageAlt":  "A person painting an interior wall with a roller"
+                                },
+                         "zh":  {
+                                    "title":  "独立屋出售前，哪些房间值得重新粉刷？",
+                                    "audience":  "独立屋卖家",
+                                    "summary":  "带着墙面清单和拍摄日期走一遍全屋。玄关墙面有擦痕，与地下室裂缝发潮，是两种不同的问题。",
+                                    "imageAlt":  "一人用滚筒粉刷室内墙壁"
+                                }
+                     }
+    },
+    {
+        "slug":  "charges-condo-comparer",
+        "propertyType":  "condo",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Comparer deux condos : que couvrent les charges mensuelles?",
+                                    "audience":  "Acheteurs de copropriétés",
+                                    "summary":  "Reconstituez les sorties de fonds prévues pendant votre période de détention. Isolez la contribution mensuelle d’une cotisation ponctuelle documentée et vérifiez qui assumera chaque versement.",
+                                    "imageAlt":  "Immeubles résidentiels aux balcons alignés"
+                                },
+                         "en":  {
+                                    "title":  "Comparing condo fees: what does the monthly amount actually cover?",
+                                    "audience":  "Condo buyers",
+                                    "summary":  "Rebuild expected cash outlays over your ownership period. Separate monthly fees from a documented one-time assessment and confirm responsibility for each instalment.",
+                                    "imageAlt":  "Residential buildings with rows of balconies"
+                                },
+                         "zh":  {
+                                    "title":  "买公寓比较管理费：每月费用究竟包括什么？",
+                                    "audience":  "共管公寓买家",
+                                    "summary":  "按预计持有期重建现金支出。把常规月费和文件载明的一次性特别分摊分开，再确认每笔款项应由谁承担。",
+                                    "imageAlt":  "带成排阳台的住宅楼"
+                                }
+                     }
+    },
+    {
+        "slug":  "condo-demenagement-ascenseur",
+        "propertyType":  "condo",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Louer un condo : planifier le déménagement avec un ascenseur réservé",
+                                    "audience":  "Locataires de condos",
+                                    "summary":  "Chronométrez le trajet entre le camion et la porte du logement. Un quai à l’arrière, deux portes verrouillées et un ascenseur partagé peuvent changer le nombre d’heures facturées.",
+                                    "imageAlt":  "Trois portes d’ascenseur dans le hall d’un immeuble"
+                                },
+                         "en":  {
+                                    "title":  "Renting a condo: planning a move around the elevator booking",
+                                    "audience":  "Condo renters",
+                                    "summary":  "Time the journey from truck to unit door. A rear loading bay, two locked doors and a shared elevator can change how many crew hours you need.",
+                                    "imageAlt":  "Three elevator doors in a building lobby"
+                                },
+                         "zh":  {
+                                    "title":  "租共管公寓：按电梯预约时段安排搬家",
+                                    "audience":  "公寓租客",
+                                    "summary":  "实走货车到入户门的路线。后方卸货区、两道门禁和共用电梯都可能改变搬运团队的计费时数。",
+                                    "imageAlt":  "楼内大堂的三扇电梯门"
+                                }
+                     }
+    },
+    {
+        "slug":  "vendre-condo-stationnement",
+        "propertyType":  "condo",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Vendre un condo : comment présenter une place de stationnement louée?",
+                                    "audience":  "Vendeurs de condos",
+                                    "summary":  "Repérez le numéro de place et le document qui en autorise l’usage. Un espace occupé depuis dix ans ne suit pas automatiquement la vente de l’unité.",
+                                    "imageAlt":  "Places libres dans un stationnement souterrain"
+                                },
+                         "en":  {
+                                    "title":  "Selling a condo with rented parking: what belongs in the listing?",
+                                    "audience":  "Condo sellers",
+                                    "summary":  "Match the stall number to the document granting its use. Ten years of parking there is no proof that the right follows a unit sale.",
+                                    "imageAlt":  "Empty spaces in an underground parking garage"
+                                },
+                         "zh":  {
+                                    "title":  "出售带租用车位的公寓，房源说明该怎样写？",
+                                    "audience":  "共管公寓卖家",
+                                    "summary":  "把车位编号与提供使用依据的文件对应起来。用了十年，并不能证明出售公寓时车位会自动一并转移。",
+                                    "imageAlt":  "地下停车场内的空车位"
+                                }
+                     }
+    },
+    {
+        "slug":  "plex-occupation-revenus",
+        "propertyType":  "plex",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Acheter un duplex pour y habiter : établir deux budgets d’occupation",
+                                    "audience":  "Acheteurs propriétaires-occupants",
+                                    "summary":  "Identifiez l’unité que vous espérez occuper et l’unité dont vous comptez percevoir le loyer. Faites un budget compatible avec les baux actuels avant d’imaginer un changement d’occupation.",
+                                    "imageAlt":  "Immeuble résidentiel en brique dans une rue de Montréal"
+                                },
+                         "en":  {
+                                    "title":  "Buying a duplex to live in: model two occupancy scenarios",
+                                    "audience":  "Prospective owner-occupants",
+                                    "summary":  "Identify the unit you hope to occupy and the unit expected to generate rent. Build a budget consistent with the current leases before modelling any occupancy change.",
+                                    "imageAlt":  "Brick residential building on a Montréal street"
+                                },
+                         "zh":  {
+                                    "title":  "买复式出租楼自住：先做两套入住预算",
+                                    "audience":  "计划自住的多单元楼买家",
+                                    "summary":  "先确定打算自住哪个单元、计划从哪个单元收租。先按现有租约编预算，再模拟入住变化。",
+                                    "imageAlt":  "蒙特利尔街道旁的砖砌住宅楼"
+                                }
+                     }
+    },
+    {
+        "slug":  "plex-compteur-commun",
+        "propertyType":  "plex",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Plex locatif : séparer l’électricité des parties communes des comptes privés",
+                                    "audience":  "Propriétaires bailleurs de plex",
+                                    "summary":  "Identifiez le compteur associé à l’escalier, à la buanderie et aux luminaires extérieurs. Un numéro de facture sans correspondance avec les circuits ne suffit pas pour répartir une dépense.",
+                                    "imageAlt":  "Une rangée de compteurs électriques fixés au mur"
+                                },
+                         "en":  {
+                                    "title":  "Rental plex utilities: separating common-area electricity from tenant bills",
+                                    "audience":  "Plex landlords",
+                                    "summary":  "Identify which meter serves the stairs, laundry and exterior lights. A bill number unconnected to the actual circuits is a weak basis for allocating an expense.",
+                                    "imageAlt":  "A row of electricity meters mounted on a wall"
+                                },
+                         "zh":  {
+                                    "title":  "出租多单元楼：怎样区分公区电费与住户账单",
+                                    "audience":  "多单元住宅房东",
+                                    "summary":  "先查楼梯、洗衣房和室外照明由哪块表供电。账单编号若没有与实际回路对应，就不足以用来分摊费用。",
+                                    "imageAlt":  "墙上成排安装的电表"
+                                }
+                     }
+    },
+    {
+        "slug":  "vendre-plex-etat-locatif",
+        "propertyType":  "plex",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Vendre un triplex : rapprocher l’état locatif des encaissements",
+                                    "audience":  "Vendeurs d’immeubles locatifs",
+                                    "summary":  "Présentez une ligne par logement et par mois. Distinguez le loyer au bail, la somme facturée, la somme reçue et les paiements reçus après la fin de la période.",
+                                    "imageAlt":  "Escaliers extérieurs d’un immeuble résidentiel en brique"
+                                },
+                         "en":  {
+                                    "title":  "Selling a triplex: reconcile the rent roll with actual receipts",
+                                    "audience":  "Income-property sellers",
+                                    "summary":  "Use one line per unit and month. Separate contractual rent, amounts billed, cash received and amounts received after the period closed.",
+                                    "imageAlt":  "Outdoor staircases on a brick residential building"
+                                },
+                         "zh":  {
+                                    "title":  "出售三单元住宅：如何核对租约台账与实收租金",
+                                    "audience":  "出租楼卖家",
+                                    "summary":  "每个单元每个月单列一行，把合同租金、应收、实收以及期后到账分列。",
+                                    "imageAlt":  "砖砌住宅楼外的楼梯"
+                                }
+                     }
+    },
+    {
+        "slug":  "terrain-branchement",
+        "propertyType":  "land",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Acheter un terrain : chiffrer le raccordement jusqu’à la maison",
+                                    "audience":  "Acheteurs de terrains résidentiels",
+                                    "summary":  "Mesurez le tracé réalisable entre le point de service confirmé et l’emplacement envisagé. Une conduite visible dans la rue ne confirme ni la capacité disponible ni le prix du raccordement.",
+                                    "imageAlt":  "Poteaux électriques qui traversent un champ"
+                                },
+                         "en":  {
+                                    "title":  "Buying land: budgeting the service run to the house",
+                                    "audience":  "Residential land buyers",
+                                    "summary":  "Measure the feasible route between the confirmed connection point and proposed building. A pipe in the street establishes neither available capacity nor a connection price.",
+                                    "imageAlt":  "Utility poles crossing an open field"
+                                },
+                         "zh":  {
+                                    "title":  "买地建房：如何估算接口到房屋的接入成本",
+                                    "audience":  "住宅用地买家",
+                                    "summary":  "测量已确认接口到拟建位置之间可施工的路线。街上有管道，不代表容量充足，也不能说明接入价格。",
+                                    "imageAlt":  "穿过开阔田野的电线杆"
+                                }
+                     }
+    },
+    {
+        "slug":  "terrain-acces-hiver",
+        "propertyType":  "land",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Terrain de villégiature : comparer les coûts d’accès en hiver",
+                                    "audience":  "Acheteurs de terrains de villégiature",
+                                    "summary":  "Suivez le parcours du chemin public jusqu’au lot. Identifiez les tronçons privés, le responsable du déneigement et l’endroit où un camion peut faire demi-tour.",
+                                    "imageAlt":  "Route enneigée qui tourne en traversant une forêt"
+                                },
+                         "en":  {
+                                    "title":  "Recreational land: comparing winter access costs",
+                                    "audience":  "Recreational lot buyers",
+                                    "summary":  "Follow the route from public road to lot. Identify private segments, snow-clearing responsibility and where a truck can turn around.",
+                                    "imageAlt":  "A snowy road curving through a forest"
+                                },
+                         "zh":  {
+                                    "title":  "休闲用地：比较冬季通行成本",
+                                    "audience":  "休闲用地买家",
+                                    "summary":  "从公共道路走到地块，确认私人路段、除雪负责人以及车辆掉头位置。",
+                                    "imageAlt":  "穿过树林的积雪弯道"
+                                }
+                     }
+    },
+    {
+        "slug":  "vendre-terrain-etudes",
+        "propertyType":  "land",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Vendre un terrain : organiser les études de site avant la mise en marché",
+                                    "audience":  "Propriétaires de terrains à vendre",
+                                    "summary":  "Associez chaque étude à un numéro de lot, une date et un mandat. Séparez une observation de terrain d’une conclusion professionnelle ou d’une autorisation municipale.",
+                                    "imageAlt":  "Prairie ouverte bordée d’arbres"
+                                },
+                         "en":  {
+                                    "title":  "Selling land: organizing site investigations before listing",
+                                    "audience":  "Land sellers",
+                                    "summary":  "Match each investigation to a lot number, date and scope. Distinguish a site observation from a professional conclusion or municipal authorization.",
+                                    "imageAlt":  "An open meadow bordered by trees"
+                                },
+                         "zh":  {
+                                    "title":  "出售土地：挂牌前如何整理现场调查",
+                                    "audience":  "土地卖家",
+                                    "summary":  "每份调查对应地块编号、日期和委托范围，区分现场观察、专业结论与市政批准。",
+                                    "imageAlt":  "林木环绕的开阔草地"
+                                }
+                     }
+    },
+    {
+        "slug":  "motel-nuitees",
+        "propertyType":  "hotel-motel",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Acheter un motel : vérifier les nuitées vendues en basse saison",
+                                    "audience":  "Acquéreurs de motels",
+                                    "summary":  "Rapprochez le registre de séjour et les règlements. Une chambre indisponible, une gratuité et une réservation annulée ont des effets différents sur les nuitées vendues.",
+                                    "imageAlt":  "Façade ensoleillée d’un motel de plain-pied"
+                                },
+                         "en":  {
+                                    "title":  "Buying a motel: verifying paid room nights in the low season",
+                                    "audience":  "Motel acquisition buyers",
+                                    "summary":  "Reconcile the stay ledger with settlements. An unavailable room, a complimentary stay and a cancellation have different effects on paid room nights.",
+                                    "imageAlt":  "Sunlit exterior of a single-storey motel"
+                                },
+                         "zh":  {
+                                    "title":  "收购汽车旅馆：核查淡季实际售出的间夜",
+                                    "audience":  "汽车旅馆收购买家",
+                                    "summary":  "对照住宿台账和结算记录。停用房、赠送住宿和取消订单对实售间夜的影响不同。",
+                                    "imageAlt":  "阳光下的一层汽车旅馆外观"
+                                }
+                     }
+    },
+    {
+        "slug":  "hotel-lingerie",
+        "propertyType":  "hotel-motel",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Exploiter un petit hôtel : comparer deux offres de blanchisserie",
+                                    "audience":  "Exploitants hôteliers",
+                                    "summary":  "Comptez les ensembles réellement envoyés au lavage pendant une période définie. Vérifiez la fréquence des collectes avant de comparer un forfait à un prix par ensemble.",
+                                    "imageAlt":  "Une personne empile des serviettes blanches pliées dans une chambre d’hôtel"
+                                },
+                         "en":  {
+                                    "title":  "Running a small hotel: comparing laundry service bids",
+                                    "audience":  "Hotel operators",
+                                    "summary":  "Count linen sets actually sent out during a defined period. Confirm pickup frequency before comparing a flat package with per-set pricing.",
+                                    "imageAlt":  "A hotel worker stacking folded white towels"
+                                },
+                         "zh":  {
+                                    "title":  "经营小型酒店：比较布草洗涤报价",
+                                    "audience":  "酒店经营者",
+                                    "summary":  "统计指定期间实际送洗的布草套数。比较包价与按套计价前，先确认取送频率。",
+                                    "imageAlt":  "酒店工作人员在客房内叠放白毛巾"
+                                }
+                     }
+    },
+    {
+        "slug":  "vendre-hotel-chambres",
+        "propertyType":  "hotel-motel",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Vendre un hôtel : documenter les chambres rénovées et celles à reprendre",
+                                    "audience":  "Vendeurs d’hôtels",
+                                    "summary":  "Donnez à chaque chambre une fiche avec photos datées, interventions et travaux incomplets. Un étage remis en peinture ne signifie pas que toutes les salles de bain ont été refaites.",
+                                    "imageAlt":  "Chambre d’hôtel avec un lit fait et une tête de lit bleue"
+                                },
+                         "en":  {
+                                    "title":  "Selling a hotel: documenting refurbished rooms and remaining work",
+                                    "audience":  "Hotel sellers",
+                                    "summary":  "Give each room a dated photo, work record and unfinished-items list. A freshly painted floor does not establish that all bathrooms were refurbished.",
+                                    "imageAlt":  "Hotel room with a made bed and a blue headboard"
+                                },
+                         "zh":  {
+                                    "title":  "出售酒店：厘清已翻新客房与待完工程",
+                                    "audience":  "酒店卖家",
+                                    "summary":  "为每间客房建立带日期照片、已做工程和未完成项目的档案。整层刷漆不等于所有卫生间都已翻新。",
+                                    "imageAlt":  "酒店客房内铺好的床和蓝色床头板"
+                                }
+                     }
+    },
+    {
+        "slug":  "garderie-repas",
+        "propertyType":  "daycare",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Acheter une garderie : rapprocher les repas commandés de la fréquentation",
+                                    "audience":  "Acquéreurs de garderies",
+                                    "summary":  "Comparez le nombre de repas livrés au registre anonymisé des présences. Les commandes minimales, les journées de formation et les annulations peuvent expliquer un écart.",
+                                    "imageAlt":  "Bol de nourriture et boisson sur un plateau de cafétéria"
+                                },
+                         "en":  {
+                                    "title":  "Buying a daycare: reconciling meal orders with attendance",
+                                    "audience":  "Daycare buyers",
+                                    "summary":  "Compare delivered meals with anonymized attendance. Minimum orders, training days and cancellations can explain differences.",
+                                    "imageAlt":  "A bowl of food and a drink on a cafeteria tray"
+                                },
+                         "zh":  {
+                                    "title":  "收购托儿机构：如何用出勤记录核对订餐量",
+                                    "audience":  "托儿机构收购买家",
+                                    "summary":  "用匿名出勤记录核对实送餐数。最低订餐量、培训日和取消安排都可能解释差异。",
+                                    "imageAlt":  "食堂托盘上的一碗食物和饮料"
+                                }
+                     }
+    },
+    {
+        "slug":  "garderie-amenagement",
+        "propertyType":  "daycare",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Louer un local pour garderie : chiffrer l’aménagement avant de s’engager",
+                                    "audience":  "Exploitants cherchant un local",
+                                    "summary":  "Dessinez le parcours des enfants, du personnel et des livraisons sur le même plan. Faites distinguer les rangements à installer des modifications du bâtiment soumises à vérification.",
+                                    "imageAlt":  "Salle de jeux avec tables, chaises et jouets pour enfants"
+                                },
+                         "en":  {
+                                    "title":  "Leasing daycare space: scoping fit-out before committing",
+                                    "audience":  "Operators seeking premises",
+                                    "summary":  "Map children, staff and delivery routes on one plan. Separate storage fit-out from building alterations requiring further review.",
+                                    "imageAlt":  "Playroom with child-sized tables, chairs and toys"
+                                },
+                         "zh":  {
+                                    "title":  "租托儿场地：签约前怎样界定改造预算",
+                                    "audience":  "寻找场地的托育经营者",
+                                    "summary":  "在同一张图上画出儿童、员工和送货动线，区分可安装的收纳设施与需进一步核实的建筑改造。",
+                                    "imageAlt":  "配有儿童桌椅和玩具的活动室"
+                                }
+                     }
+    },
+    {
+        "slug":  "vendre-garderie-inventaire",
+        "propertyType":  "daycare",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Vendre une garderie : inventorier le matériel qui accompagne la transaction",
+                                    "audience":  "Propriétaires de garderies à vendre",
+                                    "summary":  "Faites l’inventaire pièce par pièce en distinguant le matériel possédé, loué ou emprunté. Préparez une liste de remplacement séparée pour les articles exclus de la vente.",
+                                    "imageAlt":  "Étagères en bois contenant du matériel éducatif et des jouets"
+                                },
+                         "en":  {
+                                    "title":  "Selling a daycare: documenting which equipment transfers",
+                                    "audience":  "Daycare owners preparing a sale",
+                                    "summary":  "Inventory each room and distinguish owned, leased and borrowed equipment. Prepare a separate replacement list for items excluded from the sale.",
+                                    "imageAlt":  "Wooden shelves holding learning materials and toys"
+                                },
+                         "zh":  {
+                                    "title":  "出售托儿机构：怎样盘点随交易转交的设备",
+                                    "audience":  "准备出售的托育业主",
+                                    "summary":  "逐室盘点设备并区分自有、租用或借用。另列不随交易转移而需替换的物品。",
+                                    "imageAlt":  "摆放教具和玩具的木质搁架"
+                                }
+                     }
+    },
+    {
+        "slug":  "acheter-commerce-stock",
+        "propertyType":  "business",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Acheter un commerce : vérifier le stock qui entre dans le prix",
+                                    "audience":  "Repreneurs de commerces",
+                                    "summary":  "Fixez une heure de coupure et rapprochez le comptage physique du registre. Repérez la marchandise en consignation, les retours et les articles périmés avant de calculer une valeur.",
+                                    "imageAlt":  "Allée d’épicerie bordée de rayons bien garnis"
+                                },
+                         "en":  {
+                                    "title":  "Buying a business: checking the inventory included in the price",
+                                    "audience":  "Business acquisition buyers",
+                                    "summary":  "Set a cutoff time and reconcile the physical count with the ledger. Identify consignment stock, returns and expired goods before calculating a value.",
+                                    "imageAlt":  "A grocery aisle lined with stocked shelves"
+                                },
+                         "zh":  {
+                                    "title":  "收购商铺经营业务：怎样核对成交价里的存货",
+                                    "audience":  "生意收购买家",
+                                    "summary":  "设定盘点截止时间，对照实物与台账。先识别寄售、退货及过期品，再计算价值。",
+                                    "imageAlt":  "两侧货架摆满商品的杂货店过道"
+                                }
+                     }
+    },
+    {
+        "slug":  "entreprise-passation",
+        "propertyType":  "business",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Reprendre une entreprise : budgéter les heures de passation avec le vendeur",
+                                    "audience":  "Repreneurs exploitants",
+                                    "summary":  "Décomposez la passation en tâches observables : ouvrir le local, commander une livraison, rapprocher la caisse et traiter un retour. Précisez qui exécutera chaque tâche après la formation.",
+                                    "imageAlt":  "Comptoir de café avec boissons et équipements"
+                                },
+                         "en":  {
+                                    "title":  "Taking over a business: budgeting the seller’s handover hours",
+                                    "audience":  "Incoming owner-operators",
+                                    "summary":  "Break the handover into observable tasks: opening the premises, placing an order, reconciling the till and processing a return. Name the person taking over each task after training.",
+                                    "imageAlt":  "Café counter with drinks and equipment"
+                                },
+                         "zh":  {
+                                    "title":  "接手生意：怎样为原业主交接工时做预算",
+                                    "audience":  "即将接手经营的业主",
+                                    "summary":  "把交接拆成可现场观察的操作，例如开门、订货、核对收银和处理退货，并确认培训后由谁接手。",
+                                    "imageAlt":  "摆放饮品和设备的咖啡店柜台"
+                                }
+                     }
+    },
+    {
+        "slug":  "vendre-commerce-abonnements",
+        "propertyType":  "business",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Vendre son commerce : expliquer les abonnements logiciels à l’acquéreur",
+                                    "audience":  "Cédants de PME",
+                                    "summary":  "Relevez les dates de renouvellement, les postes actifs et les conditions de transfert de la caisse, des réservations et de la comptabilité. Séparez les outils du vendeur de ceux que la société contrôle.",
+                                    "imageAlt":  "Ordinateur portable et tasses sur une table de café"
+                                },
+                         "en":  {
+                                    "title":  "Selling a business: explaining software subscriptions to the buyer",
+                                    "audience":  "Small-business sellers",
+                                    "summary":  "Record renewal dates, active seats and transfer terms for point of sale, bookings and accounting. Separate the owner’s personal tools from company-controlled accounts.",
+                                    "imageAlt":  "Laptop and cups on a café table"
+                                },
+                         "zh":  {
+                                    "title":  "出售生意：如何向买方说明软件订阅成本",
+                                    "audience":  "中小企业卖家",
+                                    "summary":  "列出收银、预订和记账软件的续约日、使用席位及转让条件。区分业主个人工具与企业账户。",
+                                    "imageAlt":  "咖啡桌上的笔记本电脑和杯子"
+                                }
+                     }
+    },
+    {
+        "slug":  "local-commercial-loyer-additionnel",
+        "propertyType":  "commercial",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Louer un local commercial : lire le loyer additionnel au pied carré",
+                                    "audience":  "Locataires commerciaux",
+                                    "summary":  "Demandez la superficie facturable et l’année de référence du taux annoncé. Distinguez une estimation des frais d’exploitation d’une régularisation en fin d’exercice.",
+                                    "imageAlt":  "Intérieur commercial dégagé éclairé par des puits de lumière"
+                                },
+                         "en":  {
+                                    "title":  "Leasing commercial space: reading additional rent per square foot",
+                                    "audience":  "Commercial tenants",
+                                    "summary":  "Ask for billable area and the reference year for the quoted rate. Distinguish an operating-cost estimate from a year-end reconciliation.",
+                                    "imageAlt":  "An open commercial interior lit by skylights"
+                                },
+                         "zh":  {
+                                    "title":  "租商业场地：如何理解按平方英尺计算的附加租金",
+                                    "audience":  "商业租客",
+                                    "summary":  "核实计费面积及报价费率对应的年度，区分运营费用预估与年终结算。",
+                                    "imageAlt":  "由天窗采光的开阔商业空间"
+                                }
+                     }
+    },
+    {
+        "slug":  "entrepot-livraisons",
+        "propertyType":  "commercial",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Choisir un entrepôt : mesurer le coût des livraisons au quai",
+                                    "audience":  "Entreprises cherchant un entrepôt",
+                                    "summary":  "Suivez une livraison réelle de la rue à l’aire de réception. Mesurez les interruptions causées par un quai partagé ou une fenêtre horaire étroite.",
+                                    "imageAlt":  "Vue aérienne des quais de chargement numérotés d’un entrepôt"
+                                },
+                         "en":  {
+                                    "title":  "Choosing a warehouse: measuring dock handling costs",
+                                    "audience":  "Warehouse occupiers",
+                                    "summary":  "Follow an actual delivery from street to receiving area. Measure interruptions caused by a shared dock or narrow delivery window.",
+                                    "imageAlt":  "Aerial view of marked warehouse loading bays"
+                                },
+                         "zh":  {
+                                    "title":  "选择仓库：怎样估算卸货月台的收货成本",
+                                    "audience":  "寻找仓库的企业",
+                                    "summary":  "跟随一批货从街道到收货区，记录共用月台或有限收货时段造成的中断。",
+                                    "imageAlt":  "从空中俯瞰设有标线的仓库装卸区"
+                                }
+                     }
+    },
+    {
+        "slug":  "immeuble-commercial-vacance",
+        "propertyType":  "commercial",
+        "date":  "2026-12-10",
+        "editions":  {
+                         "fr":  {
+                                    "title":  "Vendre un immeuble commercial : expliquer le coût d’une suite vacante",
+                                    "audience":  "Vendeurs d’immeubles commerciaux",
+                                    "summary":  "Isolez les dépenses qui continuent lorsqu’un local est vide. Présentez les charges communes, le chauffage minimal et les entretiens réellement supportés, avec leur période.",
+                                    "imageAlt":  "Devanture commerciale sur rue sous une façade bleue"
+                                },
+                         "en":  {
+                                    "title":  "Selling commercial property: showing the carrying cost of a vacant suite",
+                                    "audience":  "Commercial property sellers",
+                                    "summary":  "Isolate expenses that continue while a suite is empty. Show common charges, minimum heating and maintenance actually paid, together with their periods.",
+                                    "imageAlt":  "Street-level storefront beneath a blue facade"
+                                },
+                         "zh":  {
+                                    "title":  "出售商业物业：怎样说明空置单元的持有成本",
+                                    "audience":  "商业物业卖家",
+                                    "summary":  "单元空置时仍会发生一些费用。列明实际支付的共用费用、基础供暖和维护开支，并注明期间。",
+                                    "imageAlt":  "蓝色外墙下的临街店面"
+                                }
+                     }
+    }
+]

@@ -27,7 +27,7 @@ it.each([
 ] as const)('preserves the approximate count on cards, details and static summaries in %s',async (lang,summary) => {
   live.items=[{...base,features:[feature('guestRooms','Approximately 17','Environ 17','约17间')]}];
   await act(async () => root.render(<ListingsPage lang={lang} hash="#proprietes?type=hotel-motel"/>));
-  expect(document.querySelector('.property-facts')?.textContent).toContain(summary);
+  expect(document.querySelector('.listing-tile-facts')?.textContent).toContain(summary);
   await act(async () => root.render(<ListingsPage lang={lang} hash="#propriete/100021"/>));
   expect(document.querySelector('.property-summary')?.textContent).toBe(summary);
   expect(document.querySelector('.property-metrics')?.textContent).toContain(hotelGuestRooms(lang,live.items[0])!.value);
@@ -38,7 +38,7 @@ it('does not infer guest capacity from commercial units, bedrooms, area or promo
   const item={...base,beds:1,area:55555,description:'A large hotel with spacious rooms',features:[feature('Nombre d’unités','Commercial (1)','Commercial (1)','商业 (1)')]};
   live.items=[item];
   await act(async () => root.render(<ListingsPage lang="en" hash="#proprietes?type=hotel-motel"/>));
-  expect(document.querySelector('.property-facts')?.textContent).toContain('Guest rooms: To confirm');
+  expect(document.querySelector('.listing-tile-facts')?.textContent).toContain('Guest rooms: To confirm');
   expect(hotelGuestRooms('fr',item)?.value).toBe('À confirmer');
   expect(propertySummary('zh',item)).toContain('客房：待确认');
 });

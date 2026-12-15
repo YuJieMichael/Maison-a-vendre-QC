@@ -15,4 +15,5 @@ export function fallBackToFullPhoto(image:HTMLImageElement,src:string){
 }
 
 // Card widths: two columns on phones, about 300 px on wider screens.
-export const cardSizes='(max-width: 600px) 50vw, 320px';
+export const cardSizes='(max-width: 600px) 92vw, 370px';
+export const homePhotoSizes='(max-width: 820px) 94vw, (max-width: 96rem) 44vw, 42rem';

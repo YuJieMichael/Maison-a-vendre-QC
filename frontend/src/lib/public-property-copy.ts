@@ -9,7 +9,7 @@ export function isPropertyCostDetail(text:string):boolean {
 }
 
 export function publicPropertyDescription(text:string|undefined):string {
-  return (text||'').split(/\n\s*\n/).map(paragraph=>(paragraph.match(/.*?[。！？](?:\s*|$)|.*?[.!?](?=\s|$)(?:\s*|$)|.+$/gu)||[])
+  return (text||'').replace(/[^\S\r\n]*\u2014[^\S\r\n]*/g, ' · ').split(/\n\s*\n/).map(paragraph=>(paragraph.match(/.*?[。！？](?:\s*|$)|.*?[.!?](?=\s|$)(?:\s*|$)|.+$/gu)||[])
     .filter(sentence=>!isPropertyCostDetail(sentence)).join('').trim()).filter(Boolean).join('\n\n');
 }
 

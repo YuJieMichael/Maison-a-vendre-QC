@@ -2,6 +2,10 @@ import {access,readFile} from 'node:fs/promises';
 import {strict as assert} from 'node:assert';
 import {JSDOM} from 'jsdom';
 import {isImportedPhotoPath} from '../src/lib/imported-photo-path.ts';
+import {montesorriIllustration} from '../src/listing-card-data.ts';
+import {faqItems} from '../src/faq-data.ts';
+import {languageTag,productionOrigin,seoLanguages} from '../src/lib/seo-policy.mjs';
+import {sellerGuidePath} from './seller-publication-guide.mjs';
 const dist=new URL('../../dist/',import.meta.url);
 const sitemap=await readFile(new URL('sitemap.xml',dist),'utf8');
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
@@ -24,12 +28,43 @@ function assertShareJpeg(jpeg,file){
   }
   assert.fail(`No JPEG size: ${file}`);
 }
-const publicPaths=new Set(urls.map(url=>new URL(url).pathname));
+const resourcesSitemap=await readFile(new URL('resources-sitemap.xml',dist),'utf8');
+const resourceUrls=[...resourcesSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const commercialSitemap=await readFile(new URL('commercial-sitemap.xml',dist),'utf8');
+const commercialUrls=[...commercialSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const publicPaths=new Set([...urls,...resourceUrls,...commercialUrls].map(url=>new URL(url).pathname));
+const crawlRecords=new Map();
+function validateDiscovery(doc,url,source){
+  assert(url.startsWith(productionOrigin+'/'));
+  assert.equal(doc.querySelectorAll('link[rel=canonical]').length,1,url);
+  assert.equal(doc.querySelector('link[rel=canonical]').href,url,url);
+  assert.equal(doc.querySelectorAll('meta[name=robots]').length,1,url);
+  assert.equal(doc.querySelector('meta[name=robots]').content,'index,follow',url);
+  assert(doc.title&&doc.querySelector('meta[name=description]')?.content&&doc.querySelector('main h1')?.textContent,url);
+  const alternates=Object.fromEntries([...doc.querySelectorAll('link[hreflang]')].map(link=>[link.hreflang,link.href]));
+  assert.deepEqual(Object.keys(alternates).sort(),[...seoLanguages.map(languageTag),'x-default'].sort(),url);
+  assert.equal(alternates['x-default'],alternates['fr-CA'],url);
+  const entry=[...source.querySelectorAll('urlset > url')].find(node=>node.querySelector('loc')?.textContent===url);
+  assert(entry,url);
+  assert.deepEqual(Object.fromEntries([...entry.children].filter(node=>node.localName==='link')
+    .map(node=>[node.getAttribute('hreflang'),node.getAttribute('href')])),alternates,url);
+  for (const node of doc.querySelectorAll('script[type="application/ld+json"]'))JSON.parse(node.textContent);
+  crawlRecords.set(url,alternates);
+}
+const xmlDocument=value=>new JSDOM(value,{contentType:'text/xml'}).window.document;
+const coreXml=xmlDocument(sitemap),resourcesXml=xmlDocument(resourcesSitemap),commercialXml=xmlDocument(commercialSitemap);
+function assertPublicFooter(doc,lang,page){
+  const footer=doc.querySelector('#root > .home-editorial-footer');
+  assert(footer?.querySelector('.home-footer-landscape img[srcset*="footer-landscape-1536.webp"]'),`Missing footer photo: ${page}`);
+  assert.equal(footer.querySelector('.home-footer-actions a[href$="#publier"]')?.getAttribute('href'),`/${lang}/#publier`,`Incorrect footer seller link: ${page}`);
+  assert(footer.querySelector('.home-footer-shell nav'),`Missing footer navigation: ${page}`);
+}
 const propertyCount=urls.filter(url=>/\/proprietes\/\d+\/$/.test(new URL(url).pathname)).length/3;
 for(const url of urls){
   const route=new URL(url).pathname;
   const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
   const doc=new JSDOM(html).window.document;
+  validateDiscovery(doc,url,coreXml);
   assert.equal(doc.querySelector('link[rel=canonical]').href,url);
   assert.equal(doc.querySelector('meta[name=robots]').content,'index,follow');
   assert.equal(doc.querySelectorAll('link[hreflang]').length,4);
@@ -43,6 +78,7 @@ for(const url of urls){
   const description=doc.querySelector('meta[name=description]').content;
   assert(!descriptions.has(description),`Duplicate description: ${url}`);descriptions.add(description);
   const lang=/^\/(en|fr|zh)\//.exec(route)?.[1];assert(lang);
+  assertPublicFooter(doc,lang,url);
   const reference=/\/proprietes\/(\d+)\/$/.exec(route)?.[1];
   const own=reference?`social/properties/${reference}-${lang}.jpg`:'';
   const hasOwn=own&&await readFile(new URL(own,dist)).then(jpeg=>{assertShareJpeg(jpeg,own);return true;},()=>false);
@@ -58,12 +94,43 @@ for(const url of urls){
   }
   assert(doc.querySelector('meta[property="og:image:alt"]')?.content);
   assert(doc.querySelector('meta[name="twitter:image:alt"]')?.content);
-  for(const anchor of doc.querySelectorAll('main a[href]')){
+  for(const anchor of doc.querySelectorAll('main a[href], .home-editorial-footer a[href]')){
     const target=new URL(anchor.getAttribute('href'),url);
     if(target.origin===new URL(url).origin)assert(publicPaths.has(target.pathname),`Internal link has no public page: ${url} -> ${target.pathname}`);
   }
   if(/^\/(en|fr|zh)\/$/.test(route)){
     assert(doc.querySelector('main.static-home .search-home h1')&&doc.querySelector('.static-home-featured'),`Missing homepage preview: ${url}`);
+    const collections=doc.querySelector('#home-property-types');
+    assert(collections?.querySelector('h2')?.textContent, `Missing property collections heading: ${url}`);
+    const categoryLinks=[...collections.querySelectorAll('nav a[href]')];
+    assert.equal(categoryLinks.length,6,`Missing property collection links: ${url}`);
+    assert.equal(new Set(categoryLinks.map(link=>link.href)).size,6,`Duplicate property collection links: ${url}`);
+    for(const link of categoryLinks){
+      assert(link.textContent.trim()&&link.querySelector('img[srcset]'),`Incomplete property collection link: ${url}`);
+    }
+    const seed=JSON.parse(doc.getElementById('home-editorial-seed').textContent);
+    const stories=[...doc.querySelectorAll('.home-insights article')];
+    assert.equal(stories.length,seed.articles.length,`Missing homepage article previews: ${url}`);
+    assert(stories.length<=3,`Too many homepage article previews: ${url}`);
+    for(const story of stories){
+      const href=story.querySelector('a')?.getAttribute('href');
+      assert(href?.startsWith('/ressources/')&&href.endsWith(`/${lang}/`),`Incorrect article language: ${url}`);
+      assert(story.querySelector('h3')?.textContent && story.querySelector('time')?.dateTime && story.querySelector('.home-insight-summary')?.textContent);
+      await access(new URL(href.slice(1)+'index.html',dist));
+    }
+    for(const faq of faqItems('home',lang)){
+      const item=doc.getElementById(faq.id);
+      assert.equal(item?.querySelector('summary')?.textContent.trim(),faq.question);
+      assert.equal(item?.querySelector('p')?.textContent,faq.answer);
+      if(faq.href)assert.equal(item?.querySelector('a')?.getAttribute('href'),faq.href);
+    }
+    for(const img of doc.querySelectorAll('.home-editorial img, #home-property-types img, .home-footer-closing img')){
+      assert(img.width && img.height && img.getAttribute('loading')==='lazy');
+      await access(new URL(img.getAttribute('src').slice(1),dist));
+      for(const source of (img.getAttribute('srcset')||'').split(',').filter(Boolean)){
+        await access(new URL(source.trim().split(' ')[0].slice(1),dist));
+      }
+    }
   }
   if(/^\/(en|fr|zh)\/proprietes\/$/.test(route)){
     const listingLinks=new Set([...doc.querySelectorAll('main.static-catalogue .static-listing-card a')].map(a=>a.href));
@@ -71,7 +138,10 @@ for(const url of urls){
   }
   for(const image of doc.querySelectorAll('.static-listing-cover img, .static-home-mosaic img')){
     const src=image.getAttribute('src');
-    await access(new URL(publicPhotoPath(src,url).slice(1),dist));
+    if(src===montesorriIllustration){
+      assert(image.closest('a')?.href.endsWith('/100047/') && image.getAttribute('alt'),`Unexpected listing illustration: ${url}`);
+    }
+    await access(new URL((src===montesorriIllustration?src:publicPhotoPath(src,url)).slice(1),dist));
   }
   if(/\/proprietes\/\d+\/$/.test(route)){
     const preview=doc.querySelector('#root > main.static-property > .static-property-content');
@@ -80,7 +150,10 @@ for(const url of urls){
     if(previewImage){
       const src=previewImage.getAttribute('src');
       assert(!preview.querySelector('.static-property-withheld'),`Unexpected confidential preview image: ${url}`);
-      await access(new URL(publicPhotoPath(src,url).slice(1),dist));
+      if(src===montesorriIllustration){
+        assert(route.endsWith('/100047/') && previewImage.parentElement.querySelector('figcaption')?.textContent,`Missing illustration disclosure: ${url}`);
+      }
+      await access(new URL((src===montesorriIllustration?src:publicPhotoPath(src,url)).slice(1),dist));
     }
     assert(!/^(?:Property|Propriété|房源) \d+/.test(doc.title),`Reference leads the search title: ${url}`);
     assert(doc.querySelector('.publication-description')?.textContent.trim()||doc.querySelector('.property-summary')?.textContent.trim(),`Missing factual property introduction: ${url}`);
@@ -110,5 +183,55 @@ for(const rule of redirects){
   assert(urls.includes(`https://maisonavendreqc.ca${target}`),`Redirect target missing from sitemap: ${target}`);
 }
 assert((await readFile(new URL('robots.txt',dist),'utf8')).includes('Allow: /'));
-assert((await readFile(new URL('404.html',dist),'utf8')).includes('noindex,follow'));
-console.log(`Verified ${urls.length} static pages (${ownImages} with their own share image): content, unique metadata, factual summaries, public internal links, related properties, canonical, reciprocal hreflang, share tags and images, legacy redirects, asset paths, sitemap and 404.`);
+for(const url of resourceUrls){
+  const route=new URL(url).pathname;
+  const lang=route.split('/')[route.startsWith('/ressources/')?3:1];
+  const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
+  const doc=new JSDOM(html,{url}).window.document;
+  validateDiscovery(doc,url,resourcesXml);
+  assertPublicFooter(doc,lang,url);
+  for(const anchor of doc.querySelectorAll('main a[href]')){
+    const target=new URL(anchor.getAttribute('href'),url);
+    if(target.origin!==productionOrigin)continue;
+    const legacyTax=/\/(?:en|fr|zh)\/taxe-de-bienvenue\/$/.test(target.pathname);
+    assert(publicPaths.has(target.pathname)||legacyTax,`Invalid resource link: ${url} -> ${target.pathname}`);
+  }
+}
+for(const url of commercialUrls){
+  const route=new URL(url).pathname;
+  const lang=route.split('/')[1];
+  assert(/^\/(?:en|fr|zh)\/commercial\/(?:[a-z0-9-]+\/)?$/.test(route));
+  const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
+  const doc=new JSDOM(html,{url}).window.document;
+  validateDiscovery(doc,url,commercialXml);
+  assertPublicFooter(doc,lang,url);
+  assert.equal(doc.querySelectorAll('main h1').length,1,url);
+  assert(doc.querySelector('main article.resource-story'),url);
+  assert(!doc.querySelector('script[type=module]:not([src="/commercial-calculators.mjs"])'),url);
+  assert(doc.querySelector('main header a[href^="/'+lang+'/#"]'),url);
+  const entries=[...doc.querySelectorAll('script[type="application/ld+json"]')].map(node=>JSON.parse(node.textContent));
+  assert(entries.some(entry=>entry['@type']==='BreadcrumbList'),url);
+  assert(entries.some(entry=>['Article','CollectionPage','WebPage'].includes(entry['@type'])&&entry.url===url),url);
+  assert(!/\/storage\/v1\/object\/sign\/|"streetAddress"|"photo_paths"/.test(html),url);
+  for(const anchor of doc.querySelectorAll('main a[href]')){
+    const target=new URL(anchor.getAttribute('href'),url);
+    if(target.origin===productionOrigin)assert(publicPaths.has(target.pathname),`Invalid commercial link: ${url} -> ${target.pathname}`);
+  }
+}
+assert.equal(crawlRecords.size,urls.length+resourceUrls.length+commercialUrls.length,'Duplicate sitemap URLs across documents');
+for(const [url,alternates] of crawlRecords){
+  for(const other of Object.values(alternates))assert.deepEqual(crawlRecords.get(other),alternates,`Mismatched hreflang: ${url} -> ${other}`);
+}
+const index=xmlDocument(await readFile(new URL('sitemap-index.xml',dist),'utf8'));
+assert.deepEqual([...index.querySelectorAll('loc')].map(node=>node.textContent),['/sitemap.xml','/resources-sitemap.xml','/commercial-sitemap.xml'].map(path=>productionOrigin+path));
+for(const lang of seoLanguages){
+  const route=sellerGuidePath(lang);
+  const doc=new JSDOM(await readFile(new URL(route.slice(1)+'index.html',dist),'utf8')).window.document;
+  assert(publicPaths.has(route));
+  assert.equal(doc.querySelector('meta[name=robots]')?.content,'index,follow');
+  assert(doc.querySelector(`a[href="/${lang}/#publier"]`));
+}
+const notFound=await readFile(new URL('404.html',dist),'utf8');
+assert(notFound.includes('noindex,follow'));
+assertPublicFooter(new JSDOM(notFound).window.document,'fr','404');
+console.log(`Verified ${crawlRecords.size} eligible static pages (${ownImages} with their own listing share image), localized sitemap reciprocity, resource links, seller pages, and the 404 response template.`);

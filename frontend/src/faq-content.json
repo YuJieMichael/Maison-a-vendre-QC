@@ -1,0 +1,762 @@
+[
+    {
+        "page":  "home",
+        "id":  "fonctionnement",
+        "category":  "platform",
+        "source":  "",
+        "fr":  [
+                   "Comment fonctionne Maison à vendre QC?",
+                   "Parcourez les annonces, ouvrez une fiche et utilisez son lien de demande pour transmettre votre intérêt. Le formulaire de publication est destiné aux propriétaires et courtiers qui veulent soumettre une annonce."
+               ],
+        "en":  [
+                   "How does Maison à vendre QC work?",
+                   "Browse the catalogue, open a listing and use its enquiry link to express interest. Owners and brokers can use the publication form to submit a listing."
+               ],
+        "zh":  [
+                   "Maison à vendre QC 怎么用？",
+                   "浏览目录并打开房源，使用咨询链接表达兴趣。业主与经纪可用发布表单提交房源。"
+               ],
+        "destination":  "catalogue"
+    },
+    {
+        "page":  "home",
+        "id":  "langues",
+        "category":  "platform",
+        "source":  "",
+        "fr":  [
+                   "Le site est-il disponible en français, en anglais et en chinois?",
+                   "Le sélecteur du menu permet de changer la langue de navigation. Consultez la fiche pour voir le texte réellement disponible dans votre langue."
+               ],
+        "en":  [
+                   "Can I browse the site in French, English or Chinese?",
+                   "Use the menu language switcher. Check the listing itself for the description available in your chosen language."
+               ],
+        "zh":  [
+                   "网站支持法语、英语和中文吗？",
+                   "可通过菜单切换界面语言，房源正文以该页面实际提供的语言为准。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "home",
+        "id":  "soumettre-criteres",
+        "category":  "search",
+        "source":  "",
+        "fr":  [
+                   "Puis-je soumettre mes critères de recherche immobilière au Québec?",
+                   "Indiquez le type de propriété, le secteur, le budget et les critères essentiels dans le formulaire d’achat. En distinguant vos exigences de vos préférences, vous rendez la demande plus précise."
+               ],
+        "en":  [
+                   "Can I submit my Québec property search criteria?",
+                   "In the buyer form, include property type, area, budget and must-haves. Separating requirements from preferences makes the request clearer."
+               ],
+        "zh":  [
+                   "可以提交魁北克找房条件吗？",
+                   "在买方表单中填写房产类型、地区、预算及必备条件。把硬性要求与偏好分开有助于说明需求。"
+               ],
+        "destination":  "buyer"
+    },
+    {
+        "page":  "catalogue",
+        "id":  "budget",
+        "category":  "search",
+        "source":  "",
+        "fr":  [
+                   "Comment filtrer les propriétés à vendre au Québec selon mon budget?",
+                   "Saisissez une fourchette de prix et sélectionnez le type de propriété et le secteur. Élargissez un filtre à la fois si le résultat est trop restreint."
+               ],
+        "en":  [
+                   "How do I filter Québec properties for sale by budget?",
+                   "Enter a price range, property type and location. If too few results remain, broaden one filter at a time."
+               ],
+        "zh":  [
+                   "怎样按预算筛选魁北克在售房源？",
+                   "输入价格范围、房产类型和地区；结果太少时，每次只放宽一项条件。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "catalogue",
+        "id":  "location",
+        "category":  "search",
+        "source":  "",
+        "fr":  [
+                   "Comment trouver des propriétés à louer dans le catalogue?",
+                   "Choisissez la transaction de location. Sur chaque fiche, vérifiez le montant demandé et les services inclus avant de comparer deux logements."
+               ],
+        "en":  [
+                   "How do I find rental properties in the catalogue?",
+                   "Select rentals. Check the asking rent and included services on each listing before comparing units."
+               ],
+        "zh":  [
+                   "怎样在目录里找出租房源？",
+                   "选择租赁交易，再逐套核对租金与所含服务。"
+               ],
+        "destination":  "rent"
+    },
+    {
+        "page":  "catalogue",
+        "id":  "adresse",
+        "category":  "privacy",
+        "source":  "",
+        "fr":  [
+                   "Pourquoi une adresse immobilière peut-elle rester confidentielle?",
+                   "Certaines fiches publiques montrent le secteur sans divulguer l’adresse. Utilisez le formulaire lié à l’annonce pour expliquer votre intérêt. L’envoi d’une demande ne rend pas automatiquement les renseignements privés accessibles."
+               ],
+        "en":  [
+                   "Why might a property address remain confidential?",
+                   "Some public listings show the area while withholding the street address. Use the listing enquiry form to explain your interest. A submission does not automatically unlock private information."
+               ],
+        "zh":  [
+                   "为什么有些房源的地址不公开？",
+                   "部分公开房源仅显示区域。可通过房源咨询表说明兴趣；提交后并不会自动获得保密资料。"
+               ],
+        "destination":  "buyer"
+    },
+    {
+        "page":  "buyer",
+        "id":  "dossier-demande",
+        "category":  "documents",
+        "source":  "",
+        "fr":  [
+                   "Que préciser dans une demande au sujet d’une propriété?",
+                   "Indiquez la référence de l’annonce et la question concrète à résoudre, par exemple les inclusions ou la date d’occupation. Évitez de joindre des renseignements sensibles qui ne sont pas nécessaires."
+               ],
+        "en":  [
+                   "What should I include in a property enquiry?",
+                   "Give the reference and the specific question, such as inclusions or occupancy timing. Leave out unnecessary sensitive information."
+               ],
+        "zh":  [
+                   "咨询某套房源时应提供什么？",
+                   "提供房源编号与明确问题，例如包含项目或入住日期。无需附上无关的敏感信息。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "seller",
+        "id":  "preparer-annonce",
+        "category":  "publication",
+        "source":  "",
+        "fr":  [
+                   "Que préparer avant de publier une annonce immobilière?",
+                   "Rassemblez les caractéristiques vérifiables, les conditions de vente ou de location et des photos que vous avez le droit de publier. Distinguez les renseignements destinés au public et ceux à réserver au dossier privé."
+               ],
+        "en":  [
+                   "What should I prepare before submitting a property listing?",
+                   "Gather verifiable facts, sale or rental terms and photos you have permission to publish. Separate public listing information from private documents."
+               ],
+        "zh":  [
+                   "提交房源前需要准备什么？",
+                   "准备可核实的特点、出售或出租条件及有权发布的照片，并区分公开信息与内部资料。"
+               ],
+        "destination":  "seller-checklist"
+    },
+    {
+        "page":  "seller",
+        "id":  "vente-preparation",
+        "category":  "sell",
+        "source":  "",
+        "fr":  [
+                   "Comment préparer la vente de ma maison au Québec?",
+                   "Faites un dossier des travaux, des inclusions et des points à expliquer. Gardez les justificatifs à portée de main pour répondre précisément aux questions pendant les visites."
+               ],
+        "en":  [
+                   "How do I prepare to sell my house in Québec?",
+                   "Organize a file of work, inclusions and items that need explaining. Keep supporting records handy for questions during viewings."
+               ],
+        "zh":  [
+                   "在魁北克卖独立屋前要做什么准备？",
+                   "整理维修、包含项目及需说明的问题。看房时备好凭证，方便准确回答。"
+               ],
+        "destination":  "publish"
+    },
+    {
+        "page":  "hotel-motel",
+        "id":  "saisonnalite",
+        "category":  "hotel",
+        "source":  "",
+        "fr":  [
+                   "Comment comparer le taux d’occupation d’un hôtel et d’un motel?",
+                   "Comparez les mêmes périodes et la même définition de chambre disponible. Demandez les nuits vendues et les chambres hors service séparément, puis rapprochez-les du registre de réservations."
+               ],
+        "en":  [
+                   "How do I compare hotel and motel occupancy?",
+                   "Compare equivalent periods and definitions of available rooms. Request paid room nights and out-of-service rooms separately, then reconcile them against booking records."
+               ],
+        "zh":  [
+                   "怎样比较酒店与汽车旅馆的入住率？",
+                   "比较相同时段，并统一可售客房的定义。分开索取实售间夜与停用客房记录，再与预订台账核对。"
+               ],
+        "destination":  "motel-guide"
+    },
+    {
+        "page":  "hotel-motel",
+        "id":  "revenus",
+        "category":  "hotel",
+        "source":  "",
+        "fr":  [
+                   "Quels documents demander pour vérifier les revenus d’un motel?",
+                   "Demandez des états mensuels, un registre anonymisé des séjours et les règlements des plateformes. Identifiez remboursements, taxes et commissions avant de rapprocher les montants du compte bancaire."
+               ],
+        "en":  [
+                   "Which documents help verify a motel’s revenue?",
+                   "Request monthly statements, anonymized stay records and platform settlements. Identify refunds, taxes and commissions before matching cash receipts."
+               ],
+        "zh":  [
+                   "核查汽车旅馆收入需要哪些资料？",
+                   "索取月报、匿名住宿记录及平台结算单。先识别退款、税与佣金，再核对银行实收。"
+               ],
+        "destination":  "motel-guide"
+    },
+    {
+        "page":  "hotel-motel",
+        "id":  "chambres-travaux",
+        "category":  "hotel",
+        "source":  "",
+        "fr":  [
+                   "Comment repérer les rénovations à prévoir dans un hôtel à vendre?",
+                   "Demandez un inventaire par chambre et comparez les photos datées aux factures. Faites visiter un échantillon de chambres aux états différents, en plus de la chambre témoin."
+               ],
+        "en":  [
+                   "How do I identify renovation work in a hotel for sale?",
+                   "Ask for a room-by-room record and compare dated photos with invoices. Visit rooms in different conditions alongside the model room."
+               ],
+        "zh":  [
+                   "怎样判断待售酒店还有哪些翻新工作？",
+                   "索取逐房记录，用有日期的照片对照发票。除样板房外，还应查看不同维护状态的客房。"
+               ],
+        "destination":  "hotel-guide"
+    },
+    {
+        "page":  "daycare",
+        "id":  "places-frequentation",
+        "category":  "daycare",
+        "source":  "",
+        "fr":  [
+                   "Comment distinguer les places d’une garderie de sa fréquentation réelle?",
+                   "Comparez les places annoncées et les présences agrégées sur plusieurs semaines. Demandez que chaque chiffre soit daté et que les renseignements des familles soient retirés."
+               ],
+        "en":  [
+                   "How do I distinguish daycare capacity from attendance?",
+                   "Compare listed spaces with aggregate attendance over several weeks. Ask for the dates behind each figure and exclude family identifiers."
+               ],
+        "zh":  [
+                   "怎样区分托儿名额与实际出勤？",
+                   "比较所列名额与数周的匿名出勤汇总。要求注明统计日期，并去除家庭识别信息。"
+               ],
+        "destination":  "daycare-guide"
+    },
+    {
+        "page":  "daycare",
+        "id":  "equipement",
+        "category":  "daycare",
+        "source":  "",
+        "fr":  [
+                   "Comment savoir quel équipement est compris dans la vente d’une garderie?",
+                   "Demandez un inventaire par pièce qui distingue les biens possédés, loués et exclus. Comparez les articles importants à leur facture ou contrat avant de calculer le remplacement nécessaire."
+               ],
+        "en":  [
+                   "How do I check which equipment comes with a daycare sale?",
+                   "Ask for a room-by-room inventory separating owned, leased and excluded items. Match significant equipment to invoices or agreements before budgeting replacements."
+               ],
+        "zh":  [
+                   "怎样确认托儿机构出售时包含哪些设备？",
+                   "索取逐室设备清单，区分自有、租赁与不含项目。有价值的设备应与发票或合同核对后再估算补置费。"
+               ],
+        "destination":  "daycare-equipment"
+    },
+    {
+        "page":  "daycare",
+        "id":  "bail-local",
+        "category":  "daycare",
+        "source":  "",
+        "fr":  [
+                   "Comment distinguer une garderie avec immeuble d’une garderie dans un local loué?",
+                   "Demandez une liste écrite des biens offerts et un exemplaire du bail s’il y en a un. Vérifiez séparément le local, le matériel et les conditions que le bailleur est disposé à confirmer."
+               ],
+        "en":  [
+                   "How do I tell whether a daycare sale includes the building or leased premises?",
+                   "Request a written list of assets and a copy of any lease. Verify the premises, equipment and terms the landlord will confirm separately."
+               ],
+        "zh":  [
+                   "怎样区分连建筑出售的托儿机构与租场经营的机构？",
+                   "索取书面资产清单及现有租约。分别核实场地、设备和房东愿意确认的条件。"
+               ],
+        "destination":  "daycare-fitout"
+    },
+    {
+        "page":  "land",
+        "id":  "raccordement",
+        "category":  "land",
+        "source":  "",
+        "fr":  [
+                   "Comment estimer le raccordement d’un terrain aux services municipaux?",
+                   "Demandez à la municipalité de confirmer le point de raccordement, puis faites chiffrer le trajet jusqu’à l’implantation envisagée. Comparez les soumissions pour un même tracé."
+               ],
+        "en":  [
+                   "How do I estimate the cost of connecting land to municipal services?",
+                   "Ask the municipality to confirm the connection point, then price the route to the proposed building location. Compare quotes for the same route."
+               ],
+        "zh":  [
+                   "怎样估算土地接入市政公用设施的费用？",
+                   "请市政确认接口，再为到拟建位置的线路询价。比较报价时保持线路一致。"
+               ],
+        "destination":  "land-guide"
+    },
+    {
+        "page":  "land",
+        "id":  "acces",
+        "category":  "land",
+        "source":  "",
+        "fr":  [
+                   "Comment vérifier l’accès hivernal à un terrain pour chalet?",
+                   "Suivez le chemin du réseau public jusqu’au lot. Identifiez les tronçons privés et demandez qui entretient chacun, à quelles dates et selon quelle entente."
+               ],
+        "en":  [
+                   "How do I check winter access to recreational land?",
+                   "Follow the route from the public road to the lot. Identify private segments and ask who maintains each stretch, when and under which agreement."
+               ],
+        "zh":  [
+                   "怎样核查度假木屋用地的冬季通行？",
+                   "从公共道路一路查看到地块，识别私人路段，核实各段由谁、何时、按什么协议维护。"
+               ],
+        "destination":  "land-winter"
+    },
+    {
+        "page":  "land",
+        "id":  "cadastre",
+        "category":  "land",
+        "source":  "https://www.quebec.ca/habitation-territoire/information-fonciere/cadastre/consulter-cadastre",
+        "fr":  [
+                   "Comment trouver le numéro de lot d’un terrain au Québec?",
+                   "Comparez le numéro de lot figurant dans les documents du vendeur avec le plan cadastral. Si les contours ou le chemin d’accès vous semblent incertains, notez les points à faire vérifier avant la transaction."
+               ],
+        "en":  [
+                   "Where do I find a Québec parcel’s lot number?",
+                   "Compare the lot number in the seller’s documents with the cadastral plan. Flag any uncertainty about the boundaries or access route for review before buying."
+               ],
+        "zh":  [
+                   "怎样查魁北克土地的地块编号？",
+                   "把卖方资料上的地块编号与地籍图核对。若边界或通行路线不清楚，交易前列明需要核实的地点。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "business",
+        "id":  "stock",
+        "category":  "business",
+        "source":  "",
+        "fr":  [
+                   "Comment vérifier le stock compris dans une entreprise à vendre?",
+                   "Fixez la date du comptage, contrôlez un échantillon du registre à la tablette et de la tablette au registre. Isolez les produits en consignation, retournés ou périmés."
+               ],
+        "en":  [
+                   "How do I verify the inventory included in a business sale?",
+                   "Set a count date and sample items both from ledger to shelf and from shelf to ledger. Separate consigned, returned and expired goods."
+               ],
+        "zh":  [
+                   "怎样核实待售生意包含的存货？",
+                   "确定盘点日期，抽样从台账查实物、再从实物反查台账。分开处理寄售、退货及过期货物。"
+               ],
+        "destination":  "business-guide"
+    },
+    {
+        "page":  "business",
+        "id":  "passation",
+        "category":  "business",
+        "source":  "",
+        "fr":  [
+                   "Comment organiser la passation avec le vendeur d’une PME?",
+                   "Listez les tâches à reprendre, les personnes responsables et les accès nécessaires. Faites un essai complet avec une exception courante comme une livraison partielle."
+               ],
+        "en":  [
+                   "How do I plan the owner handover when buying a small business?",
+                   "List tasks, owners and access requirements. Run a complete rehearsal with a common exception such as a partial delivery."
+               ],
+        "zh":  [
+                   "收购小企业时怎样安排原业主交接？",
+                   "列出要接手的任务、责任人和权限，并用部分送货等常见异常做完整演练。"
+               ],
+        "destination":  "business-handover"
+    },
+    {
+        "page":  "business",
+        "id":  "actifs-locaux",
+        "category":  "business",
+        "source":  "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "fr":  [
+                   "Comment savoir si l’immeuble est inclus dans l’achat d’un commerce?",
+                   "Demandez la liste des actifs et des contrats compris. Rapprochez le dossier de vente des documents relatifs à l’immeuble ou au bail avant d’estimer votre coût d’occupation."
+               ],
+        "en":  [
+                   "How can I tell whether a business purchase includes the building?",
+                   "Ask for the list of included assets and agreements. Reconcile the sale package with building or lease records before estimating occupancy cost."
+               ],
+        "zh":  [
+                   "怎样确认收购生意是否包括建筑物？",
+                   "索取所含资产与协议清单，把交易材料与产权或租约文件核对后再估算场地成本。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "brossard",
+        "id":  "rem-dix30",
+        "category":  "quebec",
+        "source":  "https://rem.info/en/news/brossard-get-three-rem-stations",
+        "fr":  [
+                   "Quel accès au REM vérifier pour un condo près du Quartier DIX30?",
+                   "Comparez le trajet à pied depuis le condo vers la station Du Quartier avec les options via Panama ou Brossard selon l’adresse. Vérifiez le trajet réel, les accès piétons et l’horaire pour vos déplacements habituels."
+               ],
+        "en":  [
+                   "What REM access should I check for a condo near Quartier DIX30?",
+                   "Compare the walk to Du Quartier with routes via Panama or Brossard for the actual address. Check pedestrian entrances and service for your usual trips."
+               ],
+        "zh":  [
+                   "DIX30 附近的公寓应怎样核查 REM 通勤？",
+                   "以实际地址比较步行去 Du Quartier 与经 Panama 或 Brossard 站的路线，核对步行入口与日常班次。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "longueuil",
+        "id":  "saint-hubert-zonage",
+        "category":  "quebec",
+        "source":  "https://longueuil.quebec/fr/services/amenagement-urbanisme",
+        "fr":  [
+                   "Quel document consulter pour un terrain à Saint-Hubert?",
+                   "Adressez au service d’urbanisme de Longueuil le numéro de lot et l’usage qui vous intéresse. Une réponse sur une parcelle du Vieux-Longueuil ou de Greenfield Park ne décrit pas nécessairement votre terrain à Saint-Hubert."
+               ],
+        "en":  [
+                   "Which municipal information should I check for a lot in Saint-Hubert?",
+                   "Give Longueuil planning the lot number and intended use. Information for a lot in Vieux-Longueuil or Greenfield Park may have no bearing on the Saint-Hubert parcel."
+               ],
+        "zh":  [
+                   "在 Saint-Hubert 买地应查哪份市政资料？",
+                   "向 Longueuil 规划部门提供地块编号及拟定用途。Vieux-Longueuil 或 Greenfield Park 其他地块的信息不能直接套用到 Saint-Hubert。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "montreal",
+        "id":  "arrondissement-plex",
+        "category":  "investment",
+        "source":  "",
+        "fr":  [
+                   "Que vérifier selon l’arrondissement quand j’achète un plex à Montréal?",
+                   "Identifiez l’arrondissement à partir de l’adresse et décrivez précisément votre projet avant de consulter l’urbanisme. Pour comparer deux plex, séparez les documents d’occupation et les caractéristiques des logements des questions relatives à un projet de transformation."
+               ],
+        "en":  [
+                   "What should I check by borough when buying a Montréal plex?",
+                   "Identify the borough from the address and describe your plans clearly before consulting planning staff. When comparing plexes, separate current occupancy and unit features from potential conversion questions."
+               ],
+        "zh":  [
+                   "在蒙特利尔买多单元楼时，需要按行政区核实什么？",
+                   "先按地址确认行政区，再明确拟定项目并咨询规划部门。比较多户楼时，把现有入住与户型资料同将来改造的问题分开。"
+               ],
+        "destination":  "plex-guide"
+    },
+    {
+        "page":  "hub",
+        "id":  "premiere-visite",
+        "category":  "buy",
+        "source":  "",
+        "fr":  [
+                   "Que noter lors de la première visite d’une maison à vendre?",
+                   "Repérez les observations sur un croquis, notez les travaux signalés et identifiez les questions qui exigent une deuxième visite ou un spécialiste."
+               ],
+        "en":  [
+                   "What should I record at a first house viewing?",
+                   "Mark observations on a sketch, record reported work and identify questions that require a second viewing or a specialist."
+               ],
+        "zh":  [
+                   "第一次看独立屋应记录什么？",
+                   "在草图中标注观察点，记录已说明的工程，并区分复看与专业核查的问题。"
+               ],
+        "destination":  "house-guide"
+    },
+    {
+        "page":  "hub",
+        "id":  "charges-condo",
+        "category":  "condo",
+        "source":  "",
+        "fr":  [
+                   "Comment comparer les frais de copropriété de deux condos?",
+                   "Identifiez les services couverts et comparez les périodes. Séparez les charges récurrentes et les contributions ponctuelles documentées."
+               ],
+        "en":  [
+                   "How do I compare condo fees for two properties?",
+                   "Identify included services and compare like periods. Separate recurring fees from documented one-time assessments."
+               ],
+        "zh":  [
+                   "怎样比较两套公寓的共管费用？",
+                   "确认费用包含哪些服务并对齐周期，分开列示常规费用与有凭证的特别摊款。"
+               ],
+        "destination":  "condo-guide"
+    },
+    {
+        "page":  "hub",
+        "id":  "plex-revenus",
+        "category":  "plex",
+        "source":  "",
+        "fr":  [
+                   "Comment préparer une comparaison entre un duplex et un triplex?",
+                   "Dressez une ligne par logement pour les baux et les montants constatés. Ajoutez une ligne distincte pour les dépenses communes, puis harmonisez la période de comparaison."
+               ],
+        "en":  [
+                   "How should I compare a duplex and triplex?",
+                   "Use one row per unit for lease terms and documented amounts. Keep common costs on a separate line and compare the same period."
+               ],
+        "zh":  [
+                   "怎样比较双单元楼与三单元楼？",
+                   "每个单元单列租约与有凭证金额，公区开支另列，并统一比较期间。"
+               ],
+        "destination":  "plex-guide"
+    },
+    {
+        "page":  "hub",
+        "id":  "local-commercial",
+        "category":  "commercial",
+        "source":  "",
+        "fr":  [
+                   "Comment comparer deux locaux commerciaux à louer?",
+                   "Demandez le loyer de base, la superficie facturable, les coûts additionnels et leur période. Comparez aussi le coût d’aménagement et les conditions de livraison du local."
+               ],
+        "en":  [
+                   "How do I compare two commercial spaces for lease?",
+                   "Ask for base rent, billable area, additional costs and their periods. Compare fit-out costs and conditions for handing over the premises."
+               ],
+        "zh":  [
+                   "怎样比较两个出租商业场地？",
+                   "核实基本租金、计费面积、附加费用与周期，并比较改造成本及场地交付条件。"
+               ],
+        "destination":  "commercial-guide"
+    },
+    {
+        "page":  "hub",
+        "id":  "financement-dossier",
+        "category":  "financing",
+        "source":  "",
+        "fr":  [
+                   "Quels chiffres préparer avant une rencontre de financement immobilier?",
+                   "Préparez le prix envisagé, les fonds disponibles et un budget de dépenses courantes. Demandez au prêteur de préciser les renseignements et documents utiles à votre situation."
+               ],
+        "en":  [
+                   "What figures should I prepare before meeting a mortgage lender?",
+                   "Prepare the intended purchase price, available funds and a household expense budget. Ask the lender which information and records apply to your situation."
+               ],
+        "zh":  [
+                   "与房贷机构见面前要准备哪些数字？",
+                   "准备拟购价格、可用资金和日常预算，并请贷款机构说明适用于你情况的资料。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "hub",
+        "id":  "inspection-notes",
+        "category":  "inspection",
+        "source":  "",
+        "fr":  [
+                   "Comment préparer mes questions pour une inspection préachat?",
+                   "Regroupez vos observations par pièce et transmettez les factures de travaux disponibles. Demandez à l’inspecteur comment le mandat traite les zones difficiles d’accès."
+               ],
+        "en":  [
+                   "How do I prepare questions for a pre-purchase inspection?",
+                   "Group observations by room and share available invoices for prior work. Ask how the inspection scope treats difficult-to-access areas."
+               ],
+        "zh":  [
+                   "怎样准备购前验房问题？",
+                   "按房间整理观察记录与可用工程发票，并询问验房范围如何处理难以进入的位置。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "hub",
+        "id":  "taxe-mutation",
+        "category":  "tax",
+        "source":  "",
+        "fr":  [
+                   "Où estimer les droits de mutation lors d’un achat au Québec?",
+                   "Utilisez le calculateur de taxe de bienvenue pour préparer votre budget. Vérifiez les éléments de votre transaction auprès de la municipalité ou de votre notaire."
+               ],
+        "en":  [
+                   "Where can I estimate Québec property transfer duties?",
+                   "Use the welcome tax calculator when building your budget. Confirm your transaction details with the municipality or your notary."
+               ],
+        "zh":  [
+                   "在哪里估算魁北克房产转让税？",
+                   "用欢迎税计算器做预算，并向市政部门或公证人核实该交易的具体情况。"
+               ],
+        "destination":  "tax"
+    },
+    {
+        "page":  "hub",
+        "id":  "nouveaux-arrivants",
+        "category":  "newcomers",
+        "source":  "",
+        "fr":  [
+                   "Par où commencer sa recherche de logement en arrivant au Québec?",
+                   "Listez les trajets et services indispensables, puis comparez les annonces selon le coût total. Demandez quels services sont inclus et consignez les réponses avant de vous engager."
+               ],
+        "en":  [
+                   "Where should newcomers start their Québec housing search?",
+                   "List essential trips and services, then compare listings on total cost. Ask which services are included and record answers before committing."
+               ],
+        "zh":  [
+                   "初到魁北克应从哪里开始找房？",
+                   "先列出必要通勤与服务，再按总支出比较房源。承诺前问清包含哪些服务并记下答案。"
+               ],
+        "destination":  "rent-guide"
+    },
+    {
+        "page":  "house",
+        "id":  "fenetres-inspection",
+        "category":  "inspection",
+        "source":  "",
+        "fr":  [
+                   "Comment repérer les fenêtres à examiner à l’inspection d’une maison?",
+                   "Numérotez les ouvertures par étage et notez celles qui ferment mal ou présentent de la buée. Demandez à l’inspecteur de distinguer les observations sur le vitrage et sur le cadre."
+               ],
+        "en":  [
+                   "Which windows should be checked during a house inspection?",
+                   "Number openings by floor and mark windows that bind or show fogging. Ask the inspector to distinguish glass observations from frame observations."
+               ],
+        "zh":  [
+                   "独立屋验房时应检查哪些窗？",
+                   "按楼层给窗编号，记下关不严或起雾的窗。请验房师分别记录玻璃和窗框情况。"
+               ],
+        "destination":  "house-guide"
+    },
+    {
+        "page":  "condo",
+        "id":  "droits-stationnement",
+        "category":  "condo",
+        "source":  "",
+        "fr":  [
+                   "Comment vérifier quel stationnement est rattaché à un condo à vendre?",
+                   "Demandez le numéro de place, le plan et le document qui décrit le droit d’usage. Faites préciser le coût et les conditions si la place est louée ou attribuée séparément."
+               ],
+        "en":  [
+                   "How do I verify which parking comes with a condo?",
+                   "Ask for the stall number, plan and document describing the right of use. Clarify cost and terms when parking is leased or allocated separately."
+               ],
+        "zh":  [
+                   "如何核实待售公寓带哪个车位？",
+                   "索取车位编号、车库图纸与使用权文件；若车位另租或独立分配，应核实费用和条件。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "plex",
+        "id":  "compteur-commun",
+        "category":  "plex",
+        "source":  "",
+        "fr":  [
+                   "Quels services communs vérifier à l’achat d’un plex?",
+                   "Demandez quelles zones sont desservies par les compteurs communs et comparez les factures à la liste des services inclus dans chaque bail."
+               ],
+        "en":  [
+                   "Which shared services should I check before buying a plex?",
+                   "Ask which areas the common meters serve and compare bills with the services included under each lease."
+               ],
+        "zh":  [
+                   "买多单元楼前应核查哪些公用服务？",
+                   "核实公用电表服务哪些区域，并把账单与各租约所含服务对照。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "commercial",
+        "id":  "quai-livraison",
+        "category":  "commercial",
+        "source":  "",
+        "fr":  [
+                   "Que vérifier au quai de chargement d’un local commercial?",
+                   "Comparez le gabarit du quai et du trajet à celui du véhicule réellement utilisé. Confirmez les heures autorisées, les réservations et les coûts d’attente."
+               ],
+        "en":  [
+                   "What should I check at a commercial loading dock?",
+                   "Compare the dock and access route with the truck you actually use. Confirm delivery hours, reservations and waiting charges."
+               ],
+        "zh":  [
+                   "商业场地的卸货月台应检查什么？",
+                   "用实际车型核查月台及进场路线，并确认收货时段、预约要求与等待费用。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "hotel-motel",
+        "id":  "perimetre-vente",
+        "category":  "hotel",
+        "source":  "",
+        "fr":  [
+                   "L’achat d’un hôtel comprend-il forcément l’immeuble et l’exploitation?",
+                   "Demandez une liste écrite de ce qui est proposé. Comparez le bâtiment, les équipements, les contrats et les éléments d’exploitation avec les documents du dossier. Faites vérifier les points incertains avant une offre."
+               ],
+        "en":  [
+                   "Does a hotel purchase include the building and the operation?",
+                   "Ask for a written list of what is offered. Compare the building, equipment, contracts and operating assets with the transaction documents. Have unclear items checked before an offer."
+               ],
+        "zh":  [
+                   "收购酒店一定同时包括建筑物和经营业务吗？",
+                   "索取书面交易范围，把物业、设备、合同和经营资产逐项与交易资料核对。出价前核实不明确的部分。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "daycare",
+        "id":  "pieces-reglementaires",
+        "category":  "daycare",
+        "source":  "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde",
+        "fr":  [
+                   "À qui poser une question sur le permis avant d’acheter une garderie?",
+                   "Présentez au ministère de la Famille le dossier de l’installation et la structure envisagée. Demandez quelle démarche s’applique et confiez la vérification de la transaction à un professionnel qualifié."
+               ],
+        "en":  [
+                   "Who can clarify the permit when I am considering a Québec daycare acquisition?",
+                   "Give the Ministère de la Famille the facility information and intended transaction structure. Ask which process applies and have an appropriate professional review the transaction."
+               ],
+        "zh":  [
+                   "在魁北克考虑收购托儿机构时，应向谁核查许可？",
+                   "向家庭部说明机构情况和拟议交易结构，询问适用程序，并请合资格专业人士核查交易。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "land",
+        "id":  "zones-inondables",
+        "category":  "land",
+        "source":  "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/eau/zones-inondables-mobilite-rives-littoral/verifier-propriete",
+        "fr":  [
+                   "Où vérifier si un terrain se trouve en zone inondable?",
+                   "Consultez l’information cartographique du Québec à partir de l’emplacement du lot. Demandez ensuite à la municipalité de préciser les cartes et règles applicables à votre projet."
+               ],
+        "en":  [
+                   "Where can I check whether a lot is in a flood zone?",
+                   "Look up the parcel using Québec’s mapping information. Ask the municipality which maps and rules apply to your specific project."
+               ],
+        "zh":  [
+                   "在哪里核查地块是否位于洪水风险区？",
+                   "以地块位置查询魁北克地图，再向市政部门核实拟建项目适用的图层与规定。"
+               ],
+        "destination":  ""
+    },
+    {
+        "page":  "business",
+        "id":  "contrats-reprise",
+        "category":  "business",
+        "source":  "",
+        "fr":  [
+                   "Quels contrats vérifier quand on reprend une entreprise?",
+                   "Dressez la liste des contrats indispensables à l’ouverture, notamment les fournisseurs, logiciels et services de paiement. Faites préciser la date et les conditions de transmission de chacun."
+               ],
+        "en":  [
+                   "Which contracts should I check when taking over a business?",
+                   "List agreements essential to opening, including suppliers, software and payment services. Clarify the transfer date and conditions for each."
+               ],
+        "zh":  [
+                   "接手生意需要核查哪些合同？",
+                   "列出开门经营所需的合同，包括供应商、软件和支付服务，逐项核实交接日期和条件。"
+               ],
+        "destination":  ""
+    }
+]

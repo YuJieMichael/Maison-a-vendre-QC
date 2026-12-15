@@ -50,6 +50,19 @@ it('does not turn an empty live database into fictional sale listings on the hom
   expect(document.body.textContent).toContain('No approved listings');
   expect(document.body.textContent).not.toContain('Examples are shown below');
 });
+it('features rentals separately and carries the monthly amount into dual-purpose listings',async()=>{
+ const base:Listing={id:'dual',reference:'100099',type:'condo',district:'Test',city:'Montréal',postal:'',aliases:'',price:450000,rentPrice:2100,beds:2,baths:1,area:900,date:'2026-09-28',mode:'broker',parking:false,outdoor:false,image:'/sample.png',real:true,transaction:'sale-rent'};
+ live.items=[base,{...base,id:'sale',reference:'100098',transaction:'sale'}];
+ await act(async()=>root.render(<FeaturedProperties lang="en"/>));
+ const rentals=document.querySelector('#locations')!;
+ expect(rentals.querySelectorAll('.listing-tile')).toHaveLength(1);
+ expect(rentals.querySelector('.listing-tile-link')?.getAttribute('href')).toBe('/en/proprietes/100099/?transaction=rent');
+ expect(rentals.querySelector('.listing-tile-price')?.textContent).toContain('$2,100');
+ await act(async()=>root.render(<ListingsPage lang="en" hash="#propriete/100099?transaction=rent"/>));
+ expect(document.querySelector('.detail-price strong')?.textContent).toContain('$2,100');
+ expect(document.querySelector('.property-contact-mobile strong')?.textContent).toContain('/month');
+});
+
 it('shows a database error instead of falling back to fictional listings', async () => {
   live.error = true;
   await act(async () => root.render(<ListingsPage lang="en" hash="#proprietes"/>));
@@ -110,13 +123,14 @@ it.each(['en','fr','zh'] as const)('keeps real city shortcuts after the homepage
  live.items=Array.from({length:7},(_,i)=>({id:`home-${i}`,reference:`90000${i}`,type:'house' as const,district:`Test ${i}`,city:i===0?'Montréal (Lachine)':i<3?'Montréal':'Laval',postal:'',aliases:'',price:500000,beds:3,baths:2,area:1500,date:'2026-10-28',mode:'owner' as const,parking:false,outdoor:false,image:'/sample.png',real:true}));
  await act(async()=>root.render(<FeaturedProperties lang={lang}/>));
  const cards=[...document.querySelectorAll('.property-card')];
- expect(cards).toHaveLength(6);
+ expect(cards).toHaveLength(live.items.length);
  const cities=document.querySelector('nav.home-cities')!;
  expect(cities).not.toBeNull();
  expect(cards.every(card=>Boolean(card.compareDocumentPosition(cities)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
  const shortcuts=[...cities.querySelectorAll('a')];
- // Cities with at least three listings have their own page.
- expect(shortcuts.map(a=>new URL(a.href).pathname)).toEqual([`/${lang}/proprietes/ville/laval/`,`/${lang}/proprietes/ville/montreal/`]);
+ // Cities outside the reviewed landing-page set still have working catalogue searches.
+ expect(shortcuts.map(a=>new URL(a.href).pathname)).toEqual([`/${lang}/proprietes/`,`/${lang}/proprietes/ville/montreal/`]);
+ expect(new URL(shortcuts[0].href).searchParams.get('q')).toBe('Laval');
  expect(shortcuts.map(a=>a.querySelector('span')?.textContent)).toEqual(['4','3']);
  expect(document.querySelector('.home-category-grid')).toBeNull();
 });

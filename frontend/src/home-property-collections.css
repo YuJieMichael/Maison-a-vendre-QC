@@ -1,0 +1,89 @@
+.home-property-collections {
+  box-sizing: border-box;
+  max-width: var(--site-market-width);
+  margin-inline: auto;
+  padding: clamp(1rem,2vw,1.55rem) var(--site-gutter) .65rem;
+}
+.home-collections-heading { margin-bottom: .85rem; }
+.home-collections-heading h2 {
+  margin: 0;
+  color: var(--site-navy);
+  font: 570 clamp(1.85rem,3vw,2.9rem)/1.06 var(--font-editorial);
+  letter-spacing: -.02em;
+}
+.home-collections-heading h2:lang(zh) { font-size: clamp(1.45rem,2.5vw,2.2rem); letter-spacing: normal; }
+.home-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: .8rem clamp(.6rem,1.35vw,1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#root .home-collections-grid > li { margin: 0; min-width: 0; }
+#root .home-collection-link {
+  display: block;
+  color: var(--site-navy);
+  text-decoration: none;
+}
+.home-collection-photo {
+  display: block;
+  overflow: hidden;
+  height: clamp(86px,9vw,130px);
+  border-radius: 5px;
+  background: var(--site-tint);
+}
+.home-collection-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-collection-title {
+  display: block;
+  padding-top: .45rem;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.home-collections-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem clamp(1rem,3vw,2rem);
+  margin-top: .4rem;
+}
+#root .home-collections-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--site-blue-deep);
+  font-size: .85rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--site-champagne);
+  text-underline-offset: .24em;
+}
+.home-property-collections a:hover .home-collection-title { text-decoration: underline; text-underline-offset: .23em; }
+#root .home-collections-actions a:hover { text-decoration-color: currentColor; }
+.home-property-collections a:focus-visible { outline: 2px solid var(--site-blue); outline-offset: 4px; }
+@media (max-width: 1000px) {
+  .home-collections-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .home-collection-photo { height: clamp(100px,15vw,130px); }
+}
+@media (max-width: 700px) {
+  .home-collections-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-collection-photo { height: clamp(70px,21vw,112px); }
+  .home-collection-featured .home-collection-photo { height: clamp(94px,26vw,134px); }
+  .home-collection-featured .home-collection-title {
+    font-family: var(--font-editorial);
+    font-size: 1.12rem;
+    font-weight: 620;
+  }
+  .home-collection-featured .home-collection-title:lang(zh) { font-size: .97rem; }
+  .home-collections-actions { justify-content: space-between; }
+}
+
+@media (max-width: 600px) {
+  .home-property-collections { padding-block: 24px 12px; }
+  .home-collections-grid { gap: 18px 12px; }
+  #root .home-collection-link { text-align: center; }
+  .home-collection-photo { height: clamp(84px,23vw,123px); }
+  .home-collection-featured .home-collection-photo { height: clamp(100px,27vw,142px); }
+  .home-collection-title { padding-top: 8px; }
+  .home-collections-actions { margin-top: 18px; justify-content: space-evenly; }
+}

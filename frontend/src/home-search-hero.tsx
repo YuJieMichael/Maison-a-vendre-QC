@@ -1,62 +1,168 @@
-import {lazy,Suspense,useState,type FormEvent,type ReactNode} from 'react';
-import {ArrowRight,ArrowUpRight,Baby,Hotel,MapPin,Search} from 'lucide-react';
+import {createPortal} from "react-dom";
+import {useId,useEffect,useRef,lazy,Suspense,useState,type FormEvent,type ReactNode} from 'react';
+import {MapPin,Search} from 'lucide-react';
+import {homePropertyTypeLabels} from './home-property-collections';
 import type {Language} from './seller-copy';
-import homeCopy from './home-copy.json';
-import {catalogueHref,cataloguePath,categoryPath,homePath} from './seo';
+import {homeLifestyleTitle,homeSearchIntro} from './home-lifestyle';
+import {catalogueHref} from './seo';
+import {cityKeywordAliases} from './keyword-search';
+import {QUEBEC_CITIES} from './quebec-cities';
+
+const locationKey = (value:string) => value.trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const publicLocations = new Map<string,string>(QUEBEC_CITIES.map(city=>[locationKey(city),city]));
+for(const {base,aliases} of cityKeywordAliases) {
+ for(const alias of aliases) publicLocations.set(locationKey(alias),base);
+}
 import {queueSearchIntent} from './lib/discovery-handoff';
 import {openInSite} from './lib/public-navigation';
 import './home-search-hero.css';
-import {freeListingCopy} from './free-listing-copy';
+import './home-property-collections.css';
 import {WorkspaceErrorBoundary} from './workspace-error-boundary';
 
-// Same chunk as the cards below, so the mosaic adds no request to the first load.
-const HomePhotoMosaic=lazy(()=>import('./listings').then(module=>({default:module.HomePhotoMosaic})));
+// The backdrop shares the catalogue chunk with the cards below.
+const HomeListingBackdrop=lazy(()=>import('./home-listings').then(module=>({default:module.HomeListingBackdrop})));
 
 const searchCopy={
- en:{eyebrow:'Montréal & Québec',publish:'List a property',query:'Location or search criteria',placeholder:'e.g. a motel in Montréal',type:'Property type',search:'Search',all:'All properties',hotel:'Hotels & motels',hotelHint:'Guest rooms, location and asking price',daycare:'Daycares',daycareHint:'Capacity, subsidy status and premises',land:'Land',business:'Businesses',house:'Houses',condo:'Condos',plex:'Plexes',commercial:'Commercial',browse:'Browse all listings',wanted:'Post a property request',review:'Describe your search, then review the suggested filters.',error:'We couldn’t transfer your search. Open the listings and try again.',open:'Browse listings'},
- fr:{eyebrow:'Montréal et le Québec',publish:'Publier une annonce',query:'Lieu ou critères de recherche',placeholder:'Ex. : un motel à Montréal',type:'Type de propriété',search:'Rechercher',all:'Toutes les propriétés',hotel:'Hôtels et motels',hotelHint:'Chambres, emplacement et prix demandé',daycare:'Garderies',daycareHint:'Capacité, subvention et locaux',land:'Terrains',business:'Entreprises',house:'Maisons',condo:'Condos',plex:'Plex',commercial:'Commercial',browse:'Voir toutes les annonces',wanted:'Publier ma recherche',review:'Décrivez votre recherche, puis vérifiez les filtres proposés.',error:'Votre recherche n’a pas été transférée. Ouvrez les annonces et réessayez.',open:'Voir les annonces'},
- zh:{eyebrow:'蒙特利尔及魁北克省',publish:'发布房源',query:'城市、地区或找房需求',placeholder:'输入城市、地区，或一句话描述需求',type:'物业类型',search:'搜索房源',all:'全部物业',hotel:'酒店 / 汽车旅馆',hotelHint:'查看客房数量、位置与挂牌价格',daycare:'托儿所',daycareHint:'了解名额、补贴类型与场地',land:'土地',business:'企业',house:'独立屋',condo:'公寓',plex:'多户住宅',commercial:'商业物业',browse:'浏览全部房源',wanted:'发布匿名求购卡',review:'支持一句话找房，进入目录后可核对识别出的条件。',error:'找房需求暂时无法带入，请打开目录后重新输入。',open:'打开房源目录'}
+ en:{query:'Location or search criteria',field:'City or search criteria',placeholder:'e.g. Montréal',type:'Property type',search:'Search',all:'All properties',plex:'Plexes',commercial:'Commercial',error:'We couldn’t transfer your search. Open the listings and try again.',open:'Browse listings'},
+ fr:{query:'Lieu ou critères de recherche',field:'Ville ou critères de recherche',placeholder:'Ex. Montréal',type:'Type de propriété',search:'Rechercher',all:'Toutes les propriétés',plex:'Plex',commercial:'Commercial',error:'Votre recherche n’a pas été transférée. Ouvrez les annonces et réessayez.',open:'Voir les annonces'},
+ zh:{query:'城市、地区或找房需求',field:'城市或找房需求',placeholder:'例如：蒙特利尔',type:'物业类型',search:'搜索房源',all:'全部物业',plex:'多户住宅',commercial:'商业物业',error:'找房需求暂时无法带入，请打开目录后重新输入。',open:'打开房源目录'}
 };
 
+const transactionCopy={
+ en:{label:'Transaction type',all:'All',sale:'Buy',rent:'Rent'},
+ fr:{label:'Type de transaction',all:'Tout',sale:'Acheter',rent:'Louer'},
+ zh:{label:'交易类型',all:'全部',sale:'买房',rent:'租房'},
+};
+const transactions=['rent','sale',''] as const;
+
+function CityField({query,change,label,placeholder,compact=false}:{
+ query:string; change:(value:string)=>void; label:string; placeholder:string; compact?:boolean;
+}){
+ const id=useId();
+ const [open,setOpen]=useState(false),[active,setActive]=useState(-1);
+ const key=locationKey(query);
+ useEffect(()=>{if(active>=0)document.getElementById(id+active)?.scrollIntoView({block:"nearest",behavior:"instant"});},[active,id]);
+ const matches=open&&key?QUEBEC_CITIES.filter(city=>locationKey(city).startsWith(key)&&locationKey(city)!==key).slice(0,4):[];
+ const choose=(city:string)=>{change(city);setOpen(false);setActive(-1);};
+ return <div className="city-field">
+  <input id={compact?undefined:'home-search-query'} name="query" type="search" role="combobox"
+   aria-label={label} placeholder={placeholder} maxLength={300} autoComplete="off" value={query}
+   aria-autocomplete="list" aria-expanded={!!matches.length} aria-controls={matches.length?id:undefined}
+   aria-activedescendant={matches[active]?id+active:undefined}
+   onChange={e=>{change(e.target.value);setOpen(true);setActive(-1);}}
+   onBlur={()=>{setOpen(false);setActive(-1);}}
+   onKeyDown={e=>{
+    if(e.nativeEvent.isComposing)return;
+    if(e.key==='Escape'&&matches.length){e.preventDefault();setOpen(false);setActive(-1);}
+    if(!matches.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+     e.preventDefault();setActive(e.key==='ArrowDown'?(active+1)%matches.length:active<=0?matches.length-1:active-1);
+    }
+    if(e.key==='Enter'&&matches[active]){e.preventDefault();choose(matches[active]);}
+   }}/>
+  {!!matches.length&&<div role="listbox" id={id} aria-label={label} className="city-options">
+   {matches.map((city,i)=><div key={city} id={id+i} role="option" aria-selected={active===i}
+    onMouseDown={e=>e.preventDefault()} onClick={()=>choose(city)}><MapPin size={15} aria-hidden="true"/>{city}</div>)}
+  </div>}
+ </div>;
+}
+
 export function HomeSearchHero({lang,mosaicPreview}:{lang:Language;mosaicPreview?:ReactNode}){
- const t=searchCopy[lang],d=homeCopy[lang];
+ const t=searchCopy[lang], modes=transactionCopy[lang];
  const [query,setQuery]=useState(''),[type,setType]=useState(''),[error,setError]=useState(false);
- const href=catalogueHref(lang,type?new URLSearchParams({type}).toString():'');
+ const [transaction,setTransaction]=useState<(typeof transactions)[number]>('rent');
+ const field=useRef<HTMLDivElement>(null);
+ const [header,setHeader]=useState<HTMLElement|null>(null);
+ const [docked,setDocked]=useState(false);
+ useEffect(()=>{
+  const target=field.current, host=document.querySelector<HTMLElement>('.public-site-header');
+  if(!target||!host||!window.IntersectionObserver)return;
+  setHeader(host);
+  let observer:IntersectionObserver;
+  const watch=()=>{
+   observer?.disconnect();
+   const edge=host.offsetHeight;
+   observer=new IntersectionObserver(([entry])=>{
+    setDocked(entry.boundingClientRect.bottom<=edge+1);
+   },{rootMargin:'-'+edge+'px 0px 0px'});
+   observer.observe(target);
+  };
+  watch();
+  const resize=new ResizeObserver(watch);
+  resize.observe(host);
+  return ()=>{resize.disconnect();observer.disconnect();};
+ },[]);
+ const params=new URLSearchParams();
+ if(transaction)params.set('transaction',transaction);
+ if(type)params.set('type',type);
+ const href=catalogueHref(lang,params.toString());
  function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();setError(false);
+  const city=publicLocations.get(locationKey(query));
+  if(city&&!type){
+   queueSearchIntent('');
+   params.set('q',city);
+   openInSite(catalogueHref(lang,params.toString()));
+   return;
+  }
   // Keep sentence criteria private and retain the catalogue's review step.
   // Blank browsing clears an old handoff without depending on browser storage.
   if(!queueSearchIntent(query)&&query.trim()){setError(true);return;}
   openInSite(href);
  }
- const options=[['',t.all],['hotel-motel',t.hotel],['daycare',t.daycare],['land',t.land],['business',t.business],['house',t.house],['condo',t.condo],['plex',t.plex],['commercial',t.commercial]];
- return <section id="top" className="search-home" aria-labelledby="home-search-title">
-  <div className="home-search-shell">
-   <div className="home-search-meta"><p>{t.eyebrow}</p><a href="#publier">{t.publish}<ArrowUpRight aria-hidden="true"/></a></div>
-   <div className="home-search-top">
-    <div className="home-search-copy">
-     <a className="home-free-promo" href="#publier"><span className="home-free-promo-badge">{freeListingCopy[lang].badge}</span><span className="home-free-promo-text">{freeListingCopy[lang].promo}</span><span className="home-free-promo-cta">{freeListingCopy[lang].promoCta}<ArrowRight aria-hidden="true"/></span></a>
-     <h1 id="home-search-title">{d.heroTitle}</h1>
-     <p className="home-search-intro">{d.heroText}</p>
-     <form className="home-search-form" onSubmit={submit}>
-      <label className="home-search-query"><span>{t.query}</span><span className="home-search-input"><MapPin aria-hidden="true"/><input name="query" value={query} onChange={event=>setQuery(event.target.value)} maxLength={300} placeholder={t.placeholder}/></span></label>
-      <label className="home-search-type"><span>{t.type}</span><select name="propertyType" value={type} onChange={event=>setType(event.target.value)}>{options.map(([value,label])=><option value={value} key={value}>{label}</option>)}</select></label>
-      <button type="submit" className="home-search-submit"><Search aria-hidden="true"/>{t.search}</button>
-     </form>
-     {error?<p className="home-search-note home-search-error" role="alert">{t.error} <a href={href}>{t.open} →</a></p>:<p className="home-search-note">{t.review}</p>}
-    </div>
-    <WorkspaceErrorBoundary lang={lang} fallback={mosaicPreview}>
-     <Suspense fallback={mosaicPreview ?? <div className="home-mosaic is-loading" aria-hidden="true"><span/><span/><span/></div>}><HomePhotoMosaic lang={lang} loadingPreview={mosaicPreview}/></Suspense>
-    </WorkspaceErrorBoundary>
+ const category=homePropertyTypeLabels[lang];
+ const options=[['',t.all],['hotel-motel',category.hotel],['daycare',category.daycare],['land',category.land],['business',category.business],['house',category.house],['condo',category.condo],['plex',t.plex],['commercial',t.commercial]];
+ return <>
+ {header&&createPortal(
+  <form className="dock-search" role="search" aria-label={t.search} data-visible={docked} onSubmit={submit}>
+   <select aria-label={modes.label} value={transaction} onChange={e=>setTransaction(e.target.value as typeof transaction)}>
+    {transactions.map(value=><option key={value} value={value}>{value?modes[value]:modes.all}</option>)}
+   </select>
+   <CityField compact query={query} change={setQuery} label={t.query} placeholder={{fr:'Ville',en:'City',zh:'城市'}[lang]}/>
+   <button type="submit" aria-label={t.search}><Search size={18} aria-hidden="true"/></button>
+   {error&&docked&&<span role="alert">{t.error} <a href={href}>{t.open}</a></span>}
+  </form>,header)}
+ <section id="top" className="search-home" aria-labelledby="home-search-title">
+  <div className="home-lifestyle-bar">
+   <div className="home-lifestyle-inner">
+   <div className="home-market-copy">
+   <h1 id="home-search-title">{homeLifestyleTitle[lang]}</h1>
+   <p className="home-market-intro">{homeSearchIntro[lang]}</p>
+   <div className="home-lifestyle-search">
+    <form className="home-search-form" role="search" onSubmit={submit}>
+     <div className="home-search-filters">
+      <div className="home-search-modes" role="group" aria-label={modes.label}>
+       {transactions.map(value=><button key={value} type="button" aria-pressed={transaction===value} onClick={()=>setTransaction(value)}>
+        {value ? modes[value] : modes.all}<span className="mode-rule" aria-hidden="true"/>
+       </button>)}
+      </div>
+      <label className="home-search-type">
+       <span className="home-search-label">{t.type}</span>
+       <select name="propertyType" value={type} onChange={event=>setType(event.target.value)}>
+        {options.map(([value,label])=><option value={value} key={value}>{label}</option>)}
+       </select>
+      </label>
+     </div>
+     <label className="home-search-mobile-label" htmlFor="home-search-query">{t.field}</label>
+     <div ref={field} className="home-search-field">
+      <div className="home-search-query">
+       <MapPin aria-hidden="true"/>
+       <CityField query={query} change={setQuery} label={t.query} placeholder={t.placeholder}/>
+      </div>
+      <button type="submit" className="home-search-submit" aria-label={t.search} title={t.search}>
+       <Search aria-hidden="true"/><span>{t.search}</span>
+      </button>
+     </div>
+    </form>
+    {error&&!docked&&<p className="home-search-note home-search-error" role="alert">{t.error} <a href={href}>{t.open}</a></p>}
    </div>
-   <nav className="home-search-priority" aria-label={{en:'Hotels, motels and daycares',fr:'Hôtels, motels et garderies',zh:'酒店、汽车旅馆与托儿所'}[lang]}>
-    <a href={categoryPath(lang,'hotel-motel')} className="home-search-hotel"><span className="home-search-category-icon"><Hotel aria-hidden="true"/></span><span><strong>{t.hotel}</strong><small>{t.hotelHint}</small></span><ArrowUpRight aria-hidden="true"/></a>
-    <a href={categoryPath(lang,'daycare')} className="home-search-daycare"><span className="home-search-category-icon"><Baby aria-hidden="true"/></span><span><strong>{t.daycare}</strong><small>{t.daycareHint}</small></span><ArrowUpRight aria-hidden="true"/></a>
-   </nav>
-   <nav className="home-search-other" aria-label={{en:'More property types',fr:'Autres types de propriétés',zh:'其他物业类型'}[lang]}>
-    <a href={categoryPath(lang,'land')}>{t.land}</a><a href={categoryPath(lang,'business')}>{t.business}</a><a href={catalogueHref(lang,'type=house')}>{t.house}</a><a href={catalogueHref(lang,'type=condo')}>{t.condo}</a>
-   </nav>
-   <div className="home-search-links"><a href={cataloguePath(lang)}>{t.browse}<ArrowRight aria-hidden="true"/></a><a href={homePath(lang)+'#recherches'}>{t.wanted}<ArrowUpRight aria-hidden="true"/></a></div>
+   </div>
+   <div className="home-search-top">
+   <WorkspaceErrorBoundary lang={lang} fallback={mosaicPreview}>
+    <Suspense fallback={mosaicPreview ?? null}><HomeListingBackdrop lang={lang} loadingPreview={mosaicPreview}/></Suspense>
+   </WorkspaceErrorBoundary>
+   </div>
+   </div>
   </div>
- </section>;
+ </section></>;
 }

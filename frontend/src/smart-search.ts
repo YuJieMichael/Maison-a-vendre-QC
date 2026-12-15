@@ -78,7 +78,7 @@ function negated(text:string,index:number,length=0) {
 }
 
 /** A local, deterministic translator into the catalogue's existing filters; it never creates listings. */
-export function parseSearchSentence(text:string,lang:Language,items:Listing[],selectedType?:PropertyType):SentenceSearch {
+export function parseSearchSentence(text:string,lang:Language,items:Listing[],selectedType?:PropertyType,selectedTransaction?:Filters['transaction']):SentenceSearch {
   const input=text.slice(0,300).trim();
   const source=normalizeSearch(input);
   const c=copy[lang];
@@ -132,7 +132,7 @@ export function parseSearchSentence(text:string,lang:Language,items:Listing[],se
       const latin=/^[a-z0-9]/.test(term);
       const boundary=!latin||(!/[a-z0-9]/.test(source[index-1]||'')&&!/[a-z0-9]/.test(source[index+term.length]||''));
       if(boundary && !consumed.slice(index,index+term.length).some(Boolean)) {
-        if(negated(source,index,term.length)){warn(`${c.location}: ${query} — ${c.negative}`);consume(index,term.length);}
+        if(negated(source,index,term.length)){warn(`${c.location}: ${query} · ${c.negative}`);consume(index,term.length);}
         else {foundLocations.push({query,start:index,length:term.length});consume(index,term.length);}
       }
       index=source.indexOf(term,index+term.length);
@@ -143,14 +143,14 @@ export function parseSearchSentence(text:string,lang:Language,items:Listing[],se
     // Multiple place names are combined only when a real listing contains all of them.
     const compatible=items.some(item=>placeQueries.every(query=>normalizeSearch(`${item.city} ${item.district} ${item.postal} ${item.aliases}`).includes(normalizeSearch(query))));
     if(compatible&&placeQueries.join(' ').length<=120){filters.q=placeQueries.join(' ');add('q',c.location,filters.q);}
-    else warn(`${c.location}: ${placeQueries.join(' / ')} — ${c.conflict}`);
+    else warn(`${c.location}: ${placeQueries.join(' / ')} · ${c.conflict}`);
   }
 
   const foundTypes:{type:PropertyType;name:string}[]=[];
   let explicitType=false;
   for(const type of types)for(const match of wordMatches(type.pattern,source)) {
     explicitType=true;consume(match.index!,match[0].length);
-    if(negated(source,match.index!,match[0].length))warn(`${c.type}: ${type.names[lang]} — ${c.negative}`);
+    if(negated(source,match.index!,match[0].length))warn(`${c.type}: ${type.names[lang]} · ${c.negative}`);
     else if(!foundTypes.some(found=>found.type===type.type))foundTypes.push({type:type.type,name:type.names[lang]});
   }
   if(foundTypes.length===1){filters.type=foundTypes[0].type;add('type',c.type,foundTypes[0].name);}
@@ -167,6 +167,7 @@ export function parseSearchSentence(text:string,lang:Language,items:Listing[],se
   for(const {match,value} of transactionMatches){consume(match.index!,match[0].length);if(negated(source,match.index!))warn(`${c.transaction}: ${c.negative}`);else transactions.add(value);}
   if(transactions.size===1){filters.transaction=[...transactions][0] as 'sale'|'rent';add('transaction',c.transaction,c[filters.transaction]);}
   else if(transactions.size>1)warn(`${c.transaction}: ${c.conflict}`);
+  else if(!transactionMatches.length&&selectedTransaction){filters.transaction=selectedTransaction;add('transaction',c.transaction,c[selectedTransaction]);}
 
   for(const [key,pattern,label] of [['parking','parking|stationnement|garage|车位|車位|停车位|停車位|停车|停車',c.parking],['outdoor','garden|yard|jardin|cour exterieure|户外空间|戶外空間|花园|花園|院子',c.outdoor]] as const) {
     const matches=wordMatches(pattern,source);
@@ -215,7 +216,7 @@ export function parseSearchSentence(text:string,lang:Language,items:Listing[],se
     if(value!==null)prices.push({value,index:match.index!,length:match[0].length,raw:match[0]});
   }
   let minimum:number|undefined,maximum:number|undefined,priceConflict=false;
-  if(prices.length===2 && /^(?:\s*(?:to|and|et|a|au|至|到|[-–—~～])\s*)$/.test(source.slice(prices[0].index+prices[0].length,prices[1].index))) {
+  if(prices.length===2 && /^(?:\s*(?:to|and|et|a|au|至|到|[-–\u2014~～])\s*)$/.test(source.slice(prices[0].index+prices[0].length,prices[1].index))) {
     // Do not infer missing scale units: “50 à 70万” remains unhandled.
     const units=prices.map(price=>/k|m|万|萬|亿|億/.test(price.raw));
     if(units[0]===units[1]){minimum=prices[0].value;maximum=prices[1].value;for(const price of prices)consume(price.index,price.length);}
@@ -249,7 +250,7 @@ export function parseSearchSentence(text:string,lang:Language,items:Listing[],se
   }
   let leftover=source.split('').map((character,index)=>consumed[index]?' ':character).join('');
   // Only remove grammatical glue. Unsupported meaningful conditions remain visible.
-  leftover=leftover.replace(/\b(?:i|we|want|would|like|looking|look|search|find|for|a|an|the|in|at|with|and|or|of|de|du|des|le|la|les|un|une|je|cherche|recherche|veux|voudrais|dans|avec|et|ou|entre|between|budget|under|below|over|above|up to|at most|at least|minimum|maximum|moins|plus|jusqu|au|a|partir|no|not|without|sans|pas|aucun)\b/g,' ').replace(/(?:想找|寻找|尋找|找一个|找一個|找|我想|我们|我們|的|带有|帶有|带|帶|有|和|以及|以内|以內|以下|以上|预算|預算|不超过|不超過|至少|最高|最低|不要|不需要|没有|沒有|无|無)/g,' ').replace(/[\s,，、。.!！?？:：;；'’\-–—/]+/g,' ').trim();
+  leftover=leftover.replace(/\b(?:i|we|want|would|like|looking|look|search|find|for|a|an|the|in|at|with|and|or|of|de|du|des|le|la|les|un|une|je|cherche|recherche|veux|voudrais|dans|avec|et|ou|entre|between|budget|under|below|over|above|up to|at most|at least|minimum|maximum|moins|plus|jusqu|au|a|partir|no|not|without|sans|pas|aucun)\b/g,' ').replace(/(?:想找|寻找|尋找|找一个|找一個|找|我想|我们|我們|的|带有|帶有|带|帶|有|和|以及|以内|以內|以下|以上|预算|預算|不超过|不超過|至少|最高|最低|不要|不需要|没有|沒有|无|無)/g,' ').replace(/[\s,，、。.!！?？:：;；'’\-––/]+/g,' ').trim();
   if(leftover)warn(`${c.left}: ${leftover}`);
   if(!conditions.length&&!unhandled.length)warn(c.empty);
   return {input,filters,conditions,unhandled,canApply:conditions.length>0,truncated:text.length>300};

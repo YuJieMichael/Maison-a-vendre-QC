@@ -5,7 +5,7 @@ import {readFilters} from '../src/listings-data';
 
 it('localises public address placeholders without altering actual addresses or source records',()=>{
   const source={id:'original',title:'Adresse non publiée',district:'Original district',city:'Brossard',type:'business'};
-  expect(propertyHeading('zh',source)).toBe('企业出售 — 地址未公开, Brossard');
+  expect(propertyHeading('zh',source)).toBe('企业出售 · 地址未公开, Brossard');
   expect(propertyPlace('en',source)).toBe('Address not disclosed');
   expect(propertyPlace('fr',source)).toBe('Adresse non publiée');
   expect(propertyPlace('zh',{title:'Adresse à confirmer'})).toBe('地址待确认');
@@ -53,9 +53,10 @@ describe('public search routes',()=>{
     expect(routeHash(location.pathname,'','#acheter?listing=100031')).toBe('#acheter?listing=100031');
     expect(languageHref('en','/fr/proprietes/100031/')).toBe('/en/proprietes/100031/');
   });
-  it('canonicalizes filters and legacy detail ids, and excludes private or missing pages',()=>{
+  it('excludes filtered results and preserves the canonical for legacy detail ids',()=>{
     updateSeo('fr','#proprietes?type=daycare&daycareSubsidy=subsidized');
-    expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://maisonavendreqc.ca/fr/proprietes/garderies/');
+    expect(document.querySelector('link[rel=canonical]')).toBeNull();
+    expect(document.querySelectorAll('link[hreflang]')).toHaveLength(0);
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('noindex,follow');
     updateSeo('en','#propriete/legacy-uuid',{id:'legacy-uuid',reference:'100031',city:'Mont-Tremblant',title:'Motel',real:true});
     expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://maisonavendreqc.ca/en/proprietes/100031/');
@@ -113,9 +114,9 @@ describe('category search content',()=>{
 describe('truthful property search content',()=>{
   const condo:SeoListing={id:'listing-uuid',reference:'100001',type:'condo',transaction:'sale',title:'2320, Rue Tupper, app. 1602',city:'Montréal',beds:2,baths:1,area:743,real:true};
   it('leads with localized property type and sale intent while retaining the actual address',()=>{
-    expect(propertyHeading('en',condo)).toBe('Condo for sale — 2320, Rue Tupper, app. 1602, Montréal');
-    expect(propertyHeading('fr',condo)).toBe('Condo à vendre — 2320, Rue Tupper, app. 1602, Montréal');
-    expect(propertyHeading('zh',condo)).toBe('公寓出售 — 2320, Rue Tupper, app. 1602, Montréal');
+    expect(propertyHeading('en',condo)).toBe('Condo for sale · 2320, Rue Tupper, app. 1602, Montréal');
+    expect(propertyHeading('fr',condo)).toBe('Condo à vendre · 2320, Rue Tupper, app. 1602, Montréal');
+    expect(propertyHeading('zh',condo)).toBe('公寓出售 · 2320, Rue Tupper, app. 1602, Montréal');
     for(const lang of languages){
       const meta=pageSeo(lang,'property',condo);
       expect(meta.title.startsWith(propertyHeading(lang,condo))).toBe(true);
@@ -145,7 +146,7 @@ describe('truthful property search content',()=>{
     const meta=pageSeo('en','property',unknown);
     expect(meta.title).toBe('Property · Ref. 100099 | Maison à vendre QC');
     expect(meta.description).not.toMatch(/undefined|null|NaN/);
-    expect(propertyHeading('en',{...unknown,title:'Montréal',city:'Montréal'})).toBe('Property — Montréal');
+    expect(propertyHeading('en',{...unknown,title:'Montréal',city:'Montréal'})).toBe('Property · Montréal');
   });
   it('summarizes only supplied valid facts without guessing missing beds or area',()=>{
     expect(propertySummary('en',condo)).toBe('2 bedrooms · 1 bathroom · 743 sq ft');

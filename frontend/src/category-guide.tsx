@@ -1,10 +1,6 @@
-import {categories,categoryCopy,categoryPath,homePath,type SeoLanguage} from './seo';
+import {categoryCopy,homePath,type SeoLanguage} from './seo';
 import {hotelAcquisitionCopy} from './hotel-acquisition-copy';
 import './hotel-acquisition.css';
-
-export function CategoryLinks({lang}:{lang:SeoLanguage}) {
-  return <nav className="category-links" aria-label={{en:'Property categories',fr:'Catégories de propriétés',zh:'物业分类'}[lang]}>{categories.map(type=><a key={type} href={categoryPath(lang,type)}>{categoryCopy(lang,type)!.title}</a>)}</nav>;
-}
 
 export function CategoryGuide({lang,type}:{lang:SeoLanguage;type:string}) {
   const copy=categoryCopy(lang,type);
