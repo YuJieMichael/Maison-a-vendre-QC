@@ -100,7 +100,7 @@
   border-radius: 7px;
   padding: 10px 15px;
   background: transparent;
-  color: #677563;
+  color: var(--account-action, #677563);
   font: inherit;
   font-size: 0.84rem;
   font-weight: 600;
@@ -108,7 +108,7 @@
 }
 .admin-review-tabs button.active {
   background: white;
-  color: #466a39;
+  color: var(--account-action, #466a39);
   box-shadow: 0 1px 3px #163d371c;
 }
 .admin-review-tabs button span {
@@ -168,7 +168,7 @@
 }
 .admin-primary,
 .admin-secondary {
-  border: 1px solid #466a39;
+  border: 1px solid var(--account-action, #466a39);
   padding: 11px 18px;
   display: inline-flex;
   gap: 8px;
@@ -182,16 +182,16 @@
   line-height: 1.4;
 }
 .admin-primary {
-  background: #466a39;
+  background: var(--account-action, #466a39);
   color: white;
 }
 .admin-secondary {
   background: white;
-  color: #4b6a3f;
+  color: var(--account-action, #4b6a3f);
   border-color: #d6ddd4;
 }
 .admin-primary:hover {
-  background: #3e5e33;
+  background: var(--account-action-hover, #3e5e33);
 }
 .admin-secondary:hover {
   background: #f9eee7;
@@ -263,7 +263,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #4d753f;
+  color: var(--account-action, #4d753f);
   font-size: 0.8rem;
   text-decoration: underline;
   text-underline-offset: 3px;

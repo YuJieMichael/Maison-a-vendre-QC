@@ -100,3 +100,8 @@ body:has(.public-site-header, #root > :is(.static-public-header,.static-page,.re
   letter-spacing: normal;
   line-height: 1.4;
 }
+
+.signed-in {
+  --account-action: var(--site-navy);
+  --account-action-hover: #0e202b;
+}

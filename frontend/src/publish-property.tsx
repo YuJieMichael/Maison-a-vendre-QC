@@ -98,7 +98,14 @@ export function PublishProperty({lang}:{lang:Language}) {
   const photoFields=<><p>{confidential?commercialCopy.photoHint:photoCopy[lang].hint}</p>{photoError&&<p role="alert">{photoCopy[lang][photoError]}</p>}<input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-label={confidential?commercialCopy.photos:c.photos} onChange={e=>{void addPhotos(Array.from(e.target.files||[]));e.target.value='';}}/>{loadingPhotos&&<p role="status">{c.loading}</p>}<div className="publication-photos">{photos.map((photo,i)=><figure key={i}><img src={photo} alt={`${confidential?commercialCopy.photos:c.photos} ${i+1}`}/><button type="button" onClick={()=>setPhotos(current=>current.filter((_,index)=>index!==i))}>{c.remove} {i+1}</button></figure>)}</div></>;
   if(reference)return <section className="enquiry-shell"><h1>{c.saved}</h1><p role="status">{c.savedText} <strong>{reference}</strong></p><p>{freeListingCopy[lang].savedNote}</p><a href="#proprietes">{c.listings}</a></section>;
   return <section className="enquiry-shell publication-form"><a href="#proprietes">← {c.listings}</a><h1>{c.title}</h1><p>{c.intro}</p>
-    <aside className="free-listing-banner" aria-labelledby="free-listing-title"><p className="free-listing-badge">{freeListingCopy[lang].badge}</p><h2 id="free-listing-title">{freeListingCopy[lang].bannerTitle}</h2><p>{freeListingCopy[lang].bannerText}</p><a href="#terms">{freeListingCopy[lang].termsLink}</a></aside>
+    <aside className="free-listing-banner" aria-labelledby="free-listing-title">
+      <h2 id="free-listing-title">{freeListingCopy[lang].bannerTitle}</h2>
+      <div className="free-listing-details">
+        <p className="free-listing-benefit">{freeListingCopy[lang].bannerText}</p>
+        <p>{freeListingCopy[lang].bannerReminder}</p>
+        <a href="#terms">{freeListingCopy[lang].termsLink}</a>
+      </div>
+    </aside>
     {!publicationEnabled&&<p className="catalogue-notice" role="status">{c.unavailable}</p>}
     {error&&<p role="alert">{c[error]}</p>}
     {preview&&draft&&<div className={`enquiry-card${draft.property.confidential?' publication-commercial-preview':''}`}>

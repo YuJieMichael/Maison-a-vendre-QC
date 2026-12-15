@@ -226,7 +226,7 @@
   color: #737d70;
 }
 .workspace-primary {
-  background: #416235;
+  background: var(--account-action, #416235);
   color: white;
   display: inline-flex;
   align-items: center;
@@ -514,7 +514,7 @@
   margin-top: 4px;
 }
 .icon-button {
-  color: #55714b;
+  color: var(--account-action, #55714b);
   background: #f9eee7;
   width: 34px;
   height: 34px;
@@ -542,7 +542,7 @@
 }
 .mode-overview > button {
   width: 100%;
-  background: #4a6c3e;
+  background: var(--account-action, #4a6c3e);
   font-size: 0.8rem;
   padding: 10px;
   margin-top: 3px;
@@ -722,7 +722,7 @@
 .mode-options button:disabled {
   cursor: default;
   background: #f2d6c5;
-  color: #667e5d;
+  color: var(--account-action, #667e5d);
 }
 .selected-mode {
   box-shadow: 0 0 0 1px #728e68;
@@ -977,7 +977,7 @@
 }
 .visit-time-summary button {
   background: #f9eee7;
-  color: #496c3c;
+  color: var(--account-action, #496c3c);
   border: 1px solid #ced6cb;
   font-size: .8rem;
 }
