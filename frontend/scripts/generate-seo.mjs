@@ -19,7 +19,7 @@ import {overviewTitle,propertyOverview} from '../src/property-overview.ts';
 import {compactPropertyDescription,propertyDetailCopy} from '../src/property-detail-copy.ts';
 import {relatedListings} from '../src/listing-navigation.ts';
 import {isImportedPhotoPath} from '../src/lib/imported-photo-path.ts';
-import {hotelAcquisitionCopy,hotelAcquisitionHref} from '../src/hotel-acquisition-copy.ts';
+import {hotelAcquisitionCopy} from '../src/hotel-acquisition-copy.ts';
 import {commercialSummaryCopy,commercialSummaryRows} from '../src/commercial-summary.ts';
 import {commercialIntakeCopy} from '../src/commercial-listing-copy.ts';
 import {listingsCopy} from '../src/listings-copy.ts';
@@ -161,11 +161,7 @@ async function generate(lang,kind,item,type,city){
   }
   else if(kind==='catalogue') {
     const guide=categoryCopy(lang,type);
-    let extra='';
-    if(type==='hotel-motel'){
-      const hotel=hotelAcquisitionCopy[lang];
-      extra=`<section class="hotel-acquisition">${heading('p',hotel.eyebrow)}${heading('h2',hotel.title)}${heading('p',hotel.intro)}${heading('h3',hotel.criteriaTitle)}<dl>${hotel.criteria.map(([label,text])=>`<dt>${escape(label)}</dt><dd>${escape(text)}</dd>`).join('')}</dl>${link(hotelAcquisitionHref(lang),hotel.cta)}${heading('p',hotel.privacy)}</section>`;
-    }
+    const extra='';
     body=cataloguePreview(lang,items.filter(entry=>!type||entry.type===type),heading('h1',guide?.title||seoCopy[lang].catalogue)+heading('p',guide?.description||seoCopy[lang].description),extra);
     if(guide)body+=heading('h2',type==='hotel-motel'?hotelAcquisitionCopy[lang].guideTitle:{en:'Prepare your purchase',fr:'Préparer votre achat',zh:'购前准备'}[lang])+heading('p',guide.intro)+guide.questions.map(([q,a])=>`<details><summary>${escape(q)}</summary>${heading('p',a)}</details>`).join('');
     if(type!=='hotel-motel')body+=link(homePath(lang)+'#acheter',{en:'Tell us about your search',fr:'Préciser ma recherche',zh:'填写购买需求'}[lang]);
