@@ -1,0 +1,2708 @@
+{
+  "totals": {
+    "commercialConcepts": 26,
+    "localizedCommercialUrls": 78,
+    "newCommercialUrls": 69,
+    "eligibleCommercialUrls": 78,
+    "excludedCommercialUrls": 0,
+    "websiteEligibleUrls": 279,
+    "googleIndexedVerified": null,
+    "unpublishedResearchConcepts": 39
+  },
+  "records": [
+    {
+      "id": "commercial-hub",
+      "category": "all",
+      "kind": "hub",
+      "language": "en",
+      "path": "/en/commercial/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/",
+      "intent": "explore-quebec-commercial-acquisitions",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/hotels-for-sale/",
+        "/en/commercial/motels-for-sale/",
+        "/en/commercial/restaurants-for-sale/",
+        "/en/commercial/daycare-acquisition-checklist/",
+        "/en/commercial/business-acquisition-documents/",
+        "/en/commercial/commercial-building-checklist/",
+        "/en/commercial/income-property-rent-roll-checklist/",
+        "/en/commercial/commercial-land-for-sale/",
+        "/en/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/en/#acheter",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "commercial-hub",
+      "category": "all",
+      "kind": "hub",
+      "language": "fr",
+      "path": "/fr/commercial/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/",
+      "intent": "explore-quebec-commercial-acquisitions",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/hotels-a-vendre/",
+        "/fr/commercial/motels-a-vendre/",
+        "/fr/commercial/restaurants-a-vendre/",
+        "/fr/commercial/liste-achat-garderie/",
+        "/fr/commercial/documents-achat-entreprise/",
+        "/fr/commercial/liste-achat-immeuble-commercial/",
+        "/fr/commercial/immeuble-revenus-verifier-etat-locatif/",
+        "/fr/commercial/terrains-commerciaux-a-vendre/",
+        "/fr/commercial/publier-immeuble-commercial-entreprise/"
+      ],
+      "cta": "/fr/#acheter",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "commercial-hub",
+      "category": "all",
+      "kind": "hub",
+      "language": "zh",
+      "path": "/zh/commercial/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/",
+      "intent": "explore-quebec-commercial-acquisitions",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/hotels-for-sale/",
+        "/zh/commercial/motels-for-sale/",
+        "/zh/commercial/restaurants-for-sale/",
+        "/zh/commercial/daycare-acquisition-checklist/",
+        "/zh/commercial/business-acquisition-documents/",
+        "/zh/commercial/commercial-building-checklist/",
+        "/zh/commercial/income-property-rent-roll-checklist/",
+        "/zh/commercial/commercial-land-for-sale/",
+        "/zh/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/zh/#acheter",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotels-for-sale",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "en",
+      "path": "/en/commercial/hotels-for-sale/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/hotels-for-sale/",
+      "intent": "buy-hotel-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 2,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/hotel-acquisition-checklist/",
+        "/en/commercial/laurentians-hotels-motels/",
+        "/en/commercial/motels-for-sale/"
+      ],
+      "cta": "/en/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotels-for-sale",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "fr",
+      "path": "/fr/commercial/hotels-a-vendre/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/hotels-a-vendre/",
+      "intent": "buy-hotel-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 2,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-hotel/",
+        "/fr/commercial/hotels-motels-laurentides/",
+        "/fr/commercial/motels-a-vendre/"
+      ],
+      "cta": "/fr/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotels-for-sale",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "zh",
+      "path": "/zh/commercial/hotels-for-sale/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/hotels-for-sale/",
+      "intent": "buy-hotel-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 2,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/hotel-acquisition-checklist/",
+        "/zh/commercial/laurentians-hotels-motels/",
+        "/zh/commercial/motels-for-sale/"
+      ],
+      "cta": "/zh/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "motels-for-sale",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "en",
+      "path": "/en/commercial/motels-for-sale/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/motels-for-sale/",
+      "intent": "buy-motel-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/motel-purchase-site-checklist/",
+        "/en/commercial/hotels-for-sale/",
+        "/en/commercial/laurentians-hotels-motels/"
+      ],
+      "cta": "/en/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "motels-for-sale",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "fr",
+      "path": "/fr/commercial/motels-a-vendre/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/motels-a-vendre/",
+      "intent": "buy-motel-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-motel-acces-saisons/",
+        "/fr/commercial/hotels-a-vendre/",
+        "/fr/commercial/hotels-motels-laurentides/"
+      ],
+      "cta": "/fr/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "motels-for-sale",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "zh",
+      "path": "/zh/commercial/motels-for-sale/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/motels-for-sale/",
+      "intent": "buy-motel-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/motel-purchase-site-checklist/",
+        "/zh/commercial/hotels-for-sale/",
+        "/zh/commercial/laurentians-hotels-motels/"
+      ],
+      "cta": "/zh/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurants-for-sale",
+      "category": "restaurant",
+      "kind": "collection",
+      "language": "en",
+      "path": "/en/commercial/restaurants-for-sale/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/restaurants-for-sale/",
+      "intent": "buy-restaurant-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 1,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/restaurant-acquisition-checklist/",
+        "/en/commercial/restaurant-equipment-checklist/",
+        "/en/commercial/restaurant-lease-or-real-estate/",
+        "/en/commercial/list-a-restaurant/",
+        "/en/commercial/restaurant-operating-margin-calculator/"
+      ],
+      "cta": "/en/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurants-for-sale",
+      "category": "restaurant",
+      "kind": "collection",
+      "language": "fr",
+      "path": "/fr/commercial/restaurants-a-vendre/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/restaurants-a-vendre/",
+      "intent": "buy-restaurant-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 1,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-restaurant/",
+        "/fr/commercial/liste-equipement-restaurant/",
+        "/fr/commercial/restaurant-bail-ou-immeuble/",
+        "/fr/commercial/publier-restaurant-a-vendre/",
+        "/fr/commercial/calculateur-marge-exploitation-restaurant/"
+      ],
+      "cta": "/fr/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurants-for-sale",
+      "category": "restaurant",
+      "kind": "collection",
+      "language": "zh",
+      "path": "/zh/commercial/restaurants-for-sale/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/restaurants-for-sale/",
+      "intent": "buy-restaurant-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 1,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/restaurant-acquisition-checklist/",
+        "/zh/commercial/restaurant-equipment-checklist/",
+        "/zh/commercial/restaurant-lease-or-real-estate/",
+        "/zh/commercial/list-a-restaurant/",
+        "/zh/commercial/restaurant-operating-margin-calculator/"
+      ],
+      "cta": "/zh/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "laurentides-lodging",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "en",
+      "path": "/en/commercial/laurentians-hotels-motels/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/laurentians-hotels-motels/",
+      "intent": "buy-lodging-in-laurentides",
+      "geography": "laurentides",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/hotels-for-sale/",
+        "/en/commercial/motels-for-sale/",
+        "/en/commercial/motel-purchase-site-checklist/"
+      ],
+      "cta": "/en/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/gouvernement/portrait-quebec/geographie-territoire/regions-administratives/laurentides",
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "laurentides-lodging",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "fr",
+      "path": "/fr/commercial/hotels-motels-laurentides/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/hotels-motels-laurentides/",
+      "intent": "buy-lodging-in-laurentides",
+      "geography": "laurentides",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/hotels-a-vendre/",
+        "/fr/commercial/motels-a-vendre/",
+        "/fr/commercial/liste-achat-motel-acces-saisons/"
+      ],
+      "cta": "/fr/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/gouvernement/portrait-quebec/geographie-territoire/regions-administratives/laurentides",
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "laurentides-lodging",
+      "category": "hotel-motel",
+      "kind": "collection",
+      "language": "zh",
+      "path": "/zh/commercial/laurentians-hotels-motels/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/laurentians-hotels-motels/",
+      "intent": "buy-lodging-in-laurentides",
+      "geography": "laurentides",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/hotels-for-sale/",
+        "/zh/commercial/motels-for-sale/",
+        "/zh/commercial/motel-purchase-site-checklist/"
+      ],
+      "cta": "/zh/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/gouvernement/portrait-quebec/geographie-territoire/regions-administratives/laurentides",
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "commercial-land",
+      "category": "land",
+      "kind": "collection",
+      "language": "en",
+      "path": "/en/commercial/commercial-land-for-sale/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/commercial-land-for-sale/",
+      "intent": "buy-commercial-land-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/commercial-building-checklist/",
+        "/en/commercial/income-property-rent-roll-checklist/"
+      ],
+      "cta": "/en/#acheter?propertyType=land&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-usages-conditionnels"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "commercial-land",
+      "category": "land",
+      "kind": "collection",
+      "language": "fr",
+      "path": "/fr/commercial/terrains-commerciaux-a-vendre/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/terrains-commerciaux-a-vendre/",
+      "intent": "buy-commercial-land-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-immeuble-commercial/",
+        "/fr/commercial/immeuble-revenus-verifier-etat-locatif/"
+      ],
+      "cta": "/fr/#acheter?propertyType=land&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-usages-conditionnels"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "commercial-land",
+      "category": "land",
+      "kind": "collection",
+      "language": "zh",
+      "path": "/zh/commercial/commercial-land-for-sale/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/commercial-land-for-sale/",
+      "intent": "buy-commercial-land-in-quebec",
+      "geography": "Québec",
+      "inventoryCount": 3,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/commercial-building-checklist/",
+        "/zh/commercial/income-property-rent-roll-checklist/"
+      ],
+      "cta": "/zh/#acheter?propertyType=land&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-usages-conditionnels"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotel-acquisition",
+      "category": "hotel-motel",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/hotel-acquisition-checklist/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/hotel-acquisition-checklist/",
+      "intent": "hotel-acquisition-record-request",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/hotels-for-sale/",
+        "/en/commercial/motel-purchase-site-checklist/",
+        "/en/commercial/hotel-occupancy-adr-revpar-calculator/",
+        "/en/commercial/commercial-building-checklist/"
+      ],
+      "cta": "/en/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotel-acquisition",
+      "category": "hotel-motel",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/liste-achat-hotel/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/liste-achat-hotel/",
+      "intent": "hotel-acquisition-record-request",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/hotels-a-vendre/",
+        "/fr/commercial/liste-achat-motel-acces-saisons/",
+        "/fr/commercial/calculateur-occupation-tarif-revpar-hotel/",
+        "/fr/commercial/liste-achat-immeuble-commercial/"
+      ],
+      "cta": "/fr/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotel-acquisition",
+      "category": "hotel-motel",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/hotel-acquisition-checklist/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/hotel-acquisition-checklist/",
+      "intent": "hotel-acquisition-record-request",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/hotels-for-sale/",
+        "/zh/commercial/motel-purchase-site-checklist/",
+        "/zh/commercial/hotel-occupancy-adr-revpar-calculator/",
+        "/zh/commercial/commercial-building-checklist/"
+      ],
+      "cta": "/zh/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "motel-evaluation",
+      "category": "hotel-motel",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/motel-purchase-site-checklist/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/motel-purchase-site-checklist/",
+      "intent": "assess-motel-site-and-seasonal-risk",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/motels-for-sale/",
+        "/en/commercial/laurentians-hotels-motels/",
+        "/en/commercial/hotel-acquisition-checklist/"
+      ],
+      "cta": "/en/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "motel-evaluation",
+      "category": "hotel-motel",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/liste-achat-motel-acces-saisons/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/liste-achat-motel-acces-saisons/",
+      "intent": "assess-motel-site-and-seasonal-risk",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/motels-a-vendre/",
+        "/fr/commercial/hotels-motels-laurentides/",
+        "/fr/commercial/liste-achat-hotel/"
+      ],
+      "cta": "/fr/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "motel-evaluation",
+      "category": "hotel-motel",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/motel-purchase-site-checklist/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/motel-purchase-site-checklist/",
+      "intent": "assess-motel-site-and-seasonal-risk",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/motels-for-sale/",
+        "/zh/commercial/laurentians-hotels-motels/",
+        "/zh/commercial/hotel-acquisition-checklist/"
+      ],
+      "cta": "/zh/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-acquisition",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/restaurant-acquisition-checklist/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/restaurant-acquisition-checklist/",
+      "intent": "restaurant-acquisition-due-diligence",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/restaurants-for-sale/",
+        "/en/commercial/restaurant-equipment-checklist/",
+        "/en/commercial/restaurant-lease-or-real-estate/",
+        "/en/commercial/restaurant-operating-margin-calculator/"
+      ],
+      "cta": "/en/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-acquisition",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/liste-achat-restaurant/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/liste-achat-restaurant/",
+      "intent": "restaurant-acquisition-due-diligence",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/restaurants-a-vendre/",
+        "/fr/commercial/liste-equipement-restaurant/",
+        "/fr/commercial/restaurant-bail-ou-immeuble/",
+        "/fr/commercial/calculateur-marge-exploitation-restaurant/"
+      ],
+      "cta": "/fr/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-acquisition",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/restaurant-acquisition-checklist/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/restaurant-acquisition-checklist/",
+      "intent": "restaurant-acquisition-due-diligence",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/restaurants-for-sale/",
+        "/zh/commercial/restaurant-equipment-checklist/",
+        "/zh/commercial/restaurant-lease-or-real-estate/",
+        "/zh/commercial/restaurant-operating-margin-calculator/"
+      ],
+      "cta": "/zh/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-equipment",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/restaurant-equipment-checklist/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/restaurant-equipment-checklist/",
+      "intent": "verify-restaurant-equipment-and-inventory",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/restaurants-for-sale/",
+        "/en/commercial/restaurant-acquisition-checklist/",
+        "/en/commercial/restaurant-lease-or-real-estate/"
+      ],
+      "cta": "/en/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-equipment",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/liste-equipement-restaurant/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/liste-equipement-restaurant/",
+      "intent": "verify-restaurant-equipment-and-inventory",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/restaurants-a-vendre/",
+        "/fr/commercial/liste-achat-restaurant/",
+        "/fr/commercial/restaurant-bail-ou-immeuble/"
+      ],
+      "cta": "/fr/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-equipment",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/restaurant-equipment-checklist/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/restaurant-equipment-checklist/",
+      "intent": "verify-restaurant-equipment-and-inventory",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/restaurants-for-sale/",
+        "/zh/commercial/restaurant-acquisition-checklist/",
+        "/zh/commercial/restaurant-lease-or-real-estate/"
+      ],
+      "cta": "/zh/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-premises",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/restaurant-lease-or-real-estate/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/restaurant-lease-or-real-estate/",
+      "intent": "restaurant-lease-and-building-scope",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/restaurants-for-sale/",
+        "/en/commercial/restaurant-acquisition-checklist/",
+        "/en/commercial/commercial-building-checklist/"
+      ],
+      "cta": "/en/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-premises",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/restaurant-bail-ou-immeuble/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/restaurant-bail-ou-immeuble/",
+      "intent": "restaurant-lease-and-building-scope",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/restaurants-a-vendre/",
+        "/fr/commercial/liste-achat-restaurant/",
+        "/fr/commercial/liste-achat-immeuble-commercial/"
+      ],
+      "cta": "/fr/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-premises",
+      "category": "restaurant",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/restaurant-lease-or-real-estate/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/restaurant-lease-or-real-estate/",
+      "intent": "restaurant-lease-and-building-scope",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/restaurants-for-sale/",
+        "/zh/commercial/restaurant-acquisition-checklist/",
+        "/zh/commercial/commercial-building-checklist/"
+      ],
+      "cta": "/zh/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-acquisition",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/daycare-acquisition-checklist/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/daycare-acquisition-checklist/",
+      "intent": "childcare-acquisition-attendance-and-records",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/daycare-building-or-lease/",
+        "/en/commercial/compare-daycare-subsidy-status/",
+        "/en/commercial/list-a-daycare/",
+        "/en/commercial/business-acquisition-documents/"
+      ],
+      "cta": "/en/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-acquisition",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/liste-achat-garderie/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/liste-achat-garderie/",
+      "intent": "childcare-acquisition-attendance-and-records",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/garderie-avec-immeuble-ou-bail/",
+        "/fr/commercial/comparer-garderie-subventionnee-non-subventionnee/",
+        "/fr/commercial/publier-garderie-a-vendre/",
+        "/fr/commercial/documents-achat-entreprise/"
+      ],
+      "cta": "/fr/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-acquisition",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/daycare-acquisition-checklist/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/daycare-acquisition-checklist/",
+      "intent": "childcare-acquisition-attendance-and-records",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/daycare-building-or-lease/",
+        "/zh/commercial/compare-daycare-subsidy-status/",
+        "/zh/commercial/list-a-daycare/",
+        "/zh/commercial/business-acquisition-documents/"
+      ],
+      "cta": "/zh/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-premises",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/daycare-building-or-lease/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/daycare-building-or-lease/",
+      "intent": "compare-daycare-premises-included-versus-leased",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/daycare-acquisition-checklist/",
+        "/en/commercial/list-a-daycare/",
+        "/en/commercial/commercial-building-checklist/"
+      ],
+      "cta": "/en/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-premises",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/garderie-avec-immeuble-ou-bail/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/garderie-avec-immeuble-ou-bail/",
+      "intent": "compare-daycare-premises-included-versus-leased",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-garderie/",
+        "/fr/commercial/publier-garderie-a-vendre/",
+        "/fr/commercial/liste-achat-immeuble-commercial/"
+      ],
+      "cta": "/fr/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-premises",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/daycare-building-or-lease/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/daycare-building-or-lease/",
+      "intent": "compare-daycare-premises-included-versus-leased",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/daycare-acquisition-checklist/",
+        "/zh/commercial/list-a-daycare/",
+        "/zh/commercial/commercial-building-checklist/"
+      ],
+      "cta": "/zh/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-status",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/compare-daycare-subsidy-status/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/compare-daycare-subsidy-status/",
+      "intent": "compare-documented-daycare-subsidy-status",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/daycare-acquisition-checklist/",
+        "/en/commercial/daycare-building-or-lease/",
+        "/en/commercial/list-a-daycare/"
+      ],
+      "cta": "/en/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/types-services-garde",
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-status",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/comparer-garderie-subventionnee-non-subventionnee/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/comparer-garderie-subventionnee-non-subventionnee/",
+      "intent": "compare-documented-daycare-subsidy-status",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-garderie/",
+        "/fr/commercial/garderie-avec-immeuble-ou-bail/",
+        "/fr/commercial/publier-garderie-a-vendre/"
+      ],
+      "cta": "/fr/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/types-services-garde",
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-status",
+      "category": "daycare",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/compare-daycare-subsidy-status/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/compare-daycare-subsidy-status/",
+      "intent": "compare-documented-daycare-subsidy-status",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/daycare-acquisition-checklist/",
+        "/zh/commercial/daycare-building-or-lease/",
+        "/zh/commercial/list-a-daycare/"
+      ],
+      "cta": "/zh/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/types-services-garde",
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "business-records",
+      "category": "business",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/business-acquisition-documents/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/business-acquisition-documents/",
+      "intent": "prepare-business-acquisition-document-request",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/restaurant-acquisition-checklist/",
+        "/en/commercial/daycare-acquisition-checklist/",
+        "/en/commercial/commercial-building-checklist/",
+        "/en/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/en/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "business-records",
+      "category": "business",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/documents-achat-entreprise/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/documents-achat-entreprise/",
+      "intent": "prepare-business-acquisition-document-request",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-restaurant/",
+        "/fr/commercial/liste-achat-garderie/",
+        "/fr/commercial/liste-achat-immeuble-commercial/",
+        "/fr/commercial/publier-immeuble-commercial-entreprise/"
+      ],
+      "cta": "/fr/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "business-records",
+      "category": "business",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/business-acquisition-documents/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/business-acquisition-documents/",
+      "intent": "prepare-business-acquisition-document-request",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/restaurant-acquisition-checklist/",
+        "/zh/commercial/daycare-acquisition-checklist/",
+        "/zh/commercial/commercial-building-checklist/",
+        "/zh/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/zh/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation",
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "commercial-building",
+      "category": "commercial",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/commercial-building-checklist/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/commercial-building-checklist/",
+      "intent": "review-commercial-building-before-buying",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/commercial-land-for-sale/",
+        "/en/commercial/income-property-rent-roll-checklist/",
+        "/en/commercial/restaurant-lease-or-real-estate/",
+        "/en/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/en/#acheter?propertyType=commercial&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-usages-conditionnels"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "commercial-building",
+      "category": "commercial",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/liste-achat-immeuble-commercial/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/liste-achat-immeuble-commercial/",
+      "intent": "review-commercial-building-before-buying",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/terrains-commerciaux-a-vendre/",
+        "/fr/commercial/immeuble-revenus-verifier-etat-locatif/",
+        "/fr/commercial/restaurant-bail-ou-immeuble/",
+        "/fr/commercial/publier-immeuble-commercial-entreprise/"
+      ],
+      "cta": "/fr/#acheter?propertyType=commercial&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-usages-conditionnels"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "commercial-building",
+      "category": "commercial",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/commercial-building-checklist/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/commercial-building-checklist/",
+      "intent": "review-commercial-building-before-buying",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/commercial-land-for-sale/",
+        "/zh/commercial/income-property-rent-roll-checklist/",
+        "/zh/commercial/restaurant-lease-or-real-estate/",
+        "/zh/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/zh/#acheter?propertyType=commercial&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+        "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-usages-conditionnels"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "income-properties",
+      "category": "plex",
+      "kind": "guide",
+      "language": "en",
+      "path": "/en/commercial/income-property-rent-roll-checklist/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/income-property-rent-roll-checklist/",
+      "intent": "verify-income-property-rent-roll",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/commercial-building-checklist/",
+        "/en/commercial/commercial-land-for-sale/"
+      ],
+      "cta": "/en/#acheter?propertyType=plex&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "income-properties",
+      "category": "plex",
+      "kind": "guide",
+      "language": "fr",
+      "path": "/fr/commercial/immeuble-revenus-verifier-etat-locatif/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/immeuble-revenus-verifier-etat-locatif/",
+      "intent": "verify-income-property-rent-roll",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-immeuble-commercial/",
+        "/fr/commercial/terrains-commerciaux-a-vendre/"
+      ],
+      "cta": "/fr/#acheter?propertyType=plex&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "income-properties",
+      "category": "plex",
+      "kind": "guide",
+      "language": "zh",
+      "path": "/zh/commercial/income-property-rent-roll-checklist/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/income-property-rent-roll-checklist/",
+      "intent": "verify-income-property-rent-roll",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/commercial-building-checklist/",
+        "/zh/commercial/commercial-land-for-sale/"
+      ],
+      "cta": "/zh/#acheter?propertyType=plex&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "selling-hospitality",
+      "category": "hotel-motel",
+      "kind": "seller",
+      "language": "en",
+      "path": "/en/commercial/list-a-hotel-or-motel/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/list-a-hotel-or-motel/",
+      "intent": "prepare-hotel-motel-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/hotel-acquisition-checklist/",
+        "/en/commercial/motel-purchase-site-checklist/",
+        "/en/commercial/hotels-for-sale/",
+        "/en/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/en/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "selling-hospitality",
+      "category": "hotel-motel",
+      "kind": "seller",
+      "language": "fr",
+      "path": "/fr/commercial/publier-hotel-ou-motel/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/publier-hotel-ou-motel/",
+      "intent": "prepare-hotel-motel-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-hotel/",
+        "/fr/commercial/liste-achat-motel-acces-saisons/",
+        "/fr/commercial/hotels-a-vendre/",
+        "/fr/commercial/publier-immeuble-commercial-entreprise/"
+      ],
+      "cta": "/fr/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "selling-hospitality",
+      "category": "hotel-motel",
+      "kind": "seller",
+      "language": "zh",
+      "path": "/zh/commercial/list-a-hotel-or-motel/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/list-a-hotel-or-motel/",
+      "intent": "prepare-hotel-motel-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/hotel-acquisition-checklist/",
+        "/zh/commercial/motel-purchase-site-checklist/",
+        "/zh/commercial/hotels-for-sale/",
+        "/zh/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/zh/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/due-diligence-valuation"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-seller",
+      "category": "restaurant",
+      "kind": "seller",
+      "language": "en",
+      "path": "/en/commercial/list-a-restaurant/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/list-a-restaurant/",
+      "intent": "prepare-restaurant-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/restaurants-for-sale/",
+        "/en/commercial/restaurant-equipment-checklist/",
+        "/en/commercial/restaurant-lease-or-real-estate/",
+        "/en/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/en/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-seller",
+      "category": "restaurant",
+      "kind": "seller",
+      "language": "fr",
+      "path": "/fr/commercial/publier-restaurant-a-vendre/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/publier-restaurant-a-vendre/",
+      "intent": "prepare-restaurant-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/restaurants-a-vendre/",
+        "/fr/commercial/liste-equipement-restaurant/",
+        "/fr/commercial/restaurant-bail-ou-immeuble/",
+        "/fr/commercial/publier-immeuble-commercial-entreprise/"
+      ],
+      "cta": "/fr/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-seller",
+      "category": "restaurant",
+      "kind": "seller",
+      "language": "zh",
+      "path": "/zh/commercial/list-a-restaurant/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/list-a-restaurant/",
+      "intent": "prepare-restaurant-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/restaurants-for-sale/",
+        "/zh/commercial/restaurant-equipment-checklist/",
+        "/zh/commercial/restaurant-lease-or-real-estate/",
+        "/zh/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/zh/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-seller",
+      "category": "daycare",
+      "kind": "seller",
+      "language": "en",
+      "path": "/en/commercial/list-a-daycare/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/list-a-daycare/",
+      "intent": "prepare-daycare-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/daycare-acquisition-checklist/",
+        "/en/commercial/daycare-building-or-lease/",
+        "/en/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/en/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-seller",
+      "category": "daycare",
+      "kind": "seller",
+      "language": "fr",
+      "path": "/fr/commercial/publier-garderie-a-vendre/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/publier-garderie-a-vendre/",
+      "intent": "prepare-daycare-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-garderie/",
+        "/fr/commercial/garderie-avec-immeuble-ou-bail/",
+        "/fr/commercial/publier-immeuble-commercial-entreprise/"
+      ],
+      "cta": "/fr/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "daycare-seller",
+      "category": "daycare",
+      "kind": "seller",
+      "language": "zh",
+      "path": "/zh/commercial/list-a-daycare/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/list-a-daycare/",
+      "intent": "prepare-daycare-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/daycare-acquisition-checklist/",
+        "/zh/commercial/daycare-building-or-lease/",
+        "/zh/commercial/list-a-commercial-property/"
+      ],
+      "cta": "/zh/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "selling-commercial",
+      "category": "commercial",
+      "kind": "seller",
+      "language": "en",
+      "path": "/en/commercial/list-a-commercial-property/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/list-a-commercial-property/",
+      "intent": "prepare-commercial-property-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/list-a-hotel-or-motel/",
+        "/en/commercial/list-a-restaurant/",
+        "/en/commercial/list-a-daycare/",
+        "/en/commercial/commercial-building-checklist/",
+        "/en/commercial/business-acquisition-documents/"
+      ],
+      "cta": "/en/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "selling-commercial",
+      "category": "commercial",
+      "kind": "seller",
+      "language": "fr",
+      "path": "/fr/commercial/publier-immeuble-commercial-entreprise/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/publier-immeuble-commercial-entreprise/",
+      "intent": "prepare-commercial-property-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/publier-hotel-ou-motel/",
+        "/fr/commercial/publier-restaurant-a-vendre/",
+        "/fr/commercial/publier-garderie-a-vendre/",
+        "/fr/commercial/liste-achat-immeuble-commercial/",
+        "/fr/commercial/documents-achat-entreprise/"
+      ],
+      "cta": "/fr/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "selling-commercial",
+      "category": "commercial",
+      "kind": "seller",
+      "language": "zh",
+      "path": "/zh/commercial/list-a-commercial-property/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/list-a-commercial-property/",
+      "intent": "prepare-commercial-property-marketplace-listing",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/list-a-hotel-or-motel/",
+        "/zh/commercial/list-a-restaurant/",
+        "/zh/commercial/list-a-daycare/",
+        "/zh/commercial/commercial-building-checklist/",
+        "/zh/commercial/business-acquisition-documents/"
+      ],
+      "cta": "/zh/#publier",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "Article"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotel-occupancy-tool",
+      "category": "hotel-motel",
+      "kind": "tool",
+      "language": "en",
+      "path": "/en/commercial/hotel-occupancy-adr-revpar-calculator/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/hotel-occupancy-adr-revpar-calculator/",
+      "intent": "calculate-hotel-occupancy-adr-and-revpar",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/hotel-acquisition-checklist/",
+        "/en/commercial/hotels-for-sale/",
+        "/en/commercial/motels-for-sale/"
+      ],
+      "cta": "/en/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.costar.com/en-gb/gbr/products/str-benchmark/resources/faqs"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotel-occupancy-tool",
+      "category": "hotel-motel",
+      "kind": "tool",
+      "language": "fr",
+      "path": "/fr/commercial/calculateur-occupation-tarif-revpar-hotel/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/calculateur-occupation-tarif-revpar-hotel/",
+      "intent": "calculate-hotel-occupancy-adr-and-revpar",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-hotel/",
+        "/fr/commercial/hotels-a-vendre/",
+        "/fr/commercial/motels-a-vendre/"
+      ],
+      "cta": "/fr/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.costar.com/en-gb/gbr/products/str-benchmark/resources/faqs"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "hotel-occupancy-tool",
+      "category": "hotel-motel",
+      "kind": "tool",
+      "language": "zh",
+      "path": "/zh/commercial/hotel-occupancy-adr-revpar-calculator/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/hotel-occupancy-adr-revpar-calculator/",
+      "intent": "calculate-hotel-occupancy-adr-and-revpar",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/hotel-acquisition-checklist/",
+        "/zh/commercial/hotels-for-sale/",
+        "/zh/commercial/motels-for-sale/"
+      ],
+      "cta": "/zh/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www.costar.com/en-gb/gbr/products/str-benchmark/resources/faqs"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-margin",
+      "category": "restaurant",
+      "kind": "tool",
+      "language": "en",
+      "path": "/en/commercial/restaurant-operating-margin-calculator/",
+      "canonical": "https://maisonavendreqc.ca/en/commercial/restaurant-operating-margin-calculator/",
+      "intent": "calculate-restaurant-operating-margin",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/en/commercial/restaurant-acquisition-checklist/",
+        "/en/commercial/restaurants-for-sale/",
+        "/en/commercial/restaurant-lease-or-real-estate/"
+      ],
+      "cta": "/en/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110017101"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-margin",
+      "category": "restaurant",
+      "kind": "tool",
+      "language": "fr",
+      "path": "/fr/commercial/calculateur-marge-exploitation-restaurant/",
+      "canonical": "https://maisonavendreqc.ca/fr/commercial/calculateur-marge-exploitation-restaurant/",
+      "intent": "calculate-restaurant-operating-margin",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/fr/commercial/liste-achat-restaurant/",
+        "/fr/commercial/restaurants-a-vendre/",
+        "/fr/commercial/restaurant-bail-ou-immeuble/"
+      ],
+      "cta": "/fr/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110017101"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "restaurant-margin",
+      "category": "restaurant",
+      "kind": "tool",
+      "language": "zh",
+      "path": "/zh/commercial/restaurant-operating-margin-calculator/",
+      "canonical": "https://maisonavendreqc.ca/zh/commercial/restaurant-operating-margin-calculator/",
+      "intent": "calculate-restaurant-operating-margin",
+      "geography": "Québec",
+      "inventoryCount": null,
+      "review": "editorial-ready",
+      "related": [
+        "/zh/commercial/restaurant-acquisition-checklist/",
+        "/zh/commercial/restaurants-for-sale/",
+        "/zh/commercial/restaurant-lease-or-real-estate/"
+      ],
+      "cta": "/zh/#acheter?propertyType=business&intent=commercial-acquisition",
+      "sitemap": true,
+      "technicallyIndexable": true,
+      "publication": "preview",
+      "sources": [
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110017101"
+      ],
+      "lastmod": "2026-12-15",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "internalLinkStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "pageQuality": "Original localized content and explicit inventory/source policy. Specialist sign-off still required before expanding into definitive legal, licence or investment claims."
+    },
+    {
+      "id": "existing-lodging",
+      "category": "hotel-motel",
+      "kind": "existing collection",
+      "language": "en",
+      "path": "/en/proprietes/hotels-motels/",
+      "canonical": "https://maisonavendreqc.ca/en/proprietes/hotels-motels/",
+      "intent": "browse-hotel-motel",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    },
+    {
+      "id": "existing-lodging",
+      "category": "hotel-motel",
+      "kind": "existing collection",
+      "language": "fr",
+      "path": "/fr/proprietes/hotels-motels/",
+      "canonical": "https://maisonavendreqc.ca/fr/proprietes/hotels-motels/",
+      "intent": "browse-hotel-motel",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    },
+    {
+      "id": "existing-lodging",
+      "category": "hotel-motel",
+      "kind": "existing collection",
+      "language": "zh",
+      "path": "/zh/proprietes/hotels-motels/",
+      "canonical": "https://maisonavendreqc.ca/zh/proprietes/hotels-motels/",
+      "intent": "browse-hotel-motel",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    },
+    {
+      "id": "existing-daycares",
+      "category": "daycare",
+      "kind": "existing collection",
+      "language": "en",
+      "path": "/en/proprietes/garderies/",
+      "canonical": "https://maisonavendreqc.ca/en/proprietes/garderies/",
+      "intent": "browse-daycare",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    },
+    {
+      "id": "existing-daycares",
+      "category": "daycare",
+      "kind": "existing collection",
+      "language": "fr",
+      "path": "/fr/proprietes/garderies/",
+      "canonical": "https://maisonavendreqc.ca/fr/proprietes/garderies/",
+      "intent": "browse-daycare",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    },
+    {
+      "id": "existing-daycares",
+      "category": "daycare",
+      "kind": "existing collection",
+      "language": "zh",
+      "path": "/zh/proprietes/garderies/",
+      "canonical": "https://maisonavendreqc.ca/zh/proprietes/garderies/",
+      "intent": "browse-daycare",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    },
+    {
+      "id": "existing-businesses",
+      "category": "business",
+      "kind": "existing collection",
+      "language": "en",
+      "path": "/en/proprietes/entreprises/",
+      "canonical": "https://maisonavendreqc.ca/en/proprietes/entreprises/",
+      "intent": "browse-business",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    },
+    {
+      "id": "existing-businesses",
+      "category": "business",
+      "kind": "existing collection",
+      "language": "fr",
+      "path": "/fr/proprietes/entreprises/",
+      "canonical": "https://maisonavendreqc.ca/fr/proprietes/entreprises/",
+      "intent": "browse-business",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    },
+    {
+      "id": "existing-businesses",
+      "category": "business",
+      "kind": "existing collection",
+      "language": "zh",
+      "path": "/zh/proprietes/entreprises/",
+      "canonical": "https://maisonavendreqc.ca/zh/proprietes/entreprises/",
+      "intent": "browse-business",
+      "inventoryCount": null,
+      "review": "existing localized category",
+      "publication": "live category and verified preview",
+      "indexing": "unknown",
+      "httpStatus": 200,
+      "technicallyIndexable": true,
+      "sitemap": true,
+      "internalLinkStatus": "verified",
+      "canonicalStatus": "verified",
+      "hreflangStatus": "verified",
+      "schema": [
+        "BreadcrumbList",
+        "CollectionPage"
+      ]
+    }
+  ]
+}

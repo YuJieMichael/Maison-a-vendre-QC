@@ -1,0 +1,125 @@
+{
+  "method": "Chromium, cold contexts, frozen public catalogue responses, sRGB software rendering, explicit fonts, reduced motion, device scale 1 and zero pixelmatch threshold.",
+  "cases": [
+    {
+      "name": "home-fr-phone",
+      "path": "/fr/",
+      "width": 375,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "home-en-tablet",
+      "path": "/en/",
+      "width": 768,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "home-zh",
+      "path": "/zh/",
+      "width": 1024,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "home-desktop",
+      "path": "/fr/",
+      "width": 1440,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "home-ultrawide",
+      "path": "/fr/",
+      "width": 3840,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "buy",
+      "path": "/fr/proprietes/?transaction=sale",
+      "width": 1440,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "rent",
+      "path": "/fr/proprietes/?transaction=rent",
+      "width": 1920,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "form",
+      "path": "/fr/#publier",
+      "width": 2560,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "category",
+      "path": "/fr/proprietes/hotels-motels/",
+      "width": 3440,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "resources",
+      "path": "/fr/ressources/",
+      "width": 3840,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "faq",
+      "path": "/fr/ressources/faq/",
+      "width": 375,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "article",
+      "path": "/ressources/fenetres-maison/fr/",
+      "width": 1440,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "property",
+      "path": "/fr/proprietes/100053/",
+      "width": 1440,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "account",
+      "path": "/en/#login",
+      "width": 768,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    },
+    {
+      "name": "footer",
+      "path": "/en/",
+      "width": 1920,
+      "status": "exact",
+      "pixels": 0,
+      "ratio": 0
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "rows": [
+    {
+      "path": "/fr/commercial/restaurants-a-vendre/",
+      "width": 375,
+      "status": 200,
+      "withoutJavaScript": true,
+      "cta": "/fr/#acheter?propertyType=business&intent=commercial-acquisition",
+      "horizontalOverflow": false,
+      "screenshot": "..\\seo-completion-evidence\\commercial-screenshots-final\\commercial-375.png"
+    },
+    {
+      "path": "/en/commercial/hotel-acquisition-checklist/",
+      "width": 768,
+      "status": 200,
+      "withoutJavaScript": true,
+      "cta": "/en/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "horizontalOverflow": false,
+      "screenshot": "..\\seo-completion-evidence\\commercial-screenshots-final\\commercial-768.png"
+    },
+    {
+      "path": "/zh/commercial/daycare-acquisition-checklist/",
+      "width": 1024,
+      "status": 200,
+      "withoutJavaScript": true,
+      "cta": "/zh/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "horizontalOverflow": false,
+      "screenshot": "..\\seo-completion-evidence\\commercial-screenshots-final\\commercial-1024.png"
+    },
+    {
+      "path": "/fr/commercial/",
+      "width": 1440,
+      "status": 200,
+      "withoutJavaScript": true,
+      "cta": "/fr/#acheter",
+      "horizontalOverflow": false,
+      "screenshot": "..\\seo-completion-evidence\\commercial-screenshots-final\\commercial-1440.png"
+    },
+    {
+      "path": "/fr/commercial/restaurants-a-vendre/",
+      "width": 1920,
+      "status": 200,
+      "withoutJavaScript": true,
+      "cta": "/fr/#acheter?propertyType=business&intent=commercial-acquisition",
+      "horizontalOverflow": false,
+      "screenshot": "..\\seo-completion-evidence\\commercial-screenshots-final\\commercial-1920.png"
+    },
+    {
+      "path": "/en/commercial/hotel-acquisition-checklist/",
+      "width": 2560,
+      "status": 200,
+      "withoutJavaScript": true,
+      "cta": "/en/#acheter?propertyType=hotel-motel&intent=commercial-acquisition",
+      "horizontalOverflow": false,
+      "screenshot": "..\\seo-completion-evidence\\commercial-screenshots-final\\commercial-2560.png"
+    },
+    {
+      "path": "/zh/commercial/daycare-acquisition-checklist/",
+      "width": 3440,
+      "status": 200,
+      "withoutJavaScript": true,
+      "cta": "/zh/#acheter?propertyType=daycare&intent=commercial-acquisition",
+      "horizontalOverflow": false,
+      "screenshot": "..\\seo-completion-evidence\\commercial-screenshots-final\\commercial-3440.png"
+    },
+    {
+      "path": "/fr/commercial/",
+      "width": 3840,
+      "status": 200,
+      "withoutJavaScript": true,
+      "cta": "/fr/#acheter",
+      "horizontalOverflow": false,
+      "screenshot": "..\\seo-completion-evidence\\commercial-screenshots-final\\commercial-3840.png"
+    },
+    {
+      "interaction": "calculator, FAQ discovery link, real listing link, buyer category prefill and seller workflow",
+      "status": "passed"
+    }
+  ]
+}

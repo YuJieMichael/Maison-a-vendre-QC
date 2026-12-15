@@ -1,0 +1,1561 @@
+{
+  "counts": {
+    "editions": 75,
+    "topics": 25,
+    "noExternalSourceLinks": 0,
+    "sensitivePassageFlags": 39,
+    "repeatedHeadingPatterns": 72,
+    "repeatedOpeningPassages": 0
+  },
+  "method": "Static corpus scan. Reused headings, sources and sensitivity flags are triage signals. Optional citation probes verify public HTTP availability only. Review source applicability, dates, translations and factual claims independently.",
+  "citationProbeAt": "2026-12-15T14:25:59.983Z",
+  "sourceAvailability": [
+    {
+      "url": "https://educaloi.qc.ca/capsules/le-bail/",
+      "citedBy": [
+        "/ressources/charges-condo-comparer/en/",
+        "/ressources/charges-condo-comparer/fr/",
+        "/ressources/charges-condo-comparer/zh/",
+        "/ressources/condo-demenagement-ascenseur/en/",
+        "/ressources/condo-demenagement-ascenseur/fr/",
+        "/ressources/condo-demenagement-ascenseur/zh/",
+        "/ressources/vendre-condo-stationnement/en/",
+        "/ressources/vendre-condo-stationnement/fr/",
+        "/ressources/vendre-condo-stationnement/zh/",
+        "/ressources/plex-occupation-revenus/en/",
+        "/ressources/plex-occupation-revenus/fr/",
+        "/ressources/plex-occupation-revenus/zh/",
+        "/ressources/plex-compteur-commun/en/",
+        "/ressources/plex-compteur-commun/fr/",
+        "/ressources/plex-compteur-commun/zh/",
+        "/ressources/vendre-plex-etat-locatif/en/",
+        "/ressources/vendre-plex-etat-locatif/fr/",
+        "/ressources/vendre-plex-etat-locatif/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://educaloi.qc.ca/capsules/le-bail/"
+    },
+    {
+      "url": "https://educaloi.qc.ca/capsules/le-chauffage-et-le-logement/",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/fr/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://educaloi.qc.ca/capsules/le-chauffage-et-le-logement/"
+    },
+    {
+      "url": "https://itools-ioutils.fcac-acfc.gc.ca/bp-pb/budget-planner",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/fr/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://itools-ioutils.fcac-acfc.gc.ca/bp-pb/budget-planner"
+    },
+    {
+      "url": "https://juridiqc.gouv.qc.ca/etre-locataire/trouver-un-logement/recherche-et-visite/recherche-de-logement-de-l-importance-d-etablir-un-budget-pour-cibler-les-logements-adaptes-a-vos-moyens",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/fr/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://juridiqc.gouv.qc.ca/etre-locataire/trouver-un-logement/recherche-et-visite/recherche-de-logement-de-l-importance-d-etablir-un-budget-pour-cibler-les-logements-adaptes-a-vos-moyens"
+    },
+    {
+      "url": "https://juridiqc.gouv.qc.ca/etre-locataire/trouver-un-logement/signature-du-bail/a-faire-avant-de-signer-un-bail-de-logement",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/fr/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://juridiqc.gouv.qc.ca/etre-locataire/trouver-un-logement/signature-du-bail/a-faire-avant-de-signer-un-bail-de-logement"
+    },
+    {
+      "url": "https://www.artm.quebec/tarification/",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/fr/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.artm.quebec/tarification/"
+    },
+    {
+      "url": "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/due-diligence-when-buying-business-checklist",
+      "citedBy": [
+        "/ressources/acheter-commerce-stock/en/",
+        "/ressources/acheter-commerce-stock/fr/",
+        "/ressources/acheter-commerce-stock/zh/",
+        "/ressources/entreprise-passation/en/",
+        "/ressources/entreprise-passation/fr/",
+        "/ressources/entreprise-passation/zh/",
+        "/ressources/vendre-commerce-abonnements/en/",
+        "/ressources/vendre-commerce-abonnements/fr/",
+        "/ressources/vendre-commerce-abonnements/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/due-diligence-when-buying-business-checklist"
+    },
+    {
+      "url": "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence",
+      "citedBy": [
+        "/ressources/motel-nuitees/en/",
+        "/ressources/motel-nuitees/fr/",
+        "/ressources/motel-nuitees/zh/",
+        "/ressources/hotel-lingerie/en/",
+        "/ressources/hotel-lingerie/fr/",
+        "/ressources/hotel-lingerie/zh/",
+        "/ressources/vendre-hotel-chambres/en/",
+        "/ressources/vendre-hotel-chambres/fr/",
+        "/ressources/vendre-hotel-chambres/zh/",
+        "/ressources/local-commercial-loyer-additionnel/en/",
+        "/ressources/local-commercial-loyer-additionnel/fr/",
+        "/ressources/local-commercial-loyer-additionnel/zh/",
+        "/ressources/entrepot-livraisons/en/",
+        "/ressources/entrepot-livraisons/fr/",
+        "/ressources/entrepot-livraisons/zh/",
+        "/ressources/immeuble-commercial-vacance/en/",
+        "/ressources/immeuble-commercial-vacance/fr/",
+        "/ressources/immeuble-commercial-vacance/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    },
+    {
+      "url": "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/what-are-steps-buying-business",
+      "citedBy": [
+        "/ressources/acheter-commerce-stock/en/",
+        "/ressources/acheter-commerce-stock/fr/",
+        "/ressources/acheter-commerce-stock/zh/",
+        "/ressources/entreprise-passation/en/",
+        "/ressources/entreprise-passation/fr/",
+        "/ressources/entreprise-passation/zh/",
+        "/ressources/vendre-commerce-abonnements/en/",
+        "/ressources/vendre-commerce-abonnements/fr/",
+        "/ressources/vendre-commerce-abonnements/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/what-are-steps-buying-business"
+    },
+    {
+      "url": "https://www.cmhc-schl.gc.ca/consommateurs/louer-un-logement/je-veux-louer-un-logement/visiter-le-logement",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/fr/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.cmhc-schl.gc.ca/consommateurs/louer-un-logement/je-veux-louer-un-logement/visiter-le-logement"
+    },
+    {
+      "url": "https://www.cmhc-schl.gc.ca/consumers/renting-a-home/i-want-to-rent/visiting-the-rental-property",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.cmhc-schl.gc.ca/consumers/renting-a-home/i-want-to-rent/visiting-the-rental-property"
+    },
+    {
+      "url": "https://www.hydroquebec.com/residential/customer-space/moving/",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/zh/",
+        "/ressources/plex-occupation-revenus/en/",
+        "/ressources/plex-occupation-revenus/fr/",
+        "/ressources/plex-occupation-revenus/zh/",
+        "/ressources/plex-compteur-commun/en/",
+        "/ressources/plex-compteur-commun/fr/",
+        "/ressources/plex-compteur-commun/zh/",
+        "/ressources/vendre-plex-etat-locatif/en/",
+        "/ressources/vendre-plex-etat-locatif/fr/",
+        "/ressources/vendre-plex-etat-locatif/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.hydroquebec.com/residential/customer-space/moving/"
+    },
+    {
+      "url": "https://www.hydroquebec.com/residential/customer-space/moving/estimate-electricity-costs.html",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/zh/",
+        "/ressources/fenetres-maison/en/",
+        "/ressources/fenetres-maison/fr/",
+        "/ressources/fenetres-maison/zh/",
+        "/ressources/maison-chauffee-hiver/en/",
+        "/ressources/maison-chauffee-hiver/fr/",
+        "/ressources/maison-chauffee-hiver/zh/",
+        "/ressources/preparer-maison-vente/en/",
+        "/ressources/preparer-maison-vente/fr/",
+        "/ressources/preparer-maison-vente/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.hydroquebec.com/residential/customer-space/moving/estimate-electricity-costs.html"
+    },
+    {
+      "url": "https://www.hydroquebec.com/residentiel/espace-clients/demenagement/",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/fr/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.hydroquebec.com/residentiel/espace-clients/demenagement/"
+    },
+    {
+      "url": "https://www.hydroquebec.com/residentiel/espace-clients/demenagement/estimer-couts-residence.html",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/fr/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.hydroquebec.com/residentiel/espace-clients/demenagement/estimer-couts-residence.html"
+    },
+    {
+      "url": "https://www.oaciq.com/fr/grand-public/acheter/ce-quil-faut-savoir-avant-dacheter-une-copropriete/",
+      "citedBy": [
+        "/ressources/charges-condo-comparer/en/",
+        "/ressources/charges-condo-comparer/fr/",
+        "/ressources/charges-condo-comparer/zh/",
+        "/ressources/condo-demenagement-ascenseur/en/",
+        "/ressources/condo-demenagement-ascenseur/fr/",
+        "/ressources/condo-demenagement-ascenseur/zh/",
+        "/ressources/vendre-condo-stationnement/en/",
+        "/ressources/vendre-condo-stationnement/fr/",
+        "/ressources/vendre-condo-stationnement/zh/"
+      ],
+      "status": 403,
+      "finalUrl": "https://www.oaciq.com/fr/grand-public/acheter/ce-quil-faut-savoir-avant-dacheter-une-copropriete/"
+    },
+    {
+      "url": "https://www.oaciq.com/fr/grand-public/acheter/guide-acheteur/acheteur-pendant-une-propriete-vous-interesse/acheteur-les-declarations-du-vendeur-sur-limmeuble/",
+      "citedBy": [
+        "/ressources/fenetres-maison/en/",
+        "/ressources/fenetres-maison/fr/",
+        "/ressources/fenetres-maison/zh/",
+        "/ressources/maison-chauffee-hiver/en/",
+        "/ressources/maison-chauffee-hiver/fr/",
+        "/ressources/maison-chauffee-hiver/zh/",
+        "/ressources/preparer-maison-vente/en/",
+        "/ressources/preparer-maison-vente/fr/",
+        "/ressources/preparer-maison-vente/zh/"
+      ],
+      "status": 403,
+      "finalUrl": "https://www.oaciq.com/fr/grand-public/acheter/guide-acheteur/acheteur-pendant-une-propriete-vous-interesse/acheteur-les-declarations-du-vendeur-sur-limmeuble/"
+    },
+    {
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/amenagement-modification-installation",
+      "citedBy": [
+        "/ressources/garderie-repas/en/",
+        "/ressources/garderie-repas/fr/",
+        "/ressources/garderie-repas/zh/",
+        "/ressources/garderie-amenagement/en/",
+        "/ressources/garderie-amenagement/fr/",
+        "/ressources/garderie-amenagement/zh/",
+        "/ressources/vendre-garderie-inventaire/en/",
+        "/ressources/vendre-garderie-inventaire/fr/",
+        "/ressources/vendre-garderie-inventaire/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/amenagement-modification-installation"
+    },
+    {
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde",
+      "citedBy": [
+        "/ressources/garderie-repas/en/",
+        "/ressources/garderie-repas/fr/",
+        "/ressources/garderie-repas/zh/",
+        "/ressources/garderie-amenagement/en/",
+        "/ressources/garderie-amenagement/fr/",
+        "/ressources/garderie-amenagement/zh/",
+        "/ressources/vendre-garderie-inventaire/en/",
+        "/ressources/vendre-garderie-inventaire/fr/",
+        "/ressources/vendre-garderie-inventaire/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    },
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-zonage",
+      "citedBy": [
+        "/ressources/terrain-branchement/en/",
+        "/ressources/terrain-branchement/fr/",
+        "/ressources/terrain-branchement/zh/",
+        "/ressources/terrain-acces-hiver/en/",
+        "/ressources/terrain-acces-hiver/fr/",
+        "/ressources/terrain-acces-hiver/zh/",
+        "/ressources/vendre-terrain-etudes/en/",
+        "/ressources/vendre-terrain-etudes/fr/",
+        "/ressources/vendre-terrain-etudes/zh/",
+        "/ressources/local-commercial-loyer-additionnel/en/",
+        "/ressources/local-commercial-loyer-additionnel/fr/",
+        "/ressources/local-commercial-loyer-additionnel/zh/",
+        "/ressources/entrepot-livraisons/en/",
+        "/ressources/entrepot-livraisons/fr/",
+        "/ressources/entrepot-livraisons/zh/",
+        "/ressources/immeuble-commercial-vacance/en/",
+        "/ressources/immeuble-commercial-vacance/fr/",
+        "/ressources/immeuble-commercial-vacance/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-zonage"
+    },
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/information-fonciere/cadastre/consulter-cadastre",
+      "citedBy": [
+        "/ressources/terrain-branchement/en/",
+        "/ressources/terrain-branchement/fr/",
+        "/ressources/terrain-branchement/zh/",
+        "/ressources/terrain-acces-hiver/en/",
+        "/ressources/terrain-acces-hiver/fr/",
+        "/ressources/terrain-acces-hiver/zh/",
+        "/ressources/vendre-terrain-etudes/en/",
+        "/ressources/vendre-terrain-etudes/fr/",
+        "/ressources/vendre-terrain-etudes/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.quebec.ca/habitation-territoire/information-fonciere/cadastre/consulter-cadastre"
+    },
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/location/bail",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/fr/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.quebec.ca/habitation-territoire/location/bail"
+    },
+    {
+      "url": "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement",
+      "citedBy": [
+        "/ressources/motel-nuitees/en/",
+        "/ressources/motel-nuitees/fr/",
+        "/ressources/motel-nuitees/zh/",
+        "/ressources/hotel-lingerie/en/",
+        "/ressources/hotel-lingerie/fr/",
+        "/ressources/hotel-lingerie/zh/",
+        "/ressources/vendre-hotel-chambres/en/",
+        "/ressources/vendre-hotel-chambres/fr/",
+        "/ressources/vendre-hotel-chambres/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    },
+    {
+      "url": "https://www.tal.gouv.qc.ca/fr/droit-du-locateur-de-mettre-fin-au-bail/reprise-de-logement",
+      "citedBy": [
+        "/ressources/plex-occupation-revenus/en/",
+        "/ressources/plex-occupation-revenus/fr/",
+        "/ressources/plex-occupation-revenus/zh/",
+        "/ressources/plex-compteur-commun/en/",
+        "/ressources/plex-compteur-commun/fr/",
+        "/ressources/plex-compteur-commun/zh/",
+        "/ressources/vendre-plex-etat-locatif/en/",
+        "/ressources/vendre-plex-etat-locatif/fr/",
+        "/ressources/vendre-plex-etat-locatif/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.tal.gouv.qc.ca/fr/droit-du-locateur-de-mettre-fin-au-bail/reprise-de-logement"
+    }
+  ],
+  "reported": [
+    {
+      "path": "/ressources/loyer-et-electricite/en/",
+      "lang": "en",
+      "title": "Which Québec apartment costs less once you add electricity?",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "itools-ioutils.fcac-acfc.gc.ca",
+        "juridiqc.gouv.qc.ca",
+        "www.artm.quebec",
+        "www.cmhc-schl.gc.ca",
+        "www.hydroquebec.com",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2234,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 0,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/loyer-et-electricite/fr/",
+      "lang": "fr",
+      "title": "Deux logements à louer au Québec : lequel coûte moins cher avec l’électricité?",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "itools-ioutils.fcac-acfc.gc.ca",
+        "juridiqc.gouv.qc.ca",
+        "www.artm.quebec",
+        "www.cmhc-schl.gc.ca",
+        "www.hydroquebec.com",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2224,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 0,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/loyer-et-electricite/zh/",
+      "lang": "zh",
+      "title": "在魁北克租房，加上电费后哪套更便宜？",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "itools-ioutils.fcac-acfc.gc.ca",
+        "juridiqc.gouv.qc.ca",
+        "www.artm.quebec",
+        "www.cmhc-schl.gc.ca",
+        "www.hydroquebec.com",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3909,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 0,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/fenetres-maison/en/",
+      "lang": "en",
+      "title": "Buying a house with aging windows: how many actually need replacing?",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2071,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/fenetres-maison/fr/",
+      "lang": "fr",
+      "title": "Avant d’acheter une maison, combien de fenêtres faut-il vraiment remplacer?",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2303,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/fenetres-maison/zh/",
+      "lang": "zh",
+      "title": "买带旧窗的独立屋，究竟要换几扇窗？",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 3367,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/maison-chauffee-hiver/en/",
+      "lang": "en",
+      "title": "Renting an electrically heated house: budgeting for the first winter",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2085,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/maison-chauffee-hiver/fr/",
+      "lang": "fr",
+      "title": "Louer une maison chauffée à l’électricité : budgéter le premier hiver",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2298,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/maison-chauffee-hiver/zh/",
+      "lang": "zh",
+      "title": "租电暖独立屋：怎样做第一个冬天的预算",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 3385,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/preparer-maison-vente/en/",
+      "lang": "en",
+      "title": "Preparing a house for sale: which rooms are worth repainting?",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2079,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/preparer-maison-vente/fr/",
+      "lang": "fr",
+      "title": "Préparer une maison à vendre : quels travaux de peinture retenir?",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2305,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/preparer-maison-vente/zh/",
+      "lang": "zh",
+      "title": "独立屋出售前，哪些房间值得重新粉刷？",
+      "sourceHosts": [
+        "www.hydroquebec.com",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 3366,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/charges-condo-comparer/en/",
+      "lang": "en",
+      "title": "Comparing condo fees: what does the monthly amount actually cover?",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2069,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/charges-condo-comparer/fr/",
+      "lang": "fr",
+      "title": "Comparer deux condos : que couvrent les charges mensuelles?",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2284,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/charges-condo-comparer/zh/",
+      "lang": "zh",
+      "title": "买公寓比较管理费：每月费用究竟包括什么？",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 3369,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/condo-demenagement-ascenseur/en/",
+      "lang": "en",
+      "title": "Renting a condo: planning a move around the elevator booking",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2068,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/condo-demenagement-ascenseur/fr/",
+      "lang": "fr",
+      "title": "Louer un condo : planifier le déménagement avec un ascenseur réservé",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2262,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/condo-demenagement-ascenseur/zh/",
+      "lang": "zh",
+      "title": "租共管公寓：按电梯预约时段安排搬家",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 3317,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-condo-stationnement/en/",
+      "lang": "en",
+      "title": "Selling a condo with rented parking: what belongs in the listing?",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2079,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-condo-stationnement/fr/",
+      "lang": "fr",
+      "title": "Vendre un condo : comment présenter une place de stationnement louée?",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 2294,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-condo-stationnement/zh/",
+      "lang": "zh",
+      "title": "出售带租用车位的公寓，房源说明该怎样写？",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.oaciq.com"
+      ],
+      "headings": 14,
+      "textUnits": 3347,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/plex-occupation-revenus/en/",
+      "lang": "en",
+      "title": "Buying a duplex to live in: model two occupancy scenarios",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2084,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/plex-occupation-revenus/fr/",
+      "lang": "fr",
+      "title": "Acheter un duplex pour y habiter : établir deux budgets d’occupation",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2330,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/plex-occupation-revenus/zh/",
+      "lang": "zh",
+      "title": "买复式出租楼自住：先做两套入住预算",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3416,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/plex-compteur-commun/en/",
+      "lang": "en",
+      "title": "Rental plex utilities: separating common-area electricity from tenant bills",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2060,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/plex-compteur-commun/fr/",
+      "lang": "fr",
+      "title": "Plex locatif : séparer l’électricité des parties communes des comptes privés",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2281,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/plex-compteur-commun/zh/",
+      "lang": "zh",
+      "title": "出租多单元楼：怎样区分公区电费与住户账单",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3318,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-plex-etat-locatif/en/",
+      "lang": "en",
+      "title": "Selling a triplex: reconcile the rent roll with actual receipts",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2098,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-plex-etat-locatif/fr/",
+      "lang": "fr",
+      "title": "Vendre un triplex : rapprocher l’état locatif des encaissements",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2311,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-plex-etat-locatif/zh/",
+      "lang": "zh",
+      "title": "出售三单元住宅：如何核对租约台账与实收租金",
+      "sourceHosts": [
+        "educaloi.qc.ca",
+        "www.hydroquebec.com",
+        "www.tal.gouv.qc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3344,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/terrain-branchement/en/",
+      "lang": "en",
+      "title": "Buying land: budgeting the service run to the house",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2058,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/terrain-branchement/fr/",
+      "lang": "fr",
+      "title": "Acheter un terrain : chiffrer le raccordement jusqu’à la maison",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2315,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/terrain-branchement/zh/",
+      "lang": "zh",
+      "title": "买地建房：如何估算接口到房屋的接入成本",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3296,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/terrain-acces-hiver/en/",
+      "lang": "en",
+      "title": "Recreational land: comparing winter access costs",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2050,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/terrain-acces-hiver/fr/",
+      "lang": "fr",
+      "title": "Terrain de villégiature : comparer les coûts d’accès en hiver",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2270,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/terrain-acces-hiver/zh/",
+      "lang": "zh",
+      "title": "休闲用地：比较冬季通行成本",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3249,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-terrain-etudes/en/",
+      "lang": "en",
+      "title": "Selling land: organizing site investigations before listing",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2060,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-terrain-etudes/fr/",
+      "lang": "fr",
+      "title": "Vendre un terrain : organiser les études de site avant la mise en marché",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2304,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-terrain-etudes/zh/",
+      "lang": "zh",
+      "title": "出售土地：挂牌前如何整理现场调查",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3313,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/motel-nuitees/en/",
+      "lang": "en",
+      "title": "Buying a motel: verifying paid room nights in the low season",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2072,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/motel-nuitees/fr/",
+      "lang": "fr",
+      "title": "Acheter un motel : vérifier les nuitées vendues en basse saison",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2288,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/motel-nuitees/zh/",
+      "lang": "zh",
+      "title": "收购汽车旅馆：核查淡季实际售出的间夜",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3357,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/hotel-lingerie/en/",
+      "lang": "en",
+      "title": "Running a small hotel: comparing laundry service bids",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2036,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/hotel-lingerie/fr/",
+      "lang": "fr",
+      "title": "Exploiter un petit hôtel : comparer deux offres de blanchisserie",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2252,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/hotel-lingerie/zh/",
+      "lang": "zh",
+      "title": "经营小型酒店：比较布草洗涤报价",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3295,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-hotel-chambres/en/",
+      "lang": "en",
+      "title": "Selling a hotel: documenting refurbished rooms and remaining work",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2094,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-hotel-chambres/fr/",
+      "lang": "fr",
+      "title": "Vendre un hôtel : documenter les chambres rénovées et celles à reprendre",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2299,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-hotel-chambres/zh/",
+      "lang": "zh",
+      "title": "出售酒店：厘清已翻新客房与待完工程",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3362,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/garderie-repas/en/",
+      "lang": "en",
+      "title": "Buying a daycare: reconciling meal orders with attendance",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2015,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/garderie-repas/fr/",
+      "lang": "fr",
+      "title": "Acheter une garderie : rapprocher les repas commandés de la fréquentation",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2265,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/garderie-repas/zh/",
+      "lang": "zh",
+      "title": "收购托儿机构：如何用出勤记录核对订餐量",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3330,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/garderie-amenagement/en/",
+      "lang": "en",
+      "title": "Leasing daycare space: scoping fit-out before committing",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2029,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/garderie-amenagement/fr/",
+      "lang": "fr",
+      "title": "Louer un local pour garderie : chiffrer l’aménagement avant de s’engager",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2265,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/garderie-amenagement/zh/",
+      "lang": "zh",
+      "title": "租托儿场地：签约前怎样界定改造预算",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3333,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-garderie-inventaire/en/",
+      "lang": "en",
+      "title": "Selling a daycare: documenting which equipment transfers",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2041,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-garderie-inventaire/fr/",
+      "lang": "fr",
+      "title": "Vendre une garderie : inventorier le matériel qui accompagne la transaction",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2268,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-garderie-inventaire/zh/",
+      "lang": "zh",
+      "title": "出售托儿机构：怎样盘点随交易转交的设备",
+      "sourceHosts": [
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3311,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/acheter-commerce-stock/en/",
+      "lang": "en",
+      "title": "Buying a business: checking the inventory included in the price",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2066,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/acheter-commerce-stock/fr/",
+      "lang": "fr",
+      "title": "Acheter un commerce : vérifier le stock qui entre dans le prix",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2293,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/acheter-commerce-stock/zh/",
+      "lang": "zh",
+      "title": "收购商铺经营业务：怎样核对成交价里的存货",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3345,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/entreprise-passation/en/",
+      "lang": "en",
+      "title": "Taking over a business: budgeting the seller’s handover hours",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2070,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/entreprise-passation/fr/",
+      "lang": "fr",
+      "title": "Reprendre une entreprise : budgéter les heures de passation avec le vendeur",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2258,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/entreprise-passation/zh/",
+      "lang": "zh",
+      "title": "接手生意：怎样为原业主交接工时做预算",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3324,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-commerce-abonnements/en/",
+      "lang": "en",
+      "title": "Selling a business: explaining software subscriptions to the buyer",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2077,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-commerce-abonnements/fr/",
+      "lang": "fr",
+      "title": "Vendre son commerce : expliquer les abonnements logiciels à l’acquéreur",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2292,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/vendre-commerce-abonnements/zh/",
+      "lang": "zh",
+      "title": "出售生意：如何向买方说明软件订阅成本",
+      "sourceHosts": [
+        "www.bdc.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3319,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/local-commercial-loyer-additionnel/en/",
+      "lang": "en",
+      "title": "Leasing commercial space: reading additional rent per square foot",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2067,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/local-commercial-loyer-additionnel/fr/",
+      "lang": "fr",
+      "title": "Louer un local commercial : lire le loyer additionnel au pied carré",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2299,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/local-commercial-loyer-additionnel/zh/",
+      "lang": "zh",
+      "title": "租商业场地：如何理解按平方英尺计算的附加租金",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3348,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": true,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/entrepot-livraisons/en/",
+      "lang": "en",
+      "title": "Choosing a warehouse: measuring dock handling costs",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2045,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/entrepot-livraisons/fr/",
+      "lang": "fr",
+      "title": "Choisir un entrepôt : mesurer le coût des livraisons au quai",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2260,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/entrepot-livraisons/zh/",
+      "lang": "zh",
+      "title": "选择仓库：怎样估算卸货月台的收货成本",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3326,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/immeuble-commercial-vacance/en/",
+      "lang": "en",
+      "title": "Selling commercial property: showing the carrying cost of a vacant suite",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2058,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": false,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/immeuble-commercial-vacance/fr/",
+      "lang": "fr",
+      "title": "Vendre un immeuble commercial : expliquer le coût d’une suite vacante",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 2288,
+      "unit": "word tokens",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    },
+    {
+      "path": "/ressources/immeuble-commercial-vacance/zh/",
+      "lang": "zh",
+      "title": "出售商业物业：怎样说明空置单元的持有成本",
+      "sourceHosts": [
+        "www.bdc.ca",
+        "www.quebec.ca"
+      ],
+      "headings": 14,
+      "textUnits": 3336,
+      "unit": "Han characters",
+      "sensitivityReviewRecommended": false,
+      "illustrativeAmounts": true,
+      "sharedTemplateHeadings": 12,
+      "sharedOpeningPassages": 0
+    }
+  ]
+}

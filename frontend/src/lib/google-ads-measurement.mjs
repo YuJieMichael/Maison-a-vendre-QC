@@ -1,4 +1,9 @@
+import {searchReferral} from './search-referral.mjs';
+
 const preferenceKey = 'google-ads-measurement:v1';
+const sellerPreferenceKey = 'seller-offer-measurement:v1';
+let sellerPreference;
+let analyticsLoaded = false;
 const denied = {
   ad_storage: 'denied', ad_user_data: 'denied',
   ad_personalization: 'denied', analytics_storage: 'denied',
@@ -18,6 +23,24 @@ function privacySignal() {
   return navigator.globalPrivacyControl === true || ['1', 'yes'].includes(navigator.doNotTrack);
 }
 
+const referralKey='seller-search-referral:v1';
+const sourceValues=new Set(['google_organic','bing_organic','chatgpt_referral','perplexity_referral','copilot_referral',
+  'paid_search','direct_or_unavailable','other_referral']);
+function sellerEventContext() {
+  const current=new URL(location.href);
+  let previous;
+  try {
+    const stored=JSON.parse(sessionStorage.getItem(referralKey)||'null');
+    if(stored&&sourceValues.has(stored.source)&&stored.until>Date.now()&&stored.until<=Date.now()+1800000)previous=stored;
+  } catch {}
+  const acquisition=searchReferral(document.referrer,current,previous?.source);
+  if(acquisition!==previous?.source)try{
+    sessionStorage.setItem(referralKey,JSON.stringify({source:acquisition,until:Date.now()+1800000}));
+  }catch{}
+  const localized=/^\/(en|fr|zh)\//.exec(current.pathname)?.[1]||'fr';
+  return {acquisition_channel:acquisition,page_location:current.origin+'/'+localized+'/',page_referrer:''};
+}
+
 function readPreference() {
   try {
     const value = localStorage.getItem(preferenceKey);
@@ -27,6 +50,10 @@ function readPreference() {
   }
 }
 
+function readSellerPreference(){try{return localStorage.getItem(sellerPreferenceKey)==='granted'?'granted':'denied';}catch{return 'denied';}}
+function hasAnalytics(){return /^G-[A-Z0-9]+$/.test(config?.analyticsId||'');}
+function consentState(){return {...granted,analytics_storage:hasAnalytics()&&sellerPreference==='granted'?'granted':'denied'};}
+function loadAnalytics(){if(!loaded||!hasAnalytics()||sellerPreference!=='granted'||preference!=='granted'||privacySignal()||analyticsLoaded)return;window.gtag('config',config.analyticsId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});analyticsLoaded=true;}
 function command() {
   (window.dataLayer ??= []).push(arguments);
 }
@@ -37,7 +64,7 @@ function loadTag() {
   if (loaded || preference !== 'granted' || privacySignal()) return;
   window.gtag ??= command;
   window.gtag('consent', 'default', denied);
-  window.gtag('consent', 'update', granted);
+  window.gtag('consent', 'update', consentState());
   window.gtag('js', new Date());
   window.gtag('config', config.tagId, { allow_ad_personalization_signals: false, send_page_view: false });
   const script = document.createElement('script');
@@ -45,6 +72,7 @@ function loadTag() {
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + config.tagId;
   document.head.append(script);
   loaded = true;
+  loadAnalytics();
 }
 
 function button(text, action) {
@@ -68,6 +96,7 @@ export function installGoogleAdsMeasurement(options) {
   if (!mount) return;
   config = options;
   preference = readPreference();
+  sellerPreference = readSellerPreference();
 
   const dialog = document.createElement('dialog');
   dialog.className = 'ads-measurement-dialog';
@@ -77,9 +106,13 @@ export function installGoogleAdsMeasurement(options) {
   const description = document.createElement('p');
   const choose = value => {
     preference = value;
+    sellerPreference = hasAnalytics()?value:'denied';
+    try { localStorage.setItem(sellerPreferenceKey,sellerPreference); } catch {}
     try { localStorage.setItem(preferenceKey, value); } catch { /* Session choice still applies. */ }
-    if (loaded) window.gtag('consent', 'update', value === 'granted' ? granted : denied);
+    if (loaded) window.gtag('consent', 'update', value === 'granted' ? consentState() : denied);
     else if (value === 'granted') loadTag();
+    loadAnalytics();
+    if(value!=='granted'){try{sessionStorage.removeItem('seller-popup-attribution:v1');}catch{}}
     dialog.close();
   };
   const accept = button('', () => choose('granted'));
@@ -91,7 +124,11 @@ export function installGoogleAdsMeasurement(options) {
     const lang = document.documentElement.lang.split('-')[0];
     const [title, detail, yes, no, dismiss] = copy[lang] || copy.fr;
     heading.textContent = opener.textContent = title;
-    description.textContent = detail;
+    description.textContent = hasAnalytics()?({
+      en:'Allow Google to measure ad enquiries, seller-offer interactions and completed listing submissions? This uses advertising and analytics cookies. Your form answers are never included.',
+      fr:'Autoriser Google à mesurer les demandes issues des annonces, les interactions avec l’offre aux vendeurs et les annonces soumises? Cette mesure utilise des témoins publicitaires et analytiques. Les réponses aux formulaires ne sont jamais transmises.',
+      zh:'是否允许 Google 使用广告及分析 Cookie，衡量广告询盘、卖家优惠互动及已完成的房源提交？不会发送表单填写内容。'
+    }[lang]||detail):detail;
     accept.textContent = yes;
     decline.textContent = no;
     close.textContent = dismiss;
@@ -106,10 +143,12 @@ export function installGoogleAdsMeasurement(options) {
   new MutationObserver(renderCopy).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   window.addEventListener('storage', event => {
-    if (event.key !== preferenceKey && event.key !== null) return;
+    if (event.key !== preferenceKey && event.key !== sellerPreferenceKey && event.key !== null) return;
     preference = readPreference();
-    if (loaded) window.gtag('consent', 'update', preference === 'granted' ? granted : denied);
+  sellerPreference = readSellerPreference();
+    if (loaded) window.gtag('consent', 'update', preference === 'granted' ? consentState() : denied);
     else loadTag();
+    loadAnalytics();
   });
   if (preference === 'granted') loadTag();
   else if (!preference && (['gclid', 'gbraid', 'wbraid'].some(key => query.has(key)) ||
@@ -125,4 +164,32 @@ export function trackGoogleAdsLead(kind, requestId) {
     window.gtag('event', 'conversion', { send_to: config.tagId + '/' + config[kind], transaction_id: requestId });
     reported.add(key);
   } catch { /* Measurement should never interrupt a confirmed enquiry. */ }
+}
+
+// Custom seller funnel events share the existing consent UI and Google tag.
+// A GA4 destination is optional; no events are queued retroactively without consent.
+export function sellerMeasurementAllowed(){return loaded&&analyticsLoaded&&preference==='granted'&&sellerPreference==='granted'&&!privacySignal()&&location.origin===config?.origin;}
+const sellerEvents=new Set(['seller_popup_impression','seller_popup_dismissed','seller_popup_cta_clicked']);
+export function trackSellerPopupEvent(event,details={}){
+ if(!sellerMeasurementAllowed()||!sellerEvents.has(event))return false;
+ try{
+  window.gtag('event',event,{send_to:config.analyticsId,...sellerEventContext(),popup_id:'first_month_free_v1',placement:details.placement==='mobile'?'mobile':'desktop',language:['fr','en','zh'].includes(details.language)?details.language:'fr'});
+  if(event==='seller_popup_cta_clicked')try{sessionStorage.setItem('seller-popup-attribution:v1',String(Date.now()));}catch{}
+  return true;
+ }catch{return false;}
+}
+export function trackSellerFunnelEvent(event,language){
+ if(!sellerMeasurementAllowed()||!['seller_listing_started','seller_offer_cta_clicked'].includes(event))return false;
+ try {
+  window.gtag('event',event,{send_to:config.analyticsId,...sellerEventContext(),
+    language:['fr','en','zh'].includes(language)?language:'fr'});
+  return true;
+ } catch { return false; }
+}
+export function trackSellerListingSubmitted(requestId){
+ if(!sellerMeasurementAllowed()||!/^[a-f\d-]{36}$/i.test(requestId))return;
+ const key='seller_listing_submitted:'+requestId;if(reported.has(key))return;
+ let source='other';
+ try{const at=Number(sessionStorage.getItem('seller-popup-attribution:v1'));if(at>0&&at<=Date.now()&&Date.now()-at<30*60*1000)source='seller_popup';}catch{}
+ try{window.gtag('event','seller_listing_submitted',{send_to:config.analyticsId,...sellerEventContext(),popup_id:'first_month_free_v1',submission_source:source,transaction_id:requestId});reported.add(key);try{sessionStorage.removeItem('seller-popup-attribution:v1');}catch{}}catch{}
 }

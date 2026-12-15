@@ -473,7 +473,7 @@ export function Dashboard({ lang }: { lang: Language }) {
                       ? (period === "14"
                           ? ["1 240", "32", "8", "2"]
                           : ["2 180", "56", "15", "5"])[i]
-                      : "—"}
+                      : "–"}
                   </strong>
                   <small>
                     {sample

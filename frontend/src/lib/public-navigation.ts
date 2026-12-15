@@ -18,27 +18,24 @@ export function inSiteHref(event:MouseEvent):string|null {
   return url.pathname+url.search+url.hash;
 }
 
-type ViewTransition={ready?:Promise<void>;finished?:Promise<void>;updateCallbackDone?:Promise<void>};
-type ViewTransitionDocument=Document&{startViewTransition?:(update:()=>void)=>ViewTransition|undefined};
-
 /**
- * Remembers the current scroll position, then shows the new address in place.
- * Where the browser supports view transitions, the page cross-fades and a
- * clicked listing photo grows into the property page's main photo.
+ * Navigates inside the public site. Keep the source URL on the new entry so a
+ * listing's Back to results link can restore the exact previous result list.
  */
-export function openInSite(href:string,photo?:HTMLElement|null){
+export function openInSite(href:string){
+  const from=location.pathname+location.search+location.hash;
   history.replaceState({...(history.state??{}),scrollY:window.scrollY},'');
-  const show=()=>{
-    history.pushState(null,'',href);
-    // Render synchronously so the transition captures the new page.
-    flushSync(()=>dispatchEvent(new PopStateEvent('popstate',{state:null})));
-  };
-  const doc=document as ViewTransitionDocument;
-  if(typeof doc.startViewTransition!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches){show();return;}
-  if(photo)photo.style.viewTransitionName='property-photo';
-  const transition=doc.startViewTransition(()=>{if(photo)photo.style.viewTransitionName='';show();});
-  // A skipped animation (hidden tab, quick second click) still shows the page; it is not an error.
-  for(const done of [transition?.ready,transition?.finished,transition?.updateCallbackDone])done?.catch(()=>{});
+  history.pushState({from},'',href);
+  flushSync(()=>dispatchEvent(new PopStateEvent('popstate',{state:null})));
+}
+
+/** Fall back to the normal results URL when a listing was opened directly. */
+export function returnToResults(href:string){
+  if(history.state?.from===href){
+    history.back();
+  }else{
+    openInSite(href);
+  }
 }
 
 /** The scroll position saved for the history entry being returned to. */

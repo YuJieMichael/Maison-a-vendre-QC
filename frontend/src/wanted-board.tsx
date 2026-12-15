@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
-import {ArrowRight,CheckCircle2,EyeOff,MessageSquare,Search,ShieldCheck} from 'lucide-react';
+import {ArrowRight,CheckCircle2,EyeOff,MessageSquare,ShieldCheck} from 'lucide-react';
 import {useAuth} from './auth';
 import type {Language} from './seller-copy';
 import {wantedCopy} from './wanted-board-copy';
@@ -98,7 +98,7 @@ export function WantedBoard({lang}:{lang:Language}){
   const visibleMine=privateAccount===userId?mine:[],visibleSent=privateAccount===userId?sent:[];
   const ownIds=new Set(visibleMine.map(card=>card.id));
   return <section className="wanted-page" aria-labelledby="wanted-title">
-    <header className="wanted-hero"><div className="wanted-hero-symbol"><Search aria-hidden="true"/></div><p className="wanted-eyebrow">{t.eyebrow}</p><h1 id="wanted-title">{t.title}</h1><p>{t.intro}</p><div className="wanted-privacy"><ShieldCheck aria-hidden="true"/><span>{t.privacy}</span></div></header>
+    <header className="wanted-hero"><p className="wanted-eyebrow">{t.eyebrow}</p><h1 id="wanted-title">{t.title}</h1><p>{t.intro}</p><div className="wanted-privacy"><ShieldCheck aria-hidden="true"/><span>{t.privacy}</span></div></header>
     {!authLoading&&!verified&&<div className="wanted-signin"><p>{user?t.verify:t.signin}</p><a href="#login">{t.login}<ArrowRight size={16} aria-hidden="true"/></a></div>}
     <div className="wanted-toolbar"><div className="wanted-tabs" role="group" aria-label={t.title}>{(['public','mine','sent'] as const).filter(key=>key==='public'||verified).map(key=><button key={key} type="button" aria-pressed={tab===key} onClick={()=>{setTab(key);setCreateOpen(false);setFeedback(null);}}>{t[key]}</button>)}</div><div className="wanted-actions"><button className="wanted-secondary" type="button" onClick={()=>void load()} disabled={loading||busy}>{t.refresh}</button>{verified&&<button type="button" onClick={()=>{setCreateOpen(open=>!open);setFeedback(null);}}>{createOpen?t.cancel:t.create}</button>}</div></div>
     <TextFeedback value={feedback} lang={lang}/>

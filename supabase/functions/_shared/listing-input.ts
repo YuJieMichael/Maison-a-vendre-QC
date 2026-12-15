@@ -5,7 +5,7 @@ export type DaycareSubsidy = 'subsidized' | 'non-subsidized';
 export const saleScopes = ['property','business','both'] as const;
 export type SaleScope = typeof saleScopes[number];
 export type CommercialFacts = { scope:SaleScope; rooms?:number; capacity?:number };
-export type PublicProperty = { title:string; city:string; district:string; postal:string; price:number; type:PropertyType; daycareSubsidy?:DaycareSubsidy; beds:number|null; baths:number|null; area:number|null; description:string; mode:'owner'|'broker'; parking:boolean; parkingSpaces?:number; streetParking?:boolean; outdoor:boolean; confidential?:true; commercial?:CommercialFacts };
+export type PublicProperty = { title:string; city:string; district:string; postal:string; price:number; transaction?:'sale'|'rent'; rentPrice?:number; type:PropertyType; daycareSubsidy?:DaycareSubsidy; beds:number|null; baths:number|null; area:number|null; description:string; mode:'owner'|'broker'; parking:boolean; parkingSpaces?:number; streetParking?:boolean; outdoor:boolean; confidential?:true; commercial?:CommercialFacts };
 
 export function isCommercialType(type:string) {
   return ['commercial','hotel-motel','daycare','business'].includes(type);
@@ -35,7 +35,10 @@ export function parseProperty(value:unknown): PublicProperty {
       commercial[key]=count;
     }
   }
-  return {title:text('title',120),city:text('city',100),district:text('district',120,true),postal:postal?postal.slice(0,3)+' '+postal.slice(3):'',price:num('price',1,1000000000),type:type as PublicProperty['type'],...(subsidy?{daycareSubsidy:subsidy as DaycareSubsidy}:{}),beds:confidential?null:num('beds',0,100),baths:confidential?null:num('baths',0,100),area:confidential?null:num('area',1,10000000),description:text('description',3000),mode:mode as PublicProperty['mode'],parking:v.parking,parkingSpaces:v.parkingSpaces===undefined?undefined:Number(v.parkingSpaces),streetParking:v.streetParking===true,outdoor:v.outdoor,...(confidential?{confidential:true,commercial}:{})};
+  const transaction=v.transaction;
+  if(transaction!==undefined&&transaction!=='sale'&&transaction!=='rent')throw Error('invalid');
+  const price=num('price',1,1000000000);
+  return {title:text('title',120),city:text('city',100),district:text('district',120,true),postal:postal?postal.slice(0,3)+' '+postal.slice(3):'',price,...(transaction?{transaction}:{}),...(transaction==='rent'?{rentPrice:price}:{}),type:type as PublicProperty['type'],...(subsidy?{daycareSubsidy:subsidy as DaycareSubsidy}:{}),beds:confidential?null:num('beds',0,100),baths:confidential?null:num('baths',0,100),area:confidential?null:num('area',1,10000000),description:text('description',3000),mode:mode as PublicProperty['mode'],parking:v.parking,parkingSpaces:v.parkingSpaces===undefined?undefined:Number(v.parkingSpaces),streetParking:v.streetParking===true,outdoor:v.outdoor,...(confidential?{confidential:true,commercial}:{})};
 }
 
 export function parseReviewAddress(property:PublicProperty,value:unknown){

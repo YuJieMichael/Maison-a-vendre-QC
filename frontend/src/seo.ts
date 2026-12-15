@@ -1,12 +1,13 @@
 import {publicPropertyDescription} from './lib/public-property-copy.ts';
 import categoryContent from './seo-content.json' with {type:'json'};
+import {hasSearchFilters,languageTag,productionOrigin,seoLanguages} from './lib/seo-policy.mjs';
 export type SeoLanguage = 'en' | 'fr' | 'zh';
 export const categorySlugs = {'hotel-motel':'hotels-motels',daycare:'garderies',land:'terrains',business:'entreprises'} as const;
 export type SeoCategory = keyof typeof categorySlugs;
 export const categories = Object.keys(categorySlugs) as SeoCategory[];
 export const categoryCopy = (lang: SeoLanguage, type: string) => categories.includes(type as SeoCategory) ? categoryContent[lang][type as SeoCategory] : undefined;
-export const languages: SeoLanguage[] = ['en', 'fr', 'zh'];
-export const origin = 'https://maisonavendreqc.ca';
+export const languages = seoLanguages;
+export const origin = productionOrigin;
 export const homePath = (lang: SeoLanguage) => `/${lang}/`;
 export const cataloguePath = (lang: SeoLanguage) => `/${lang}/proprietes/`;
 export const categoryPath = (lang: SeoLanguage, type: SeoCategory) => `${cataloguePath(lang)}${categorySlugs[type]}/`;
@@ -27,12 +28,21 @@ export const welcomeTaxSeo = {
   fr: {title: 'Calculateur de taxe de bienvenue 2026 au Québec | Maison à vendre QC', description: 'Estimez les droits de mutation (taxe de bienvenue) avec les tranches 2026 de Montréal, de la Ville de Québec et le barème provincial minimal.', heading: 'Calculateur de taxe de bienvenue au Québec'},
   zh: {title: '2026 魁北克欢迎税计算器 | Maison à vendre QC', description: '按蒙特利尔、魁北克市 2026 年分档税率和全省最低税率，逐档估算魁北克房产过户税（欢迎税）。', heading: '魁北克欢迎税计算器'},
 };
+const resourcePath = /^\/ressources\/([a-z0-9-]+)\/(en|fr|zh)\/(?:index\.html)?$/;
 export function pathLanguage(path: string): SeoLanguage {
+  const resource = resourcePath.exec(path);
+  if (resource) return resource[2] as SeoLanguage;
   return /^\/(en|fr|zh)(?:\/|$)/.exec(path)?.[1] as SeoLanguage || 'fr';
 }
+import {faqPath,faqRoute} from './faq-data.ts';
 export function routeHash(path: string, search = '', hash = '') {
+  if (faqRoute.test(path) && (!hash || /^#(?:questions|(?:faq|topic)-[a-z0-9-]+)$/.test(hash))) return '#faq';
   if (hash.startsWith('#taxe-de-bienvenue') || /^\/(en|fr|zh)\/taxe-de-bienvenue\/?$/.test(path)) return '#proprietes';
+  if (/^#(?:read-\d+|faq-article-\d+)$/.test(hash) && resourcePath.test(path)) return '#ressources/'+resourcePath.exec(path)![1];
   if (hash && hash !== '#top') return hash;
+  const resource = resourcePath.exec(path);
+  if (!hash && /^\/(fr\/ressources|en\/resources|zh\/resources)\/?$/.test(path)) return '#ressources';
+  if (!hash && resource) return '#ressources/' + resource[1];
   const city = /^\/(en|fr|zh)\/proprietes\/ville\/([a-z0-9-]+)\/?$/.exec(path)?.[2];
   if(city&&validCitySlug(city)){const params=new URLSearchParams(search);params.set('ville',city);return `#proprietes?${params}`;}
   const match = /^\/(en|fr|zh)\/proprietes(?:\/([^/]+))?\/?$/.exec(path);
@@ -42,6 +52,9 @@ export function routeHash(path: string, search = '', hash = '') {
 }
 export function languageHref(lang: SeoLanguage, path: string, search = '', hash = '') {
   const route = routeHash(path, search, hash);
+  if (route === '#faq') return faqPath(lang)+hash;
+  if (route === '#ressources') return '/'+lang+'/'+(lang==='fr'?'ressources':'resources')+'/';
+  if (resourcePath.test(path) && (!hash || /^#(?:read-\d+|faq-article-\d+)$/.test(hash))) return path.replace(resourcePath, '/ressources/$1/' + lang + '/') + search;
   if (route.startsWith('#propriete/')) return propertyPath(lang, route.slice(11).split('?')[0]) + (route.includes('?') ? `?${route.split('?')[1]}` : '');
   if (route.startsWith('#proprietes')) return catalogueHref(lang,route.split('?')[1]);
   if (route.startsWith('#taxe-de-bienvenue')) return welcomeTaxPath(lang) + (route.includes('?') ? `?${route.split('?')[1]}` : '');
@@ -162,7 +175,7 @@ export function propertyHeading(lang:SeoLanguage,item:SeoListing) {
   const label=[type,action].filter(Boolean).join(lang==='zh'?'':' ');
   const places=[propertyPlace(lang,item),cleanText(item.city)].filter(Boolean);
   const uniquePlaces=places.filter((value,index)=>places.findIndex(other=>other.toLocaleLowerCase()===value.toLocaleLowerCase())===index);
-  return uniquePlaces.length?`${label} — ${uniquePlaces.join(', ')}`:label;
+  return uniquePlaces.length?`${label} · ${uniquePlaces.join(', ')}`:label;
 }
 /** A short visible introduction made from supplied facts; no guessed features. */
 export function propertySummary(lang:SeoLanguage,item:SeoListing) {
@@ -176,7 +189,7 @@ function shortenText(value:string,limit:number) {
   const fragment=chars.slice(0,limit-1).join('').trimEnd();
   // Avoid cutting Latin words while retaining useful Chinese text without spaces.
   const boundary=fragment.lastIndexOf(' ');
-  return (boundary>fragment.length-20?fragment.slice(0,boundary):fragment).replace(/[\s,;:.·—]+$/,'')+'…';
+  return (boundary>fragment.length-20?fragment.slice(0,boundary):fragment).replace(/[\s,;:.·–]+$/,'')+'…';
 }
 /** Concise metadata reserves the reference even when a long introduction is cut. */
 export function propertyDescription(lang:SeoLanguage,item:SeoListing) {
@@ -200,9 +213,9 @@ export const propertyShareImage = (lang: SeoLanguage, reference: string) => `/so
 export function pageSocialMetadata(lang: SeoLanguage, url: string, meta: {title: string; description: string}, shared?: {path: string; alt: string}) {
   const image = shared ? origin + shared.path : `${origin}/social/og-${lang}.png`;
   const alt = shared?.alt ?? {
-    en: 'Maison à vendre QC — Property listings in Montréal and Québec',
-    fr: 'Maison à vendre QC — Annonces immobilières à Montréal et au Québec',
-    zh: 'Maison à vendre QC — 蒙特利尔及魁北克房源发布平台',
+    en: 'Maison à vendre QC · Property listings in Montréal and Québec',
+    fr: 'Maison à vendre QC · Annonces immobilières à Montréal et au Québec',
+    zh: 'Maison à vendre QC · 蒙特利尔及魁北克房源发布平台',
   }[lang];
   return {
     property: {
@@ -236,7 +249,8 @@ export function updateSeo(lang: SeoLanguage, hash: string, item?: SeoListing, un
   const params = new URLSearchParams(hash.split('?')[1] || '');
   const type = params.get('type') as SeoCategory;
   const ville = catalogue && validCitySlug(params.get('ville') || '') ? params.get('ville')! : '';
-  const filtered = catalogue && [...params.keys()].some(key => !['type','utm_source','utm_medium','utm_campaign',...(ville?['ville']:[])].includes(key)) || catalogue && !!type && !categories.includes(type) || !!ville && !!type;
+  const filtered = catalogue && (hasSearchFilters(params,['type',...(ville?['ville']:[])]) || !!type && !categories.includes(type) || !!ville && !!type ||
+    hasSearchFilters(new URLSearchParams(location.search)));
   const kind = detail ? 'property' : catalogue ? 'catalogue' : 'home';
   const meta = tool ? welcomeTaxSeo[lang] : ville && city?.slug === ville ? cityPageSeo(lang,city) : pageSeo(lang, kind, item,type);
   const path = (l: SeoLanguage) => tool ? welcomeTaxPath(l) : detail ? propertyPath(l,id) : ville ? cityPath(l,ville) : catalogue ? categories.includes(type) ? categoryPath(l,type) : cataloguePath(l) : homePath(l);
@@ -250,17 +264,20 @@ export function updateSeo(lang: SeoLanguage, hash: string, item?: SeoListing, un
     node.content = content;
   }
   setMeta('description',meta.description);
-  setMeta('robots',privateRoute || filtered || unavailable || item?.real === false || id.startsWith('demo-') ? 'noindex,follow' : 'index,follow');
+  const excluded = privateRoute || filtered || unavailable || item?.real === false || id.startsWith('demo-');
+  setMeta('robots',excluded ? 'noindex,follow' : 'index,follow');
   document.querySelectorAll('link[rel="canonical"],link[hreflang]').forEach(node => node.remove());
-  const canonical = document.createElement('link'); canonical.rel = 'canonical'; canonical.href = origin + path(lang); document.head.append(canonical);
-  if (!privateRoute && !unavailable) for (const l of [...languages,'x-default'] as const) {
-    const link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = l === 'zh' ? 'zh-Hans' : l; link.href = origin + path(l === 'x-default' ? 'fr' : l); document.head.append(link);
+  if (!excluded) {
+    const canonical = document.createElement('link'); canonical.rel = 'canonical'; canonical.href = origin + path(lang); document.head.append(canonical);
+    for (const l of [...languages,'x-default'] as const) {
+      const link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = l === 'x-default' ? l : languageTag(l); link.href = origin + path(l === 'x-default' ? 'fr' : l); document.head.append(link);
+    }
   }
   // Keep a property's own share image from the static page; other routes use the site image.
   const sharedPath = detail && id ? propertyShareImage(lang, id) : '';
   const shared = sharedPath && document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.content === origin + sharedPath ? {path: sharedPath, alt: meta.title} : undefined;
   document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]').forEach(node => node.remove());
-  if (!privateRoute && !unavailable && item?.real !== false && !id.startsWith('demo-')) {
+  if (!excluded) {
     const social = pageSocialMetadata(lang,origin + path(lang),meta,shared);
     for (const attribute of ['property','name'] as const) {
       for (const [name,content] of Object.entries(social[attribute])) setMeta(name,content,attribute);
@@ -271,6 +288,8 @@ export function updateSeo(lang: SeoLanguage, hash: string, item?: SeoListing, un
 /* City pages ---------------------------------------------------------------- */
 /** A city gets its own indexable page only with enough listings to be useful. */
 export const cityPageMinimum = 3;
+// Approve a municipality only after checking distinct inventory, localized facts and an inbound route.
+export const cityLandingSlugs = new Set(['brossard','longueuil','montreal']);
 export type CityPage = {slug: string; name: string; count: number; types: string[]};
 /** "Montréal (Ville-Marie)" → "Montréal". */
 export const cityName = (city = '') => city.replace(/\s*\(.*\)\s*$/,'').trim();
@@ -282,7 +301,7 @@ export function cityPages(items: Pick<SeoListing,'city'|'type'>[]): CityPage[] {
   const pages = new Map<string,CityPage>();
   for (const item of items) {
     const slug = citySlug(item.city), name = cityName(item.city);
-    if (!slug || !name) continue;
+    if (!cityLandingSlugs.has(slug) || !name) continue;
     const page = pages.get(slug) ?? {slug, name, count: 0, types: []};
     page.count++;
     if (item.type && !page.types.includes(item.type)) page.types.push(item.type);
@@ -316,15 +335,26 @@ export type StructuredListing = SeoListing & {image?: string; price?: number | n
  * JSON-LD for a generated page: breadcrumbs everywhere, the site name on the
  * home page, and published facts only for a property (no street address).
  */
-export function structuredData(lang: SeoLanguage, page: {kind: 'home'} | {kind: 'welcome-tax'} | {kind: 'catalogue'; type?: string} | {kind: 'city'; city: CityPage} | {kind: 'property'; item: StructuredListing}) {
+export function structuredData(lang: SeoLanguage, page: {kind: 'home'} | {kind: 'welcome-tax'} | {kind: 'catalogue'; type?: string} | {kind: 'city'; city: CityPage} | {kind: 'property'; item: StructuredListing} | {kind:'commercial';crumbs:Crumb[]}) {
   const catalogue: Crumb = [seoCopy[lang].catalogue, cataloguePath(lang)];
   const home: Crumb = [homeName[lang], homePath(lang)];
-  if (page.kind === 'home') return [{'@context': 'https://schema.org', '@type': 'WebSite', name: 'Maison à vendre QC', url: absolute(homePath(lang)), inLanguage: lang === 'zh' ? 'zh-Hans' : `${lang}-CA`}];
+  const organizationId=origin+'/#organization', websiteId=origin+'/#website';
+  if (page.kind === 'home') return [
+    {'@context':'https://schema.org','@type':'Organization','@id':organizationId,name:'Maison à vendre QC',url:origin+'/'},
+    {'@context':'https://schema.org','@type':'WebSite','@id':websiteId,name:'Maison à vendre QC',url:absolute(homePath('fr')),
+      inLanguage:languages.map(languageTag),publisher:{'@id':organizationId}},
+    {'@context':'https://schema.org','@type':'WebPage','@id':absolute(homePath(lang))+'#page',url:absolute(homePath(lang)),
+      inLanguage:languageTag(lang),name:pageSeo(lang,'home').title,isPartOf:{'@id':websiteId}},
+  ];
   if (page.kind === 'catalogue') {
     const category = page.type ? categoryCopy(lang, page.type) : undefined;
-    return [breadcrumbs(category ? [home, catalogue, [category.title, categoryPath(lang, page.type as SeoCategory)]] : [home, catalogue])];
+    const path=category?categoryPath(lang,page.type as SeoCategory):cataloguePath(lang);
+    return [breadcrumbs(category ? [home, catalogue, [category.title, path]] : [home, catalogue]),
+      {'@context':'https://schema.org','@type':'CollectionPage','@id':absolute(path)+'#page',url:absolute(path),
+        name:pageSeo(lang,'catalogue',undefined,page.type).title,inLanguage:languageTag(lang),isPartOf:{'@id':websiteId}}];
   }
   if (page.kind === 'welcome-tax') return [breadcrumbs([home, [welcomeTaxSeo[lang].heading, welcomeTaxPath(lang)]])];
+  if (page.kind === 'commercial') return [breadcrumbs(page.crumbs)];
   if (page.kind === 'city') return [breadcrumbs([home, catalogue, [cityCopy(lang, page.city).title, cityPath(lang, page.city.slug)]])];
   const item = page.item;
   const reference = cleanText(item.reference) || cleanText(item.id);
@@ -335,7 +365,8 @@ export function structuredData(lang: SeoLanguage, page: {kind: 'home'} | {kind: 
   const rent = item.transaction === 'rent';
   const price = rent ? item.rentPrice ?? item.price : item.price;
   const listing: Record<string, unknown> = {
-    '@context': 'https://schema.org', '@type': 'RealEstateListing', name: heading, url,
+    '@context': 'https://schema.org', '@type': 'RealEstateListing', '@id':url+'#listing', name: heading, url,
+    inLanguage:languageTag(lang),isPartOf:{'@id':websiteId},identifier:reference,
     description: propertyDescription(lang, item),
     ...(item.publishedAt ? {datePosted: item.publishedAt.slice(0, 10)} : {}),
     ...(item.image ? {image: [absolute(item.image)]} : {}),

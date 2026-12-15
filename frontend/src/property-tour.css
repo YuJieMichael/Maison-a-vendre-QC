@@ -1,11 +1,11 @@
 .property-tour { margin:32px 0; padding:28px; border:1px solid #eed7ca; border-radius:18px; background:#faefe8; scroll-margin-top:100px; }
 .property-tour-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; }
 .property-tour h2 { display:flex; align-items:center; gap:10px; margin:8px 0; font-size:1.4rem; }
-.property-tour p { color:#677762; line-height:1.7; max-width:680px; }
+.property-tour p { color:#000; line-height:1.7; max-width:680px; }
 .property-tour button,.property-tour>a { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; }
 .property-tour>a { margin-left:18px; font-size:.85rem; text-underline-offset:4px; }
 .property-tour svg { width:20px; height:20px; flex-shrink:0; }
-.property-tour-heading button { padding:10px 14px; border:1px solid #cfd5cd; border-radius:8px; background:white; color:#496b3d; }
+.property-tour-heading button { padding:10px 14px; border:1px solid #cfd5cd; border-radius:8px; background:var(--public-surface, #fff); color:#000; }
 .property-tour-frame { position:relative; margin-top:20px; height:clamp(320px,65vh,650px); background:#f3e1d7; border-radius:12px; overflow:hidden; }
 .property-tour-frame>p { position:absolute; inset:0; display:grid; place-content:center; margin:0; max-width:none; pointer-events:none; }
 .property-tour iframe { position:relative; display:block; width:100%; height:100%; border:0; }

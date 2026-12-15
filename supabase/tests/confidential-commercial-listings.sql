@@ -7,7 +7,7 @@ insert into public.staff_members(user_id,role) values('00000000-0000-4000-8000-0
 set local role service_role;
 select public.reserve_confidential_listing(
   '00000000-0000-4000-8000-000000000072', repeat('a',64),
-  '{"confidential":true,"type":"daycare","title":"Confidential daycare","city":"Québec","postal":"G1K 3A1","price":500000,
+  '{"confidential":true,"type":"daycare","title":"Confidential daycare","city":"Québec","postal":"G1K 3A1","price":4500,"transaction":"rent","rentPrice":4500,
     "daycareSubsidy":"subsidized","commercial":{"scope":"both","capacity":60,"reviewAddress":"18 Private Street"},
     "coordinates":{"latitude":46,"longitude":-71},"features":[{"key":"address","value":"18 Private Street"}],
     "description":"Public description","descriptionTranslations":{"fr":"Description publique","en":"Public description","zh":"公开介绍","reviewAddress":"18 Private Street"}}',
@@ -63,7 +63,7 @@ set local role anon;
 select set_config('request.jwt.claims','{}',true);
 do $$ begin
   if not exists(select 1 from public.published_listings
-    where property @> '{"commercial":{"scope":"both","capacity":60},"confidential":true,"daycareSubsidy":"subsidized"}'
+    where property @> '{"commercial":{"scope":"both","capacity":60},"confidential":true,"daycareSubsidy":"subsidized","price":4500,"transaction":"rent","rentPrice":4500}'
       and not (property ?| array['postal','coordinates','features','reviewAddress'])
       and not (property->'commercial' ? 'reviewAddress')
       and property->'descriptionTranslations'='{"fr":"Description publique","en":"Public description","zh":"公开介绍"}'::jsonb

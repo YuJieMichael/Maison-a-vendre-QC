@@ -13,6 +13,14 @@ describe('hotel enquiry route',()=>{
   });
 });
 
+it('preselects only supported categories for the new commercial entry paths',()=>{
+  expect(readEnquiryPreset('#acheter?propertyType=business&intent=commercial-acquisition')).toBe('business');
+  expect(readEnquiryPreset('#acheter?propertyType=daycare&intent=commercial-acquisition')).toBe('daycare');
+  expect(readEnquiryPreset('#acheter?propertyType=restaurant&intent=commercial-acquisition')).toBe('');
+  expect(readEnquiryPreset('#acheter?propertyType=house&intent=commercial-acquisition')).toBe('');
+  expect(readEnquiryPreset('#acheter?propertyType=business&intent=commercial-acquisition&listing=100051')).toBe('');
+});
+
 it('recognizes a direct viewing link with exactly one property reference and intent',()=>{
   expect(readViewingRequest('#acheter?listing=100024&intent=viewing')).toBe(true);
   expect(readViewingRequest('#acheter?listing=00000000-0000-5000-8000-000000000024&intent=viewing')).toBe(true);

@@ -37,7 +37,7 @@ it('limits the initial gallery and opens every image in a keyboard accessible mo
 });
 it('handles a single illustration without inventing extra images',async()=>{
   await act(async()=>root.render(<PropertyGallery photos={['/one.webp','/one.webp','']} title="Land" lang="fr" illustration/>));
-  expect(host.querySelectorAll('img')).toHaveLength(1);expect(host.textContent).toContain('Illustration');
+  expect(host.querySelectorAll('img')).toHaveLength(1);expect(host.querySelector('img')?.alt).toBe('Illustration');
   await act(async()=>host.querySelector<HTMLButtonElement>('.gallery-all')!.click());
   expect(document.querySelector('.gallery-next')).toBeNull();expect(document.querySelector('.gallery-modal-disclosure')).not.toBeNull();
 });

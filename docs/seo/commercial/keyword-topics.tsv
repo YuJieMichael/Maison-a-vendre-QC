@@ -1,0 +1,83 @@
+cluster	sector	market	intent	destination	en	fr	zh
+que-commercial	Commercial real estate	Québec	research	commercial-hub	Québec commercial real estate and business acquisitions	immobilier commercial et acquisition d’entreprises Québec	魁北克商业地产与企业收购
+buy-hotels	Hotels	Québec	transaction	hotels-for-sale	hotels for sale in Quebec	hôtels à vendre au Québec	魁北克酒店出售
+buy-motels	Motels	Québec	transaction	motels-for-sale	motels for sale in Quebec	motels à vendre au Québec	魁北克汽车旅馆出售
+laurentians-lodging	Hospitality	Laurentides	transaction	laurentides-lodging	hotels and motels for sale in the Laurentians	hôtels et motels à vendre dans les Laurentides	劳伦琴地区酒店及汽车旅馆出售
+montreal-hotels	Hotels	Montréal	transaction	defer:local-stock	hotels for sale in Montreal	hôtel à vendre à Montréal	蒙特利尔酒店出售
+quebec-city-hotels	Hotels	Québec City	transaction	defer:local-stock	hotel for sale Quebec City	hôtel à vendre dans la ville de Québec	魁北克市酒店出售
+estrie-lodging	Hospitality	Estrie	transaction	defer:local-stock	hotels for sale in Estrie	hôtels et motels à vendre en Estrie	魁北克埃斯特里酒店出售
+monteregie-lodging	Hospitality	Montérégie	transaction	defer:local-stock	motel for sale in Montérégie	motel à vendre en Montérégie	蒙泰雷日地区汽车旅馆出售
+charlevoix-lodging	Hospitality	Charlevoix	transaction	defer:local-stock	inn for sale in Charlevoix	auberge à vendre dans Charlevoix	沙勒沃伊地区旅馆出售
+small-inn	Hospitality	Québec	transaction	defer:subtype-stock	inns and boutique hotels for sale in Quebec	auberge et hôtel boutique à vendre au Québec	魁北克小旅馆和精品酒店出售
+hotel-building	Hospitality	Québec	transaction	defer:explicit-asset-scope	hotel and real estate offered together	hôtel à vendre avec immeuble	酒店经营权连同物业出售
+hotel-leasehold	Hospitality	Québec	transaction	defer:explicit-asset-scope	hospitality business for sale in leased premises	fonds de commerce hôtelier en local loué	租赁场地经营的酒店转让
+hotel-checklist	Hotels	Québec	information	hotel-acquisition	hotel purchase due diligence checklist	liste de vérification achat hôtel	酒店收购尽调清单
+motel-site	Motels	Québec	information	motel-evaluation	motel purchase site and parking checklist	accès et stationnement avant l’achat d’un motel	收购汽车旅馆的停车和出入口核查
+hotel-occupancy	Hotels	Québec	information	hotel-acquisition	how to verify hotel occupancy before buying	vérifier le taux d’occupation avant l’achat d’un hôtel	买酒店前怎样核对入住率
+motel-season	Motels	Québec	information	motel-evaluation	evaluating a motel’s low season costs	coûts d’un motel en basse saison	汽车旅馆淡季经营成本
+hotel-revenue	Hotels	Québec	information	hotel-acquisition	verify monthly hotel room revenue	vérifier les revenus mensuels des chambres d’un hôtel	核对酒店每月客房营收
+hotel-sell	Hotels	Québec	seller	selling-hospitality	list a hotel for sale in Quebec	publier un hôtel à vendre au Québec	在魁北克发布酒店出售信息
+motel-sell	Motels	Québec	seller	selling-hospitality	sell a motel in Quebec	vendre un motel au Québec	在魁北克出售汽车旅馆
+restaurants-province	Restaurants	Québec	transaction	restaurants-for-sale	restaurants for sale in Quebec	restaurants à vendre au Québec	魁北克餐厅转让
+montreal-restaurants	Restaurants	Montréal	transaction	defer:local-stock	restaurants for sale in Montreal	restaurant à vendre à Montréal	蒙特利尔餐厅转让
+laval-restaurants	Restaurants	Laval	transaction	defer:local-stock	restaurants for sale in Laval	restaurant à vendre à Laval	拉瓦尔餐厅转让
+brossard-restaurants	Restaurants	Brossard	transaction	defer:local-stock	restaurants for sale in Brossard	restaurant à vendre à Brossard	宝乐沙餐厅转让
+longueuil-restaurants	Restaurants	Longueuil	transaction	defer:local-stock	restaurants for sale in Longueuil	restaurant à vendre à Longueuil	隆格伊餐厅转让
+south-shore-restaurants	Restaurants	South Shore	transaction	defer:regional-stock	South Shore restaurants for sale	restaurants à vendre sur la Rive-Sud	蒙特利尔南岸餐厅转让
+quebec-city-restaurants	Restaurants	Québec City	transaction	defer:local-stock	restaurants for sale in Quebec City	restaurant à vendre dans la ville de Québec	魁北克市餐厅出售
+turnkey-restaurant	Restaurants	Québec	transaction	restaurants-for-sale	turnkey restaurant for sale in Quebec	restaurant clé en main à vendre au Québec	魁北克可接手经营的餐厅转让
+cafes	Cafés	Québec	transaction	defer:subtype-stock	cafes for sale in Quebec	cafés à vendre au Québec	魁北克咖啡店转让
+pizzeria	Restaurants	Québec	transaction	defer:subtype-stock	pizzeria for sale in Quebec	pizzeria à vendre au Québec	魁北克披萨店转让
+quick-service	Restaurants	Québec	transaction	restaurants-for-sale	quick service restaurant business sale	fonds de commerce restauration rapide à vendre	魁北克快餐店转让
+restaurant-assets	Restaurants	Québec	transaction	restaurants-for-sale	restaurant business assets for sale	fonds de commerce restaurant à vendre	餐馆生意资产转让
+restaurant-with-building	Restaurants	Québec	information	restaurant-premises	buy a restaurant with the building	acheter un restaurant avec l’immeuble	餐厅连同商铺产权出售
+restaurant-lease	Restaurants	Québec	information	restaurant-premises	restaurant acquisition lease review	vérifier le bail à l’achat d’un restaurant	收购餐厅时审查商铺租约
+restaurant-buy-checklist	Restaurants	Québec	information	restaurant-acquisition	buying a restaurant in Quebec	acheter un restaurant au Québec	如何在魁北克收购餐厅
+restaurant-equipment	Restaurants	Québec	information	restaurant-equipment	restaurant equipment due diligence checklist	liste de vérification équipement restaurant à vendre	餐厅收购设备盘点清单
+restaurant-profit	Restaurants	Québec	tool	restaurant-margin	restaurant operating margin calculator	calculateur de marge d’exploitation restaurant	餐厅营业利润率计算器
+restaurant-financial-due-diligence	Restaurants	Québec	information	restaurant-acquisition	check restaurant sales before buying	vérifier les ventes avant d’acheter un restaurant	收购餐厅前核对销售额
+restaurant-permissions	Restaurants	Québec	information	defer:specialist-review	food permits when buying a restaurant in Quebec	permis de restauration lors de l’achat d’un restaurant	收购魁北克餐厅时怎样核实食品许可
+restaurant-sell	Restaurants	Québec	seller	restaurant-seller	sell a restaurant in Quebec	vendre un restaurant au Québec	在魁北克转让餐厅
+daycare-province	Daycares	Québec	transaction	existing:garderies	daycares for sale in Quebec	garderies à vendre au Québec	魁北克托儿所出售
+daycare-montreal	Daycares	Montréal	transaction	defer:local-stock	daycares for sale in Montreal	garderie à vendre à Montréal	蒙特利尔托儿所转让
+daycare-laval	Daycares	Laval	transaction	defer:local-stock	daycares for sale in Laval	garderie à vendre à Laval	拉瓦尔托儿所转让
+daycare-brossard	Daycares	Brossard	transaction	defer:local-stock	daycare for sale in Brossard	garderie à vendre à Brossard	宝乐沙托儿机构出售
+daycare-longueuil	Daycares	Longueuil	transaction	defer:local-stock	daycare for sale in Longueuil	garderie à vendre à Longueuil	隆格伊托儿机构出售
+daycare-south-shore	Daycares	South Shore	transaction	defer:regional-stock	daycares for sale on the South Shore	garderies à vendre sur la Rive-Sud	蒙特利尔南岸托儿所出售
+daycare-quebec-city	Daycares	Québec City	transaction	defer:local-stock	daycare for sale in Quebec City	garderie à vendre dans la ville de Québec	魁北克市托儿所出售
+daycare-subsidized	Daycares	Québec	transaction	defer:subtype-stock	subsidized daycares for sale	garderie subventionnée à vendre	魁北克有补贴的托儿所出售
+daycare-unsubsidized	Daycares	Québec	transaction	defer:subtype-stock	non-subsidized daycare for sale	garderie non subventionnée à vendre	魁北克无补贴托儿所转让
+daycare-private	Daycares	Québec	transaction	existing:garderies	private childcare businesses for sale	garderie privée à vendre	魁北克私人托儿机构转让
+daycare-building	Daycares	Québec	information	daycare-premises	acquiring a daycare with the property	acheter une garderie avec immeuble	收购带物业的托儿机构
+daycare-leased	Daycares	Québec	information	daycare-premises	buying a daycare in leased premises	acheter une garderie dans un local loué	收购租赁场地经营的托儿所
+daycare-buy	Daycares	Québec	information	daycare-acquisition	buying a daycare in Quebec	acheter une garderie au Québec	如何在魁北克收购托儿机构
+daycare-capacity	Daycares	Québec	information	daycare-acquisition	checking daycare attendance and capacity	vérifier les places et la fréquentation d’une garderie	核对托儿名额与实际出勤
+daycare-funding	Daycares	Québec	information	daycare-status	subsidized versus non-subsidized daycare acquisition	achat garderie subventionnée ou non subventionnée	有补贴和无补贴托儿所收购区别
+daycare-permit	Daycares	Québec	information	defer:specialist-review	daycare purchase operator change questions	changement de titulaire permis garderie achat	托儿机构收购时许可持有人变更
+daycare-sell	Daycares	Québec	seller	daycare-seller	sell a daycare in Quebec	vendre une garderie au Québec	在魁北克出售托儿机构
+general-business	Businesses	Québec	transaction	existing:entreprises	businesses for sale in Quebec	entreprises à vendre au Québec	魁北克生意转让
+montreal-business	Businesses	Montréal	transaction	defer:local-stock	businesses for sale in Montreal	entreprises à vendre à Montréal	蒙特利尔生意转让
+general-commerce	Businesses	Québec	transaction	existing:entreprises	small established businesses for sale Quebec	commerce établi à vendre Québec	魁北克在营小企业转让
+retail-business	Businesses	Québec	transaction	defer:subtype-stock	retail business for sale Quebec	commerce de détail à vendre Québec	魁北克零售店转让
+convenience-store	Businesses	Québec	transaction	defer:subtype-stock	convenience store for sale Quebec	dépanneur à vendre Québec	魁北克便利店转让
+service-business	Businesses	Québec	transaction	defer:subtype-stock	service business for sale in Quebec	entreprise de services à vendre au Québec	魁北克服务型企业转让
+franchise-business	Businesses	Québec	transaction	defer:subtype-stock	franchise resale opportunities Quebec	franchise existante à vendre Québec	魁北克加盟店转让
+business-documents	Businesses	Québec	information	business-records	business purchase documents to request	documents à demander pour acheter une entreprise	企业收购需要查看哪些文件
+business-assets-shares	Businesses	Québec	information	business-records	asset purchase versus shares Quebec	achat d’actifs ou d’actions entreprise Québec	魁北克企业收购资产还是股权
+business-seller	Businesses	Québec	seller	selling-commercial	list a business for sale in Quebec	publier une entreprise à vendre au Québec	在魁北克发布企业转让信息
+commercial-property	Commercial real estate	Québec	transaction	existing:commercial-filter	commercial property for sale in Quebec	immeuble commercial à vendre au Québec	魁北克商用物业出售
+commercial-property-montreal	Commercial real estate	Montréal	transaction	defer:local-stock	commercial property for sale in Montreal	immeuble commercial à vendre à Montréal	蒙特利尔商用楼宇出售
+commercial-property-south-shore	Commercial real estate	South Shore	transaction	defer:regional-stock	commercial real estate for sale South Shore	immeuble commercial à vendre Rive-Sud	蒙特利尔南岸商业地产出售
+commercial-storefront	Commercial real estate	Québec	transaction	defer:subtype-stock	retail premises for sale Quebec	local commercial de détail à vendre Québec	魁北克零售商铺出售
+office-transaction	Commercial real estate	Québec	transaction	defer:subtype-stock	office building for sale Quebec	immeuble de bureaux à vendre Québec	魁北克办公楼出售
+commercial-rental	Commercial real estate	Québec	transaction	defer:rental-stock	commercial premises to rent in Quebec	local commercial à louer au Québec	魁北克商铺出租
+commercial-due-diligence	Commercial real estate	Québec	information	commercial-building	commercial building due diligence in Quebec	vérification avant achat immeuble commercial Québec	魁北克商业楼宇购前检查
+commercial-seller	Commercial real estate	Québec	seller	selling-commercial	sell commercial property in Quebec	vendre un immeuble commercial au Québec	在魁北克出售商业物业
+income-property	Income property	Québec	transaction	existing:plex-filter	income properties for sale Quebec	immeuble à revenus à vendre Québec	魁北克收益型物业出售
+income-roll	Income property	Québec	information	income-properties	rent roll due diligence for Quebec property	vérifier l’état locatif immeuble à revenus	魁北克收益型物业租金台账核对
+income-cap-rates	Income property	Québec	tool	defer:financial-review	capitalization rate calculator Quebec	calculateur de taux de capitalisation Québec	魁北克物业资本化率计算器
+income-noi	Income property	Québec	tool	defer:financial-review	real estate net operating income calculator	calcul du revenu net d’exploitation immobilier	投资物业净营运收入计算器
+commercial-land	Commercial land	Québec	transaction	commercial-land	commercial land for sale in Quebec	terrain commercial à vendre au Québec	魁北克商业用地出售
+commercial-land-zoning	Commercial land	Québec	information	commercial-land	check commercial zoning before buying land	vérifier le zonage commercial avant achat terrain	买地前如何核实商业分区
+commercial-development	Commercial land	Québec	transaction	defer:zoning-review	commercial development land Quebec	terrain pour développement commercial Québec	魁北克商业开发用地出售
+hotel-kpis	Hotels	Québec	tool	hotel-occupancy-tool	hotel occupancy ADR and RevPAR calculator	calculateur taux d’occupation tarif moyen et RevPAR hôtel	酒店入住率平均房价与每间可售房收入计算器

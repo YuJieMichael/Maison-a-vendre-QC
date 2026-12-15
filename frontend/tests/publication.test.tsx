@@ -20,6 +20,14 @@ it('requires authority consent, private contact details and actual image signatu
   expect(parseListingInput(input).photos).toHaveLength(1);
   for(const extra of [{consent:false},{photos:[]},{photos:Array(5).fill(photo)},{photos:['data:image/png;base64,PGh0bWw+YmFkPC9odG1sPg==']},{website:'spam'}])expect(()=>parseListingInput({...input,...extra})).toThrow();
 });
+it('preserves rent and its monthly price through submission validation',()=>{
+  const input={requestId:crypto.randomUUID(),contact:{name:'Test',email:'test@example.com',phone:''},consent:true,photos:[photo]};
+  const rental=parseProperty({...property,transaction:'rent',price:2400});
+  expect(parseListingInput({...input,property:rental}).property).toMatchObject({transaction:'rent',price:2400,rentPrice:2400});
+  expect(parseProperty({...property,transaction:'sale'})).not.toHaveProperty('rentPrice');
+  expect(parseProperty(property)).not.toHaveProperty('transaction');
+  expect(()=>parseListingInput({...input,property:{...property,transaction:'invalid'}})).toThrow();
+});
 it('accepts all sale scopes and keeps the review address out of commercial public data',()=>{
   const input={requestId:crypto.randomUUID(),contact:{name:'Broker',email:'broker@example.test',phone:'',reviewAddress:'18 rue Privée'},consent:true,photos:[photo]};
   const commercial={...property,type:'hotel-motel',mode:'broker',confidential:true,reviewAddress:'18 rue Privée'};
@@ -40,22 +48,31 @@ it('accepts all sale scopes and keeps the review address out of commercial publi
 });
 let root:ReturnType<typeof createRoot>;
 afterEach(async()=>{if(root)await act(async()=>root.unmount());document.body.innerHTML='';vi.unstubAllGlobals();});
-it('previews seller photos and details without exposing private contact or claiming publication',async()=>{
+it.each(['sale','rent'])('previews a %s listing without exposing private contact or claiming publication',async(transaction)=>{
   document.body.innerHTML='<div id="test"></div>';root=createRoot(document.getElementById('test')!);
   const fetch=vi.fn();vi.stubGlobal('fetch',fetch);await act(async()=>root.render(<PublishProperty lang="en"/>));
   const form=document.querySelector('form')!;
-  for(const[name,value]of Object.entries({...property,name:'Private Seller',email:'private@example.com'})){
+  const transactionInput=form.elements.namedItem('transaction') as HTMLSelectElement;
+  expect(transactionInput.value).toBe('sale');
+  if(transaction==='rent')await act(async()=>{
+    transactionInput.value='rent';
+    transactionInput.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  expect(form.elements.namedItem('price')).toHaveProperty('labels.0.textContent',transaction==='rent'?'Monthly rent (CAD) *':'Asking price (CAD) *');
+  for(const[name,value]of Object.entries({...property,price:transaction==='rent'?2400:property.price,name:'Private Seller',email:'private@example.com'})){
     const input=form.elements.namedItem(name) as HTMLInputElement|null;if(input){if(input.type==='checkbox')input.checked=Boolean(value);else input.value=String(value);}
   }
   (form.elements.namedItem('consent') as HTMLInputElement).checked=true;
   const fileInput=document.querySelector<HTMLInputElement>('input[type=file]')!;
   const bytes=Uint8Array.from(atob(photo.split(',')[1]),c=>c.charCodeAt(0));
   Object.defineProperty(fileInput,'files',{value:[new File([bytes],'house.png',{type:'image/png'})],configurable:true});
-  await act(async()=>{fileInput.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(resolve=>setTimeout(resolve,30));});
+  await act(async()=>fileInput.dispatchEvent(new Event('change',{bubbles:true})));
+  await vi.waitFor(()=>expect(form.querySelector('.publication-photos img')).not.toBeNull());
   await act(async()=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
   expect(form.hidden).toBe(true);
   const preview=document.querySelector('.enquiry-card:not(form)')!;
   expect(preview.textContent).toContain('Test property');expect(preview.textContent).not.toContain('private@example.com');
+  expect(preview.querySelector('strong')?.textContent).toBe(transaction==='rent'?'$2,400/month':'$500,000');
   await act(async()=>preview.querySelectorAll('button')[1].click());expect(fetch).not.toHaveBeenCalled();expect(document.querySelector('[role=alert]')?.textContent).toContain('preview only');
   await act(async()=>preview.querySelector('button')!.click());expect(form.hidden).toBe(false);expect((form.elements.namedItem('name') as HTMLInputElement).value).toBe('Private Seller');
 });

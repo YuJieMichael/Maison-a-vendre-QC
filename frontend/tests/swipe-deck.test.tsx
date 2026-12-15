@@ -2,10 +2,11 @@
 import {act} from 'react';
 import {createRoot,type Root} from 'react-dom/client';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
-import SwipeDeck,{type SwipeCard} from '../src/swipe-deck';
+import SwipeDeck from '../src/swipe-deck';
+import type {Listing} from '../src/listings-data';
 import {readLibrary,toggleSaved} from '../src/property-library';
 
-const card=(n:number):SwipeCard=>({id:`id-${n}`,saveId:String(100000+n),href:`/fr/proprietes/${100000+n}/`,image:`/centris/${n}/001.webp`,type:'Condo',title:`Propriété ${n}`,place:'Montréal',price:'500 000 $',facts:'2 chambres'});
+const card=(n:number):Listing=>({id:'id-'+n,reference:String(100000+n),image:'/centris/'+n+'/001.webp',type:'condo',title:'Propriété '+n,city:'Montréal',district:'',postal:'',aliases:'',price:500000,beds:2,baths:1,area:950,parking:null,outdoor:null,real:true,mode:'broker',date:'2026-12-01'});
 let root:Root,host:HTMLDivElement;
 beforeEach(()=>{
   Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});

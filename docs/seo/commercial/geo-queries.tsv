@@ -1,0 +1,22 @@
+topic	language	query	target_id	inspect
+hotel	fr	Où trouver des hôtels à vendre au Québec?	hotels-for-sale	Current inventory versus a guide; Québec province versus Québec City
+hotel	en	Where can I find hotels for sale in Quebec?	hotels-for-sale	Which sources are linked and whether live listing claims are supported
+hotel	zh	魁北克哪里能找到待售酒店？	hotels-for-sale	Correct local terminology, date and source URLs
+motel	fr	Que vérifier sur place avant d’acheter un motel en hiver?	motel-evaluation	Access, guest parking, winter costs and original source
+motel	en	What should I check before buying a motel in the Laurentians?	laurentides-lodging	Location and seasonal operations without unsupported inventory claims
+motel	zh	在劳伦琴地区收购汽车旅馆前要查什么？	motel-evaluation	Location, snow storage and low-season assumptions
+hotel-metrics	en	How do I calculate occupancy, ADR and RevPAR for a hotel I might buy?	hotel-occupancy-tool	Correct room-night denominators and sources
+hotel-metrics	fr	Comment comparer le tarif moyen et le RevPAR avant l’achat d’un hôtel?	hotel-occupancy-tool	Revenue versus profitability, correct formulas
+hotel-metrics	zh	如何计算待购酒店的入住率和每间可售房收入？	hotel-occupancy-tool	Correct input periods, units and citations
+restaurant	fr	Où trouver un restaurant à vendre à Montréal ou ailleurs au Québec?	restaurants-for-sale	Explicit distinction between Québec coverage and Montréal stock
+restaurant	en	Can I buy a restaurant without buying the building in Quebec?	restaurant-premises	Business assets, lease documents and official sources
+restaurant	zh	在魁北克收购餐厅但不买商铺，需要核对哪些文件？	restaurant-premises	Lease and equipment scope without transfer guarantees
+restaurant-sell	fr	Quelles pièces préparer pour vendre mon restaurant au Québec?	restaurant-seller	Public and private materials, actual seller path
+restaurant-sell	en	What documents should I prepare to sell a Quebec restaurant?	restaurant-seller	Public scope, dates and credentials without data exposure
+restaurant-sell	zh	魁北克餐厅转让前要准备什么资料？	restaurant-seller	Natural sales language, accurate scope and sourcing
+daycare	fr	Comment comparer une garderie subventionnée et non subventionnée à l’achat?	daycare-status	Current public sources and precise claims about transferability
+daycare	en	Where can I buy a daycare in Quebec and what capacity records should I ask for?	daycare-acquisition	Capacity versus attendance and confidentiality
+daycare	zh	收购魁北克托儿所时，怎样确认补贴状态和可用名额？	daycare-status	Distinguish official status, capacity and observed attendance
+income	fr	Comment vérifier les revenus annoncés d’un immeuble locatif au Québec?	income-properties	Separate billed rent, actual receipts and costs
+income	en	How can I verify the rent roll for a Quebec income property?	income-properties	Net receipts, vacancy and document checklist
+income	zh	在魁北克买收益型物业时，怎样核对租金台账？	income-properties	Correct property terms and practical verification

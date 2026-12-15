@@ -1,0 +1,109 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-garamond-latin-ext-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --font-editorial-latin: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-editorial: var(--font-editorial-latin);
+}
+:lang(zh) {
+  --font-editorial: 'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'Microsoft YaHei', 'PingFang SC', serif;
+}
+
+/* Keep the established navigation grid and make the wordmark the typographic anchor. */
+.public-site-header .nav-home .nav-brand-name {
+  font-family: var(--font-editorial-latin);
+  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+  font-weight: 620;
+  letter-spacing: -.018em;
+  text-transform: none;
+  color: var(--nav-ink);
+}
+.public-site-header .nav-home::after { background: var(--nav-accent); }
+html body .site-header.public-site-header :is(.main-nav > a, .main-nav summary) {
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+html body .site-header.public-site-header :is(.main-nav > a, .main-nav summary):lang(zh) { letter-spacing: normal; }
+.public-site-header .main-nav .resources-dropdown { box-shadow: var(--site-shadow); }
+/* Editorial type for page titles only. Forms, prices and factual labels use the UI font. */
+#root :is(.catalogue-page-title,.resource-heading,.site-faq.faq-hub,.legal-page,.enquiry-shell,.wanted-hero) h1,
+#root :is(.resource-story,.static-catalogue-content) h1 {
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  font-weight: 570;
+  letter-spacing: -.024em;
+  line-height: 1.05;
+  color: var(--site-navy);
+}
+#root :is(.home-editorial, .featured-properties, .detail-related, .category-guide) h2,
+#root :is(.resource-collection,.resource-story) h2,
+#root .static-home-featured h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.85rem, 3vw, 2.85rem);
+  font-weight: 570;
+  letter-spacing: -.02em;
+  line-height: 1.11;
+}
+#root .resource-story section h2 { font-size: clamp(1.55rem, 2.4vw, 2.15rem); }
+#root .home-editorial .home-acquisition h2 { font-size: clamp(2.05rem, 3.3vw, 3.4rem); }
+#root :is(.catalogue-page-title,.resource-heading,.site-faq.faq-hub,.legal-page,.enquiry-shell,.wanted-hero,.resource-story,.static-catalogue-content) h1:lang(zh) {
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  letter-spacing: normal;
+  line-height: 1.28;
+}
+#root :is(.home-editorial,.featured-properties,.detail-related,.category-guide,.resource-collection,.resource-story,.static-home-featured) h2:lang(zh) {
+  font-size: clamp(1.45rem, 2.7vw, 2.25rem);
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+.resource-cards small { color: var(--site-champagne-ink); }
+
+.catalogue .catalogue-location-quick,
+:is(.catalogue-sidebar,.enquiry-shell,.auth-page,.resources-hub,.site-faq) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea) {
+  border-color: var(--site-control-line);
+}
+.catalogue .catalogue-location-quick input { border: 0; }
+:is(.catalogue .catalogue-location-quick button,.enquiry-shell .wide-cta,.auth-card .auth-primary) {
+  background: var(--site-navy);
+}
+.enquiry-shell .enquiry-card, .auth-card, .property-detail .detail-contact {
+  background: var(--site-paper);
+  border-color: var(--site-line);
+  box-shadow: none;
+}
+.auth-card .auth-notice, .enquiry-shell .selling-selection { background: var(--site-ivory); }
+.resources-hub .resource-cards article { background: var(--site-paper); }
+.site-faq summary:hover, .site-faq details[open] > summary { background: var(--site-ivory); }
+.seller-popup .seller-popup-badge { background: #f1e5d4; color: #543e2e; }
+.seller-popup .seller-popup-cta { background: var(--site-navy); }
+
+@media (max-width: 600px) {
+  .public-site-header .nav-home .nav-brand-name { font-size: clamp(1.1rem, 4.8vw, 1.45rem); }
+  #root .home-editorial .home-acquisition h2 { font-size: clamp(1.9rem, 7vw, 2.7rem); }
+  #root .home-editorial .home-acquisition h2:lang(zh) { font-size: clamp(1.55rem, 6vw, 2.1rem); }
+}
+
+@media (max-width: 600px) {
+  :is(.auth-form,.enquiry-grid,.resources-hub,.site-faq,.publication-form)
+  :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea) { font-size: 1rem; }
+  :is(.auth-card,.enquiry-card,.resource-cards article,.listing-confirm-dialog) { box-shadow: none; }
+  .auth-page .auth-primary { min-height: 48px; }
+  .auth-page .auth-story { display: none; }
+  .auth-page .auth-card { margin-block-start: 0; }
+  .auth-page .auth-card #auth-title { font: 570 2rem/1.1 var(--font-editorial); }
+}

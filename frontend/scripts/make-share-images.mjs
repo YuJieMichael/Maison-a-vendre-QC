@@ -48,13 +48,12 @@ function lines(text,max){
   return result;
 }
 function overlay(property,reference,lang){
-  const [label,place=property.city]=propertyHeading(lang,property).split(' — ');
+  const [label,place=property.city]=propertyHeading(lang,property).split(' · ');
   const title=lines(place,40),amount=price(property,lang);
   const ref={en:'Ref.',fr:'Réf.',zh:'编号'}[lang];
   const titleTop=amount?400:450;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.2" stop-color="#0a2422" stop-opacity="0"/><stop offset="0.55" stop-color="#0a2422" stop-opacity="0.62"/><stop offset="1" stop-color="#0a2422" stop-opacity="0.95"/></linearGradient></defs>
-  <rect width="1200" height="630" fill="url(#shade)"/>
+  <rect y="314" width="1200" height="316" fill="#0a2422" fill-opacity="0.86"/>
   <rect x="48" y="40" rx="22" width="270" height="44" fill="#ffffff" fill-opacity="0.92"/>
   <text x="70" y="70" font-family="${font}" font-size="22" font-weight="700" fill="#123f3e">Maison à vendre QC</text>
   <text x="56" y="${titleTop-58}" font-family="${font}" font-size="28" font-weight="700" fill="#e3f1e8">${escape(label)}</text>

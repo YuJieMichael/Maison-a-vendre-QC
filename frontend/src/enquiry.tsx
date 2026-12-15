@@ -1,6 +1,7 @@
 import {propertyDetailCopy} from './property-detail-copy';
 import {ndaRequestCopy} from './nda-request-copy';
 import {ndaRequestsEnabled} from './lib/enquiry-route';
+import {isCommercialEnquiryType} from './commercial-routes';
 import {cataloguePath,propertyPath} from "./seo";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { CalendarDays } from 'lucide-react';
@@ -115,7 +116,7 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
   const [error, setError] = useState<keyof Pick<typeof t, 'error' | 'range' | 'unavailable' | 'rate'> | 'ndaDetails' | null>(null);
   const [contact, setContact] = useState<ContactMemory>(() => ({ ...emptyContactMemory }));
   const [rememberContact, setRememberContact] = useState(false);
-  const [propertyType, setPropertyType] = useState(kind==='buyer'&&initialPropertyType==='hotel-motel'?'hotel-motel':'');
+  const [propertyType, setPropertyType] = useState(kind==='buyer'&&isCommercialEnquiryType(initialPropertyType)?initialPropertyType:'');
   const hotelEnquiry=kind==='buyer'&&!listingReference&&propertyType==='hotel-motel'?{
     en:{title:'Tell us about your hotel or motel search',intro:'Share your acquisition budget, preferred regions and timeline. No account is needed; the team will follow up privately.',needs:'Your hotel project / questions to confirm'},
     fr:{title:'Décrivez votre recherche d’hôtel ou de motel',intro:'Précisez votre budget d’acquisition, vos régions et votre échéancier. Aucun compte nécessaire; l’équipe fera le suivi en privé.',needs:'Votre projet hôtelier / questions à confirmer'},
@@ -220,7 +221,7 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
     <label className="enquiry-full">{options.availability}<input name="contactTime" maxLength={200} placeholder={options.timeHint} value={contact.contactTime} onChange={updateContact} /></label>
   </div><p className="enquiry-privacy">{options.phoneHint}</p></fieldset>;
   return <section className={`enquiry-shell${nda?' enquiry-nda':viewing?' enquiry-viewing':buyer?' enquiry-buyer':''}`}>
-    {linkedBuyer ? <a className="enquiry-property-back" href={`${propertyPath(lang,listingReference)}${location.search}`}>← {viewingCopy[lang].back}</a> : <p className="eyebrow">Maison à vendre QC · {kind === 'buyer' ? ({en:'Buy',fr:'Acheter',zh:'买房'}[lang]) : ({en:'Sell',fr:'Vendre',zh:'卖房'}[lang])}</p>}
+    {linkedBuyer && <a className="enquiry-property-back" href={`${propertyPath(lang,listingReference)}${location.search}`}>← {viewingCopy[lang].back}</a>}
     {kind === 'seller' && <div className="publication-entry"><span>{publicationCopy[lang].listings}</span><a href="#publier">{publicationCopy[lang].publish} →</a></div>}
     <h1 ref={heading} tabIndex={linkedBuyer?-1:undefined}>{nda?.request || viewing?.title || propertyEnquiry?.title || hotelEnquiry?.title || (kind === 'buyer' ? t.buy : choosing ? selling.title : t.sell)}</h1>
     {linkedBuyer && <EnquiryProperty reference={listingReference} lang={lang}/>}

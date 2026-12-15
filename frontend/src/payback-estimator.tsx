@@ -80,7 +80,7 @@ export function PaybackEstimator({item, lang}: {item: Listing; lang: Language}) 
       <dl className="payback-results" aria-live="polite">
         <div><dt>{c.gross}</dt><dd>{money(result.revenue, lang)}</dd></div>
         <div><dt>{c.net}</dt><dd>{money(result.net, lang)}</dd></div>
-        <div><dt>{c.cap}</dt><dd>{result.capRate === null ? '—' : percent(result.capRate, lang, 1)}</dd></div>
+        <div><dt>{c.cap}</dt><dd>{result.capRate === null ? '–' : percent(result.capRate, lang, 1)}</dd></div>
         <div className="payback-years"><dt>{c.years}</dt><dd>{years}</dd></div>
       </dl>
     </div>

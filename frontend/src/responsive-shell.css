@@ -1,0 +1,102 @@
+/* Share the homepage grid while keeping long text and forms readable. */
+:root {
+  --site-navy: #172d3a;
+  --site-blue: #245675;
+  --site-muted: #4e5a60;
+  --site-line: #ded6ca;
+  --site-tint: #f0ebe2;
+  --site-gutter: clamp(1rem, 3vw, 3rem);
+  --site-market-width: 96rem;
+  --site-grid-inset: max(var(--site-gutter), calc((100% - var(--site-market-width)) / 2 + var(--site-gutter)));
+}
+html body .site-header.public-site-header {
+  padding-inline: var(--site-grid-inset);
+}
+html body .site-header.public-site-header .nav-home {
+  min-width: 0;
+}
+
+#root .public-page-content :is(.auth-page,.enquiry-shell,.legal-page,.wanted-page,.property-model-demo,.welcome-tax-page),
+#root > .public-error-content {
+  box-sizing: border-box;
+  width: min(100%, var(--site-market-width));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+#root > .public-error-content { padding-block: var(--site-section-gap); }
+#root .public-page-content .enquiry-shell > * { max-inline-size: 55rem; }
+#root .public-page-content .enquiry-shell > p,
+#root .public-page-content .legal-page > * { max-inline-size: var(--site-reading); }
+#root .public-page-content .welcome-tax-shell { margin-inline: 0 auto; }
+#root .public-page-content .auth-card { box-sizing: border-box; width: 100%; max-inline-size: 36rem; }
+
+.public-site-header .nav-brand-name { white-space: normal; line-height: 1.12; }
+.public-site-header .nav-brand-name strong { font-weight: inherit; }
+@media (max-width: 900px) {
+  html body .site-header.public-site-header { gap: 0 10px; }
+  html body .site-header.public-site-header button.menu-button { flex-shrink: 0; }
+}
+@media (min-width: 901px) {
+  .public-site-header .main-nav .resources-dropdown { inset-inline: auto 0; }
+}
+
+/* Text-heavy pages stay readable even when the catalogue expands on wide screens. */
+.enquiry-shell, .auth-shell, .legal-page, .site-faq, .resources-hub { overflow-wrap: break-word; }
+:where(.enquiry-shell,.auth-shell,.legal-page,.site-faq,.resources-hub) :is(input:not([type=checkbox],[type=radio]),select,textarea,fieldset) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+/* Shared presentation tokens for the public site and account entry points. */
+:root {
+  --site-paper: var(--site-ivory);
+  --site-neutral: #f6f2eb;
+  --site-ivory: #f8f4ec;
+  --site-champagne: #baa180;
+  --site-champagne-ink: #70583f;
+  --site-blue-deep: #183e58;
+  --site-control-line: #968a7b;
+  --site-radius-sm: 4px;
+  --site-radius: 6px;
+  --site-shadow: 0 5px 18px #172d3a0d;
+  --site-control: 44px;
+  --site-reading: 70ch;
+  --site-section-gap: clamp(1.75rem, 4vw, 3.75rem);
+}
+
+html body .site-header.public-site-header { font-family: var(--font-sans); }
+html body .site-header.public-site-header .nav-home { letter-spacing: .035em; }
+.public-site-header .main-nav .resources-dropdown {
+  border-radius: var(--site-radius);
+  box-shadow: var(--site-shadow);
+}
+.public-site-header .resources-dropdown > a { border-radius: var(--site-radius-sm); }
+.public-site-header .resources-dropdown > a:focus-visible { background: var(--nav-hover); }
+.public-site-header .resources-dropdown small { line-height: 1.45; }
+@media (max-width: 900px) {
+  .public-site-header .main-nav .resources-dropdown { box-shadow: none; }
+}
+
+/* Shared control treatment, scoped to public screens. */
+:is(.catalogue-sidebar,.resource-filters,.faq-filters,.enquiry-grid,.auth-form) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select) {
+  min-block-size: var(--site-control);
+}
+:is(.catalogue-sidebar,.resources-hub,.site-faq,.enquiry-shell,.auth-page) :is(a,button,input,select,summary,textarea):focus-visible {
+  outline: 2px solid var(--site-blue);
+  outline-offset: 3px;
+}
+body:has(.public-site-header, #root > :is(.static-public-header,.static-page,.resource-story,main)) {
+  --public-surface: var(--site-paper);
+  background: var(--site-paper);
+}
+#root .public-site-header ~ main :where(section),
+.public-site-header ~ main :is(.wanted-create,.wanted-privacy,.wanted-signin,.wanted-empty,.wanted-replies) {
+  background-color: var(--site-paper);
+}
+#root .public-site-header ~ main :where(section) { border: 0; }
+.public-site-header ~ main :is(.legal-page,.auth-story-mark,.auth-privacy) { border: 0; }
+:lang(zh) :is(.resource-story,.resources-hub,.site-faq,.detail-heading,.auth-story,.enquiry-shell) :is(h1,h2,h3) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}

@@ -19,10 +19,13 @@ beforeEach(()=>{
 afterEach(async()=>{await act(async()=>root.unmount());vi.useRealTimers();vi.unstubAllGlobals();});
 const button=(label:string)=>[...document.querySelectorAll<HTMLButtonElement>('.quick-amenity-filters button')].find(b=>b.textContent===label)!;
 const count=()=>document.querySelectorAll('.catalogue-results .property-card').length;
-it.each([['en','Quick filters','Pool','Parking','Elevator'],['fr','Filtres rapides','Piscine','Stationnement','Ascenseur'],['zh','快捷筛选','泳池','停车','电梯']] as const)('offers localized shortcuts outside the collapsed phone filters in %s',async(lang,group,poolLabel,parkingLabel,liftLabel)=>{
+it.each([['en','Quick filters','Pool','Parking','Elevator'],['fr','Filtres rapides','Piscine','Stationnement','Ascenseur'],['zh','快捷筛选','泳池','停车','电梯']] as const)('offers localized amenity controls in the results bar and phone filter panel in %s',async(lang,group,poolLabel,parkingLabel,liftLabel)=>{
  await act(async()=>root.render(<ListingsPage lang={lang} hash="#proprietes"/>));
  const row=document.querySelector('.quick-amenity-filters');
- expect(row?.getAttribute('aria-label')).toBe(group);
+ expect(row?.querySelector('.amenity-options')?.getAttribute('aria-label')).toBe(group);
+ const mobile=document.querySelector('.catalogue-filters .mobile-amenity-options .amenity-options');
+ expect(mobile?.getAttribute('aria-label')).toBe(group);
+ expect([...mobile!.querySelectorAll('button')].map(control=>control.textContent)).toEqual([poolLabel,parkingLabel,liftLabel]);
  expect(row?.closest('.catalogue-filters')).toBeNull();
  for(const label of [poolLabel,parkingLabel,liftLabel])expect(button(label)?.getAttribute('aria-pressed')).toBe('false');
  await act(async()=>button(poolLabel).click());

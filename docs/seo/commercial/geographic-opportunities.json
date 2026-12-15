@@ -1,0 +1,2864 @@
+[
+  {
+    "market": "Montréal",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montréal",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montréal",
+    "sector": "Daycares",
+    "inventoryCount": 1,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montréal",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montréal",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montréal",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montréal",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Québec",
+    "sector": "Hospitality",
+    "inventoryCount": 1,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Québec",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Québec",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Québec",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Québec",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Québec",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Québec",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laval",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laval",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laval",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laval",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laval",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laval",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laval",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Brossard",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Brossard",
+    "sector": "Restaurants",
+    "inventoryCount": 1,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Brossard",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Brossard",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Brossard",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Brossard",
+    "sector": "Businesses",
+    "inventoryCount": 1,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Brossard",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Longueuil",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Longueuil",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Longueuil",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Longueuil",
+    "sector": "Commercial land",
+    "inventoryCount": 2,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Longueuil",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Longueuil",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Longueuil",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Gatineau",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Gatineau",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Gatineau",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Gatineau",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Gatineau",
+    "sector": "Commercial real estate",
+    "inventoryCount": 1,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Gatineau",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Gatineau",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Sherbrooke",
+    "sector": "Hospitality",
+    "inventoryCount": 1,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Sherbrooke",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Sherbrooke",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Sherbrooke",
+    "sector": "Commercial land",
+    "inventoryCount": 1,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Sherbrooke",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Sherbrooke",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Sherbrooke",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Trois-Rivières",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Trois-Rivières",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Trois-Rivières",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Trois-Rivières",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Trois-Rivières",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Trois-Rivières",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Trois-Rivières",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lévis",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lévis",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lévis",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lévis",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lévis",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lévis",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lévis",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Terrebonne",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Terrebonne",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Terrebonne",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Terrebonne",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Terrebonne",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Terrebonne",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Terrebonne",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Jean-sur-Richelieu",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Jean-sur-Richelieu",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Jean-sur-Richelieu",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Jean-sur-Richelieu",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Jean-sur-Richelieu",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Jean-sur-Richelieu",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Jean-sur-Richelieu",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Drummondville",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Drummondville",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Drummondville",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Drummondville",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Drummondville",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Drummondville",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Drummondville",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Granby",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Granby",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Granby",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Granby",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Granby",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Granby",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Granby",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Hyacinthe",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Hyacinthe",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Hyacinthe",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Hyacinthe",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Hyacinthe",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Hyacinthe",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Hyacinthe",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saguenay",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saguenay",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saguenay",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saguenay",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saguenay",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saguenay",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saguenay",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Boucherville",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Boucherville",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Boucherville",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Boucherville",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Boucherville",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Boucherville",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Boucherville",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Lambert",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Lambert",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Lambert",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Lambert",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Lambert",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Lambert",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Saint-Lambert",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Candiac",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Candiac",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Candiac",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Candiac",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Candiac",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Candiac",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Candiac",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "La Prairie",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "La Prairie",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "La Prairie",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "La Prairie",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "La Prairie",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "La Prairie",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "La Prairie",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laurentides",
+    "sector": "Hospitality",
+    "inventoryCount": 3,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Verified municipal subset, local access and operating-season checklist.",
+    "disposition": "Implemented with inventory gate"
+  },
+  {
+    "market": "Laurentides",
+    "sector": "Restaurants",
+    "inventoryCount": 0,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laurentides",
+    "sector": "Daycares",
+    "inventoryCount": 0,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laurentides",
+    "sector": "Commercial land",
+    "inventoryCount": 0,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laurentides",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laurentides",
+    "sector": "Businesses",
+    "inventoryCount": 0,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Laurentides",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "South Shore",
+    "sector": "Hospitality",
+    "inventoryCount": 0,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "South Shore",
+    "sector": "Restaurants",
+    "inventoryCount": 1,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "South Shore",
+    "sector": "Daycares",
+    "inventoryCount": 1,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "South Shore",
+    "sector": "Commercial land",
+    "inventoryCount": 2,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "South Shore",
+    "sector": "Commercial real estate",
+    "inventoryCount": 0,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "South Shore",
+    "sector": "Businesses",
+    "inventoryCount": 1,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "South Shore",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Selected reviewed municipalities, inspect count as a lower bound.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montérégie",
+    "sector": "Hospitality",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montérégie",
+    "sector": "Restaurants",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montérégie",
+    "sector": "Daycares",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montérégie",
+    "sector": "Commercial land",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montérégie",
+    "sector": "Commercial real estate",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montérégie",
+    "sector": "Businesses",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Montérégie",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "North Shore",
+    "sector": "Hospitality",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "North Shore",
+    "sector": "Restaurants",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "North Shore",
+    "sector": "Daycares",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "North Shore",
+    "sector": "Commercial land",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "North Shore",
+    "sector": "Commercial real estate",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "North Shore",
+    "sector": "Businesses",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "North Shore",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lanaudière",
+    "sector": "Hospitality",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lanaudière",
+    "sector": "Restaurants",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lanaudière",
+    "sector": "Daycares",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lanaudière",
+    "sector": "Commercial land",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lanaudière",
+    "sector": "Commercial real estate",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lanaudière",
+    "sector": "Businesses",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Lanaudière",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Estrie",
+    "sector": "Hospitality",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Estrie",
+    "sector": "Restaurants",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Estrie",
+    "sector": "Daycares",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Estrie",
+    "sector": "Commercial land",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Estrie",
+    "sector": "Commercial real estate",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Estrie",
+    "sector": "Businesses",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Estrie",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Outaouais",
+    "sector": "Hospitality",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Outaouais",
+    "sector": "Restaurants",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Outaouais",
+    "sector": "Daycares",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Outaouais",
+    "sector": "Commercial land",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Outaouais",
+    "sector": "Commercial real estate",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Outaouais",
+    "sector": "Businesses",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Outaouais",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Charlevoix",
+    "sector": "Hospitality",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/motel",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Charlevoix",
+    "sector": "Restaurants",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://entreprisesavendre.quebec/entreprises/categories/restaurant",
+      "https://entreprisesavendre.quebec/entreprises/montreal/restaurants",
+      "https://www.iu91.com/content/Index/cid/12?province=QC",
+      "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Charlevoix",
+    "sector": "Daycares",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://sellingmtl.com/fr/garderies/",
+      "https://entreprisesavendre.quebec/entreprises/regions/montreal",
+      "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/reseau/developpement-reseau/ouverture-service-de-garde"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Charlevoix",
+    "sector": "Commercial land",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Charlevoix",
+    "sector": "Commercial real estate",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Charlevoix",
+    "sector": "Businesses",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  },
+  {
+    "market": "Charlevoix",
+    "sector": "Income property",
+    "inventoryCount": null,
+    "inventoryBasis": "Public location from active sale listing. Region-wide counts require verified boundaries.",
+    "verifiedDemand": null,
+    "competitorPages": [
+      "https://www.centris.ca/fr/commerce~a-vendre",
+      "https://pmml.ca/",
+      "https://www.bdc.ca/en/articles-tools/start-buy-business/buy-business/buying-business-conducting-due-diligence"
+    ],
+    "intent": "local acquisition",
+    "localDifferentiation": "Substantive local guidance and evidence needed before release.",
+    "disposition": "Research only"
+  }
+]
