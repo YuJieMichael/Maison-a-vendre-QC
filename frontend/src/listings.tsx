@@ -20,7 +20,6 @@ import {origin, cataloguePath, catalogueHref, propertyPath, updateSeo, categoryC
 import {relatedListings} from './listing-navigation';
 import {SmartSearch} from './smart-search-panel';
 import {DecisionCard} from './decision-card';
-import {HotelAcquisitionIntro} from './hotel-acquisition';
 import {trackPropertyView} from './lib/traffic-metrics';
 import {queuePropertyQuestions,takeSearchIntent} from './lib/discovery-handoff';
 import {PropertyLocation,propertyMapLinks} from './property-location';
@@ -373,9 +372,7 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
     <QuickAmenityFilters lang={lang} filters={filters} disabled={invalid} onChange={patch=>change(patch,true)} hasActiveFilters={active.length>0||!!ville} onReset={reset} resetLabel={c.reset}>
       {ville&&<button className="active-filter-chip" type="button" aria-label={`${c.remove}: ${cityInfo?.name||ville}`} onClick={()=>{const params=new URLSearchParams(collectionQuery(appliedFilters).replace(/^\?/,""));params.delete("ville");history.replaceState(history.state,"",catalogueHref(lang,params.size?`?${params}`:""));window.dispatchEvent(new PopStateEvent("popstate"));}}><MapPin aria-hidden="true"/>{cityInfo?.name||ville}<X aria-hidden="true"/></button>}
       {active.filter(key=>key!=='pool'&&key!=='parking'&&key!=='elevator').map(key=><button className="active-filter-chip" key={key} type="button" aria-label={`${c.remove}: ${chip(key)}`} onClick={()=>change({[key]:defaultFilters[key]},true)}>{chip(key)}<X aria-hidden="true"/></button>)}
-    </QuickAmenityFilters>
-    {appliedFilters.type==='hotel-motel'&&<HotelAcquisitionIntro lang={lang}/>}
-    <details className="smart-search-entry" open={!!initialSentence}><summary><MessageSquareText aria-hidden="true"/><span>{{fr:'Recherche par critères',en:'Search by description',zh:'按描述搜索'}[lang]}</span><ChevronRight aria-hidden="true"/></summary>
+    </QuickAmenityFilters>    <details className="smart-search-entry" open={!!initialSentence}><summary><MessageSquareText aria-hidden="true"/><span>{{fr:'Recherche par critères',en:'Search by description',zh:'按描述搜索'}[lang]}</span><ChevronRight aria-hidden="true"/></summary>
     <SmartSearch lang={lang} items={catalogueItems} initialText={initialSentence} initialType={initialType} initialTransaction={initialTransaction} onApply={patch=>{
       const next={...defaultFilters,...patch,sort:appliedFilters.sort};
       setFilters(next);applyFilters(next);
