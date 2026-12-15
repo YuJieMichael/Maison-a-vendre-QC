@@ -19,7 +19,7 @@
   background: #faf2ee;
 }
 .dashboard-sidebar {
-  background: #406134;
+  background: var(--account-action, #000);
   color: #f6e7df;
   padding: 28px 18px;
   display: flex;
@@ -52,7 +52,7 @@
   display: block;
   font-size: 0.625rem;
   letter-spacing: 0.14em;
-  color: #b4c0af;
+  color: #fff;
   margin-top: 3px;
 }
 .dashboard-sidebar nav {
@@ -66,7 +66,7 @@
   align-items: center;
   padding: 12px 10px;
   border-radius: 8px;
-  color: #ccd5c9;
+  color: #fff;
   font-size: 0.875rem;
   font-weight: 550;
 }
@@ -80,7 +80,7 @@
 }
 .dashboard-sidebar nav a.active {
   background: #f7e6dc;
-  color: #416235;
+  color: #000;
   font-weight: 750;
 }
 .workspace-nav-group {
@@ -129,7 +129,7 @@
   margin-left: auto;
   font-size: 0.75rem;
   background: #f0b569;
-  color: #406134;
+  color: #000;
   border-radius: 5px;
   padding: 0 5px;
 }
@@ -152,7 +152,7 @@
 }
 .sidebar-help p {
   font-size: 0.8rem;
-  color: #b6c2b2;
+  color: #fff;
   margin: 8px 0 15px;
 }
 .sidebar-help button {
@@ -167,7 +167,7 @@
 .sidebar-home {
   padding: 0 4px;
   font-size: 0.8rem;
-  color: #c5cfc2;
+  color: #fff;
 }
 .dashboard-main {
   padding: 24px clamp(20px, 3.5vw, 52px) 70px;
@@ -179,7 +179,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  color: #6c7b6f;
+  color: #000;
   font-size: 0.8rem;
   margin-bottom: 32px;
 }
@@ -195,7 +195,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #56714c;
+  color: #000;
   background: #f7e6dc;
   border: 1px solid #d7ded5;
   border-radius: 20px;
@@ -223,10 +223,10 @@
 .workspace-heading > div > p:last-child {
   margin: 13px 0 0;
   font-size: 0.9rem;
-  color: #737d70;
+  color: #000;
 }
 .workspace-primary {
-  background: var(--account-action, #416235);
+  background: var(--account-action, #000);
   color: white;
   display: inline-flex;
   align-items: center;
@@ -253,7 +253,7 @@
   background: #f8e9e0;
   border: 1px solid #d9e0d6;
   border-radius: 9px;
-  color: #6d7968;
+  color: #000;
   font-size: 0.78rem;
   line-height: 1.6;
 }
@@ -280,7 +280,7 @@
 }
 .dashboard-feedback {
   border: 1px solid #bdc9b8;
-  color: #557a47;
+  color: #000;
   background: #f8eae2;
   padding: 12px 16px;
   border-radius: 8px;
@@ -310,7 +310,7 @@
 }
 .metrics-heading select {
   width: auto;
-  background: white;
+  background: var(--public-surface, #fff);
   font-size: 0.8rem;
   padding: 7px 12px;
   border-color: #efd8cb;
@@ -323,7 +323,7 @@
 }
 .metric-card {
   padding: 20px;
-  background: #fff;
+  background: var(--public-surface, #fff);
   border: 1px solid #f3ddd0;
   border-radius: 13px;
 }
@@ -333,7 +333,7 @@
   justify-content: space-between;
   gap: 5px;
   font-size: 0.875rem;
-  color: #717b6d;
+  color: #000;
 }
 .metric-card svg {
   width: 18px;
@@ -350,7 +350,7 @@
 }
 .metric-card > small {
   font-size: 0.72rem;
-  color: #899387;
+  color: #000;
 }
 .overview-columns {
   display: grid;
@@ -361,7 +361,7 @@
   min-width: 0;
 }
 .dashboard-card {
-  background: white;
+  background: var(--public-surface, #fff);
   border: 1px solid #f3dacc;
   border-radius: 15px;
   padding: 24px;
@@ -370,7 +370,7 @@
 }
 .dashboard-card > p,
 .card-title p {
-  color: #6a7b6b;
+  color: #000;
   font-size: 0.9rem;
   margin-top: 10px;
 }
@@ -396,7 +396,7 @@
   top: 14px;
   left: 14px;
   background: #fffffff0;
-  color: #4e6d43;
+  color: #000;
   padding: 4px 9px;
   border-radius: 5px;
   font-size: 0.7rem;
@@ -406,7 +406,7 @@
   position: absolute;
   bottom: 8px;
   left: 8px;
-  background: #173c32c9;
+  background: var(--account-action, #000)000c9;
   color: white;
   padding: 2px 6px;
   border-radius: 3px;
@@ -419,12 +419,12 @@
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   font-weight: 750;
-  color: #7a8676;
+  color: #000;
   display: block;
   margin-bottom: 10px;
 }
 .property-overview-copy > p {
-  color: #768072;
+  color: #000;
   font-size: 0.8rem;
   margin: 7px 0 14px;
 }
@@ -439,7 +439,7 @@
   justify-content: space-between;
   gap: 10px;
   font-size: 0.75rem;
-  color: #737e6f;
+  color: #000;
 }
 .dashboard-app progress {
   width: 100%;
@@ -476,7 +476,7 @@
 }
 .next-actions > p {
   font-size: 0.9rem;
-  color: #697b69;
+  color: #000;
 }
 .action-row {
   display: flex;
@@ -492,7 +492,7 @@
   width: 34px;
   height: 34px;
   background: #f9eee7;
-  color: #798874;
+  color: #000;
   border-radius: 9px;
   display: grid;
   place-items: center;
@@ -510,11 +510,11 @@
 .action-row small {
   display: block;
   font-size: 0.78rem;
-  color: #828e7e;
+  color: #000;
   margin-top: 4px;
 }
 .icon-button {
-  color: var(--account-action, #55714b);
+  color: #000;
   background: #f9eee7;
   width: 34px;
   height: 34px;
@@ -531,18 +531,18 @@
   position: relative;
 }
 .mode-overview > svg {
-  color: #607857;
+  color: #000;
   width: 28px;
   height: 28px;
   margin: 8px 0 15px;
 }
 .mode-overview > p {
-  color: #6d7c67;
+  color: #000;
   line-height: 1.7;
 }
 .mode-overview > button {
   width: 100%;
-  background: var(--account-action, #4a6c3e);
+  background: var(--account-action, #000);
   font-size: 0.8rem;
   padding: 10px;
   margin-top: 3px;
@@ -558,7 +558,7 @@
   padding: 8px;
   border-radius: 7px;
   background: #f9ece5;
-  color: #71826b;
+  color: #000;
   font-size: 0.72rem;
   flex-shrink: 0;
 }
@@ -567,7 +567,7 @@
   font-size: 0.85rem;
 }
 .upcoming-visit small {
-  color: #7f8b7a;
+  color: #000;
   font-size: 0.75rem;
 }
 .upcoming-visit + .text-button {
@@ -575,7 +575,7 @@
 }
 .empty-copy {
   font-size: 0.85rem;
-  color: #7a8576;
+  color: #000;
   line-height: 1.65;
 }
 .section-intro {
@@ -587,7 +587,7 @@
 }
 .section-intro > p {
   margin-top: 12px;
-  color: #747f71;
+  color: #000;
 }
 .service-catalog {
   display: grid;
@@ -639,7 +639,7 @@
 }
 .selected-services h2 span {
   font-size: 0.85rem;
-  color: #70826a;
+  color: #000;
   margin-left: 8px;
 }
 .selected-services ul {
@@ -695,7 +695,7 @@
   color: #6a8660;
 }
 .continuity-banner p {
-  color: #717f6c;
+  color: #000;
   margin: 9px 0 0;
 }
 .mode-options {
@@ -722,7 +722,7 @@
 .mode-options button:disabled {
   cursor: default;
   background: #f2d6c5;
-  color: var(--account-action, #667e5d);
+  color: #000;
 }
 .selected-mode {
   box-shadow: 0 0 0 1px #728e68;
@@ -734,12 +734,12 @@
   padding: 36px;
   border: 1px solid #d2dbcf;
   border-radius: 18px;
-  color: #426335;
-  background: #fff;
-  box-shadow: 0 30px 100px #0f33294d;
+  color: #000;
+  background: var(--public-surface, #fff);
+  box-shadow: 0 30px 100px #0000004d;
 }
 .mode-dialog::backdrop {
-  background: #0e2b29a1;
+  background: var(--account-action, #000)000a1;
   backdrop-filter: blur(3px);
 }
 .mode-dialog > svg {
@@ -749,7 +749,7 @@
   margin-bottom: 20px;
 }
 .mode-dialog > p {
-  color: #737f6e;
+  color: #000;
   margin: 18px 0 25px;
 }
 .mode-dialog > div {
@@ -790,7 +790,7 @@
   right: 10px;
   bottom: 10px;
   padding: 3px 8px;
-  background: #143f37d1;
+  background: var(--account-action, #000)000d1;
   border-radius: 4px;
   color: white;
   font-size: 0.7rem;
@@ -809,7 +809,7 @@
   gap: 20px;
 }
 .property-facts dt {
-  color: #798775;
+  color: #000;
   font-size: 0.9rem;
 }
 .property-facts dd {
@@ -886,7 +886,7 @@
   text-align: left;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #7b8876;
+  color: #000;
   padding: 12px 8px;
   border-bottom: 1px solid #f2d8c9;
 }
@@ -907,7 +907,7 @@
   height: 36px;
   border-radius: 50%;
   background: #f6e2d7;
-  color: #68845e;
+  color: #000;
   margin-right: 10px;
   font-size: 0.75rem;
   font-weight: 650;
@@ -915,7 +915,7 @@
 }
 .dashboard-empty {
   text-align: center;
-  color: #83907e;
+  color: #000;
   padding: 50px 15px;
 }
 .dashboard-empty svg {
@@ -944,7 +944,7 @@
 }
 .visit-form input {
   display: block;
-  background: white;
+  background: var(--public-surface, #fff);
   margin-top: 7px;
 }
 .visit-form button {
@@ -964,7 +964,7 @@
   padding: 12px;
   border: 1px solid #ccd6c8;
   border-radius: 9px;
-  background: white;
+  background: var(--public-surface, #fff);
 }
 .visit-time-summary strong,
 .visit-time-summary small {
@@ -972,12 +972,12 @@
 }
 .visit-time-summary small {
   margin-top: 5px;
-  color: #64715f;
+  color: #000;
   font-size: .75rem;
 }
 .visit-time-summary button {
   background: #f9eee7;
-  color: var(--account-action, #496c3c);
+  color: #000;
   border: 1px solid #ced6cb;
   font-size: .8rem;
 }
@@ -999,7 +999,7 @@
 }
 .calendar-date {
   background: #f7e8df;
-  color: #6a8460;
+  color: #000;
   padding: 12px;
   border-radius: 9px;
   display: flex;
@@ -1017,7 +1017,7 @@
 }
 .visit-list p {
   margin: 0;
-  color: #7b8976;
+  color: #000;
   font-size: 0.85rem;
 }
 .visit-list .soft-badge {
@@ -1042,13 +1042,13 @@
 }
 .offer-card small {
   font-size: 0.7rem;
-  color: #859180;
+  color: #000;
   margin-left: 8px;
   font-weight: 400;
 }
 .offer-card p {
   margin: 0;
-  color: #758370;
+  color: #000;
   font-size: 0.8rem;
 }
 .offer-card button {
@@ -1059,7 +1059,7 @@
   border: 1px solid #f3dbcd;
   border-top: 0;
   border-radius: 0 0 10px 10px;
-  color: #71816b;
+  color: #000;
   font-size: 0.9rem;
 }
 .document-drop {
@@ -1072,7 +1072,7 @@
   align-items: center;
   gap: 15px;
   text-align: center;
-  color: #698460;
+  color: #000;
 }
 .document-drop > input {
   max-width: 410px;
@@ -1102,7 +1102,7 @@
   font-size: 0.9rem;
 }
 .document-row small {
-  color: #80907a;
+  color: #000;
   font-size: 0.75rem;
 }
 @media (min-width: 1600px) {
@@ -1190,11 +1190,11 @@
     padding: 6px;
     border: 1px solid #f1dbce;
     border-radius: 10px;
-    background: white;
-    box-shadow: 0 8px 24px #19392b20;
+    background: var(--public-surface, #fff);
+    box-shadow: 0 8px 24px #00000020;
   }
   .workspace-nav-group > div a {
-    color: #54704a;
+    color: #000;
   }
   .dashboard-sidebar nav a > svg {
     width: 16px;

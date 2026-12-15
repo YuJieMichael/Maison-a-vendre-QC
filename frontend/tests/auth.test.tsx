@@ -38,7 +38,8 @@ vi.mock("../src/lib/backend-config", () => ({
   get backendConfigured() { return mock.configured; },
   authCallbackUrl: () => "http://localhost/#auth/callback",
 }));
-import { AuthPage, AuthProvider, useAuth } from "../src/auth";
+import { AuthProvider, useAuth } from "../src/auth";
+import { AuthPage } from "../src/auth-page";
 import { AdminPage } from "../src/admin";
 
 let root: Root;

@@ -64,7 +64,7 @@ const copy = {
     review: "Examiner",
     close: "Fermer le dossier",
     details: "Détails du dossier",
-    private: "Informations privées — réservées à l’examen du dossier.",
+    private: "Informations privées · réservées à l’examen du dossier.",
     notes: "Note d’examen",
     notesHint:
       "Expliquez les corrections demandées. Cette note sera visible par le vendeur.",
@@ -185,7 +185,7 @@ const copy = {
     review: "Review",
     close: "Close record",
     details: "Project details",
-    private: "Private information — for reviewing this project only.",
+    private: "Private information · for reviewing this project only.",
     notes: "Review note",
     notesHint:
       "Explain any requested corrections. The seller will see this note.",
@@ -970,10 +970,10 @@ export function AdminPage({ lang }: { lang: Language }) {
                             )}
                         </td>
                         <td>
-                          <code>{event.actor_id?.slice(0, 8) || "—"}</code>
+                          <code>{event.actor_id?.slice(0, 8) || "–"}</code>
                         </td>
                         <td>
-                          <code>{event.project_id?.slice(0, 8) || "—"}</code>
+                          <code>{event.project_id?.slice(0, 8) || "–"}</code>
                         </td>
                       </tr>
                     ))}

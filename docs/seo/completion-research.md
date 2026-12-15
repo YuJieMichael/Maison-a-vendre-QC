@@ -1,0 +1,48 @@
+# Search, GEO and backlink evidence
+
+## Keyword opportunity database
+
+The [keyword-to-URL database](keyword-candidates.json) contains **305 distinct candidates** in **42 intent groups**. English has 102, French 101, and Simplified Chinese 102. Each row supplies an intent, business-value band, proposed destination, editorial action, publicly observed competing or reference pages and a data-quality label. The phrases are language-aware research candidates grounded in observed topics and taxonomy. Many phrases were normalized or written in a second language after observing the topic. The labels therefore describe source coverage and qualified hypotheses, without claiming query volume, a ranking position or a SERP snapshot for every phrase. Regenerate from [reviewed source table](keyword-intents.tsv) with node scripts/seo-keyword-candidates.mjs.
+
+| Priority | Opportunity | Evidence and decision |
+|---|---|---|
+| Highest | Homeowners preparing to sell or rent out without a broker | DuProprio shows a distinct owner-publishing intent. Route sale, rental and first-month variants to one platform-specific checklist. Keep the CTA to the existing submission form. [DuProprio](https://duproprio.com/fr-ca/vendre/tarifs) |
+| Highest | Owners selling a daycare, lodging business or commercial operation | Specialty competitors show distinct marketing, asset and verification needs. Pair the original seller preparation guides with current categories and expand only when a qualified reviewer can validate gaps. [Selling MTL](https://sellingmtl.com/fr/garderies/) · [Motels marketplace](https://entreprisesavendre.quebec/entreprises/categories/motel) |
+| High | Buyers comparing commercial operations, premises and lease costs | PMML divides assets by use and transaction. Centris exposes business and real estate inventory. The Chinese classifieds show genuine operating-business transfer terminology. [PMML](https://pmml.ca/) · [Centris businesses](https://www.centris.ca/fr/commerce~a-vendre) · [iU91 Québec](https://www.iu91.com/content/Index/cid/12?province=QC) |
+| High | Montréal, Brossard and Longueuil residential and municipal variants | Active city pages already consolidate local demand. French, English and Chinese phrases map to existing equivalents. Secondary municipalities require sustained eligible inventory and useful local material. [REALTOR.ca Brossard](https://www.realtor.ca/qc/brossard/maison-a-vendre) · [REALTOR.ca Longueuil](https://www.realtor.ca/qc/longueuil/single-family-homes-for-sale) |
+| Medium | Loan, transfer duty, compliance and lease information | Competitor tools and public authorities confirm the topic. Use existing canonical FAQs or resource comparisons while the legal or financial claims are verified. A dedicated calculator needs maintained rates, localized guidance and regression fixtures. [Québec property information](https://www.quebec.ca/habitation-territoire/achat-vente) · [TAL lease information](https://www.tal.gouv.qc.ca/fr/signature-d-un-bail/) |
+
+Residential competitors cluster around type, map search and city inventory. For-rent organizations cross-link marketplaces and practical tenant resources. Specialized competitors expose directly useful business attributes such as building inclusion and room or capacity details. These public observations support competition by intent rather than assuming every large marketplace competes for every phrase. [Centris land and residential tools](https://www.centris.ca/fr/terrain~a-vendre) · [McGill Montréal renting resources](https://www.mcgill.ca/getready/files/getready/renting_in_montreal_november_2026_1.pdf)
+
+## GEO
+
+The production HTTP crawler probes vary user-agent headers on the same public pages and record response status, challenge headers and presence of primary content. They do not come from search providers’ verified addresses. Verify IP-level access and named crawler settings in Cloudflare’s bot and AI Crawl Control analytics. The deployment candidate has independent tests for production and preview robots, sitemap/header policy, standard anchor discovery and stable entity IDs. [HTTP probe log](crawler-probes.json) · [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots) · [Perplexity crawler documentation](https://docs.perplexity.ai/guides/bots) · [Cloudflare AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/)
+
+Use the 12 existing baseline questions plus the first English, French and Chinese candidate from each of the seller publication, private sale, motel acquisition, daycare acquisition, small-business, land-access and commercial-occupancy clusters. This supplies 33 test entries before deduplication. For each permitted product, capture the exact query, language, Québec locale, date, product and mode, brand mention, direct citations, URL and competing sources. Use quoted evidence sparingly. Compare answer accuracy for offer duration, property location and commercial scope. Current public references are search results and competitor-page evidence. Genuine answer citations for ChatGPT Search, Google AI Overviews, Google AI Mode, Copilot and Perplexity were unavailable in this session. [Baseline templates](geo-benchmark.csv)
+
+The most defensible new citation assets would be an owner documentation checklist with links to official authorities, a lodging record-request worksheet, and a daycare acquisition checklist distinguishing publicly described facts from the permissions a buyer still must check. The original article scan flagged **39 of 75 editions** for sensitive-language review and **72** for repeated heading patterns. These are triage signals, not evidence of fabricated claims. All 75 editions link to at least one external hostname. Review the authority and currency of each specific claim before reuse. The launch plan leaves existing article layouts and text intact. [Corpus evidence](editorial-verification.json)
+
+The source scan checked 24 distinct citations. Twenty-two returned HTTP 200. Both OACIQ links returned 403 to the automated requests, and separate browser-indexed results confirmed the intended OACIQ pages. Availability and source identity still leave individual claims, translations and image rights for editorial verification. [OACIQ condominium guidance](https://www.oaciq.com/fr/grand-public/acheter/ce-quil-faut-savoir-avant-dacheter-une-copropriete/) · [OACIQ seller declarations](https://www.oaciq.com/fr/grand-public/acheter/guide-acheteur/acheteur-pendant-une-propriete-vous-interesse/acheteur-les-declarations-du-vendeur-sur-limmeuble/)
+
+## Backlink opportunities and outreach drafts
+
+The database below records relevant public organizations and topic adjacency. A public prospect or cited source is not an observed backlink to any domain. Actual referring domains, lost links and competitors’ backlinks require exports.
+
+| Priority | Prospect and public evidence | Angle and qualification |
+|---|---|---|
+| 1 | [Association Hôtellerie Québec](https://www.hotelleriequebec.com/) | Lodge acquisition checklist with a request to validate operating records and clarify any resource references. |
+| 1 | [Association des hôtels du Grand Montréal](https://ahgm.org/) | Geographic lodging due diligence and common documentation questions. Review membership and audience fit. |
+| 1 | [Selling MTL childcare specialty](https://sellingmtl.com/fr/garderies/) | Seek perspective on practical information categories that can be public without exposing a specific seller. Competitor relationship needs discretion. |
+| 2 | [AQCPE](https://www.aqcpe.com/) | Identify appropriate authoritative links in an early-childhood resource. Confirm fit because AQCPE’s constituency includes CPEs and coordinating offices. |
+| 2 | [APCIQ](https://apciq.ca/) | Confirm definitions and permissible citation for a transparent local property inventory note. |
+| 2 | [McGill housing resources](https://www.mcgill.ca/getready/files/getready/renting_in_montreal_november_2026_1.pdf) | A practical three-language rental cost comparison. Academic resource inclusion depends on independent editorial judgment. |
+| 2 | [HEC Montréal student housing resources](https://activites-etudiantes.hec.ca/wp-content/uploads/2025/05/Je-cherche-un-logement-A25.pdf) | A maintained, bilingual calculator-free checklist for comparing monthly costs and identifying questions before a lease. |
+| 3 | [iU91 Québec business directory](https://www.iu91.com/content/Index/cid/12?province=QC) | Practical Chinese-language commercial buying glossary or contributed source notes without link exchanges. |
+
+For a lodging association’s resources editor: “We are preparing a free checklist for comparing small Québec lodging properties. It separates building conditions from the operating records a buyer may want to request. Could you point us to an official resource you recommend for the operations section? We will add its publisher and date if it fits the checklist.”
+
+For a newcomer housing resource editor: “We publish a plain-language rent comparison guide in French, English and Simplified Chinese. It covers how to distinguish rent, utilities and other recurring costs before comparing listings. Would you be open to reviewing a draft for local terminology and telling us which public references you direct newcomers to?”
+
+## Market and research limits
+
+Public sources cannot establish page-by-query performance, actual search demand, lost backlinks or AI answer frequency. The inputs and instructions for verified data are in the [release guide](completion-release.md). Keep Québec City intent distinct from Québec province. Search terms seeking regulated advice go to editorial review.

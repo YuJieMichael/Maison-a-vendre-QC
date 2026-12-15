@@ -1,0 +1,816 @@
+{
+  "method": "Local production bundles. Two cold mobile Lighthouse navigation runs per route and build, plus two final Resources samples. The baseline precedes the audit follow-up. Simulated results and observed trace timings are recorded separately.",
+  "limitations": [
+    "Local server timing does not represent production edge timing.",
+    "There are no field INP or p75 values in this report. Total Blocking Time is a lab metric.",
+    "The seller form opens on a URL fragment. Lighthouse measures the homepage shell and the form transition together."
+  ],
+  "profile": {
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    }
+  },
+  "routes": [
+    {
+      "route": "home",
+      "baseline": [
+        {
+          "file": "lh-before-home-1.json",
+          "route": "/fr/",
+          "score": 74,
+          "lcpMs": 8284,
+          "tbtMs": 36,
+          "cls": 0.0009,
+          "serverResponseMs": 7,
+          "observedLcpMs": 500,
+          "lcpElement": "article.property-card > a.property-card-link > div.listing-tile-media > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 9,
+            "resourceLoadDelay": 14,
+            "resourceLoadDuration": 17,
+            "elementRenderDelay": 459
+          },
+          "requestCount": 35,
+          "totalTransferBytes": 2528915,
+          "localScriptTransferBytes": 238152,
+          "imageTransferBytes": 2066691
+        },
+        {
+          "file": "lh-before-home-2.json",
+          "route": "/fr/",
+          "score": 74,
+          "lcpMs": 8111,
+          "tbtMs": 29,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 435,
+          "lcpElement": "article.property-card > a.property-card-link > div.listing-tile-media > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 3,
+            "resourceLoadDelay": 7,
+            "resourceLoadDuration": 12,
+            "elementRenderDelay": 413
+          },
+          "requestCount": 35,
+          "totalTransferBytes": 2528852,
+          "localScriptTransferBytes": 238152,
+          "imageTransferBytes": 2066691
+        }
+      ],
+      "after": [
+        {
+          "file": "lh-after-home-1.json",
+          "route": "/fr/",
+          "score": 73,
+          "lcpMs": 8170,
+          "tbtMs": 109,
+          "cls": 0,
+          "serverResponseMs": 11,
+          "observedLcpMs": 724,
+          "lcpElement": "article.property-card > a.property-card-link > div.listing-tile-media > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 15,
+            "resourceLoadDelay": 16,
+            "resourceLoadDuration": 16,
+            "elementRenderDelay": 677
+          },
+          "requestCount": 34,
+          "totalTransferBytes": 2522028,
+          "localScriptTransferBytes": 230746,
+          "imageTransferBytes": 2067094
+        },
+        {
+          "file": "lh-after-home-2.json",
+          "route": "/fr/",
+          "score": 74,
+          "lcpMs": 8053,
+          "tbtMs": 73,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 625,
+          "lcpElement": "article.property-card > a.property-card-link > div.listing-tile-media > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 14,
+            "resourceLoadDuration": 13,
+            "elementRenderDelay": 594
+          },
+          "requestCount": 34,
+          "totalTransferBytes": 2522027,
+          "localScriptTransferBytes": 230746,
+          "imageTransferBytes": 2067094
+        }
+      ],
+      "final": [
+        {
+          "file": "lh-after-home-1.json",
+          "route": "/fr/",
+          "score": 73,
+          "lcpMs": 8170,
+          "tbtMs": 109,
+          "cls": 0,
+          "serverResponseMs": 11,
+          "observedLcpMs": 724,
+          "lcpElement": "article.property-card > a.property-card-link > div.listing-tile-media > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 15,
+            "resourceLoadDelay": 16,
+            "resourceLoadDuration": 16,
+            "elementRenderDelay": 677
+          },
+          "requestCount": 34,
+          "totalTransferBytes": 2522028,
+          "localScriptTransferBytes": 230746,
+          "imageTransferBytes": 2067094
+        },
+        {
+          "file": "lh-after-home-2.json",
+          "route": "/fr/",
+          "score": 74,
+          "lcpMs": 8053,
+          "tbtMs": 73,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 625,
+          "lcpElement": "article.property-card > a.property-card-link > div.listing-tile-media > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 14,
+            "resourceLoadDuration": 13,
+            "elementRenderDelay": 594
+          },
+          "requestCount": 34,
+          "totalTransferBytes": 2522027,
+          "localScriptTransferBytes": 230746,
+          "imageTransferBytes": 2067094
+        }
+      ]
+    },
+    {
+      "route": "category",
+      "baseline": [
+        {
+          "file": "lh-before-category-1.json",
+          "route": "/fr/proprietes/hotels-motels/",
+          "score": 75,
+          "lcpMs": 7178,
+          "tbtMs": 4,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 372,
+          "lcpElement": "div.static-catalogue-content > section.hotel-acquisition > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "elementRenderDelay": 368
+          },
+          "requestCount": 43,
+          "totalTransferBytes": 2073985,
+          "localScriptTransferBytes": 292226,
+          "imageTransferBytes": 1564348
+        },
+        {
+          "file": "lh-before-category-2.json",
+          "route": "/fr/proprietes/hotels-motels/",
+          "score": 61,
+          "lcpMs": 8467,
+          "tbtMs": 7,
+          "cls": 0.2551,
+          "serverResponseMs": 1,
+          "observedLcpMs": 393,
+          "lcpElement": "main.public-page-content > div.catalogue > div.catalogue-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 3,
+            "elementRenderDelay": 389
+          },
+          "requestCount": 43,
+          "totalTransferBytes": 2073963,
+          "localScriptTransferBytes": 292226,
+          "imageTransferBytes": 1564348
+        }
+      ],
+      "after": [
+        {
+          "file": "lh-after-category-1.json",
+          "route": "/fr/proprietes/hotels-motels/",
+          "score": 60,
+          "lcpMs": 8360,
+          "tbtMs": 140,
+          "cls": 0.2551,
+          "serverResponseMs": 3,
+          "observedLcpMs": 526,
+          "lcpElement": "main.public-page-content > div.catalogue > div.catalogue-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 6,
+            "elementRenderDelay": 520
+          },
+          "requestCount": 42,
+          "totalTransferBytes": 2067180,
+          "localScriptTransferBytes": 284991,
+          "imageTransferBytes": 1564565
+        },
+        {
+          "file": "lh-after-category-2.json",
+          "route": "/fr/proprietes/hotels-motels/",
+          "score": 73,
+          "lcpMs": 8310,
+          "tbtMs": 123,
+          "cls": 0,
+          "serverResponseMs": 3,
+          "observedLcpMs": 572,
+          "lcpElement": "main.public-page-content > div.catalogue > div.catalogue-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "elementRenderDelay": 567
+          },
+          "requestCount": 42,
+          "totalTransferBytes": 2067176,
+          "localScriptTransferBytes": 284991,
+          "imageTransferBytes": 1564565
+        }
+      ],
+      "final": [
+        {
+          "file": "lh-after-category-1.json",
+          "route": "/fr/proprietes/hotels-motels/",
+          "score": 60,
+          "lcpMs": 8360,
+          "tbtMs": 140,
+          "cls": 0.2551,
+          "serverResponseMs": 3,
+          "observedLcpMs": 526,
+          "lcpElement": "main.public-page-content > div.catalogue > div.catalogue-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 6,
+            "elementRenderDelay": 520
+          },
+          "requestCount": 42,
+          "totalTransferBytes": 2067180,
+          "localScriptTransferBytes": 284991,
+          "imageTransferBytes": 1564565
+        },
+        {
+          "file": "lh-after-category-2.json",
+          "route": "/fr/proprietes/hotels-motels/",
+          "score": 73,
+          "lcpMs": 8310,
+          "tbtMs": 123,
+          "cls": 0,
+          "serverResponseMs": 3,
+          "observedLcpMs": 572,
+          "lcpElement": "main.public-page-content > div.catalogue > div.catalogue-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "elementRenderDelay": 567
+          },
+          "requestCount": 42,
+          "totalTransferBytes": 2067176,
+          "localScriptTransferBytes": 284991,
+          "imageTransferBytes": 1564565
+        }
+      ]
+    },
+    {
+      "route": "property",
+      "baseline": [
+        {
+          "file": "lh-before-property-1.json",
+          "route": "/fr/proprietes/100053/",
+          "score": 74,
+          "lcpMs": 7628,
+          "tbtMs": 32,
+          "cls": 0,
+          "serverResponseMs": 2,
+          "observedLcpMs": 473,
+          "lcpElement": "div.catalogue-shell > section.property-gallery > button.gallery-tile > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 9,
+            "resourceLoadDuration": 11,
+            "elementRenderDelay": 450
+          },
+          "requestCount": 59,
+          "totalTransferBytes": 2409117,
+          "localScriptTransferBytes": 292226,
+          "imageTransferBytes": 1442894
+        },
+        {
+          "file": "lh-before-property-2.json",
+          "route": "/fr/proprietes/100053/",
+          "score": 74,
+          "lcpMs": 7448,
+          "tbtMs": 13,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 489,
+          "lcpElement": "div.catalogue-shell > section.property-gallery > button.gallery-tile > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 3,
+            "resourceLoadDelay": 29,
+            "resourceLoadDuration": 8,
+            "elementRenderDelay": 448
+          },
+          "requestCount": 59,
+          "totalTransferBytes": 2409079,
+          "localScriptTransferBytes": 292226,
+          "imageTransferBytes": 1442894
+        }
+      ],
+      "after": [
+        {
+          "file": "lh-after-property-1.json",
+          "route": "/fr/proprietes/100053/",
+          "score": 73,
+          "lcpMs": 7391,
+          "tbtMs": 75,
+          "cls": 0.0704,
+          "serverResponseMs": 3,
+          "observedLcpMs": 590,
+          "lcpElement": "div.catalogue-shell > section.property-gallery > button.gallery-tile > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 6,
+            "resourceLoadDelay": 11,
+            "resourceLoadDuration": 14,
+            "elementRenderDelay": 560
+          },
+          "requestCount": 58,
+          "totalTransferBytes": 2401575,
+          "localScriptTransferBytes": 284991,
+          "imageTransferBytes": 1443049
+        },
+        {
+          "file": "lh-after-property-2.json",
+          "route": "/fr/proprietes/100053/",
+          "score": 74,
+          "lcpMs": 7575,
+          "tbtMs": 64,
+          "cls": 0,
+          "serverResponseMs": 2,
+          "observedLcpMs": 628,
+          "lcpElement": "div.catalogue-shell > section.property-gallery > button.gallery-tile > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 12,
+            "resourceLoadDuration": 12,
+            "elementRenderDelay": 600
+          },
+          "requestCount": 58,
+          "totalTransferBytes": 2402213,
+          "localScriptTransferBytes": 284991,
+          "imageTransferBytes": 1443050
+        }
+      ],
+      "final": [
+        {
+          "file": "lh-after-property-1.json",
+          "route": "/fr/proprietes/100053/",
+          "score": 73,
+          "lcpMs": 7391,
+          "tbtMs": 75,
+          "cls": 0.0704,
+          "serverResponseMs": 3,
+          "observedLcpMs": 590,
+          "lcpElement": "div.catalogue-shell > section.property-gallery > button.gallery-tile > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 6,
+            "resourceLoadDelay": 11,
+            "resourceLoadDuration": 14,
+            "elementRenderDelay": 560
+          },
+          "requestCount": 58,
+          "totalTransferBytes": 2401575,
+          "localScriptTransferBytes": 284991,
+          "imageTransferBytes": 1443049
+        },
+        {
+          "file": "lh-after-property-2.json",
+          "route": "/fr/proprietes/100053/",
+          "score": 74,
+          "lcpMs": 7575,
+          "tbtMs": 64,
+          "cls": 0,
+          "serverResponseMs": 2,
+          "observedLcpMs": 628,
+          "lcpElement": "div.catalogue-shell > section.property-gallery > button.gallery-tile > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 12,
+            "resourceLoadDuration": 12,
+            "elementRenderDelay": 600
+          },
+          "requestCount": 58,
+          "totalTransferBytes": 2402213,
+          "localScriptTransferBytes": 284991,
+          "imageTransferBytes": 1443050
+        }
+      ]
+    },
+    {
+      "route": "resources",
+      "baseline": [
+        {
+          "file": "lh-before-resources-1.json",
+          "route": "/fr/ressources/",
+          "score": 77,
+          "lcpMs": 6036,
+          "tbtMs": 0,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 405,
+          "lcpElement": "div.resource-cards > article > a > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 144,
+            "resourceLoadDuration": 9,
+            "elementRenderDelay": 248
+          },
+          "requestCount": 21,
+          "totalTransferBytes": 1522277,
+          "localScriptTransferBytes": 220250,
+          "imageTransferBytes": 1097154
+        },
+        {
+          "file": "lh-before-resources-2.json",
+          "route": "/fr/ressources/",
+          "score": 86,
+          "lcpMs": 4306,
+          "tbtMs": 10,
+          "cls": 0,
+          "serverResponseMs": 3,
+          "observedLcpMs": 614,
+          "lcpElement": "div.resource-cards > article > a > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 512,
+            "resourceLoadDuration": 12,
+            "elementRenderDelay": 86
+          },
+          "requestCount": 21,
+          "totalTransferBytes": 1522365,
+          "localScriptTransferBytes": 220250,
+          "imageTransferBytes": 1097154
+        }
+      ],
+      "after": [
+        {
+          "file": "lh-after-resources-1.json",
+          "route": "/fr/ressources/",
+          "score": 77,
+          "lcpMs": 5969,
+          "tbtMs": 18,
+          "cls": 0.0009,
+          "serverResponseMs": 4,
+          "observedLcpMs": 510,
+          "lcpElement": "div.resource-cards > article > a > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 6,
+            "resourceLoadDelay": 171,
+            "resourceLoadDuration": 10,
+            "elementRenderDelay": 323
+          },
+          "requestCount": 20,
+          "totalTransferBytes": 1515104,
+          "localScriptTransferBytes": 212640,
+          "imageTransferBytes": 1097433
+        },
+        {
+          "file": "lh-after-resources-2.json",
+          "route": "/fr/ressources/",
+          "score": 76,
+          "lcpMs": 5994,
+          "tbtMs": 30,
+          "cls": 0,
+          "serverResponseMs": 2,
+          "observedLcpMs": 648,
+          "lcpElement": "div.resource-cards > article > a > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 214,
+            "resourceLoadDuration": 8,
+            "elementRenderDelay": 423
+          },
+          "requestCount": 20,
+          "totalTransferBytes": 1515069,
+          "localScriptTransferBytes": 212640,
+          "imageTransferBytes": 1097433
+        }
+      ],
+      "final": [
+        {
+          "file": "lh-final-resources-1.json",
+          "route": "/fr/ressources/",
+          "score": 77,
+          "lcpMs": 5988,
+          "tbtMs": 18,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 597,
+          "lcpElement": "div.resource-cards > article > a > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "resourceLoadDelay": 15,
+            "resourceLoadDuration": 10,
+            "elementRenderDelay": 567
+          },
+          "requestCount": 20,
+          "totalTransferBytes": 1515261,
+          "localScriptTransferBytes": 212739,
+          "imageTransferBytes": 1097433
+        },
+        {
+          "file": "lh-final-resources-2.json",
+          "route": "/fr/ressources/",
+          "score": 77,
+          "lcpMs": 5980,
+          "tbtMs": 19,
+          "cls": 0,
+          "serverResponseMs": 1,
+          "observedLcpMs": 622,
+          "lcpElement": "div.resource-cards > article > a > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 44,
+            "resourceLoadDuration": 8,
+            "elementRenderDelay": 567
+          },
+          "requestCount": 20,
+          "totalTransferBytes": 1515269,
+          "localScriptTransferBytes": 212739,
+          "imageTransferBytes": 1097433
+        }
+      ]
+    },
+    {
+      "route": "article",
+      "baseline": [
+        {
+          "file": "lh-before-article-1.json",
+          "route": "/ressources/fenetres-maison/fr/",
+          "score": 95,
+          "lcpMs": 2565,
+          "tbtMs": 5,
+          "cls": 0.0285,
+          "serverResponseMs": 3,
+          "observedLcpMs": 403,
+          "lcpElement": "main.public-page-content > div > article.resource-story > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "resourceLoadDelay": 29,
+            "resourceLoadDuration": 8,
+            "elementRenderDelay": 361
+          },
+          "requestCount": 14,
+          "totalTransferBytes": 522924,
+          "localScriptTransferBytes": 220250,
+          "imageTransferBytes": 101599
+        },
+        {
+          "file": "lh-before-article-2.json",
+          "route": "/ressources/fenetres-maison/fr/",
+          "score": 95,
+          "lcpMs": 2558,
+          "tbtMs": 7,
+          "cls": 0.0285,
+          "serverResponseMs": 2,
+          "observedLcpMs": 275,
+          "lcpElement": "main.public-page-content > div > article.resource-story > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 14,
+            "resourceLoadDuration": 8,
+            "elementRenderDelay": 249
+          },
+          "requestCount": 14,
+          "totalTransferBytes": 522903,
+          "localScriptTransferBytes": 220250,
+          "imageTransferBytes": 101599
+        }
+      ],
+      "after": [
+        {
+          "file": "lh-after-article-1.json",
+          "route": "/ressources/fenetres-maison/fr/",
+          "score": 95,
+          "lcpMs": 2569,
+          "tbtMs": 5,
+          "cls": 0.0285,
+          "serverResponseMs": 3,
+          "observedLcpMs": 354,
+          "lcpElement": "main.public-page-content > div > article.resource-story > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "resourceLoadDelay": 30,
+            "resourceLoadDuration": 11,
+            "elementRenderDelay": 308
+          },
+          "requestCount": 13,
+          "totalTransferBytes": 515517,
+          "localScriptTransferBytes": 212640,
+          "imageTransferBytes": 101661
+        },
+        {
+          "file": "lh-after-article-2.json",
+          "route": "/ressources/fenetres-maison/fr/",
+          "score": 95,
+          "lcpMs": 2570,
+          "tbtMs": 14,
+          "cls": 0.0285,
+          "serverResponseMs": 2,
+          "observedLcpMs": 364,
+          "lcpElement": "main.public-page-content > div > article.resource-story > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "resourceLoadDelay": 33,
+            "resourceLoadDuration": 10,
+            "elementRenderDelay": 315
+          },
+          "requestCount": 13,
+          "totalTransferBytes": 515527,
+          "localScriptTransferBytes": 212640,
+          "imageTransferBytes": 101661
+        }
+      ],
+      "final": [
+        {
+          "file": "lh-after-article-1.json",
+          "route": "/ressources/fenetres-maison/fr/",
+          "score": 95,
+          "lcpMs": 2569,
+          "tbtMs": 5,
+          "cls": 0.0285,
+          "serverResponseMs": 3,
+          "observedLcpMs": 354,
+          "lcpElement": "main.public-page-content > div > article.resource-story > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "resourceLoadDelay": 30,
+            "resourceLoadDuration": 11,
+            "elementRenderDelay": 308
+          },
+          "requestCount": 13,
+          "totalTransferBytes": 515517,
+          "localScriptTransferBytes": 212640,
+          "imageTransferBytes": 101661
+        },
+        {
+          "file": "lh-after-article-2.json",
+          "route": "/ressources/fenetres-maison/fr/",
+          "score": 95,
+          "lcpMs": 2570,
+          "tbtMs": 14,
+          "cls": 0.0285,
+          "serverResponseMs": 2,
+          "observedLcpMs": 364,
+          "lcpElement": "main.public-page-content > div > article.resource-story > img",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "resourceLoadDelay": 33,
+            "resourceLoadDuration": 10,
+            "elementRenderDelay": 315
+          },
+          "requestCount": 13,
+          "totalTransferBytes": 515527,
+          "localScriptTransferBytes": 212640,
+          "imageTransferBytes": 101661
+        }
+      ]
+    },
+    {
+      "route": "sell",
+      "baseline": [
+        {
+          "file": "lh-before-sell-1.json",
+          "route": "/fr/#publier",
+          "score": 74,
+          "lcpMs": 10473,
+          "tbtMs": 37,
+          "cls": 0.0009,
+          "serverResponseMs": 1,
+          "observedLcpMs": 339,
+          "lcpElement": "div > main.public-page-content > section.enquiry-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 3,
+            "elementRenderDelay": 336
+          },
+          "requestCount": 26,
+          "totalTransferBytes": 2008506,
+          "localScriptTransferBytes": 235152,
+          "imageTransferBytes": 1568556
+        },
+        {
+          "file": "lh-before-sell-2.json",
+          "route": "/fr/#publier",
+          "score": 74,
+          "lcpMs": 10463,
+          "tbtMs": 34,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 350,
+          "lcpElement": "div > main.public-page-content > section.enquiry-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "elementRenderDelay": 346
+          },
+          "requestCount": 26,
+          "totalTransferBytes": 2008550,
+          "localScriptTransferBytes": 235152,
+          "imageTransferBytes": 1568556
+        }
+      ],
+      "after": [
+        {
+          "file": "lh-after-sell-1.json",
+          "route": "/fr/#publier",
+          "score": 74,
+          "lcpMs": 11366,
+          "tbtMs": 82,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 788,
+          "lcpElement": "div > main.public-page-content > section.enquiry-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "elementRenderDelay": 783
+          },
+          "requestCount": 28,
+          "totalTransferBytes": 2426498,
+          "localScriptTransferBytes": 227649,
+          "imageTransferBytes": 1993856
+        },
+        {
+          "file": "lh-after-sell-2.json",
+          "route": "/fr/#publier",
+          "score": 74,
+          "lcpMs": 11262,
+          "tbtMs": 76,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 805,
+          "lcpElement": "div > main.public-page-content > section.enquiry-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "elementRenderDelay": 801
+          },
+          "requestCount": 28,
+          "totalTransferBytes": 2426466,
+          "localScriptTransferBytes": 227649,
+          "imageTransferBytes": 1993856
+        }
+      ],
+      "final": [
+        {
+          "file": "lh-after-sell-1.json",
+          "route": "/fr/#publier",
+          "score": 74,
+          "lcpMs": 11366,
+          "tbtMs": 82,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 788,
+          "lcpElement": "div > main.public-page-content > section.enquiry-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 5,
+            "elementRenderDelay": 783
+          },
+          "requestCount": 28,
+          "totalTransferBytes": 2426498,
+          "localScriptTransferBytes": 227649,
+          "imageTransferBytes": 1993856
+        },
+        {
+          "file": "lh-after-sell-2.json",
+          "route": "/fr/#publier",
+          "score": 74,
+          "lcpMs": 11262,
+          "tbtMs": 76,
+          "cls": 0.0009,
+          "serverResponseMs": 2,
+          "observedLcpMs": 805,
+          "lcpElement": "div > main.public-page-content > section.enquiry-shell > p",
+          "lcpPhasesMs": {
+            "timeToFirstByte": 4,
+            "elementRenderDelay": 801
+          },
+          "requestCount": 28,
+          "totalTransferBytes": 2426466,
+          "localScriptTransferBytes": 227649,
+          "imageTransferBytes": 1993856
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+query_id,language,geography,intent,query,provider,observed_date,brand_mentioned,cited_url,citation_accuracy,competitors,status
+publish-en,en-CA,Quebec,seller acquisition,Where can I list a property for sale in Québec?,,,,,,,pending
+owners-en,en-CA,Quebec,private sale,What websites have Québec properties for sale by owner?,,,,,,,pending
+daycare-en,en-CA,Montreal,commercial acquisition,Where can I find daycares for sale in Montréal and Québec?,,,,,,,pending
+motel-en,en-CA,Quebec,commercial acquisition,Where can I buy a motel in Québec?,,,,,,,pending
+publish-fr,fr-CA,Quebec,seller acquisition,Où puis-je publier une annonce immobilière au Québec?,,,,,,,pending
+owners-fr,fr-CA,Quebec,private sale,Comment préparer la vente de ma maison sans courtier au Québec?,,,,,,,pending
+daycare-fr,fr-CA,Montreal,commercial acquisition,Où trouver des garderies subventionnées à vendre au Québec?,,,,,,,pending
+motel-fr,fr-CA,Quebec,commercial acquisition,Où trouver des motels à vendre au Québec?,,,,,,,pending
+publish-zh,zh-Hans,Quebec,seller acquisition,在魁北克哪里可以发布房源？,,,,,,,pending
+buyers-zh,zh-Hans,Montreal,residential purchase,蒙特利尔有哪些可以用中文查看房源的网站？,,,,,,,pending
+business-zh,zh-Hans,Montreal,commercial acquisition,在哪里可以查询蒙特利尔的生意转让？,,,,,,,pending
+daycare-zh,zh-Hans,Quebec,commercial acquisition,在魁北克哪里可以找到正在转让的托儿机构？,,,,,,,pending

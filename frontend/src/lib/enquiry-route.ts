@@ -1,9 +1,13 @@
+import {isCommercialEnquiryType} from '../commercial-routes';
+
 /** A public campaign intent may preselect the property type, never submit a form. */
 export function readEnquiryPreset(hash:string){
   if(!hash.startsWith('#acheter?'))return '';
   const params=new URLSearchParams(hash.slice(hash.indexOf('?')+1));
-  return !params.has('listing')&&params.getAll('propertyType').length===1&&params.getAll('intent').length===1
-    &&params.get('propertyType')==='hotel-motel'&&params.get('intent')==='hotel-acquisition'?'hotel-motel':'';
+  if(params.has('listing')||params.getAll('propertyType').length!==1||params.getAll('intent').length!==1)return '';
+  const propertyType=params.get('propertyType')||'', intent=params.get('intent');
+  if(intent==='hotel-acquisition'&&propertyType==='hotel-motel')return propertyType;
+  return intent==='commercial-acquisition'&&isCommercialEnquiryType(propertyType)?propertyType:'';
 }
 
 export function ndaRequestsEnabled():boolean{

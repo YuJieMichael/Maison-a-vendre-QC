@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {afterEach,describe,expect,it,vi} from 'vitest';
-import {inSiteHref,openInSite,savedScroll} from '../src/lib/public-navigation';
+import {inSiteHref,openInSite,returnToResults,savedScroll} from '../src/lib/public-navigation';
 
 function click(href:string,init:MouseEventInit={},attributes:Record<string,string>={}){
   document.body.innerHTML='';
@@ -37,6 +37,18 @@ describe('in-site navigation',()=>{
     expect(inSiteHref(click('/fr/proprietes/100029/#acheter?listing=100029'))).toBeNull();
     const handled=click('/fr/proprietes/');handled.preventDefault();
     expect(inSiteHref(handled)).toBeNull();
+  });
+  it('goes back only if the listing was opened from those exact results',()=>{
+    const results='/fr/proprietes/?q=Montr%C3%A9al';
+    history.replaceState(null,'',results);
+    openInSite('/fr/proprietes/100029/?q=Montr%C3%A9al');
+    const back=vi.spyOn(history,'back').mockImplementation(()=>{});
+    returnToResults(results);
+    expect(back).toHaveBeenCalledOnce();
+    back.mockRestore();
+    history.replaceState(null,'','/fr/proprietes/100029/');
+    returnToResults(results);
+    expect(location.pathname+location.search).toBe(results);
   });
   it('saves the scroll position on the page being left and restores only saved positions',()=>{
     window.history.replaceState(null,'','/fr/proprietes/');

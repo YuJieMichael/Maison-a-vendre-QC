@@ -8,16 +8,16 @@ import type {Language} from './seller-copy';
 import './property-models.css';
 
 const copy={
-  fr:{title:'Explorez en 3D',interior:'Intérieur',exterior:'Extérieur',scenes:'Choisir un espace',start:'Ouvrir le modèle 3D',close:'Fermer le modèle',loading:'Chargement du modèle…',error:'Ce modèle ne peut pas être affiché pour le moment.',retry:'Réessayer',hint:'Choisissez un espace, puis ouvrez son modèle.',controls:'Faites glisser pour tourner, pincez ou utilisez la molette pour zoomer.',reset:'Recentrer',expand:'Plein écran',expandError:'Le plein écran est indisponible. Vous pouvez continuer ici.',illustration:'Modèle illustratif — ne représente pas une propriété réelle.'},
-  en:{title:'Explore in 3D',interior:'Interior',exterior:'Exterior',scenes:'Choose a space',start:'Open the 3D model',close:'Close the model',loading:'Loading the model…',error:'This model cannot be displayed right now.',retry:'Try again',hint:'Choose a space, then open its model.',controls:'Drag to rotate. Pinch or use the scroll wheel to zoom.',reset:'Reset view',expand:'Full screen',expandError:'Full screen is unavailable. You can keep exploring here.',illustration:'Illustrative model — does not depict a real property.'},
+  fr:{title:'Explorez en 3D',interior:'Intérieur',exterior:'Extérieur',scenes:'Choisir un espace',start:'Ouvrir le modèle 3D',close:'Fermer le modèle',loading:'Chargement du modèle…',error:'Ce modèle ne peut pas être affiché pour le moment.',retry:'Réessayer',hint:'Choisissez un espace, puis ouvrez son modèle.',controls:'Faites glisser pour tourner, pincez ou utilisez la molette pour zoomer.',reset:'Recentrer',expand:'Plein écran',expandError:'Le plein écran est indisponible. Vous pouvez continuer ici.',illustration:'Modèle illustratif · ne représente pas une propriété réelle.'},
+  en:{title:'Explore in 3D',interior:'Interior',exterior:'Exterior',scenes:'Choose a space',start:'Open the 3D model',close:'Close the model',loading:'Loading the model…',error:'This model cannot be displayed right now.',retry:'Try again',hint:'Choose a space, then open its model.',controls:'Drag to rotate. Pinch or use the scroll wheel to zoom.',reset:'Reset view',expand:'Full screen',expandError:'Full screen is unavailable. You can keep exploring here.',illustration:'Illustrative model · does not depict a real property.'},
   zh:{title:'探索3D空间',interior:'室内',exterior:'室外',scenes:'选择空间',start:'打开3D模型',close:'关闭模型',loading:'正在加载模型…',error:'暂时无法显示这个模型。',retry:'重试',hint:'选择空间后，点击打开模型。',controls:'拖动旋转，双指或滚轮缩放。',reset:'恢复视角',expand:'全屏',expandError:'暂时无法进入全屏，可继续在这里浏览。',illustration:'示意模型，不代表真实房源。'},
 };
 const defaultOrbit='30deg 65deg 85%';
 const exitFullscreenCopy={fr:'Quitter le plein écran',en:'Exit full screen',zh:'退出全屏'};
 const schematicCopy={fr:'Modèle schématique d’après photos. Dimensions, positions des pièces et liaisons non vérifiées.',en:'Photo-based schematic. Dimensions, room locations and connections are unverified.',zh:'根据照片制作的示意模型。尺寸、房间位置和连接关系未核实。'};
 const photoCopy={
-  fr:{locations:'Photos de cet espace',open:'Voir les photos',hint:'Cliquez sur un point numéroté pour voir ses photos.',illustration:'Image illustrative — ne représente pas une propriété réelle.'},
-  en:{locations:'Photos in this space',open:'View photos',hint:'Select a numbered point to see its photos.',illustration:'Illustrative image — does not depict a real property.'},
+  fr:{locations:'Photos de cet espace',open:'Voir les photos',hint:'Cliquez sur un point numéroté pour voir ses photos.',illustration:'Image illustrative · ne représente pas une propriété réelle.'},
+  en:{locations:'Photos in this space',open:'View photos',hint:'Select a numbered point to see its photos.',illustration:'Illustrative image · does not depict a real property.'},
   zh:{locations:'空间照片',open:'查看照片',hint:'点击模型上的编号，查看对应位置的图片。',illustration:'示意图片，不代表真实房源。'},
 };
 

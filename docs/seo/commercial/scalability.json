@@ -1,0 +1,8 @@
+{
+  "scope": "Synthetic fixture outside the website. Measures validation, inventory matching, SEO markup, sitemap and file writes. Shared navigation, footer and property-card functions are stubbed.",
+  "pageConcepts": 80,
+  "localizedUrls": 240,
+  "catalogueRows": 5000,
+  "validationMs": 5,
+  "renderAndWriteMs": 223
+}

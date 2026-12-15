@@ -15,7 +15,7 @@ export const ndaRequestCopy = {
     missing: 'Select your financing stage and describe the documents you would like to review.',
     submit: 'Send my confidential information request',
     receipt: 'The team will contact you to review the NDA manually before sharing any available documents.',
-    prefix: '[NDA] Confidential information request — manual NDA verification required before sharing documents.',
+    prefix: '[NDA] Confidential information request · manual NDA verification required before sharing documents.',
   },
   fr: {
     request: 'Demander les documents confidentiels (NDA)',
@@ -33,7 +33,7 @@ export const ndaRequestCopy = {
     missing: 'Indiquez l’état de votre financement et les documents que vous souhaitez consulter.',
     submit: 'Envoyer ma demande de documents confidentiels',
     receipt: 'L’équipe vous contactera pour vérifier manuellement l’entente de confidentialité avant de partager les documents disponibles.',
-    prefix: '[NDA] Demande de documents confidentiels — vérification manuelle de l’entente requise avant tout partage.',
+    prefix: '[NDA] Demande de documents confidentiels · vérification manuelle de l’entente requise avant tout partage.',
   },
   zh: {
     request: '申请保密资料（NDA）',
@@ -51,6 +51,6 @@ export const ndaRequestCopy = {
     missing: '请选择融资进度，并填写希望查看的资料。',
     submit: '发送保密资料申请',
     receipt: '团队将联系您，人工核验保密协议后，再私下分享可提供的资料。',
-    prefix: '[NDA] 保密资料申请 — 分享文件前须由团队人工核验 NDA。',
+    prefix: '[NDA] 保密资料申请 · 分享文件前须由团队人工核验 NDA。',
   },
 };

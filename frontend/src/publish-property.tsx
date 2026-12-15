@@ -1,13 +1,13 @@
-import {trackGoogleAdsLead} from './lib/google-ads-measurement.mjs';
+import {trackGoogleAdsLead,trackSellerFunnelEvent,trackSellerListingSubmitted} from './lib/google-ads-measurement.mjs';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Language } from './seller-copy';
-import { publicationCopy } from './publication-copy';
+import { publicationCopy, publicationTransactionCopy } from './publication-copy';
 import { listingsCopy } from './listings-copy';
 import { selectablePropertyTypes, daycareLabels } from './property-categories';
 import { QuebecCityOptions, QUEBEC_CITY_LIST_ID } from './quebec-cities';
 import { backendConfigured } from './lib/supabase';
 import { isCommercialType, parseProperty, parseReviewAddress, saleScopes, type PublicProperty } from '../../supabase/functions/_shared/listing-input';
-import { commercialIntakeCopy, saleScopeCopy } from './commercial-listing-copy';
+import { commercialIntakeCopy, commercialScopeOptions } from './commercial-listing-copy';
 import { prepareListingPhoto, type PhotoError } from './lib/listing-photo';
 import { photoCopy } from './photo-copy';
 import { VIDEO_LIMIT, parseVideo } from '../../supabase/functions/_shared/listing-video';
@@ -23,9 +23,13 @@ type Draft = { property:PublicProperty; contact:{name:string;email:string;phone:
 export function PublishProperty({lang}:{lang:Language}) {
   const c=publicationCopy[lang],v=videoCopy[lang];
   const commercialCopy=commercialIntakeCopy[lang];
+  const transactionCopy=publicationTransactionCopy[lang];
   const [video,setVideo]=useState('');
   const [propertyType,setPropertyType]=useState('house');
+  const [transaction,setTransaction]=useState<'sale'|'rent'>('sale');
+  const trackedStart=useRef(false);
   const confidential=isCommercialType(propertyType);
+  const scopeOptions=commercialScopeOptions(lang,transaction);
   const [videoConsent,setVideoConsent]=useState(false);
   const [videoError,setVideoError]=useState(false);
   const [photos,setPhotos]=useState<string[]>([]);
@@ -93,6 +97,7 @@ export function PublishProperty({lang}:{lang:Language}) {
       if(!/^\d+$/.test(String(result.reference)))throw Error('missing_reference');
       setReference(String(result.reference));
       trackGoogleAdsLead('seller', request.current.id);
+      trackSellerListingSubmitted(request.current.id);
     } catch {setError('error');} finally {sending.current=false;setBusy(false);}
   }
   const photoFields=<><p>{confidential?commercialCopy.photoHint:photoCopy[lang].hint}</p>{photoError&&<p role="alert">{photoCopy[lang][photoError]}</p>}<input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-label={confidential?commercialCopy.photos:c.photos} onChange={e=>{void addPhotos(Array.from(e.target.files||[]));e.target.value='';}}/>{loadingPhotos&&<p role="status">{c.loading}</p>}<div className="publication-photos">{photos.map((photo,i)=><figure key={i}><img src={photo} alt={`${confidential?commercialCopy.photos:c.photos} ${i+1}`}/><button type="button" onClick={()=>setPhotos(current=>current.filter((_,index)=>index!==i))}>{c.remove} {i+1}</button></figure>)}</div></>;
@@ -113,8 +118,8 @@ export function PublishProperty({lang}:{lang:Language}) {
       <h2 ref={previewHeading} tabIndex={draft.property.confidential?-1:undefined}>{draft.property.title}</h2>
       <p>{listingsCopy[lang].types[draft.property.type]}{draft.property.daycareSubsidy?` · ${daycareLabels[lang][draft.property.daycareSubsidy]}`:''}</p>
       <p>{[draft.property.city,draft.property.postal||draft.property.district].filter(Boolean).join(' · ')}</p>
-      <strong>{new Intl.NumberFormat(lang==='zh'?'zh-CN':`${lang}-CA`,{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(draft.property.price)}</strong>
-      {draft.property.commercial?<><p>{saleScopeCopy[lang][draft.property.commercial.scope]}</p><p>{commercialCopy.mediaHidden}</p></>:<>
+      <strong>{new Intl.NumberFormat(lang==='zh'?'zh-CN':`${lang}-CA`,{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(draft.property.price)}{draft.property.transaction==='rent'?transactionCopy.perMonth:''}</strong>
+      {draft.property.commercial?<><p>{scopeOptions[draft.property.commercial.scope]}</p><p>{commercialCopy.mediaHidden}</p></>:<>
         <div className="publication-photos">{photos.map((photo,i)=><img key={i} src={photo} alt={`${c.photos} ${i+1}`} />)}</div>
         {video&&<video src={video} controls playsInline preload="metadata" style={{width:"100%",maxHeight:420}}/>}
         <p>{c.beds}: {draft.property.beds} · {c.baths}: {draft.property.baths} · {c.area}: {draft.property.area}</p>
@@ -125,15 +130,21 @@ export function PublishProperty({lang}:{lang:Language}) {
       {!draft.property.confidential&&<ListingCheckup lang={lang} property={draft.property} photos={photos}/>}
       <div className="publication-actions"><button type="button" onClick={()=>{setPreview(false);setError(null);}} disabled={busy}>{c.edit}</button><button type="button" className="wide-cta" onClick={()=>void submit()} disabled={busy}>{busy?c.sending:c.submit}</button></div>
     </div>}
-    <form className="enquiry-card" hidden={preview} onSubmit={prepare}>
+    <form className="enquiry-card" hidden={preview} onSubmit={prepare} onChange={()=>{
+      if(publicationEnabled&&!trackedStart.current)trackedStart.current=trackSellerFunnelEvent('seller_listing_started',lang);
+    }}>
       <fieldset disabled={busy||loadingPhotos}><legend>{c.public}</legend><div className="enquiry-grid">
         <label>{c.type} *<select name="type" value={propertyType} onChange={event=>changeType(event.target.value)}>{[...selectablePropertyTypes,'commercial' as const].map(type=><option value={type} key={type}>{listingsCopy[lang].types[type]}</option>)}</select></label>
-        {confidential&&<label>{commercialCopy.scope} *<select name="saleScope" key={propertyType} defaultValue="" required><option value="" disabled>{commercialCopy.choose}</option>{saleScopes.map(scope=><option key={scope} value={scope}>{saleScopeCopy[lang][scope]}</option>)}</select></label>}
+        <label>{transactionCopy.label} *<select name="transaction" value={transaction} onChange={event=>setTransaction(event.target.value==='rent'?'rent':'sale')} required>
+          <option value="sale">{transactionCopy.sale}</option>
+          <option value="rent">{transactionCopy.rent}</option>
+        </select></label>
+        {confidential&&<label>{transaction==='rent'?transactionCopy.rentScope:commercialCopy.scope} *<select name="saleScope" key={propertyType} defaultValue="" required><option value="" disabled>{commercialCopy.choose}</option>{saleScopes.map(scope=><option key={scope} value={scope}>{scopeOptions[scope]}</option>)}</select></label>}
         {confidential&&<p className="enquiry-full commercial-intake-hint">{commercialCopy.publicHint}</p>}
         <label className="enquiry-full">{c.headline} *<input name="title" required maxLength={120}/></label>
         <QuebecCityOptions><label>{c.city} *<input name="city" list={QUEBEC_CITY_LIST_ID} autoComplete="address-level2" required maxLength={100}/></label></QuebecCityOptions><label>{c.district}<input name="district" maxLength={120}/></label>
         {!confidential&&<label>{c.postal} *<input name="postal" required maxLength={7} pattern="[GgHhJj][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]" placeholder="G1R 2L3"/></label>}
-        <label>{c.price} *<input name="price" type="number" min="1" max="1000000000" step="1" required/></label>
+        <label>{transaction==='rent'?transactionCopy.rentPrice:c.price} *<input name="price" type="number" min="1" max="1000000000" step="1" required/></label>
         {propertyType==='daycare'&&<><fieldset className="enquiry-daycare"><legend>{daycareLabels[lang].title} *</legend><div className="enquiry-daycare-choices">{(['subsidized','non-subsidized'] as const).map(value=><label key={value}><input type="radio" name="daycareSubsidy" value={value} required/><span>{daycareLabels[lang][value]}</span></label>)}</div></fieldset><label>{commercialCopy.capacity}<input name="daycareCapacity" type="number" min="1" max="10000" step="1"/></label></>}
         {propertyType==='hotel-motel'&&<label>{commercialCopy.rooms}<input name="guestRooms" type="number" min="1" max="10000" step="1"/></label>}
         <label>{c.mode} *<select name="mode"><option value="owner">{c.hybrid}</option><option value="broker">{c.broker}</option></select></label>

@@ -1,3 +1,4 @@
+import {SpecializedLinks} from './specialized-links';
 import {createPortal} from "react-dom";
 import {useId,useEffect,useRef,lazy,Suspense,useState,type FormEvent,type ReactNode} from 'react';
 import {MapPin,Search} from 'lucide-react';
@@ -154,6 +155,7 @@ export function HomeSearchHero({lang,mosaicPreview}:{lang:Language;mosaicPreview
       </button>
      </div>
     </form>
+    <SpecializedLinks lang={lang}/>
     {error&&!docked&&<p className="home-search-note home-search-error" role="alert">{t.error} <a href={href}>{t.open}</a></p>}
    </div>
    </div>

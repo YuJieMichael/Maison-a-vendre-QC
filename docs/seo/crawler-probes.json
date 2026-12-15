@@ -1,0 +1,204 @@
+{
+  "observedAt": "2026-12-15T14:20:53.051Z",
+  "method": "Unauthenticated production HTTP from one client. Labels vary the User-Agent header only; requests do not originate from provider crawler networks.",
+  "rows": [
+    {
+      "path": "/robots.txt",
+      "userAgentLabel": "ordinary",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": false,
+      "robots": "User-agent: *\nAllow: /\nSitemap: https://maisonavendreqc.ca/sitemap.xml\n"
+    },
+    {
+      "path": "/robots.txt",
+      "userAgentLabel": "googlebot",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": false,
+      "robots": "User-agent: *\nAllow: /\nSitemap: https://maisonavendreqc.ca/sitemap.xml\n"
+    },
+    {
+      "path": "/robots.txt",
+      "userAgentLabel": "bingbot",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": false,
+      "robots": "User-agent: *\nAllow: /\nSitemap: https://maisonavendreqc.ca/sitemap.xml\n"
+    },
+    {
+      "path": "/robots.txt",
+      "userAgentLabel": "openaiSearch",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": false,
+      "robots": "User-agent: *\nAllow: /\nSitemap: https://maisonavendreqc.ca/sitemap.xml\n"
+    },
+    {
+      "path": "/robots.txt",
+      "userAgentLabel": "perplexitySearch",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": false,
+      "robots": "User-agent: *\nAllow: /\nSitemap: https://maisonavendreqc.ca/sitemap.xml\n"
+    },
+    {
+      "path": "/robots.txt",
+      "userAgentLabel": "trainingComparison",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": false,
+      "robots": "User-agent: *\nAllow: /\nSitemap: https://maisonavendreqc.ca/sitemap.xml\n"
+    },
+    {
+      "path": "/fr/",
+      "userAgentLabel": "ordinary",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/fr/",
+      "userAgentLabel": "googlebot",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/fr/",
+      "userAgentLabel": "bingbot",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/fr/",
+      "userAgentLabel": "openaiSearch",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/fr/",
+      "userAgentLabel": "perplexitySearch",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/fr/",
+      "userAgentLabel": "trainingComparison",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/en/proprietes/hotels-motels/",
+      "userAgentLabel": "ordinary",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/en/proprietes/hotels-motels/",
+      "userAgentLabel": "googlebot",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/en/proprietes/hotels-motels/",
+      "userAgentLabel": "bingbot",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/en/proprietes/hotels-motels/",
+      "userAgentLabel": "openaiSearch",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/en/proprietes/hotels-motels/",
+      "userAgentLabel": "perplexitySearch",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/en/proprietes/hotels-motels/",
+      "userAgentLabel": "trainingComparison",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/zh/proprietes/garderies/",
+      "userAgentLabel": "ordinary",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/zh/proprietes/garderies/",
+      "userAgentLabel": "googlebot",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/zh/proprietes/garderies/",
+      "userAgentLabel": "bingbot",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/zh/proprietes/garderies/",
+      "userAgentLabel": "openaiSearch",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/zh/proprietes/garderies/",
+      "userAgentLabel": "perplexitySearch",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    },
+    {
+      "path": "/zh/proprietes/garderies/",
+      "userAgentLabel": "trainingComparison",
+      "status": 200,
+      "cloudflareChallenge": false,
+      "robotsTag": null,
+      "hasPrimaryHtml": true
+    }
+  ]
+}
