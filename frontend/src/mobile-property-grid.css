@@ -1,65 +1,65 @@
-/* Shared phone previews for home and catalogue grids. List view and desktop
-   retain their original layout. Detailed titles/addresses are in the property
-   page and the card link's accessible name; keep price, city, facts and actions. */
-.property-city-compact{display:none}
-@media(max-width:760px){
-  .catalogue-results .results-controls{flex-wrap:wrap}
-  .catalogue-results .property-library>div>button{flex:1;min-width:0;padding-inline:6px;overflow-wrap:anywhere}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list){display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;overflow:visible;scroll-snap-type:none;padding:4px 0 0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card{display:flex;flex-direction:column;min-width:0;border-radius:12px}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card-link{height:auto;flex:1;min-width:0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card .listing-photo{aspect-ratio:4/3;flex-shrink:0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card-body{padding:10px 9px 11px;min-width:0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card-body .property-city{display:block;min-height:0;margin:0;color:#4b6b3f;font-size:.8125rem;font-weight:600;line-height:1.35;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-city svg{display:none}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-city-full{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-city-compact{display:block}
-  /* Hidden visually only, so the title stays in the card link's accessible name. */
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card h3{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card .property-facts{padding:0;border:0;gap:5px 8px;font-size:.72rem;line-height:1.4;margin:6px 0 0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-facts>span{gap:4px}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-facts svg{width:13px;height:13px;flex-shrink:0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card .property-price-row{order:-1;margin:0 0 5px;padding:0;border:0;border-radius:0;background:transparent;gap:0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-price-row>span{display:none}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card .property-price-row strong{max-width:100%;font-size:clamp(1rem,4.8vw,1.15rem);line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card-footer{display:none}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card>.save-property{top:6px;right:6px}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .listing-photo-type{top:8px;left:6px;max-width:calc(100% - 60px);padding:4px;font-size:.625rem;line-height:1.25;overflow-wrap:anywhere}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card .listing-photo .property-demo{left:6px;bottom:6px;max-width:calc(100% - 12px);padding:4px 6px;font-size:.62rem;line-height:1.25;overflow-wrap:anywhere}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .property-card .listing-photo .property-transaction{left:6px;right:auto;bottom:30px;max-width:calc(100% - 12px);padding:4px 6px;font-size:.62rem;line-height:1.25;overflow-wrap:anywhere}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .daycare-status{margin:6px 0 0;font-size:.72rem;line-height:1.4}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .compare-toggle{min-height:44px;margin:0 9px;padding:5px 0;border-top:1px solid #f3e5dd;gap:6px;font-size:.72rem;flex-shrink:0}
-  :is(.featured-properties,.catalogue-results) .property-grid:not(.property-list) .compare-toggle input{flex-shrink:0;margin:0}
-}
-.catalogue-location-quick{display:none}
-
 /* Keep search and the first property cards close together on narrow screens. */
 @media(max-width:600px){
-  .catalogue-browse .catalogue-hero{padding:14px 16px}
-  .catalogue-browse .catalogue-heading{margin:0}
-  .catalogue-browse .catalogue-heading h1{font-size:1.45rem;margin:0;letter-spacing:-.025em}
-  .catalogue-browse .catalogue-heading .catalogue-guide-intro{margin-top:6px;font-size:.83rem;line-height:1.45}
-  .catalogue-browse :is(.catalogue-breadcrumb,.catalogue-heading .eyebrow,.catalogue-intro,.catalogue-sell){display:none}
   .catalogue-browse .catalogue-layout{gap:10px;padding-top:12px}
   .catalogue-browse .catalogue-sidebar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-  .catalogue-location-quick{display:flex;min-width:0;align-items:stretch;border:1px solid #d2d7d0;border-radius:10px;background:#fff}
-  .catalogue-location-quick:focus-within{outline:2px solid #416235;outline-offset:2px}
-  .catalogue-location-quick input{min-width:0;flex:1;border:0;border-radius:inherit;padding:0 0 0 10px;background:transparent;color:#263c23;font-size:16px}
-  .catalogue-location-quick button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;background:transparent;color:#416235}
+  .catalogue-location-quick{display:flex;min-width:0;align-items:stretch;border:1px solid #d2d7d0;border-radius:10px;background:var(--public-surface, #fff)}
+  .catalogue-location-quick:focus-within{outline:2px solid #000;outline-offset:2px}
+  .catalogue-location-quick input{min-width:0;flex:1;border:0;border-radius:inherit;padding:0 0 0 10px;background:transparent;color:#000;font-size:16px}
+  .catalogue-location-quick button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;background:transparent;color:#000}
   .catalogue-location-quick button svg{width:18px;height:18px}
   .catalogue-browse .catalogue-filters{grid-column:1/-1;margin-top:0}
-  .catalogue-browse .smart-search-entry{margin-bottom:10px}
-  .catalogue-browse .smart-search-entry>summary{min-height:44px;padding:8px 12px}
+  .catalogue.catalogue-browse .catalogue-sidebar button.filters-toggle{padding-inline:12px;border-color:var(--site-control-line);background:var(--site-paper);color:var(--site-navy)}
+  .catalogue.catalogue-browse .catalogue-sidebar button.filters-toggle:is(:hover,[aria-expanded=true]){background:var(--site-tint);color:var(--site-navy)}
+  .catalogue-browse .smart-search-entry{margin-bottom:10px;border:0;border-block:1px solid var(--site-line);border-radius:0}
+  .catalogue-browse .smart-search-entry>summary>svg:first-child{display:none}
+  .catalogue-browse .smart-search-entry>summary{min-height:44px;padding:8px 0}
   .catalogue-browse .property-library{margin-bottom:10px}
   .catalogue-results .property-library>div>button{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 4px;font-size:.75rem;line-height:1.3;overflow-wrap:normal;word-break:normal}
-  .catalogue-results .property-library>div>button span{flex-shrink:0;margin-left:0}
+  .catalogue-results .property-library>div>button span{flex-shrink:0;margin-left:0;padding:0;background:none;color:var(--site-muted)}
   .catalogue-results .results-toolbar{gap:8px;margin-bottom:8px}
   .catalogue-results .result-count-label{display:none}
   .catalogue-results .results-controls{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:6px}
   .catalogue-results .results-controls label{min-width:0;flex:1}
-  .catalogue-results .results-controls select{width:100%;max-width:13rem;min-height:44px;padding-inline-end:8px}
+  .catalogue-results .results-controls select{width:100%;max-width:13rem;min-height:44px;padding-inline:8px;font-size:1rem}
   .catalogue-results .results-sort-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .catalogue-results .view-toggle{flex:none}
-  .catalogue-results .view-toggle button{min-width:40px;min-height:44px}
+  .catalogue-results .view-toggle button{min-width:44px;min-height:44px}
   .catalogue-results .results-feedback:empty{display:none}
+}
+@media (max-width: 760px) {
+  .catalogue-results .results-controls { flex-wrap: wrap; }
+  .catalogue-results .property-library > div > button { flex: 1; min-width: 0; }
+}
+/* Fluid desktop canvases, compact text columns and one card rhythm. */
+:is(.catalogue-browse, .property-detail) .catalogue-shell {
+  width: 100%;
+  max-width: var(--site-market-width, 96rem);
+  box-sizing: border-box;
+  padding-inline: var(--site-gutter, 1rem);
+}
+.catalogue.property-detail { padding-inline: 0; }
+@media (min-width: 1024px) {
+  .catalogue-browse .catalogue-layout { grid-template-columns: clamp(15rem, 18vw, 19rem) minmax(0, 1fr); gap: clamp(1rem, 2.2vw, 2rem); }
+}
+.property-detail :is(.publication-description, .listing-overview p, .property-details-body > p), .catalogue-page-title p { max-inline-size: 72ch; }
+
+:is(.featured-properties, .catalogue-results) .property-grid:not(.property-list) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+}
+@media (max-width: 600px) {
+  :is(.featured-properties, .catalogue-results) .property-grid:not(.property-list) { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (max-width: 600px) {
+  .catalogue-browse .catalogue-sidebar:not(:has(.catalogue-filters[data-open])) {
+    position: sticky;
+    top: var(--public-header-height);
+    z-index: 12;
+    padding-block: 6px;
+    border-bottom: 1px solid var(--site-line);
+    background: var(--site-paper);
+  }
+
+  .catalogue-browse .results-toolbar { scroll-margin-top: 56px; }
 }

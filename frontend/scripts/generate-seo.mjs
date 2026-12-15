@@ -1,10 +1,17 @@
+import {homeHeroCover,selectHomeHeroListings,selectHomeLatestListings,selectFeaturedRentals,homeLifestyleTitle,homeSearchIntro,homeRentalCopy,homeSaleTitle,isRental} from '../src/home-lifestyle.ts';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {HomeEditorial,HomeOfferAnnouncement,SiteFooter} from '../src/home-editorial.ts';
+import {faqPath,faqLabel} from '../src/faq-data.ts';
+import {HomePropertyCollections} from '../src/home-property-collections.ts';
+import {selectHomeResources} from '../src/resource-articles.ts';
+import {listingCardContent,listingCardMedia,listingIllustration,listingIllustrationLabel,listingPhotoWithheld} from '../src/listing-card-data.ts';
 import {publicListingCopy} from '../src/lib/public-property-copy.ts';
 import {access,readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEnv} from 'vite';
-import {createClient} from '@supabase/supabase-js';
-import {origin,languages,homePath,cataloguePath,propertyPath,pageSeo,pageSocialMetadata,seoCopy,categories,categoryPath,categoryCopy,propertyHeading,propertySummary,cityPages,cityPath,citySlug,cityCopy,cityPageSeo,structuredData,structuredDataTags,welcomeTaxPath,welcomeTaxSeo,propertyShareImage} from '../src/seo.ts';
+import {origin,languages,homePath,catalogueHref,cataloguePath,propertyPath,pageSeo,pageSocialMetadata,seoCopy,categories,categoryPath,categoryCopy,propertyHeading,propertySummary,cityPages,cityPath,citySlug,cityCopy,cityPageSeo,structuredData,structuredDataTags,welcomeTaxPath,welcomeTaxSeo,propertyShareImage} from '../src/seo.ts';
 import {overviewTitle,propertyOverview} from '../src/property-overview.ts';
 import {compactPropertyDescription,propertyDetailCopy} from '../src/property-detail-copy.ts';
 import {relatedListings} from '../src/listing-navigation.ts';
@@ -15,29 +22,25 @@ import {commercialIntakeCopy} from '../src/commercial-listing-copy.ts';
 import {listingsCopy} from '../src/listings-copy.ts';
 import {publicationCopy} from '../src/publication-copy.ts';
 import {compareNewest} from '../src/lib/catalogue-order.ts';
-import {cardPhotoSources,cardSizes} from '../src/lib/card-photo.ts';
+import {cardPhotoSources,cardSizes,homePhotoSizes} from '../src/lib/card-photo.ts';
 import {virtualTour} from '../src/lib/virtual-tour.ts';
+import {hasSearchFilters} from '../src/lib/seo-policy.mjs';
+import {htmlAlternates,sitemapIndex,sitemapXml} from './seo-xml.mjs';
+import {catalogueRevision} from './catalogue-revision.mjs';
+import {readCatalogueSnapshot} from '../src/lib/public-catalogue-request.mjs';
+import {writeCommercialPages} from './commercial-pages.mjs';
 
 const frontend=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.resolve(frontend,'../dist');
 const env={...loadEnv('production',frontend,''),...process.env};
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const copy=JSON.parse(await readFile(path.join(frontend,'src/home-copy.json'),'utf8'));
 const photoVersions=JSON.parse(await readFile(path.join(frontend,'src/photo-versions.json'),'utf8'));
 const template=await readFile(path.join(output,'index.html'),'utf8');
-const rows=[];
+let rows=[];
 if(env.VITE_LISTING_PUBLICATION_ENABLED==='true'){
-  const key=env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  if(!env.VITE_SUPABASE_URL||!key)throw Error('Public catalogue configuration is required for the SEO build.');
-  const anon=key.startsWith('sb_publishable_') || (()=>{try{return JSON.parse(Buffer.from(key.split('.')[1],'base64url')).role==='anon';}catch{return false;}})();
-  if(!anon)throw Error('Only a public Supabase key may be used for the SEO build.');
-  const client=createClient(env.VITE_SUPABASE_URL,key,{auth:{persistSession:false,autoRefreshToken:false}});
-  for(let start=0;;start+=500){
-    const {data,error}=await client.from('published_listings').select('id,listing_number,property,published_at,photo_paths').order('id').range(start,start+499);
-    if(error)throw Error(`Public catalogue could not be read: ${error.message}`);
-    rows.push(...data);if(data.length<500)break;
-  }
+  rows=await readCatalogueSnapshot(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY);
 } else console.warn('Public catalogue disabled: generating language entry pages only.');
+await writeFile(path.join(output,'seo-catalogue-revision.json'),JSON.stringify({revision:catalogueRevision(rows),count:rows.length}));
 // Use the same public location fields as the browser catalogue. A listing's
 // title can be an address; its actual neighbourhood is stored separately.
 // Only permanent public photo paths go into structured data; uploaded photos use expiring signed links.
@@ -50,9 +53,12 @@ const items=await Promise.all(rows.sort(compareNewest).map(async row=>{
   const sources=image?cardPhotoSources(image,cardSizes):{};
   const thumbnail=sources.srcSet?.split(' ')[0];
   const coverSources=thumbnail&&await assetExists(thumbnail)?sources:{};
-  return {...row.property,id:row.id,district:row.property.title||row.property.district,neighbourhood:row.property.district,reference:String(row.listing_number||row.id),publishedAt:row.published_at,image,coverSources,real:true,property:row.property};
+  const heroPhoto = image && homeHeroCover({reference:String(row.listing_number||row.id),image,photos:(row.photo_paths??[]).filter(isImportedPhotoPath)});
+  const heroImage = heroPhoto && (heroPhoto===image || await assetExists(heroPhoto)) ? heroPhoto : image;
+  return {...row.property,id:row.id,district:row.property.title||row.property.district,neighbourhood:row.property.district,reference:String(row.listing_number||row.id),publishedAt:row.published_at,image,heroImage,coverSources,real:true,property:row.property};
 }));
 const cities=cityPages(items);
+const resourceIndex=JSON.parse(await readFile(path.join(output,'ressources/index.json'),'utf8'));
 const paths=[];
 const heading=(tag,value)=>`<${tag}>${escape(value)}</${tag}>`;
 const link=(href,text)=>`<a href="${escape(href)}">${escape(text)}</a>`;
@@ -67,40 +73,52 @@ function priceText(item,lang,rent=false){
   return new Intl.NumberFormat(lang==='zh'?'zh-CN':`${lang}-CA`,{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(value)
     +(monthly?{en:'/month',fr:'/mois',zh:'/月'}[lang]:'');
 }
-const illustrationLabel={en:'Illustration — property photo not published',fr:'Illustration — photo réelle non publiée',zh:'示意图 · 未公开实拍照片'};
 function propertyPreview(item,lang,title){
+  const suppliedIllustration=listingIllustration(item);
+  if(suppliedIllustration)return `<figure class="static-property-media property-media-illustration"><img src="${escape(suppliedIllustration)}" alt="${escape(listingIllustrationLabel[lang])}" width="1200" height="800" /><figcaption>${escape(listingPhotoWithheld[lang])}</figcaption></figure>`;
   if(item.confidential)return `<p class="static-property-withheld">${escape(commercialIntakeCopy[lang].withheld)}</p>`;
   // Use only reviewed, permanent images already included in the public build.
   if(!item.image)return '';
   const illustration=item.source?.placeholder===true;
-  return `<figure class="static-property-media"><img src="${escape(item.image)}" alt="${escape(illustration?illustrationLabel[lang]:title)}" />${illustration?`<figcaption>${escape(illustrationLabel[lang])}</figcaption>`:''}</figure>`;
+  return `<figure class="static-property-media${illustration?' property-media-illustration':''}"><img src="${escape(item.image)}" alt="${escape(illustration?listingIllustrationLabel[lang]:title)}" fetchpriority="high" />${illustration?`<figcaption>${escape(listingPhotoWithheld[lang])}</figcaption>`:''}</figure>`;
 }
-function previewCover(item,{lazy=false,sizes=cardSizes}={}){
-  if(!item.image)return '';
+function previewCover(item,{lazy=false,priority=false,sizes=cardSizes,alt=''}={}){
+  const image=listingIllustration(item)??item.image;
+  if(!image)return '';
   const srcSet=item.coverSources.srcSet;
-  return `<img src="${escape(item.image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''} alt="" />`;
+  return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''}${priority?' fetchpriority="high"':''} alt="${escape(alt)}" />`;
 }
-function previewCards(lang,values){
-  const c=listingsCopy[lang];
+function previewCards(lang,values,transaction){
   if(!values.length)return heading('p',publicationCopy[lang].noPublic);
   return `<ul class="static-listing-grid">${values.map((entry,index)=>{
-    const title=propertyHeading(lang,entry),summary=propertySummary(lang,entry),price=priceText(entry,lang);
-    const note=entry.confidential?commercialIntakeCopy[lang].withheld:entry.source?.placeholder?c.photoNote:'';
-    return `<li class="static-listing-card"><a href="${escape(propertyPath(lang,entry.reference))}"><div class="static-listing-cover">${previewCover(entry,{lazy:index>=3})}${note?`<span>${escape(note)}</span>`:''}</div><div class="static-listing-card-body">${heading('small',entry.city)}${heading('strong',title)}${price?`<b>${escape(price)}</b>`:''}</div></a>${summary!==title?heading('p',summary):''}</li>`;
+    const card=listingCardContent(entry,lang,transaction==='rent');
+    const media=listingCardMedia(entry);
+    const cover=media==='photo'||media==='illustration'
+      ? previewCover(entry,{lazy:index>=3,priority:transaction==='rent'&&index===0,alt:media==='illustration'?card.disclosure:''})
+      : `<div class="static-listing-placeholder">${escape(card.disclosure)}</div>`;
+    const badges=(card.title!==card.type?heading('span',card.type):'')+heading('span',card.transaction);
+    const price=`<p class="static-listing-price"><b>${escape(card.price)}</b>${card.suffix?heading('small',card.suffix):''}</p>`;
+    const facts=card.facts.length?`<ul class="static-listing-facts">${card.facts.map(fact=>heading('li',fact.text)).join('')}</ul>`:'';
+    return `<li class="static-listing-card"><a href="${escape(propertyPath(lang,entry.reference)+(transaction==='rent'?'?transaction=rent':''))}"><div class="static-listing-cover">${cover}<div class="static-listing-badges">${badges}</div></div><div class="static-listing-card-body">${price}${heading('strong',card.title)}${card.city?heading('small',[card.city,card.postal].filter(Boolean).join(' · ')):''}${facts}</div></a></li>`;
   }).join('')}</ul>`;
 }
-function homePreview(lang,d){
+function homePreview(lang,articles){
   const c=listingsCopy[lang];
-  const covers=items.filter(entry=>entry.image&&!entry.source?.placeholder).slice(0,3);
-  const mosaic=covers.length===3?`<nav class="home-mosaic static-home-mosaic" aria-label="${escape(c.browseTitle)}">${covers.map(entry=>{
-    const title=propertyHeading(lang,entry);
-    return `<a class="home-mosaic-tile" href="${escape(propertyPath(lang,entry.reference))}" aria-label="${escape(title)}">${previewCover(entry,{sizes:'(max-width: 700px) 34vw, 260px'})}<span class="home-mosaic-chip">${heading('small',entry.city)}${heading('strong',priceText(entry,lang))}</span></a>`;
-  }).join('')}</nav>`:'';
-  const shortcuts=categories.map(type=>link(categoryPath(lang,type),c.types[type])).join('');
-  const hero=`<section class="search-home"><div class="home-search-shell"><div class="home-search-top"><div class="home-search-copy">${heading('h1',d.heroTitle)}<p class="home-search-intro">${escape(d.heroText)}</p><div class="static-home-actions"><a class="home-search-submit" href="${cataloguePath(lang)}">${escape(c.browse)}</a>${link(homePath(lang)+'#publier',c.sell)}</div><nav class="home-search-other" aria-label="${escape(c.type)}">${shortcuts}</nav></div>${mosaic}</div></div></section>`;
-  const featured=`<section id="proprietes" class="static-home-featured static-catalogue"><div class="static-listing-section-heading">${heading('h2',seoCopy[lang].catalogue)}${link(cataloguePath(lang),c.viewAll)}</div>${previewCards(lang,items)}</section>`;
-  const guide=`<section class="static-home-guide static-catalogue" id="parcours">${heading('h2',d.routeTitle)}${heading('h3',d.sellerTitle)}${heading('p',d.sellerText)}${heading('h3',d.buyerTitle)}${heading('p',d.buyerText)}${heading('h2',d.differenceTitle)}${heading('p',d.differenceText)}</section>`;
-  return hero+featured+guide;
+  const rentalCopy=homeRentalCopy[lang];
+  const rentalHref=catalogueHref(lang,'transaction=rent');
+  const saleHref=catalogueHref(lang,'transaction=sale');
+  const [cover]=selectHomeHeroListings(items);
+  const card=cover?listingCardContent(cover,lang,isRental(cover)):null;
+  const backdrop=cover&&card
+    ? `<div class="home-listing-backdrop static-home-mosaic"><div class="home-listing-frame"><a class="home-listing-photo" href="${escape(propertyPath(lang,cover.reference)+(isRental(cover)?'?transaction=rent':''))}" aria-label="${escape(propertyHeading(lang,cover))}"><img class="home-listing-image" src="${escape(cover.heroImage)}"${cover.heroImage===cover.image&&cover.coverSources.srcSet?` srcset="${escape(cover.coverSources.srcSet)}" sizes="${homePhotoSizes}"`:''} alt="" fetchpriority="high" /><span class="home-listing-caption">${heading('span',cover.city)}${heading('strong',card.price+(card.suffix?' '+card.suffix:''))}</span></a></div></div>`
+    : '';
+  const hero=`<section class="search-home"><div class="home-lifestyle-bar"><div class="home-lifestyle-inner"><div class="home-market-copy">${heading('h1',homeLifestyleTitle[lang])}<p class="home-market-intro">${escape(homeSearchIntro[lang])}</p><a class="home-lifestyle-browse" href="${escape(rentalHref)}">${escape(rentalCopy.browse)}</a></div><div class="home-search-top">${backdrop}</div></div></div></section>`;
+  const rentalCards=selectFeaturedRentals(items);
+  const rentals=`<section id="locations" class="static-home-featured static-catalogue featured-rentals"><div class="static-listing-section-heading">${heading('h2',rentalCopy.title)}${link(rentalHref,rentalCopy.browse)}</div>${rentalCards.length?previewCards(lang,rentalCards,'rent'):heading('p',rentalCopy.empty)}</section>`;
+  const featured=`<section id="proprietes" class="static-home-featured static-catalogue"><div class="static-listing-section-heading">${heading('h2',homeSaleTitle[lang])}${link(saleHref,c.viewAll)}</div>${previewCards(lang,selectHomeLatestListings(items.filter(item=>item.transaction!=='rent')))}</section>`;
+  const guide=renderToStaticMarkup(createElement(HomeEditorial,{lang,articles}));
+  const announcement=renderToStaticMarkup(createElement(HomeOfferAnnouncement,{lang}));
+  return announcement+hero+`<div class="static-home-listings">${rentals+featured}</div>`+renderToStaticMarkup(createElement(HomePropertyCollections,{lang}))+guide;
 }
 function cataloguePreview(lang,values,headingHtml,extraHtml){
   const c=listingsCopy[lang];
@@ -108,22 +126,36 @@ function cataloguePreview(lang,values,headingHtml,extraHtml){
   return `<div class="static-catalogue-content"><div class="static-catalogue-heading">${headingHtml}</div>${extraHtml}<div class="static-catalogue-results">${previewCards(lang,values)}</div>${pending}</div>`;
 }
 // A query can change matching results or order. Wait for the actual filtered list instead of flashing the default snapshot.
-const catalogueFilterMarker=`<script>if([...new URLSearchParams(location.search)].some(([key,value])=>value&&!/^(utm_|gclid$|gbraid$|wbraid$|fbclid$|msclkid$)/i.test(key)))document.documentElement.dataset.staticCatalogueFiltered="";</script>`;
+const catalogueFilterMarker=`<script>if((${hasSearchFilters.toString()})(new URLSearchParams(location.search)))document.documentElement.dataset.staticCatalogueFiltered="";</script>`;
+const footerCities=cities.slice(0,3).map(({slug,name})=>({slug,name}));
+const footerMarkup=(lang,languageLinks)=>renderToStaticMarkup(createElement(SiteFooter,{lang,cities:footerCities,languageLinks}));
+function navMarkup(lang,route){
+  const navigationCopy={en:['Buy','Sell','About','Resources','My account'],fr:['Acheter','Vendre','À propos','Ressources','Mon compte'],zh:['买房','卖房','关于我们','资源','用户中心']}[lang];
+  return `<div class="static-public-languages">${link(homePath(lang)+'#login',navigationCopy[4])}${['fr','en','zh'].map(l=>`<a href="${escape(route(l))}" lang="${l}"${l===lang?' aria-current="page"':''}>${l==='zh'?'中文':l.toUpperCase()}</a>`).join('')}</div><nav>${link(homePath(lang),'Maison à vendre Québec')}<div class="static-public-primary">${link(catalogueHref(lang,'transaction=rent'),homeRentalCopy[lang].navigation)+link(catalogueHref(lang,'transaction=sale'),navigationCopy[0])}${link(homePath(lang)+'#publier',navigationCopy[1])}${`<details class="static-resources-menu"><summary>${navigationCopy[3]}</summary><div class="static-resources-links">${link(homePath(lang)+(lang==='fr'?'ressources/':'resources/'),{fr:"Articles et guides",en:"Articles and guides",zh:"文章与指南"}[lang])}${link(faqPath(lang),faqLabel[lang])}</div></details>`}</div></nav>`;
+}
 async function generate(lang,kind,item,type,city){
   const route=l=>kind==='welcome-tax'?welcomeTaxPath(l):kind==='city'?cityPath(l,city.slug):kind==='property'?propertyPath(l,item.reference):kind==='catalogue'?type?categoryPath(l,type):cataloguePath(l):homePath(l);
   const meta=kind==='welcome-tax'?welcomeTaxSeo[lang]:kind==='city'?cityPageSeo(lang,city):pageSeo(lang,kind,item,type);
-  const jsonLd=structuredDataTags(structuredData(lang,kind==='welcome-tax'?{kind}:kind==='city'?{kind,city}:kind==='property'?{kind,item}:kind==='catalogue'?{kind,type}:{kind:'home'}),route(lang));
+  const propertyImage=kind==='property'&&listingCardMedia(item)==='photo'?item.image:undefined;
+  const jsonLd=structuredDataTags(structuredData(lang,kind==='welcome-tax'?{kind}:kind==='city'?{kind,city}:kind==='property'?{kind,item:{...item,image:propertyImage}}:kind==='catalogue'?{kind,type}:{kind:'home'}),route(lang));
   const sharePath=kind==='property'?propertyShareImage(lang,item.reference):'';
   const shared=sharePath&&await access(path.join(output,sharePath)).then(()=>true,()=>false)?{path:sharePath,alt:propertyHeading(lang,item)}:undefined;
   const social=pageSocialMetadata(lang,origin+route(lang),meta,shared);
   const socialTags=Object.entries(social).flatMap(([attribute,fields])=>Object.entries(fields).map(([name,content])=>`<meta ${attribute}="${name}" content="${escape(content)}" />`)).join('\n');
-  const alternates=[...languages,'x-default'].map(l=>`<link rel="alternate" hreflang="${l==='zh'?'zh-Hans':l}" href="${origin}${route(l==='x-default'?'fr':l)}" />`).join('\n');
-  const d=copy[lang];
+  const localizedPaths=Object.fromEntries([...languages.map(l=>[l,route(l)]),['x-default',route('fr')]]);
+  const alternates=htmlAlternates(localizedPaths);
   const isCatalogue=kind==='catalogue'||kind==='city';
   const isProperty=kind==='property';
   const previewKind=isCatalogue?'catalogue':isProperty?'property':kind==='home'?'home':'';
   let body;
-  if(kind==='home') body=homePreview(lang,d);
+  const homeArticles=[];
+  if(kind==='home'){
+    for(const article of selectHomeResources(resourceIndex,lang)){
+      if(await assetExists(article.image)&&await assetExists(article.href+'index.html'))homeArticles.push(article);
+      if(homeArticles.length===3)break;
+    }
+    body=homePreview(lang,homeArticles);
+  }
   else if(kind==='catalogue') {
     const guide=categoryCopy(lang,type);
     let extra='';
@@ -137,8 +169,7 @@ async function generate(lang,kind,item,type,city){
   }
   else if(kind==='city') {
     const guide=cityCopy(lang,city);
-    const breadcrumb=`<nav aria-label="${{en:'Breadcrumb',fr:'Fil d’Ariane',zh:'位置导航'}[lang]}">${link(cataloguePath(lang),seoCopy[lang].catalogue)}</nav>`;
-    body=cataloguePreview(lang,items.filter(entry=>citySlug(entry.city)===city.slug),breadcrumb+heading('h1',guide.title)+heading('p',guide.description),'')+link(homePath(lang)+'#acheter',{en:'Tell us about your search',fr:'Préciser ma recherche',zh:'填写购买需求'}[lang]);
+    body=cataloguePreview(lang,items.filter(entry=>citySlug(entry.city)===city.slug),heading('h1',guide.title)+heading('p',guide.description),'')+link(homePath(lang)+'#acheter',{en:'Tell us about your search',fr:'Préciser ma recherche',zh:'填写购买需求'}[lang]);
   }
   else {
     const p=item.property;
@@ -158,24 +189,32 @@ async function generate(lang,kind,item,type,city){
     const media=!item.confidential&&virtualTour(p.virtualTourUrl);
     if(media)body+=`<section class="static-property-video">${heading('h2',media.provider==='YouTube'?{en:'Property video',fr:'Vidéo de la propriété',zh:'房屋视频'}[lang]:{en:'360° virtual tour',fr:'Visite virtuelle 360°',zh:'360° 实景看房'}[lang])}<a href="${escape(media.url)}" target="_blank" rel="noopener noreferrer">${escape(media.provider==='YouTube'?{en:'Watch on YouTube',fr:'Voir sur YouTube',zh:'在 YouTube 观看'}[lang]:{en:'Open the tour',fr:'Ouvrir la visite',zh:'打开实景看房'}[lang])}</a></section>`;
     const related=relatedListings(item,items);
-    if(related.length)body+=`<section class="detail-related">${heading('h2',{en:'Keep exploring',fr:'Continuez à explorer',zh:'继续浏览'}[lang])}${cards(lang,undefined,related)}</section>`;
+    if(related.length)body+=`<section class="detail-related" data-count="${related.length}">${heading('h2',{en:'Keep exploring',fr:'Continuez à explorer',zh:'继续浏览'}[lang])}${previewCards(lang,related)}</section>`;
   }
-  const nav=previewKind
-    ? `<nav><a class="static-public-brand" href="${homePath(lang)}"><img src="/favicon.svg" width="37" height="37" alt="" />Maison à vendre QC</a>${link(cataloguePath(lang),listingsCopy[lang].browse)}<div class="static-public-languages">${languages.map(l=>`<a href="${escape(route(l))}" lang="${l}"${l===lang?' aria-current="page"':''}>${l==='zh'?'中文':l.toUpperCase()}</a>`).join('')}</div></nav>`
-    : `<nav>${link(homePath(lang),'Maison à vendre QC')} · ${link(cataloguePath(lang),seoCopy[lang].catalogue)} · ${languages.map(l=>link(route(l),l==='zh'?'中文':l.toUpperCase())).join(' · ')}</nav>`;
-  const footer=`<footer class="static-page"><nav>${categories.map(type=>link(categoryPath(lang,type),categoryCopy(lang,type).title)).join(' · ')}</nav>${cities.length?`<nav>${cities.map(other=>link(cityPath(lang,other.slug),cityCopy(lang,other).title)).join(' · ')}</nav>`:''}</footer>`;
+  const nav=navMarkup(lang,route);
+  const languageLinks=Object.fromEntries(languages.map(language=>[language,route(language)]));
+  const footer=footerMarkup(lang,languageLinks);
+  const homeSeed=kind==='home'?`<script type="application/json" id="home-editorial-seed">${JSON.stringify({lang,articles:homeArticles,cities:footerCities}).replaceAll('<','\\u003c')}</script>`:'';
   const html=template.replace(/<html lang="[^"]*"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(meta.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${escape(meta.description)}" />`)
     .replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${origin}${route(lang)}" />\n<meta name="robots" content="index,follow" />\n${alternates}`)
-    .replace('</head>',()=>`${socialTags}\n${jsonLd}\n${isCatalogue?catalogueFilterMarker:''}</head>`)
-    .replace('<div id="root"></div>',()=>`<div id="root"><header class="static-page${previewKind?' static-public-header':''}">${nav}</header><main class="static-page${previewKind?` static-${previewKind}`:''}">${isProperty?`<div class="static-property-content">${body}</div>`:body}</main>${footer}</div>`);
+    .replace('</head>',()=>`${socialTags}\n${jsonLd}\n${homeSeed}${isCatalogue?catalogueFilterMarker:''}</head>`)
+    .replace('<div id="root"></div>',()=>`<div id="root"><header class="static-page static-public-header">${nav}</header><main class="static-page${previewKind?` static-${previewKind}`:''}">${isProperty?`<div class="static-property-content">${body}</div>`:body}</main>${footer}</div>`);
   const file=path.join(output,route(lang),'index.html');await mkdir(path.dirname(file),{recursive:true});await writeFile(file,html);
-  paths.push(route(lang));
+  paths.push({path:route(lang),alternates:localizedPaths,images:propertyImage?[propertyImage]:[]});
   if(lang==='fr'&&kind==='home')await writeFile(path.join(output,'index.html'),html);
 }
 for(const lang of languages){await generate(lang,'home');await generate(lang,'catalogue');for(const type of categories)await generate(lang,'catalogue',undefined,type);for(const city of cities)await generate(lang,'city',undefined,undefined,city);for(const item of items)await generate(lang,'property',item);}
-await writeFile(path.join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`<url><loc>${origin}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-await writeFile(path.join(output,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
-await writeFile(path.join(output,'404.html'),`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Page introuvable | Maison à vendre QC</title></head><body><h1>Page introuvable / Page not found / 页面不存在</h1>${link('/fr/','Accueil')} · ${link('/en/','Home')} · ${link('/zh/','首页')}</body></html>`);
-console.log(`SEO: ${paths.length} public URLs (${items.length} published properties and ${cities.length} city pages in 3 languages).`);
+await writeFile(path.join(output,'sitemap.xml'),sitemapXml(paths));
+const commercial=await writeCommercialPages({output,template,items,resources:resourceIndex,existingPaths:paths.map(entry=>entry.path),
+  navMarkup,footerMarkup,previewCards});
+await writeFile(path.join(output,'sitemap-index.xml'),sitemapIndex(['/sitemap.xml','/resources-sitemap.xml','/commercial-sitemap.xml']));
+const trainingRules=env.SEO_ALLOW_GPTBOT==='true'?'':'\nUser-agent: GPTBot\nDisallow: /\n';
+await writeFile(path.join(output,'robots.txt'),`User-agent: *\nAllow: /\n${trainingRules}\nSitemap: ${origin}/sitemap-index.xml\n`);
+const errorStyles=(template.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g)??[]).join('');
+const errorFooter=renderToStaticMarkup(createElement(SiteFooter,{
+  lang:'fr',cities:cities.slice(0,3).map(({slug,name})=>({slug,name})),
+}));
+await writeFile(path.join(output,'404.html'),`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page introuvable | Maison à vendre QC</title>${errorStyles}</head><body><div id="root"><main class="public-error-content"><h1>Page introuvable / Page not found / 页面不存在</h1>${link('/fr/','Accueil')} · ${link('/en/','Home')} · ${link('/zh/','首页')}</main>${errorFooter}</div></body></html>`);
+console.log(`SEO: ${paths.length} core URLs (${items.length} published properties and ${cities.length} city pages in 3 languages), ${commercial.length} eligible new commercial URLs.`);

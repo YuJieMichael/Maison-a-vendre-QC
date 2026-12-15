@@ -32,7 +32,7 @@ function yearBuilt(item: OverviewListing) {
 }
 
 function about(item: OverviewListing, lang: SeoLanguage) {
-  const label = propertyHeading(lang, item).split(' — ')[0];
+  const label = propertyHeading(lang, item).split(' · ')[0];
   const rent = item.transaction === 'rent';
   const value = rent ? item.rentPrice ?? item.price : item.price;
   const price = typeof value === 'number' && value > 0 ? money(value, lang) + (rent ? {en: '/month', fr: '/mois', zh: '/月'}[lang] : '') : '';

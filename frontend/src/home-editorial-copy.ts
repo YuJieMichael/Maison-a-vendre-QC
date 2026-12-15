@@ -1,0 +1,62 @@
+export const homeEditorialCopy = {
+  en: {
+    seller: {
+      label:'For property owners', title:'List your property in Québec',
+      description:'Create a listing and reach buyers across Québec.',
+      offer:'Your listing is free for 30 days after approval.',
+      cta:'List my property', note:'No credit card required.',
+      announcement:'Your first month of listing is free.', learn:'See offer details',
+    },
+    buyer: { title:'Tell us what you’re looking for', description:'Share your location, budget and must-haves so we can better understand the properties that fit your plans.', cta:'Submit my search', note:'Include your preferred location, budget and property type.' },
+    articles: { title:'Real estate guides', all:'View all articles', general:'Practical guide' },
+    platform: { title:'What you can find', features:[
+      ['Residential and commercial', 'Explore homes, condos and plexes alongside commercial properties.'],
+      ['Specialized listings', 'Find hotels, motels, daycares, land and businesses for sale.'],
+      ['Focused on Québec', 'Browse Québec listings by city and compare properties across the province.'],
+      ['Resources in three languages', 'Use the marketplace and read our real estate guides in French, English or Chinese.'],
+    ] },
+    faq: { title:'Frequently asked questions', intro:'Find out how listings, property searches and languages work on Maison à vendre QC.', all:'View the complete FAQ' },
+    closing: { title:'Your next home in Québec', browse:'Browse properties', mobileBrowse:'Find a property', publish:'List a property' },
+    footer: { description:'A Québec marketplace for residential and commercial property listings, with guides in three languages.', allProperties:'All properties', categories:'Property types', mobileCategories:'Properties', mobileLinks:'Resources', mobileCities:'Cities', cities:'Explore by city', links:'Resources and services', resources:'Resource centre', buyer:'Buyer inquiry', seller:'List a property', requests:'Anonymous property requests', tours:'Explore 3D viewing', contact:'Contact', legal:'Legal links', privacy:'Privacy policy', terms:'Terms of use', languages:'Site language', socials:'Social media' },
+  },
+  fr: {
+    seller: {
+      label:'Pour les propriétaires', title:'Publiez votre annonce au Québec',
+      description:'Faites découvrir votre propriété aux acheteurs de partout au Québec.',
+      offer:'Votre annonce est affichée gratuitement pendant 30 jours après son approbation.',
+      cta:'Publier mon annonce', note:'Aucune carte de crédit requise.',
+      announcement:'Annonce gratuite le premier mois.', learn:'En savoir plus',
+    },
+    buyer: { title:'Précisez votre recherche', description:'Communiquez-nous le secteur, le budget et les caractéristiques qui comptent pour vous. Nous pourrons mieux cerner les propriétés qui correspondent à votre projet.', cta:'Soumettre ma recherche', note:'Précisez le secteur recherché, votre budget et le type de propriété.' },
+    articles: { title:'Guides immobiliers', all:'Voir tous les articles', general:'Guide pratique' },
+    platform: { title:'Les propriétés sur le site', features:[
+      ['Résidentiel et commercial', 'Explorez les maisons, les condos et les plex, ainsi que les propriétés commerciales.'],
+      ['Annonces spécialisées', 'Trouvez des hôtels, des motels, des garderies, des terrains et des entreprises à vendre.'],
+      ['Le Québec en priorité', 'Trouvez des annonces par ville et comparez les propriétés partout dans la province.'],
+      ['Des ressources en trois langues', 'Consultez les annonces et les guides immobiliers en français, en anglais ou en chinois.'],
+    ] },
+    faq: { title:'Questions fréquentes', intro:'Découvrez comment publier une annonce, chercher une propriété et changer la langue du site Maison à vendre QC.', all:'Voir toutes les questions' },
+    closing: { title:'Trouvez votre place au Québec', browse:'Voir les propriétés', mobileBrowse:'Trouver une propriété', publish:'Publier une annonce' },
+    footer: { description:'Une plateforme québécoise d’annonces résidentielles et commerciales, avec des guides en trois langues.', allProperties:'Toutes les propriétés', categories:'Types de propriétés', mobileCategories:'Propriétés', mobileLinks:'Ressources', mobileCities:'Villes', cities:'Explorer par ville', links:'Ressources et services', resources:'Centre de ressources', buyer:'Préciser ma recherche', seller:'Publier une annonce', requests:'Recherches immobilières anonymes', tours:'Découvrir la visite 3D', contact:'Nous joindre', legal:'Liens juridiques', privacy:'Confidentialité', terms:'Conditions d’utilisation', languages:'Langue du site', socials:'Réseaux sociaux' },
+  },
+  zh: {
+    seller: {
+      label:'面向房产业主', title:'在魁北克发布您的房源',
+      description:'发布房源，让魁北克各地的买家看到您的房产。',
+      offer:'房源审核通过后，可免费展示 30 天。',
+      cta:'发布我的房源', note:'无需提供信用卡。',
+      announcement:'发布房源，首月免费。', learn:'查看优惠详情',
+    },
+    buyer: { title:'告诉我们您的找房需求', description:'告诉我们您偏好的地区、预算和必要条件，帮助我们了解哪些房源适合您的计划。', cta:'提交找房需求', note:'请填写意向地区、预算和房产类型。' },
+    articles: { title:'房地产指南', all:'查看全部文章', general:'实用指南' },
+    platform: { title:'平台房源类型', features:[
+      ['住宅与商业地产', '浏览独立屋、公寓、多单元住宅和商业物业。'],
+      ['特色房源', '查找待售酒店、汽车旅馆、托儿所、土地及企业。'],
+      ['专注魁北克', '按城市浏览房源，比较魁北克各地的房产。'],
+      ['三语资讯', '使用法语、英语或中文浏览平台和房地产指南。'],
+    ] },
+    faq: { title:'常见问题', intro:'了解如何在 Maison à vendre QC 发布房源、查找房产和切换语言。', all:'查看全部常见问题' },
+    closing: { title:'在魁北克找到下一个家', browse:'浏览房源', mobileBrowse:'查找房源', publish:'发布房源' },
+    footer: { description:'魁北克住宅和商业地产信息平台，提供三种语言的房地产指南。', allProperties:'全部房源', categories:'房产类别', mobileCategories:'房源', mobileLinks:'资源', mobileCities:'城市', cities:'按城市浏览', links:'资源与服务', resources:'资源中心', buyer:'提交购房咨询', seller:'发布房源', requests:'匿名求购信息', tours:'体验 3D 看房', contact:'联系我们', legal:'法律链接', privacy:'隐私政策', terms:'使用条款', languages:'网站语言', socials:'社交媒体' },
+  },
+};

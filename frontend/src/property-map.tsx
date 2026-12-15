@@ -10,7 +10,7 @@ export function googleMapsEmbedUrl(latitude:number,longitude:number,lang:Languag
 }
 
 export function PropertyMap({latitude,longitude,address,lang}:{latitude:number;longitude:number;address:string;lang:Language}){
-  const title=`Google Maps — ${address}`;
+  const title=`Google Maps · ${address}`;
   return <div className="property-map" role="region" aria-label={title} data-latitude={latitude} data-longitude={longitude}>
     <iframe src={googleMapsEmbedUrl(latitude,longitude,lang)} title={title} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
   </div>;

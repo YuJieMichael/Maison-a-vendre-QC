@@ -36,9 +36,9 @@ it('compares up to three properties side by side, without guessing missing facts
   await act(async()=>document.querySelector<HTMLButtonElement>('.compare-bar .catalogue-cta')!.click());
   const rows=Object.fromEntries([...document.querySelectorAll('.compare-table tbody tr')].map(row=>[row.querySelector('th')!.textContent,[...row.querySelectorAll('td')].map(cell=>cell.textContent!.replace(/[  ]/g,' '))]));
   expect(document.querySelectorAll('.compare-table thead th')).toHaveLength(4);
-  expect(rows['Superficie du terrain']).toEqual(['—','8 000 pi²','—']);
-  expect(rows['Chambres']).toEqual(['3','—','—']);
-  expect(rows['Chambres d’hébergement']).toEqual(['—','—','À confirmer']);
+  expect(rows['Superficie du terrain']).toEqual(['–','8 000 pi²','–']);
+  expect(rows['Chambres']).toEqual(['3','–','–']);
+  expect(rows['Chambres d’hébergement']).toEqual(['–','–','À confirmer']);
   expect(rows['Type de propriété']).toEqual(['Maison','Terrain','Hôtel / Motel']);
   await act(async()=>document.querySelector<HTMLButtonElement>('.compare-bar-items button')!.click());
   expect(document.querySelector('.compare-bar')?.textContent).toContain('2 propriétés sélectionnées');

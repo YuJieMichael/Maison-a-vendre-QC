@@ -8,8 +8,8 @@ describe('city pages',()=>{
     expect(citySlug('Saint-Jean-sur-Richelieu')).toBe('saint-jean-sur-richelieu');
     expect(cityPath('fr','brossard')).toBe('/fr/proprietes/ville/brossard/');
   });
-  it('only creates pages for cities with at least three listings',()=>{
-    const pages=cityPages([{city:'Brossard',type:'house'},{city:'Brossard',type:'land'},{city:'Brossard',type:'house'},{city:'Laval',type:'condo'},{city:'Montréal (LaSalle)',type:'house'},{city:'Montréal (Ville-Marie)',type:'condo'},{city:'Montréal',type:'plex'},{city:'Montréal (Verdun)',type:'condo'}]);
+  it('only creates pages for approved cities with at least three listings',()=>{
+    const pages=cityPages([{city:'Brossard',type:'house'},{city:'Brossard',type:'land'},{city:'Brossard',type:'house'},{city:'Laval',type:'condo'},{city:'Laval',type:'house'},{city:'Laval',type:'land'},{city:'Longueuil',type:'condo'},{city:'Montréal (LaSalle)',type:'house'},{city:'Montréal (Ville-Marie)',type:'condo'},{city:'Montréal',type:'plex'},{city:'Montréal (Verdun)',type:'condo'}]);
     expect(pages.map(page=>[page.slug,page.name,page.count])).toEqual([['montreal','Montréal',4],['brossard','Brossard',3]]);
     expect(pages[1].types).toEqual(['house','land']);
   });
@@ -27,7 +27,7 @@ describe('city pages',()=>{
     expect(document.title).toBe('Propriétés à vendre et à louer à Brossard | Maison à vendre QC');
     expect(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).toBe('https://maisonavendreqc.ca/fr/proprietes/ville/brossard/');
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('index,follow');
-    expect(document.querySelector<HTMLLinkElement>('link[hreflang="en"]')!.href).toBe('https://maisonavendreqc.ca/en/proprietes/ville/brossard/');
+    expect(document.querySelector<HTMLLinkElement>('link[hreflang="en-CA"]')!.href).toBe('https://maisonavendreqc.ca/en/proprietes/ville/brossard/');
     updateSeo('fr','#proprietes?ville=brossard&type=land',undefined,false,city);
     expect(document.querySelector<HTMLMetaElement>('meta[name=robots]')!.content).toBe('noindex,follow');
   });
@@ -38,7 +38,7 @@ describe('structured data',()=>{
   it('describes a property with published facts, breadcrumbs and no street address',()=>{
     const [crumbs,listing]=structuredData('fr',{kind:'property',item}) as Record<string,any>[];
     expect(crumbs['@type']).toBe('BreadcrumbList');
-    expect(crumbs.itemListElement.map((entry:{name:string})=>entry.name)).toEqual(['Accueil','Propriétés à vendre et à louer au Québec','Maison à vendre — 1898, Rue du Bois-des-Caryers, Montréal (LaSalle)']);
+    expect(crumbs.itemListElement.map((entry:{name:string})=>entry.name)).toEqual(['Accueil','Propriétés à vendre et à louer au Québec','Maison à vendre · 1898, Rue du Bois-des-Caryers, Montréal (LaSalle)']);
     expect(listing).toMatchObject({'@type':'RealEstateListing',url:'https://maisonavendreqc.ca/fr/proprietes/100029/',datePosted:'2026-09-28',image:['https://maisonavendreqc.ca/centris/12345678/001.webp'],offers:{price:1059000,priceCurrency:'CAD'}});
     expect(listing.contentLocation.address).toEqual({'@type':'PostalAddress',addressLocality:'Montréal',addressRegion:'QC',addressCountry:'CA'});
     expect(JSON.stringify(listing)).not.toContain('streetAddress');

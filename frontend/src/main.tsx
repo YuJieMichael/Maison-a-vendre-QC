@@ -1,32 +1,36 @@
-import {Reveal} from './reveal';
-import {CategoryLinks} from "./category-guide";
-import {homePath, cataloguePath, languageHref, pathLanguage, routeHash, normalizePublicLocation, updateSeo} from "./seo";
+import {useButtonMotion} from './button-motion';
+import {SellerPopup} from './seller-popup';
+import {ResourcesMenu} from './resources-menu';
+import {FaqSection} from './faq';
+import {Resources} from './resources';
+import {HomeEditorial, HomeOfferAnnouncement, SiteFooter, type HomeEditorialSeed} from './home-editorial';
+import {resourceIndexPath, selectHomeResources} from './resource-articles';
+import {usePublicListings} from './lib/public-listings';
+import './home-editorial.css';
+import {homePath, cityPages, catalogueHref, cataloguePath, languageHref, pathLanguage, routeHash, normalizePublicLocation, updateSeo} from "./seo";
 import {readCalculatorAmount} from "./lib/calculator-handoff";
+import {HomePropertyCollections} from './home-property-collections';
+import {homeRentalCopy} from './home-lifestyle';
 import {HomeSearchHero} from './home-search-hero';
 import {captureAcquisitionSource} from './lib/acquisition-source';
-import {installGoogleAdsMeasurement} from './lib/google-ads-measurement.mjs';
+import {installGoogleAdsMeasurement,trackSellerFunnelEvent} from './lib/google-ads-measurement.mjs';
 import './google-ads-measurement.css';
 import {trackSiteVisit} from './lib/traffic-metrics';
 import {readEnquiryPreset,readConfidentialRequest,readViewingRequest,readDocumentRequest} from './lib/enquiry-route';
-import {inSiteHref,openInSite,savedScroll} from './lib/public-navigation';
+import {inSiteHref,openInSite,returnToResults,savedScroll} from './lib/public-navigation';
 import {SiteUpdate} from "./site-update";
-import {SocialLinks} from "./social-links";
 import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowRight,
-  ArrowUp,
-  Check,
   Earth,
   House,
   KeyRound,
   Menu,
-  TrendingUp,
   X,
 } from "lucide-react";
 import homeCopy from "./home-copy.json";
 import { ProjectProvider, useProject } from "./project";
-import { AuthProvider, AuthPage, useAuth } from "./auth";
+import { AuthPage, AuthProvider, useAuth } from "./auth";
 import { ProjectStatus } from "./project-status";
 import type { Language } from "./seller-copy";
 import "./original.css";
@@ -34,6 +38,11 @@ import "./styles.css";
 import "./dashboard.css";
 import "./publication.css";
 import "./workspace.css";
+import "./navigation.css";
+import "./responsive-shell.css";
+import "./resources.css";
+import "./faq.css";
+import "./premium-public.css";
 import { publicationCopy } from "./publication-copy";
 import { WorkspaceErrorBoundary } from "./workspace-error-boundary";
 import { freeListingCopy } from './free-listing-copy';
@@ -58,11 +67,11 @@ const AdminPage = lazy(() => loadAdmin().then(module => ({ default: module.Admin
 const EnquiryForm = lazy(() => loadEnquiry().then(module => ({ default: module.EnquiryForm })));
 const PublicationEntry = lazy(() => loadEnquiry().then(module => ({ default: module.PublicationEntry })));
 const ListingsPage = lazy(() => loadListings().then(module => ({ default: module.ListingsPage })));
-const FeaturedProperties = lazy(() => loadListings().then(module => ({ default: module.FeaturedProperties })));
+const FeaturedProperties = lazy(() => import("./home-listings").then(module => ({ default: module.FeaturedProperties })));
 const WantedBoard = lazy(() => loadWanted().then(module=>({default:module.WantedBoard})));
 const PropertyModelDemo = lazy(() => import('./property-model-demo').then(module=>({default:module.PropertyModelDemo})));
 
-const labels = { en: "EN", fr: "FR", zh: "中文" };
+const labels = { fr: "FR", en: "EN", zh: "中文" };
 const notices = {
   fr: {
     search: "La recherche de propriétés n’est pas encore disponible.",
@@ -87,31 +96,23 @@ const notices = {
   },
 };
 
-// The header compacts once the page moves; the back-to-top button appears after a long scroll.
-function useScrolled() {
-  const [state, setState] = useState({ compact: false, far: false });
+// The workspace header compacts after a short scroll.
+function useCompactHeader() {
+  const [compact, setCompact] = useState(false);
   useEffect(() => {
-    const update = () => {
-      const compact = window.scrollY > 24, far = window.scrollY > 1200;
-      setState(previous => previous.compact === compact && previous.far === far ? previous : { compact, far });
-    };
+    const update = () => setCompact(window.scrollY > 24);
     update();
     addEventListener("scroll", update, { passive: true });
     return () => removeEventListener("scroll", update);
   }, []);
-  return state;
+  return compact;
 }
 
-function BackToTop({ lang, visible }: { lang: Language; visible: boolean }) {
-  const label = { en: "Back to top", fr: "Retour en haut", zh: "回到顶部" }[lang];
-  return <button type="button" className="back-to-top" data-visible={visible || undefined} aria-label={label} title={label} tabIndex={visible ? 0 : -1} aria-hidden={!visible} onClick={() => { window.scrollTo({ top: 0 }); document.getElementById("root")?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true }); }}><ArrowUp aria-hidden="true" /></button>;
-}
-
-function Brand({ footer = false }: { footer?: boolean }) {
+function Brand() {
   return (
     <a
       href={homePath(pathLanguage(location.pathname))}
-      className={`brand ${footer ? "footer-brand" : ""}`}
+      className="brand"
       aria-label="Maison à vendre QC"
     >
       <span className="brand-mark">
@@ -127,6 +128,7 @@ function AdsMeasurementSettings() {
     installGoogleAdsMeasurement({
       origin: 'https://maisonavendreqc.ca',
       tagId: import.meta.env.VITE_GOOGLE_ADS_TAG_ID,
+      analyticsId: import.meta.env.VITE_GOOGLE_ANALYTICS_TAG_ID,
       buyer: import.meta.env.VITE_GOOGLE_ADS_BUYER_LABEL,
       seller: import.meta.env.VITE_GOOGLE_ADS_SELLER_LABEL,
       mount: '#ads-measurement-settings',
@@ -136,12 +138,14 @@ function AdsMeasurementSettings() {
 }
 
 type InitialPage = {
+  article: HTMLElement | null;
   path: string;
   search: string;
   property: HTMLElement | null;
   catalogue: HTMLElement | null;
   mosaic: HTMLElement | null;
   featured: HTMLElement | null;
+  editorial: HomeEditorialSeed | null;
 };
 
 function StaticPreview({content, className}: {content: HTMLElement; className?: string}) {
@@ -189,17 +193,41 @@ function App({initialPage}: {initialPage: InitialPage}) {
   }
   const [menu, setMenu] = useState(false);
   const menuButton=useRef<HTMLButtonElement>(null);
+  const header=useRef<HTMLElement>(null);
   useEffect(()=>{
-    if(!menu)return;
-    const close=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);menuButton.current?.focus();}};
+    const close=(event:KeyboardEvent)=>{
+      if(event.key==='Escape'&&!event.defaultPrevented){
+        if(menu){setMenu(false);menuButton.current?.focus();}
+      }
+    };
+    const outside=(event:PointerEvent)=>{
+      if(!(event.target instanceof Node))return;
+      if(menu&&!header.current?.contains(event.target))setMenu(false);
+    };
     document.addEventListener('keydown',close);
-    return()=>document.removeEventListener('keydown',close);
+    document.addEventListener('pointerdown',outside);
+    return()=>{
+      document.removeEventListener('keydown',close);
+      document.removeEventListener('pointerdown',outside);
+    };
   },[menu]);
-  const scrolled = useScrolled();
+  useEffect(()=>{
+    if(menu)header.current?.querySelector<HTMLElement>('.public-nav-panel .main-nav > a')?.focus({preventScroll:true});
+  },[menu]);
+  const compactHeader = useCompactHeader();
   const [signingOut, setSigningOut] = useState(false);
   const d = homeCopy[lang];
+  const workspaceHeader = projects || admin || demo;
+  useButtonMotion(!workspaceHeader);
+  const marketplaceHome = !authRoute && /^\/(?:en\/?|fr\/?|zh\/?)?$/.test(location.pathname)
+    && ['', '#top', '#approche', '#processus', '#parcours', '#home-property-types', '#locations', '#questions'].includes(hash);
+  const publicNavLabels = {en:["Buy","Sell","About","How it works","Menu"],fr:["Acheter","Vendre","À propos","Comment ça marche","Menu"],zh:["买房","卖房","关于我们","发布流程","菜单"]}[lang];
+  const rentalHref=catalogueHref(lang,"transaction=rent");
+  const activeTransaction=new URLSearchParams(hash.split("?")[1]).get("transaction");
+  const navHrefs = [workspaceHeader?cataloguePath(lang):catalogueHref(lang,"transaction=sale"), "#publier", homePath(lang)+"#approche", homePath(lang)+"#processus"];
+  const resourcesLabel = { fr: "Ressources", en: "Resources", zh: "资源" }[lang];
   useEffect(()=>{
-    const publicView=!hash||['#top','#approche','#processus','#parcours'].includes(hash)||catalogue;
+    const publicView=!hash||['#top','#approche','#processus','#parcours','#locations','#questions'].includes(hash)||catalogue;
     if(!auth.loading&&!auth.error&&!authRoute&&!auth.staffRole&&publicView)void trackSiteVisit();
   },[auth.loading,auth.error,auth.staffRole,authRoute,hash,catalogue]);
   const restoreScroll=useRef<number|null>(null);
@@ -213,7 +241,14 @@ function App({initialPage}: {initialPage: InitialPage}) {
       setMenu(false);
     };
     const intent=(event:Event)=>{const anchor=(event.target as Element)?.closest?.("a[href]");if(anchor)warmRoute(anchor.getAttribute("href")||"");};
-    const follow=(event:MouseEvent)=>{const href=inSiteHref(event);if(href){event.preventDefault();openInSite(href,(event.target as Element|null)?.closest?.("a")?.querySelector<HTMLElement>(".listing-photo img"));}};
+    const follow=(event:MouseEvent)=>{
+      const target=(event.target as Element|null);
+      if(!event.defaultPrevented&&target?.closest('.home-seller-copy a[href$="#publier"]')){
+        trackSellerFunnelEvent('seller_offer_cta_clicked',pathLanguage(location.pathname));
+      }
+      const href=inSiteHref(event);
+      if(href){event.preventDefault();if(target?.closest(".listing-back"))returnToResults(href);else openInSite(href);}
+    };
     history.scrollRestoration="manual";
     warmRoute(location.hash);
     addEventListener("hashchange", change);
@@ -222,7 +257,7 @@ function App({initialPage}: {initialPage: InitialPage}) {
     return () => {removeEventListener("hashchange", change);removeEventListener("popstate", change);document.removeEventListener("pointerover",intent);document.removeEventListener("focusin",intent);document.removeEventListener("click",follow);};
   }, []);
   useEffect(() => {
-    if (!hash.startsWith("#propriete/") && !/^#proprietes\?(?:.*&)?ville=/.test(hash)) updateSeo(lang,hash);
+    if (hash !== "#faq" && !hash.startsWith("#ressources") && !hash.startsWith("#propriete/") && !/^#proprietes\?(?:.*&)?ville=/.test(hash)) updateSeo(lang,hash);
   }, [lang,hash]);
   useEffect(() => {
     const from=previousHash.current;previousHash.current=hash;
@@ -243,30 +278,23 @@ function App({initialPage}: {initialPage: InitialPage}) {
       {signingOut && <p className="account-session" role="status">{{ fr: "Enregistrement et déconnexion…", en: "Saving and signing out…", zh: "正在保存并退出…" }[lang]}</p>}
       <div inert={signingOut}>
       <ProjectProvider key={auth.user?.id ?? "guest"} projectId={projectId}>
-      <header className={`site-header ${projects || admin || demo ? 'workspace-header' : ''} ${admin ? 'admin-site-header' : ''} ${scrolled.compact ? 'is-scrolled' : ''} ${hash.startsWith("#proprietes") || viewingRequest || confidentialRequest ? 'compact-mobile-header' : ''}`}>
-        <Brand />
+      <header ref={header} className={`site-header ${workspaceHeader ? 'workspace-header' : 'public-site-header'} ${admin ? 'admin-site-header' : ''} ${workspaceHeader && compactHeader ? 'is-scrolled' : ''} ${hash.startsWith("#proprietes") || viewingRequest || confidentialRequest ? 'compact-mobile-header' : ''}`}>
+        {workspaceHeader ? <Brand /> : <a className="nav-home" href={homePath(lang)} aria-current={!hash || hash === "#top" ? "page" : undefined} onClick={() => setMenu(false)}><span className="nav-brand-name">Maison à vendre <strong>Québec</strong></span></a>}
+        <div className={workspaceHeader ? "workspace-nav-panel" : `public-nav-panel${menu ? " is-open" : ""}`}>
         <nav
           id="main-navigation"
           className={`main-nav ${menu ? "is-open" : ""}`}
           aria-label={notices[lang].nav}
         >
-          {d.nav.map((n, i) => (
-            <React.Fragment key={i}><a
-              href={
-                i === 0
-                  ? cataloguePath(lang)
-                  : i === 1
-                    ? "#publier"
-                    : i === 2
-                      ? `${homePath(lang)}#approche`
-                      : `${homePath(lang)}#processus`
-              }
-              onClick={() => setMenu(false)}
-              aria-current={i === 0 && catalogue || i === 1 && publishing ? "page" : undefined}
-            >
-              {n}
+          {!workspaceHeader&&<a href={rentalHref} aria-current={catalogue&&activeTransaction==="rent"?"page":undefined} onClick={()=>setMenu(false)}>{homeRentalCopy[lang].navigation}</a>}
+          {(workspaceHeader ? [0,1,2,3,'resources'] as const : [0,1,'resources'] as const).map(item => item === 'resources' ? (
+            <ResourcesMenu key={item} lang={lang} active={hash === "#faq" || hash.startsWith("#ressources")} onNavigate={() => setMenu(false)}/>
+          ) : (
+            <a key={item} className={item === 1 ? "nav-publish" : undefined}
+              href={navHrefs[item]} onClick={() => setMenu(false)}
+              aria-current={(item === 0 && catalogue && (workspaceHeader || activeTransaction!=="rent")) || (item === 1 && publishing) ? "page" : undefined}>
+              {workspaceHeader ? d.nav[item] : publicNavLabels[item]}
             </a>
-            </React.Fragment>
           ))}
           <a
             className="mobile-workspace-link"
@@ -298,8 +326,7 @@ function App({initialPage}: {initialPage: InitialPage}) {
             ))}
           </div>
           {auth.user ? <HeaderAccount lang={lang} onLeavingChange={setSigningOut} /> : <a className="header-login" href="#login" onClick={() => setMenu(false)}><KeyRound size={17} aria-hidden="true" />{{ fr: "Mon compte", en: "My account", zh: "用户中心" }[lang]}</a>}
-          {!(projects || admin || demo) && <SocialLinks lang={lang} placement="header" />}
-          <button
+          {workspaceHeader && (<button
             ref={menuButton}
             className="menu-button"
             type="button"
@@ -308,36 +335,33 @@ function App({initialPage}: {initialPage: InitialPage}) {
             aria-expanded={menu}
             aria-controls="main-navigation"
           >
-            {menu ? <X /> : <Menu />}
-          </button>
+            {menu ? <X /> : <Menu />}{!workspaceHeader && <span>{publicNavLabels[4]}</span>}
+          </button>)}
         </div>
+        </div>
+        {!workspaceHeader && (<button
+            ref={menuButton}
+            className="menu-button"
+            type="button"
+            onClick={() => setMenu(!menu)}
+            aria-label={menu?{en:'Close menu',fr:'Fermer le menu',zh:'关闭菜单'}[lang]:{en:'Open menu',fr:'Ouvrir le menu',zh:'打开菜单'}[lang]}
+            aria-expanded={menu}
+            aria-controls="main-navigation"
+          >
+            {menu ? <X /> : <Menu />}{!workspaceHeader && <span>{publicNavLabels[4]}</span>}
+          </button>)}
       </header>
         {(auth.user || dashboard || admin || authRoute) && <AccountSession lang={lang} />}
         <SiteUpdate lang={lang}/>
-        <main>
+        <main className={marketplaceHome ? "marketplace-page" : workspaceHeader ? undefined : "public-page-content"}>
           <WorkspaceErrorBoundary key={initialPage.property && listingPreview ? "initial-property" : undefined} lang={lang} fallback={listingPreview}><Suspense fallback={listingPreview ?? <LoadingWorkspace lang={lang} />}>
           {authRoute ? <AuthPage lang={lang} /> : admin ? <AdminPage lang={lang} /> : legalPage ? <LegalPage lang={lang} kind={hash === "#privacy" ? "privacy" : "terms"} /> : wanted ? <WantedBoard lang={lang}/> : modelDemo ? <PropertyModelDemo lang={lang}/> : demo ? <ProjectProvider mode="demo"><Dashboard lang={lang} /></ProjectProvider> : publishing ? <PublishProperty lang={lang} /> : catalogue ? <ListingsPage lang={lang} hash={hash} handoffReady={!auth.loading} metricsReady={!auth.loading&&!auth.error&&!auth.staffRole&&!authRoute} loadingPreview={listingPreview} /> : selling ? <PublicationEntry lang={lang} /> : projects ? (
             auth.loading ? <LoadingWorkspace lang={lang} /> : !auth.user ? <AuthPage lang={lang} /> : !projectId ? <Projects lang={lang}/> : <PrivateWorkspace lang={lang}>{editingProject?<SellerFlow key={projectId} lang={lang}/>:<Dashboard key={projectId} lang={lang} />}</PrivateWorkspace>
-          ) : browsing ? auth.loading ? <LoadingWorkspace lang={lang}/> : <EnquiryForm key={`buyer-${enquiryReference}-${enquiryPreset}-${confidentialRequest}-${viewingRequest}-${documentRequest}-${readCalculatorAmount(hash,"buyer")}`} kind="buyer" lang={lang} initialAmount={readCalculatorAmount(hash,"buyer")} listingReference={enquiryReference} initialPropertyType={enquiryPreset} confidentialRequest={confidentialRequest} viewingRequest={viewingRequest} documentRequest={documentRequest} onContinue={() => {location.hash="proprietes";}} /> : <Home lang={lang} initialPage={initialRoute ? initialPage : undefined} />}
+          ) : browsing ? auth.loading ? <LoadingWorkspace lang={lang}/> : <EnquiryForm key={`buyer-${enquiryReference}-${enquiryPreset}-${confidentialRequest}-${viewingRequest}-${documentRequest}-${readCalculatorAmount(hash,"buyer")}`} kind="buyer" lang={lang} initialAmount={readCalculatorAmount(hash,"buyer")} listingReference={enquiryReference} initialPropertyType={enquiryPreset} confidentialRequest={confidentialRequest} viewingRequest={viewingRequest} documentRequest={documentRequest} onContinue={() => {location.hash="proprietes";}} /> : hash.startsWith("#ressources/") && initialPage.article ? <StaticPreview content={initialPage.article} /> : hash === "#faq" ? <FaqSection page="hub" lang={lang}/> : hash === "#ressources" ? <Resources lang={lang} title={resourcesLabel} /> : <Home lang={lang} initialPage={initialRoute ? initialPage : undefined} />}
           </Suspense></WorkspaceErrorBoundary>
         </main>
-      {!(projects || admin || demo) && <BackToTop lang={lang} visible={scrolled.far} />}
-      <footer hidden={projects || admin || demo}>
-        <div className="footer-identity">
-          <Brand footer />
-          <SocialLinks lang={lang} />
-        </div>
-        <p>{d.footer}</p>
-        <CategoryLinks lang={lang} />
-        <a className="wanted-footer-link" href={`${homePath(lang)}#recherches`}>{{en:'Anonymous property wanted cards',fr:'Recherches immobilières anonymes',zh:'匿名求购卡'}[lang]}</a>
-        <a className="wanted-footer-link" href={`${homePath(lang)}#visite-3d`}>{{en:'Explore 3D viewing',fr:'Découvrir la visite 3D',zh:'体验3D看房'}[lang]}</a>
-        <nav className="footer-legal" aria-label={{en:"Legal links",fr:"Liens juridiques",zh:"法律链接"}[lang]}>
-          {!(projects || admin || demo || authRoute) && <AdsMeasurementSettings />}
-          <a href="#privacy">{{en:"Privacy policy",fr:"Confidentialité",zh:"隐私政策"}[lang]}</a><span aria-hidden="true">·</span>
-          <a href="#terms">{{en:"Terms of use",fr:"Conditions d’utilisation",zh:"使用条款"}[lang]}</a><span aria-hidden="true">·</span>
-          <a href={{en:"https://www.oaciq.com/en/general-public/",fr:"https://www.oaciq.com/fr/grand-public/",zh:"https://www.oaciq.com/en/general-public/"}[lang]} target="_blank" rel="noreferrer">OACIQ</a>
-        </nav>
-      </footer>
+      {!workspaceHeader && <LiveSiteFooter lang={lang} seed={initialPage.editorial} allowMeasurement={!authRoute} />}
+      <SellerPopup lang={lang} eligible={!authRoute&&!admin&&!projects&&!demo&&!publishing&&!selling&&!wanted&&!legalPage&&!modelDemo&&!hash.startsWith('#acheter')&&!auth.loading&&!auth.staffRole}/>
       </ProjectProvider>
       </div>
     </>
@@ -381,56 +405,62 @@ function AccountSession({ lang }: { lang: Language }) {
   return authIssue ? <div className="account-session">{authIssue}</div> : null;
 }
 
+function LiveHomeEditorial({lang,seed}: {lang:Language; seed?:HomeEditorialSeed|null}) {
+  const [live,setLive] = useState<{lang:Language;articles:HomeEditorialSeed['articles']}>();
+  useEffect(()=>{
+    const controller = new AbortController();
+    void fetch(resourceIndexPath,{signal:controller.signal,cache:'no-cache'})
+      .then(response=>response.ok?response.json():Promise.reject())
+      .then(index=>{if(!controller.signal.aborted && Array.isArray(index))setLive({lang,articles:selectHomeResources(index,lang).slice(0,3)});})
+      .catch(()=>{});
+    return ()=>controller.abort();
+  },[lang]);
+  return <HomeEditorial lang={lang} articles={live?.lang===lang?live.articles:seed?.lang===lang?seed.articles:[]} />;
+}
+
+function LiveSiteFooter({lang, seed, allowMeasurement}: {
+  lang: Language;
+  seed: HomeEditorialSeed | null;
+  allowMeasurement: boolean;
+}) {
+  const live = usePublicListings();
+  const cities = live.loading || live.error ? seed?.cities ?? [] : cityPages(live.items).slice(0, 3);
+  const {pathname, search, hash} = location;
+  const languageLinks = {
+    fr: languageHref('fr', pathname, search, hash),
+    en: languageHref('en', pathname, search, hash),
+    zh: languageHref('zh', pathname, search, hash),
+  };
+  return <SiteFooter lang={lang} cities={cities} languageLinks={languageLinks}
+    settings={allowMeasurement ? <AdsMeasurementSettings /> : undefined} />;
+}
+
 function Home({ lang, initialPage }: { lang: Language; initialPage?: InitialPage }) {
-  const d = homeCopy[lang];
+  const featuredRegion = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!featuredRegion.current || typeof ResizeObserver === 'undefined') return;
+    // The listings sit above this anchor. Their loading state can be much shorter than the results.
+    const observer = new ResizeObserver(() => {
+      if (location.hash === '#processus') {
+        document.getElementById('processus')?.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    });
+    observer.observe(featuredRegion.current);
+    return () => observer.disconnect();
+  }, []);
   const mosaicPreview = initialPage?.mosaic ? <StaticPreview content={initialPage.mosaic} className="static-mosaic-host" /> : undefined;
   const featuredPreview = initialPage?.featured ? <StaticPreview content={initialPage.featured} /> : undefined;
   return (
     <>
+      <HomeOfferAnnouncement lang={lang}/>
       <HomeSearchHero lang={lang} mosaicPreview={mosaicPreview}/>
-      <WorkspaceErrorBoundary lang={lang} fallback={featuredPreview}>
-        <Suspense fallback={featuredPreview ?? <div className="featured-loading" role="status">{publicationCopy[lang].loading}</div>}><FeaturedProperties lang={lang} loadingPreview={featuredPreview} /></Suspense>
-      </WorkspaceErrorBoundary>
-      <Reveal revealKey="home-path" id="parcours" className="section route-section">
-        <div className="section-heading" id="approche">
-          <div>
-            <p className="eyebrow">{d.routeEyebrow}</p>
-            <h2>{d.routeTitle}</h2>
-            <p>{d.differenceText}</p>
-          </div>
-        </div>
-        <div className="route-grid">
-          {(["seller", "buyer"] as const).map((kind) => (
-            <article key={kind} className={`route-card ${kind}-card`}>
-              <div className="route-icon">
-                {kind === "seller" ? <TrendingUp /> : <KeyRound />}
-              </div>
-              <h3>{d[`${kind}Title`]}</h3>
-              <p>{d[`${kind}Text`]}</p>
-              <ul>
-                {d[`${kind}Points`].map((t) => (
-                  <li key={t}>
-                    <Check />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <a href={kind === "seller" ? "#publier" : cataloguePath(lang)}>
-                {d[`${kind}Cta`]}
-                <ArrowRight />
-              </a>
-            </article>
-          ))}
-        </div>
-        <ol className="steps-grid home-steps" id="processus" aria-label={d.processTitle}>
-          {d.steps.map(([n, title, text]) => (
-            <li key={n}>
-              <span>{n}</span>
-              <div><h3>{title}</h3><p>{text}</p></div>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+      <div ref={featuredRegion}>
+        <WorkspaceErrorBoundary lang={lang} fallback={featuredPreview}>
+          <Suspense fallback={featuredPreview ?? <div className="featured-loading" role="status">{publicationCopy[lang].loading}</div>}><FeaturedProperties lang={lang} loadingPreview={featuredPreview} /></Suspense>
+        </WorkspaceErrorBoundary>
+      </div>
+      <HomePropertyCollections lang={lang}/>
+      <LiveHomeEditorial lang={lang} seed={initialPage?.editorial} />
     </>
   );
 }
@@ -439,13 +469,20 @@ if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"]
   location.replace(`https://maisonavendreqc.ca${location.pathname}${location.search}${location.hash}`);
 } else {
   const container = document.getElementById("root")!;
+  let editorial: HomeEditorialSeed | null = null;
+  const editorialSeed = document.getElementById("home-editorial-seed");
+  if (editorialSeed?.textContent) {
+    try { editorial = JSON.parse(editorialSeed.textContent); } catch { /* Use the current resource index instead. */ }
+  }
   const initialPage: InitialPage = {
+    editorial,
+    article: container.querySelector('article.resource-story'),
     path: location.pathname,
     search: location.search,
     property: container.querySelector(":scope > main.static-property > .static-property-content"),
     catalogue: container.querySelector(":scope > main.static-catalogue > .static-catalogue-content"),
     mosaic: container.querySelector(":scope > main.static-home .static-home-mosaic"),
-    featured: container.querySelector(":scope > main.static-home > .static-home-featured"),
+    featured: container.querySelector(":scope > main.static-home > .static-home-listings"),
   };
   const root = createRoot(container);
   root.render(

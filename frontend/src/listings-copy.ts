@@ -1,6 +1,5 @@
 export const listingsCopy = {
   en: {
-    eyebrow: "ACROSS QUÉBEC", title: "Find your next place.", intro: "A neighbourhood you love. A home that feels like you.",
     sell: "Sell my property", browse: "Browse properties", sample: "Preview catalogue", sampleNote: "Fictional properties and prices. Photos are illustrative; these homes are not offered for sale.",
     search: "City, keyword or reference", searchPlaceholder: "e.g. Montréal motel, daycare, 100024…", min: "Min. price ($)", max: "Max. price ($)", anyPrice: "Any", type: "Property type", beds: "Bedrooms", baths: "Bathrooms", any: "Any", all: "All properties",
     types: { "hotel-motel": "Hotel / Motel", daycare: "Daycare", business: "Business", land: "Land", house: "House", condo: "Condo", plex: "Plex", commercial: "Commercial" },
@@ -13,7 +12,6 @@ export const listingsCopy = {
     contactTitle: "Preview this experience", contactText: "This is a sample listing, so visits and seller contact are unavailable. Real listings will appear after the publishing workflow is connected.", contactLink: "Explore selling options", photoNote: "Illustrative photo", nearby: "Keep exploring", sellerTitle: "Your property could be next.", sellerText: "Sell at your own pace, with the help you choose.", browseTitle: "Latest listings", browseText: "Explore the latest properties listed by owners and brokers.", viewAll: "View all",
   },
   fr: {
-    eyebrow: "PARTOUT AU QUÉBEC", title: "Trouvez la propriété qui correspond à votre projet.", intro: "Résidentiel, commercial et terrains : explorez les possibilités.",
     sell: "Vendre ma propriété", browse: "Voir les propriétés", sample: "Catalogue de démonstration", sampleNote: "Propriétés et prix fictifs. Photos illustratives : ces biens ne sont pas offerts à la vente.",
     search: "Ville, mot-clé ou référence", searchPlaceholder: "Ex. : Montréal motel, garderie, 100024…", min: "Prix min. ($)", max: "Prix max. ($)", anyPrice: "Tous", type: "Type de propriété", beds: "Chambres", baths: "Salles de bain", any: "Tous", all: "Toutes les propriétés",
     types: { "hotel-motel": "Hôtel / Motel", daycare: "Garderie", business: "Entreprise", land: "Terrain", house: "Maison", condo: "Condo", plex: "Plex", commercial: "Commercial" },
@@ -26,7 +24,6 @@ export const listingsCopy = {
     contactTitle: "Explorez l’expérience", contactText: "Cette annonce est fictive : les visites et le contact vendeur ne sont pas disponibles. Les annonces réelles seront ajoutées après la connexion du parcours de publication.", contactLink: "Découvrir les options de vente", photoNote: "Photo illustrative", nearby: "Continuez à explorer", sellerTitle: "Et si la prochaine propriété était la vôtre?", sellerText: "Vendez à votre rythme, avec l’aide que vous choisissez.", browseTitle: "Dernières annonces", browseText: "Découvrez les propriétés récemment proposées par des propriétaires et des courtiers.", viewAll: "Tout voir",
   },
   zh: {
-    eyebrow: "魁北克全省", title: "找到下一个理想的家。", intro: "从喜欢的街区，找到适合自己的生活。",
     sell: "发布我的房源", browse: "浏览房源", sample: "示例房源目录", sampleNote: "房源和价格均为虚构，照片仅作展示；这些房产并非真实在售。",
     search: "城市、关键词或房源编号", searchPlaceholder: "例如：蒙特利尔 酒店、托儿所、100024…", min: "最低价格（加元）", max: "最高价格（加元）", anyPrice: "不限", type: "房产类型", beds: "卧室数量", baths: "浴室数量", any: "不限", all: "全部房源",
     types: { "hotel-motel": "酒店 / 汽车旅馆", daycare: "托儿机构", business: "企业", land: "土地", house: "独立屋", condo: "公寓", plex: "多户住宅", commercial: "商业物业" },

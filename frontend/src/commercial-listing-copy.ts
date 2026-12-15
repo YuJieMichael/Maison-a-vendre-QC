@@ -7,6 +7,14 @@ export const saleScopeCopy: Record<Language, Record<SaleScope, string>> = {
   zh: { property: '仅出售物业', business: '仅出售经营业务', both: '物业和经营业务一起出售' },
 };
 
+const chineseRentalScopes: Record<SaleScope, string> = {
+  property: '仅出租物业', business: '仅出租经营业务', both: '物业和经营业务一起出租',
+};
+
+export function commercialScopeOptions(lang:Language, transaction?:string) {
+  return lang==='zh'&&transaction==='rent'?chineseRentalScopes:saleScopeCopy[lang];
+}
+
 export const commercialIntakeCopy = {
   en: {
     scope: 'What is for sale?', choose: 'Choose what is included',
@@ -31,7 +39,7 @@ export const commercialIntakeCopy = {
     withheld: 'Photos réelles non diffusées',
   },
   zh: {
-    scope: '出售范围', choose: '请选择出售范围',
+    scope: '出售范围', choose: '请选择包含的项目',
     private: '仅供团队审核', address: '准确地址', photos: '项目实拍照片', preview: '公开展示预览',
     hint: '团队私下审核准确地址和实拍照片。买家可以看到城市、区域和公开项目信息。',
     publicHint: '公开标题和描述请省略准确地址、商家名称及其他可识别项目的细节。',
