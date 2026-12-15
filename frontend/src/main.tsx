@@ -7,7 +7,7 @@ import {HomeEditorial, HomeOfferAnnouncement, SiteFooter, type HomeEditorialSeed
 import {resourceIndexPath, selectHomeResources} from './resource-articles';
 import {usePublicListings} from './lib/public-listings';
 import './home-editorial.css';
-import {homePath, cityPages, catalogueHref, cataloguePath, languageHref, pathLanguage, routeHash, normalizePublicLocation, updateSeo} from "./seo";
+import {homePath, cityPages, catalogueHref, languageHref, pathLanguage, routeHash, normalizePublicLocation, updateSeo} from "./seo";
 import {readCalculatorAmount} from "./lib/calculator-handoff";
 import {HomePropertyCollections} from './home-property-collections';
 import {homeRentalCopy} from './home-lifestyle';
@@ -23,14 +23,12 @@ import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } f
 import { createRoot } from "react-dom/client";
 import {
   Earth,
-  House,
   KeyRound,
   Menu,
   X,
 } from "lucide-react";
-import homeCopy from "./home-copy.json";
 import { ProjectProvider, useProject } from "./project";
-import { AuthProvider, useAuth } from "./auth";
+import { AuthPage, AuthProvider, useAuth } from "./auth";
 import { ProjectStatus } from "./project-status";
 import type { Language } from "./seller-copy";
 import "./original.css";
@@ -68,7 +66,6 @@ const EnquiryForm = lazy(() => loadEnquiry().then(module => ({ default: module.E
 const PublicationEntry = lazy(() => loadEnquiry().then(module => ({ default: module.PublicationEntry })));
 const ListingsPage = lazy(() => loadListings().then(module => ({ default: module.ListingsPage })));
 const FeaturedProperties = lazy(() => import("./home-listings").then(module => ({ default: module.FeaturedProperties })));
-const AuthPage = lazy(() => import("./auth-page").then(module => ({ default: module.AuthPage })));
 const WantedBoard = lazy(() => loadWanted().then(module=>({default:module.WantedBoard})));
 const PropertyModelDemo = lazy(() => import('./property-model-demo').then(module=>({default:module.PropertyModelDemo})));
 
@@ -96,33 +93,6 @@ const notices = {
     nav: "主导航",
   },
 };
-
-// The workspace header compacts after a short scroll.
-function useCompactHeader() {
-  const [compact, setCompact] = useState(false);
-  useEffect(() => {
-    const update = () => setCompact(window.scrollY > 24);
-    update();
-    addEventListener("scroll", update, { passive: true });
-    return () => removeEventListener("scroll", update);
-  }, []);
-  return compact;
-}
-
-function Brand() {
-  return (
-    <a
-      href={homePath(pathLanguage(location.pathname))}
-      className="brand"
-      aria-label="Maison à vendre QC"
-    >
-      <span className="brand-mark">
-        <House aria-hidden="true" />
-      </span>
-      <span>Maison à vendre QC</span>
-    </a>
-  );
-}
 
 function AdsMeasurementSettings() {
   useEffect(() => {
@@ -215,17 +185,15 @@ function App({initialPage}: {initialPage: InitialPage}) {
   useEffect(()=>{
     if(menu)header.current?.querySelector<HTMLElement>('.public-nav-panel .main-nav > a')?.focus({preventScroll:true});
   },[menu]);
-  const compactHeader = useCompactHeader();
   const [signingOut, setSigningOut] = useState(false);
-  const d = homeCopy[lang];
-  const workspaceHeader = projects || admin || demo;
-  useButtonMotion(!workspaceHeader);
+  const workspacePage = projects || admin || demo;
+  useButtonMotion(!workspacePage);
   const marketplaceHome = !authRoute && /^\/(?:en\/?|fr\/?|zh\/?)?$/.test(location.pathname)
     && ['', '#top', '#approche', '#processus', '#parcours', '#home-property-types', '#locations', '#questions'].includes(hash);
-  const publicNavLabels = {en:["Buy","Sell","About","How it works","Menu"],fr:["Acheter","Vendre","À propos","Comment ça marche","Menu"],zh:["买房","卖房","关于我们","发布流程","菜单"]}[lang];
+  const publicNavLabels = {en:["Buy","Sell","Menu"],fr:["Acheter","Vendre","Menu"],zh:["买房","卖房","菜单"]}[lang];
   const rentalHref=catalogueHref(lang,"transaction=rent");
   const activeTransaction=new URLSearchParams(hash.split("?")[1]).get("transaction");
-  const navHrefs = [workspaceHeader?cataloguePath(lang):catalogueHref(lang,"transaction=sale"), "#publier", homePath(lang)+"#approche", homePath(lang)+"#processus"];
+  const navHrefs = [catalogueHref(lang,"transaction=sale"), "#publier"];
   const resourcesLabel = { fr: "Ressources", en: "Resources", zh: "资源" }[lang];
   useEffect(()=>{
     const publicView=!hash||['#top','#approche','#processus','#parcours','#locations','#questions'].includes(hash)||catalogue;
@@ -277,24 +245,24 @@ function App({initialPage}: {initialPage: InitialPage}) {
   return (
     <>
       {signingOut && <p className="account-session" role="status">{{ fr: "Enregistrement et déconnexion…", en: "Saving and signing out…", zh: "正在保存并退出…" }[lang]}</p>}
-      <div inert={signingOut}>
+      <div inert={signingOut} className={auth.user ? "signed-in" : undefined}>
       <ProjectProvider key={auth.user?.id ?? "guest"} projectId={projectId}>
-      <header ref={header} className={`site-header ${workspaceHeader ? 'workspace-header' : 'public-site-header'} ${admin ? 'admin-site-header' : ''} ${workspaceHeader && compactHeader ? 'is-scrolled' : ''} ${hash.startsWith("#proprietes") || viewingRequest || confidentialRequest ? 'compact-mobile-header' : ''}`}>
-        {workspaceHeader ? <Brand /> : <a className="nav-home" href={homePath(lang)} aria-current={!hash || hash === "#top" ? "page" : undefined} onClick={() => setMenu(false)}><span className="nav-brand-name">Maison à vendre <strong>Québec</strong></span></a>}
-        <div className={workspaceHeader ? "workspace-nav-panel" : `public-nav-panel${menu ? " is-open" : ""}`}>
+      <header ref={header} className={`site-header public-site-header ${hash.startsWith("#proprietes") || viewingRequest || confidentialRequest ? 'compact-mobile-header' : ''}`}>
+        <a className="nav-home" href={homePath(lang)} aria-current={!hash || hash === "#top" ? "page" : undefined} onClick={() => setMenu(false)}><span className="nav-brand-name">Maison à vendre <strong>Québec</strong></span></a>
+        <div className={`public-nav-panel${menu ? " is-open" : ""}`}>
         <nav
           id="main-navigation"
           className={`main-nav ${menu ? "is-open" : ""}`}
           aria-label={notices[lang].nav}
         >
-          {!workspaceHeader&&<a href={rentalHref} aria-current={catalogue&&activeTransaction==="rent"?"page":undefined} onClick={()=>setMenu(false)}>{homeRentalCopy[lang].navigation}</a>}
-          {(workspaceHeader ? [0,1,2,3,'resources'] as const : [0,1,'resources'] as const).map(item => item === 'resources' ? (
+          <a href={rentalHref} aria-current={catalogue&&activeTransaction==="rent"?"page":undefined} onClick={()=>setMenu(false)}>{homeRentalCopy[lang].navigation}</a>
+          {([0,1,'resources'] as const).map(item => item === 'resources' ? (
             <ResourcesMenu key={item} lang={lang} active={hash === "#faq" || hash.startsWith("#ressources")} onNavigate={() => setMenu(false)}/>
           ) : (
             <a key={item} className={item === 1 ? "nav-publish" : undefined}
               href={navHrefs[item]} onClick={() => setMenu(false)}
-              aria-current={(item === 0 && catalogue && (workspaceHeader || activeTransaction!=="rent")) || (item === 1 && publishing) ? "page" : undefined}>
-              {workspaceHeader ? d.nav[item] : publicNavLabels[item]}
+              aria-current={(item === 0 && catalogue && activeTransaction!=="rent") || (item === 1 && publishing) ? "page" : undefined}>
+              {publicNavLabels[item]}
             </a>
           ))}
           <a
@@ -327,7 +295,9 @@ function App({initialPage}: {initialPage: InitialPage}) {
             ))}
           </div>
           {auth.user ? <HeaderAccount lang={lang} onLeavingChange={setSigningOut} /> : <a className="header-login" href="#login" onClick={() => setMenu(false)}><KeyRound size={17} aria-hidden="true" />{{ fr: "Mon compte", en: "My account", zh: "用户中心" }[lang]}</a>}
-          {workspaceHeader && (<button
+        </div>
+        </div>
+        <button
             ref={menuButton}
             className="menu-button"
             type="button"
@@ -336,32 +306,19 @@ function App({initialPage}: {initialPage: InitialPage}) {
             aria-expanded={menu}
             aria-controls="main-navigation"
           >
-            {menu ? <X /> : <Menu />}{!workspaceHeader && <span>{publicNavLabels[4]}</span>}
-          </button>)}
-        </div>
-        </div>
-        {!workspaceHeader && (<button
-            ref={menuButton}
-            className="menu-button"
-            type="button"
-            onClick={() => setMenu(!menu)}
-            aria-label={menu?{en:'Close menu',fr:'Fermer le menu',zh:'关闭菜单'}[lang]:{en:'Open menu',fr:'Ouvrir le menu',zh:'打开菜单'}[lang]}
-            aria-expanded={menu}
-            aria-controls="main-navigation"
-          >
-            {menu ? <X /> : <Menu />}{!workspaceHeader && <span>{publicNavLabels[4]}</span>}
-          </button>)}
+            {menu ? <X /> : <Menu />}<span>{publicNavLabels[2]}</span>
+          </button>
       </header>
         {(auth.user || dashboard || admin || authRoute) && <AccountSession lang={lang} />}
         <SiteUpdate lang={lang}/>
-        <main className={marketplaceHome ? "marketplace-page" : workspaceHeader ? undefined : "public-page-content"}>
+        <main className={marketplaceHome ? "marketplace-page" : workspacePage ? undefined : "public-page-content"}>
           <WorkspaceErrorBoundary key={initialPage.property && listingPreview ? "initial-property" : undefined} lang={lang} fallback={listingPreview}><Suspense fallback={listingPreview ?? <LoadingWorkspace lang={lang} />}>
           {authRoute ? <AuthPage lang={lang} /> : admin ? <AdminPage lang={lang} /> : legalPage ? <LegalPage lang={lang} kind={hash === "#privacy" ? "privacy" : "terms"} /> : wanted ? <WantedBoard lang={lang}/> : modelDemo ? <PropertyModelDemo lang={lang}/> : demo ? <ProjectProvider mode="demo"><Dashboard lang={lang} /></ProjectProvider> : publishing ? <PublishProperty lang={lang} /> : catalogue ? <ListingsPage lang={lang} hash={hash} handoffReady={!auth.loading} metricsReady={!auth.loading&&!auth.error&&!auth.staffRole&&!authRoute} loadingPreview={listingPreview} /> : selling ? <PublicationEntry lang={lang} /> : projects ? (
             auth.loading ? <LoadingWorkspace lang={lang} /> : !auth.user ? <AuthPage lang={lang} /> : !projectId ? <Projects lang={lang}/> : <PrivateWorkspace lang={lang}>{editingProject?<SellerFlow key={projectId} lang={lang}/>:<Dashboard key={projectId} lang={lang} />}</PrivateWorkspace>
           ) : browsing ? auth.loading ? <LoadingWorkspace lang={lang}/> : <EnquiryForm key={`buyer-${enquiryReference}-${enquiryPreset}-${confidentialRequest}-${viewingRequest}-${documentRequest}-${readCalculatorAmount(hash,"buyer")}`} kind="buyer" lang={lang} initialAmount={readCalculatorAmount(hash,"buyer")} listingReference={enquiryReference} initialPropertyType={enquiryPreset} confidentialRequest={confidentialRequest} viewingRequest={viewingRequest} documentRequest={documentRequest} onContinue={() => {location.hash="proprietes";}} /> : hash.startsWith("#ressources/") && initialPage.article ? <StaticPreview content={initialPage.article} /> : hash === "#faq" ? <FaqSection page="hub" lang={lang}/> : hash === "#ressources" ? <Resources lang={lang} title={resourcesLabel} /> : <Home lang={lang} initialPage={initialRoute ? initialPage : undefined} />}
           </Suspense></WorkspaceErrorBoundary>
         </main>
-      {!workspaceHeader && <LiveSiteFooter lang={lang} seed={initialPage.editorial} allowMeasurement={!authRoute} />}
+      {!workspacePage && <LiveSiteFooter lang={lang} seed={initialPage.editorial} allowMeasurement={!authRoute} />}
       <SellerPopup lang={lang} eligible={!authRoute&&!admin&&!projects&&!demo&&!publishing&&!selling&&!wanted&&!legalPage&&!modelDemo&&!hash.startsWith('#acheter')&&!auth.loading&&!auth.staffRole}/>
       </ProjectProvider>
       </div>
