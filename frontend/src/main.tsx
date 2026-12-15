@@ -19,7 +19,7 @@ import {trackSiteVisit} from './lib/traffic-metrics';
 import {readEnquiryPreset,readConfidentialRequest,readViewingRequest,readDocumentRequest} from './lib/enquiry-route';
 import {inSiteHref,openInSite,returnToResults,savedScroll} from './lib/public-navigation';
 import {SiteUpdate} from "./site-update";
-import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, startTransition, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Earth,
@@ -33,9 +33,7 @@ import { ProjectStatus } from "./project-status";
 import type { Language } from "./seller-copy";
 import "./original.css";
 import "./styles.css";
-import "./dashboard.css";
 import "./publication.css";
-import "./workspace.css";
 import "./navigation.css";
 import "./responsive-shell.css";
 import "./resources.css";
@@ -45,6 +43,7 @@ import { publicationCopy } from "./publication-copy";
 import { WorkspaceErrorBoundary } from "./workspace-error-boundary";
 import { freeListingCopy } from './free-listing-copy';
 
+const loadAuth = () => import("./auth-page");
 const loadPublish = () => import("./publish-property");
 const loadListings = () => import("./listings");
 const loadEnquiry = () => import("./enquiry");
@@ -54,7 +53,7 @@ const loadWanted = () => import('./wanted-board');
 function warmRoute(href:string){
   const target=new URL(href,location.href);
   const hash=routeHash(target.pathname,target.search,target.hash).slice(1);
-  const load=hash.startsWith("propriet")?loadListings:hash.startsWith("recherches")?loadWanted:hash.startsWith("acheter")||hash.startsWith("vendre")?loadEnquiry:hash.startsWith("admin")?loadAdmin:hash.startsWith("projects")||hash.startsWith("dashboard")?loadProjects:hash.startsWith("publier")?loadPublish:null;
+  const load=/^(login|register|forgot-password|reset-password|set-password)/.test(hash)?loadAuth:hash.startsWith("propriet")?loadListings:hash.startsWith("recherches")?loadWanted:hash.startsWith("acheter")||hash.startsWith("vendre")?loadEnquiry:hash.startsWith("admin")?loadAdmin:hash.startsWith("projects")||hash.startsWith("dashboard")?loadProjects:hash.startsWith("publier")?loadPublish:null;
   if(load)void load().catch(()=>{});
 }
 const PublishProperty = lazy(() => loadPublish().then(module => ({ default: module.PublishProperty })));
@@ -66,7 +65,7 @@ const EnquiryForm = lazy(() => loadEnquiry().then(module => ({ default: module.E
 const PublicationEntry = lazy(() => loadEnquiry().then(module => ({ default: module.PublicationEntry })));
 const ListingsPage = lazy(() => loadListings().then(module => ({ default: module.ListingsPage })));
 const FeaturedProperties = lazy(() => import("./home-listings").then(module => ({ default: module.FeaturedProperties })));
-const AuthPage = lazy(() => import("./auth-page").then(module => ({ default: module.AuthPage })));
+const AuthPage = lazy(() => loadAuth().then(module => ({ default: module.AuthPage })));
 const WantedBoard = lazy(() => loadWanted().then(module=>({default:module.WantedBoard})));
 const PropertyModelDemo = lazy(() => import('./property-model-demo').then(module=>({default:module.PropertyModelDemo})));
 
@@ -206,8 +205,9 @@ function App({initialPage}: {initialPage: InitialPage}) {
     const change = (event:Event) => {
       restoreScroll.current=savedScroll(event);
       warmRoute(location.hash);
-      setHash(normalizePublicLocation());
-      setLang(pathLanguage(location.pathname));
+      const nextHash=normalizePublicLocation();
+      const nextLang=pathLanguage(location.pathname);
+      startTransition(()=>{setHash(nextHash);setLang(nextLang);});
       setMenu(false);
     };
     const intent=(event:Event)=>{const anchor=(event.target as Element)?.closest?.("a[href]");if(anchor)warmRoute(anchor.getAttribute("href")||"");};
@@ -223,8 +223,8 @@ function App({initialPage}: {initialPage: InitialPage}) {
     warmRoute(location.hash);
     addEventListener("hashchange", change);
     addEventListener("popstate", change);
-    document.addEventListener("pointerover",intent);document.addEventListener("focusin",intent);document.addEventListener("click",follow);
-    return () => {removeEventListener("hashchange", change);removeEventListener("popstate", change);document.removeEventListener("pointerover",intent);document.removeEventListener("focusin",intent);document.removeEventListener("click",follow);};
+    document.addEventListener("pointerdown",intent,{passive:true});document.addEventListener("pointerover",intent);document.addEventListener("focusin",intent);document.addEventListener("click",follow);
+    return () => {removeEventListener("hashchange", change);removeEventListener("popstate", change);document.removeEventListener("pointerdown",intent);document.removeEventListener("pointerover",intent);document.removeEventListener("focusin",intent);document.removeEventListener("click",follow);};
   }, []);
   useEffect(() => {
     if (hash !== "#faq" && !hash.startsWith("#ressources") && !hash.startsWith("#propriete/") && !/^#proprietes\?(?:.*&)?ville=/.test(hash)) updateSeo(lang,hash);
@@ -344,6 +344,9 @@ function HeaderAccount({lang,onLeavingChange}:{lang:Language;onLeavingChange:(va
 }
 
 function LoadingWorkspace({ lang }: { lang: Language }) {
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{const timer=setTimeout(()=>setVisible(true),180);return ()=>clearTimeout(timer);},[]);
+  if(!visible)return <div className="workspace-loading" aria-hidden="true"/>;
   return <div className="workspace-loading" role="status">{{ fr: "Chargement de votre espace…", en: "Loading your workspace…", zh: "正在载入您的工作台…" }[lang]}</div>;
 }
 

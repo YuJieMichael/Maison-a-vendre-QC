@@ -1,3 +1,5 @@
+import "./dashboard.css";
+import "./workspace.css";
 import {
   useCallback,
   useEffect,

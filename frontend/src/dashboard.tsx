@@ -1,3 +1,5 @@
+import "./dashboard.css";
+import "./workspace.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
