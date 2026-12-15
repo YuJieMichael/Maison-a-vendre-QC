@@ -28,7 +28,7 @@ import {
   X,
 } from "lucide-react";
 import { ProjectProvider, useProject } from "./project";
-import { AuthPage, AuthProvider, useAuth } from "./auth";
+import { AuthProvider, useAuth } from "./auth";
 import { ProjectStatus } from "./project-status";
 import type { Language } from "./seller-copy";
 import "./original.css";
@@ -66,6 +66,7 @@ const EnquiryForm = lazy(() => loadEnquiry().then(module => ({ default: module.E
 const PublicationEntry = lazy(() => loadEnquiry().then(module => ({ default: module.PublicationEntry })));
 const ListingsPage = lazy(() => loadListings().then(module => ({ default: module.ListingsPage })));
 const FeaturedProperties = lazy(() => import("./home-listings").then(module => ({ default: module.FeaturedProperties })));
+const AuthPage = lazy(() => import("./auth-page").then(module => ({ default: module.AuthPage })));
 const WantedBoard = lazy(() => loadWanted().then(module=>({default:module.WantedBoard})));
 const PropertyModelDemo = lazy(() => import('./property-model-demo').then(module=>({default:module.PropertyModelDemo})));
 

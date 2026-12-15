@@ -20,12 +20,14 @@ export function PropertyLocation({item,lang}:{item:Listing;lang:Language}){
   const t={fr:{title:'Emplacement de la propriété',missing:'L’adresse précise n’est pas publiée. L’emplacement exact doit être confirmé auprès du courtier.',google:'Ouvrir dans Google Maps',apple:'Plans Apple'},en:{title:'Property location',missing:'The precise address is not published. Confirm the exact location with the broker.',google:'Open in Google Maps',apple:'Apple Maps'},zh:{title:'物业位置',missing:'未公开具体地址，请向经纪确认准确位置。',google:'在 Google Maps 中打开',apple:'Apple 地图'}}[lang];
   const links=propertyMapLinks(item);
   const notice={fr:{approximate:'Emplacement indicatif uniquement. La portion à vendre et ses limites doivent être confirmées auprès du courtier après subdivision cadastrale.',unverified:'L’adresse précise reste à confirmer auprès du courtier. La carte est masquée jusqu’à vérification.'},en:{approximate:'Approximate location only. Confirm the portion for sale and its boundaries with the broker after cadastral subdivision.',unverified:'The precise address requires confirmation from the broker. The map is hidden until verified.'},zh:{approximate:'地图位置仅供参考。出售部分及具体边界须在地籍分割后向经纪确认。',unverified:'具体地址待经纪核实，确认前暂不显示精确地图。'}}[lang];
+  const subdivision=item.type==='land' && /subdivision|subdivis|cadastr|地籍|分割/i.test([item.description,...Object.values(item.descriptionTranslations||{})].join(' '));
+  const generic={fr:'Emplacement indicatif uniquement. L’emplacement exact doit être confirmé auprès du courtier.',en:'Approximate location only. Confirm the exact location with the broker.',zh:'地图位置仅供参考，请向经纪确认准确位置。'}[lang];
   const unverified=item.source?.locationStatus==='unverified';
   return <section className="detail-section property-location" aria-labelledby="property-location-title">
     <h2 id="property-location-title">{t.title}</h2>
     {item.coordinates&&!unverified?<>
       <p>{propertyPlace(lang,item)}, {item.city}</p>
-      {item.source?.locationStatus==='approximate'&&<p className="location-notice">{notice.approximate}</p>}
+      {item.source?.locationStatus==='approximate'&&<p className="location-notice">{subdivision?notice.approximate:generic}</p>}
       <PropertyMap latitude={item.coordinates.latitude} longitude={item.coordinates.longitude} address={`${propertyPlace(lang,item)}, ${item.city}`} lang={lang}/>
       <nav className="detail-map-links"><a href={links.google} target="_blank" rel="noopener noreferrer">{t.google}<ExternalLink aria-hidden="true"/></a><a href={links.apple} target="_blank" rel="noopener noreferrer">{t.apple}<ExternalLink aria-hidden="true"/></a></nav>
     </>:<p>{unverified?notice.unverified:t.missing}</p>}

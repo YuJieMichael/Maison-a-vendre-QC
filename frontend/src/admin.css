@@ -7,7 +7,7 @@
 }
 .admin-sidebar {
   padding: 28px 22px;
-  background: #000;
+  background: var(--account-action, #000);
   color: #f8e9e0;
   display: flex;
   flex-direction: column;
@@ -182,7 +182,7 @@
   line-height: 1.4;
 }
 .admin-primary {
-  background: #000;
+  background: var(--account-action, #000);
   color: white;
 }
 .admin-secondary {
@@ -191,7 +191,7 @@
   border-color: #d6ddd4;
 }
 .admin-primary:hover {
-  background: #000;
+  background: var(--account-action, #000);
 }
 .admin-secondary:hover {
   background: #f9eee7;
