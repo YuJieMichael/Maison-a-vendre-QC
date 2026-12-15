@@ -276,7 +276,7 @@ function App({initialPage}: {initialPage: InitialPage}) {
   return (
     <>
       {signingOut && <p className="account-session" role="status">{{ fr: "Enregistrement et déconnexion…", en: "Saving and signing out…", zh: "正在保存并退出…" }[lang]}</p>}
-      <div inert={signingOut}>
+      <div inert={signingOut} className={auth.user ? "signed-in" : undefined}>
       <ProjectProvider key={auth.user?.id ?? "guest"} projectId={projectId}>
       <header ref={header} className={`site-header ${workspaceHeader ? 'workspace-header' : 'public-site-header'} ${admin ? 'admin-site-header' : ''} ${workspaceHeader && compactHeader ? 'is-scrolled' : ''} ${hash.startsWith("#proprietes") || viewingRequest || confidentialRequest ? 'compact-mobile-header' : ''}`}>
         {workspaceHeader ? <Brand /> : <a className="nav-home" href={homePath(lang)} aria-current={!hash || hash === "#top" ? "page" : undefined} onClick={() => setMenu(false)}><span className="nav-brand-name">Maison à vendre <strong>Québec</strong></span></a>}

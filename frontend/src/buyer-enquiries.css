@@ -4,8 +4,8 @@
 .buyer-enquiries .buyer-enquiries-heading .admin-sync-note{margin-top:3px;font-size:.74rem}
 .buyer-enquiries .buyer-enquiry-export{flex-shrink:0;min-height:36px;padding:8px 11px;font-size:.75rem;font-weight:550;white-space:nowrap}
 .buyer-enquiries .buyer-enquiry-filters{display:flex;gap:3px;width:fit-content;max-width:100%;margin:0 0 22px;padding:4px;border:1px solid #f0e1d8;border-radius:8px;background:#f9f2ee;overflow-x:auto}
-.buyer-enquiries .buyer-enquiry-filters button{flex-shrink:0;min-height:34px;padding:7px 13px;border:0;border-radius:5px;background:transparent;color:#717b6d;font-size:.8rem;font-weight:550;white-space:nowrap}
-.buyer-enquiries .buyer-enquiry-filters button[aria-pressed=true]{background:#fff;color:#426436;box-shadow:0 1px 3px #163d3712}
+.buyer-enquiries .buyer-enquiry-filters button{flex-shrink:0;min-height:34px;padding:7px 13px;border:0;border-radius:5px;background:transparent;color:var(--account-action, #717b6d);font-size:.8rem;font-weight:550;white-space:nowrap}
+.buyer-enquiries .buyer-enquiry-filters button[aria-pressed=true]{background:#fff;color:var(--account-action, #426436);box-shadow:0 1px 3px #163d3712}
 .buyer-enquiries .buyer-enquiry-list{display:grid;gap:0;border-top:1px solid #f1e2d9}
 .buyer-enquiries .buyer-enquiry-card{min-width:0;padding:16px 0;border:0;border-bottom:1px solid #f1e2d9;border-radius:0;background:transparent}
 .buyer-enquiry-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
