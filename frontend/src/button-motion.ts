@@ -29,13 +29,6 @@ export function useButtonMotion(enabled:boolean){
      ],360);
     }
    }
-   const compact=button.matches('.save-property,.menu-button,.show-play,.dock-search button,.home-listing-indicator,.phone-show-controls button');
-   const wide=button.matches('summary,.home-collection-link');
-   play(button,[
-    {scale:compact?'.84':wide?'.988':'.949'},
-    {scale:compact?'1.065':wide?'1.003':'1.018',offset:.56},
-    {scale:'1'}
-   ],compact?310:270);
    if(button.matches('.save-property')&&button.getAttribute('aria-pressed')==='false'){
     const ring=button.querySelector('.favorite-ring');
     if(ring)play(ring,[{scale:'.48',opacity:.9},{scale:'1.4',opacity:0}],420);

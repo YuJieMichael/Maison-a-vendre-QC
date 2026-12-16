@@ -25,11 +25,14 @@ type Article = {
 };
 
 export function Resources({lang, title}: {lang: Language; title: string}) {
-  const [posts, setPosts] = useState<Article[]>([]);
+  const [posts, setPosts] = useState<Article[]>(()=>{
+    try {const seed=document.getElementById('resource-index-seed')?.textContent;return seed?JSON.parse(seed):[];} catch{return [];}
+  });
   const [query,setQuery]=useState('');
   const [filter, setFilter] = useState<string>('');
   const [failed, setFailed] = useState(false);
   useEffect(() => {
+    if(posts.length)return;
     const controller = new AbortController();
     async function load() {
       try {

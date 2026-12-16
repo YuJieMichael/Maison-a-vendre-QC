@@ -45,3 +45,8 @@
 @media(prefers-reduced-motion:reduce) {
  #root :is(.home-search-modes button,.show-play,.save-property,.menu-button,summary):active { opacity:.68; }
 }
+
+/* Immediate, stable feedback without a shimmer that resembles loading. */
+#root :is(.home-search-submit,.home-editorial-action.is-solid,.home-footer-actions a)::after{display:none}
+
+#root :is(button,summary,.home-cities a,.home-editorial-action,.catalogue-cta,.property-type-tabs a,.home-collection-link,.language-switch a):active{scale:1}

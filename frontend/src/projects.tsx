@@ -1,3 +1,5 @@
+import "./dashboard.css";
+import "./workspace.css";
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {Building2,FolderOpen,Plus,Search,ArrowRight,RefreshCw} from 'lucide-react';
 import {listProjects,createProject,setProjectCancelled,type ProjectRow} from './lib/project-api';

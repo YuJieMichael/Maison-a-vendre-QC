@@ -14,3 +14,6 @@
 # Email signature images are linked from sent mail, so keep their URLs stable.
 /email/*
   Cache-Control: public, max-age=86400
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
