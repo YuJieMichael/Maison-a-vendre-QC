@@ -45,3 +45,9 @@ it('reports only recognized acquisition channels and removes raw referrer and se
  referrer.mockRestore();
  history.replaceState(null,'','/');
 });
+it('newsletter analytics require consent and include only fixed non-personal fields',()=>{
+ setup();expect(measurement.trackNewsletterEvent('newsletter_banner_view','fr')).toBe(false);accept();
+ measurement.trackNewsletterEvent('newsletter_banner_view','zh');measurement.trackNewsletterEvent('newsletter_banner_dismiss','zh');
+ const events=gtag.mock.calls.filter(c=>c[0]==='event');expect(events.map(c=>c[1])).toEqual(['newsletter_banner_view','newsletter_banner_dismiss']);
+ expect(events[0][2]).toEqual({send_to:'G-TEST123456',language:'zh',banner_id:'buyer_newsletter_v1',page_location:location.origin+'/',page_referrer:''});
+});
