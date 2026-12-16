@@ -193,3 +193,9 @@ export function trackSellerListingSubmitted(requestId){
  try{const at=Number(sessionStorage.getItem('seller-popup-attribution:v1'));if(at>0&&at<=Date.now()&&Date.now()-at<30*60*1000)source='seller_popup';}catch{}
  try{window.gtag('event','seller_listing_submitted',{send_to:config.analyticsId,...sellerEventContext(),popup_id:'first_month_free_v1',submission_source:source,transaction_id:requestId});reported.add(key);try{sessionStorage.removeItem('seller-popup-attribution:v1');}catch{}}catch{}
 }
+
+const newsletterEvents=new Set(['newsletter_banner_view','newsletter_banner_dismiss','newsletter_banner_submit','newsletter_banner_success','newsletter_banner_error']);
+export function trackNewsletterEvent(event,language){
+ if(!sellerMeasurementAllowed()||!newsletterEvents.has(event))return false;
+ try{window.gtag('event',event,{send_to:config.analyticsId,language:['fr','en','zh'].includes(language)?language:'fr',banner_id:'buyer_newsletter_v1',page_location:location.origin+'/',page_referrer:''});return true;}catch{return false;}
+}
