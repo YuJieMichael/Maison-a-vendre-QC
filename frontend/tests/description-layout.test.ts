@@ -14,11 +14,12 @@ it('keeps every structured field in exactly one group, including unknown keys',(
  const features=['year','inclusions','unknown'].map(key=>({key,label:{fr:key,en:key,zh:key},value:{fr:'1986',en:'1986',zh:'1986'}}));
  expect(propertyFeatureGroups(features,'fr').flatMap(g=>g.entries).sort((a,b)=>a.key.localeCompare(b.key))).toEqual([...features].sort((a,b)=>a.key.localeCompare(b.key)));
 });
-it.each(['fr','en','zh'] as const)('renders crawlable localized fallback links for %s',lang=>{
+it.each(['fr','en','zh'] as const)('links the hero hotel button to the motel site and preserves the daycare link in %s',lang=>{
  const html=renderToStaticMarkup(createElement(SpecializedLinks,{lang}));
  expect(html.match(/<a /g)).toHaveLength(2);
- expect(html).toContain(`href="/${lang}/`);
- expect(html).not.toContain('target="_blank"');
+ expect(html).toContain('href="https://motelavendre.ca/fr/" target="_blank" rel="noopener"');
+ expect(html).toContain('href="/'+lang+'/proprietes/garderies/"');
+ expect(html.match(/target="_blank"/g)).toHaveLength(1);
 });
 it('edits known source phrasing without dropping numbers or disclosure language',()=>{
   const original='The source describes a private balcony. The sale is without legal warranty. Buyers must verify the 7,793 sq. ft. area.';
