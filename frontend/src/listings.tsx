@@ -55,6 +55,13 @@ export {FeaturedProperties,HomeListingBackdrop} from './home-listings';
 function transactionLabel(item:Listing,lang:Language){
   return {fr:{sale:'À vendre',rent:'À louer','sale-rent':'À vendre / À louer'},en:{sale:'For sale',rent:'For rent','sale-rent':'For sale / For rent'},zh:{sale:'出售',rent:'出租','sale-rent':'出售／出租'}}[lang][item.transaction||'sale'];
 }
+function CatalogueLoadError({lang,retry}:{lang:Language;retry:()=>void}) {
+  const label={fr:'Réessayer',en:'Try again',zh:'重试'}[lang];
+  return <div className="catalogue-load-error">
+    <p role="alert">{publicationCopy[lang].actionError}</p>
+    <button type="button" className="catalogue-cta" onClick={retry}>{label}</button>
+  </div>;
+}
 function PropertyMetrics({item,lang}:{item:Listing;lang:Language}){
   const c=listingsCopy[lang];
   const rooms=hotelGuestRooms(lang,item);
@@ -212,9 +219,9 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
   useEffect(() => {
     if (detailId) {
       const item=catalogueItems.find(item=>item.id===detailId || item.reference===detailId);
-      if (!live.loading || item) updateSeo(lang,hash,item,!item);
+      if (!live.error&&(!live.loading||item)) updateSeo(lang,hash,item,!item);
     }
-  },[lang,hash,detailId,catalogueItems,live.loading]);
+  },[lang,hash,detailId,catalogueItems,live.loading,live.error]);
   // A city page (/proprietes/ville/{slug}/) shows that city's listings under its own heading.
   const ville=(()=>{const value=new URLSearchParams(hash.split('?')[1]||'').get('ville')||'';return validCitySlug(value)?value:'';})();
   const cityItems=ville?catalogueItems.filter(item=>citySlug(item.city)===ville):[];
@@ -271,6 +278,9 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
     }
   }
   if (live.loading && loadingPreview) return loadingPreview;
+  if (detailId && live.error) return <>{loadingPreview}<div className="catalogue"><div className="catalogue-shell">
+    <CatalogueLoadError lang={lang} retry={live.retry}/>
+  </div></div></>;
   if (detailId && live.loading && !detailId.startsWith("demo-")) return <div className="catalogue" role="status">{pub.loading}</div>;
   if (detailId) {
     const item = catalogueItems.find(item => item.id === detailId || item.reference === detailId);
@@ -396,7 +406,7 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
     <h2 className="listing-sr-only">{{fr:'Résultats',en:'Results',zh:'搜索结果'}[lang]}</h2>
     <div className="results-toolbar" ref={resultsHeading} tabIndex={-1}><div className="result-count" role="status"><strong>{live.loading?feedback.loading:<>{filtered.length} {filtered.length === 1 ? c.result : c.results}</>}</strong><span className={publicListingsEnabled?'result-count-label':undefined}>{publicListingsEnabled ? pub.listings : c.countNote}</span></div><div className="results-controls"><label><span className="results-sort-label">{c.sort}</span><select value={filters.sort} onChange={event => change({ sort: event.target.value as Filters["sort"] },true)}>{Object.entries(c.sorts).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label><div className="view-toggle"><button type="button" aria-label={c.grid} aria-pressed={view === "grid"} onClick={() => setView("grid")}><LayoutGrid aria-hidden="true" /></button><button type="button" aria-label={c.list} aria-pressed={view === "list"} onClick={() => setView("list")}><List aria-hidden="true" /></button><button type="button" aria-label={mapCopy[lang].map} aria-pressed={view === "map"} onClick={() => setView("map")}><MapIcon aria-hidden="true" /></button><button type="button" aria-label={swipeLabel[lang]} title={swipeLabel[lang]} aria-pressed={view === "swipe"} onClick={() => setView("swipe")}><GalleryHorizontalEnd aria-hidden="true" /></button></div></div></div>
     <p className="results-feedback" role="status" aria-live="polite">{filterPending?feedback.updating:""}</p>
-    {live.error && <p role="alert">{pub.actionError}</p>}
+    {live.error && <CatalogueLoadError lang={lang} retry={live.retry}/>}
     {publicListingsEnabled && !live.loading && !live.error && !live.items.length && <p>{pub.noPublic}</p>}
     {!publicListingsEnabled && <DemoNotice lang={lang} />}
     <div className="catalogue-result-content" aria-busy={live.loading||filterPending}>

@@ -89,6 +89,7 @@ export function loadPublicListings():Promise<Listing[]>{
 export function usePublicListings(){
   const fresh=snapshot&&snapshot.expires>Date.now()?snapshot:null;
   const [items,setItems]=useState<Listing[]>(fresh?.items||[]),[loading,setLoading]=useState(publicListingsEnabled&&!fresh),[error,setError]=useState(false);
+  const [retries,setRetries]=useState(0);
   useEffect(()=>{
     let request=0;
     let active=true;
@@ -100,6 +101,11 @@ export function usePublicListings(){
     }
     void load();const interval=setInterval(()=>void load(),refreshMs);
     return()=>{active=false;clearInterval(interval);};
-  },[]);
-  return {items,loading,error};
+  },[retries]);
+  const retry=()=>{
+    setError(false);
+    setLoading(true);
+    setRetries(value=>value+1);
+  };
+  return {items,loading,error,retry};
 }

@@ -5,13 +5,13 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Listing } from '../src/listings-data';
 import importRecords from '../../data/centris-import-20260928.json';
 import {parseImportedProperty} from '../src/lib/imported-listings';
-const live = vi.hoisted(() => ({ items: [] as Listing[], loading: false, error: false }));
+const live = vi.hoisted(() => ({ items: [] as Listing[], loading: false, error: false, retry:vi.fn() }));
 vi.mock('../src/lib/public-listings', () => ({ publicListingsEnabled: true, usePublicListings: () => live }));
 import { FeaturedProperties, ListingsPage } from '../src/listings';
 let root: Root;
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  live.items = []; live.loading = false; live.error = false;
+  live.items = []; live.loading = false; live.error = false; live.retry.mockClear();
   vi.stubGlobal('scrollTo', vi.fn());
   document.body.innerHTML = '<div id="test"></div>';
   root = createRoot(document.getElementById('test')!);
@@ -68,6 +68,19 @@ it('shows a database error instead of falling back to fictional listings', async
   await act(async () => root.render(<ListingsPage lang="en" hash="#proprietes"/>));
   expect(document.querySelector('[role=alert]')).not.toBeNull();
   expect(document.querySelectorAll('.property-card')).toHaveLength(0);
+});
+it('keeps the property preview and its indexing metadata during a temporary outage',async()=>{
+  live.error=true;
+  const previous=document.head.innerHTML;
+  document.head.innerHTML='<title>Published property</title><meta name="robots" content="index,follow"><link rel="canonical" href="https://maisonavendreqc.ca/en/proprietes/100050/">';
+  try {
+    await act(async()=>root.render(<ListingsPage lang="en" hash="#propriete/100050" loadingPreview={<h1>Published property</h1>}/>));
+    expect(document.querySelector('main h1, #test h1')?.textContent).toBe('Published property');
+    expect(document.querySelector('meta[name=robots]')?.getAttribute('content')).toBe('index,follow');
+    expect(document.querySelector('link[rel=canonical]')?.getAttribute('href')).toContain('/100050/');
+    await act(async()=>document.querySelector<HTMLButtonElement>('.catalogue-load-error button')!.click());
+    expect(live.retry).toHaveBeenCalledOnce();
+  } finally { document.head.innerHTML=previous; }
 });
 it.each([['100005','100005'],[undefined,'real-enquiry']])('keeps the listing reference or id in the property enquiry link (%s)',async(reference,expected)=>{
   live.items=[{id:'real-enquiry',reference,type:'house',district:'Plateau',city:'Montréal',postal:'',aliases:'',price:500000,beds:3,baths:2,area:1500,date:'2026-09-28',mode:'owner',parking:false,outdoor:false,image:'/sample.png',real:true}];
