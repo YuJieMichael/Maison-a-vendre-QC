@@ -4,7 +4,7 @@ import {useId,useEffect,useRef,lazy,Suspense,useState,type FormEvent,type ReactN
 import {MapPin,Search} from 'lucide-react';
 import {homePropertyTypeLabels} from './home-property-collections';
 import type {Language} from './seller-copy';
-import {homeLifestyleTitle,homeSearchIntro} from './home-lifestyle';
+import {homeLifestyleTitle,homeSearchIntro,type HomeTransaction} from './home-lifestyle';
 import {catalogueHref} from './seo';
 import {cityKeywordAliases} from './keyword-search';
 import {QUEBEC_CITIES} from './quebec-cities';
@@ -34,7 +34,7 @@ const transactionCopy={
  fr:{label:'Type de transaction',all:'Tout',sale:'Acheter',rent:'Louer'},
  zh:{label:'交易类型',all:'全部',sale:'买房',rent:'租房'},
 };
-const transactions=['rent','sale',''] as const;
+const transactions=['','rent','sale'] as const;
 
 function CityField({query,change,label,placeholder,compact=false}:{
  query:string; change:(value:string)=>void; label:string; placeholder:string; compact?:boolean;
@@ -68,10 +68,12 @@ function CityField({query,change,label,placeholder,compact=false}:{
  </div>;
 }
 
-export function HomeSearchHero({lang,mosaicPreview}:{lang:Language;mosaicPreview?:ReactNode}){
+export function HomeSearchHero({lang,mosaicPreview,transaction,setTransaction}:{
+ lang:Language;mosaicPreview?:ReactNode;transaction:HomeTransaction;setTransaction:(value:HomeTransaction)=>void;
+}){
  const t=searchCopy[lang], modes=transactionCopy[lang];
  const [query,setQuery]=useState(''),[type,setType]=useState(''),[error,setError]=useState(false);
- const [transaction,setTransaction]=useState<(typeof transactions)[number]>('rent');
+ const backdropPreview=transaction===''?mosaicPreview:undefined;
  const field=useRef<HTMLDivElement>(null);
  const [header,setHeader]=useState<HTMLElement|null>(null);
  const [docked,setDocked]=useState(false);
@@ -116,7 +118,7 @@ export function HomeSearchHero({lang,mosaicPreview}:{lang:Language;mosaicPreview
  return <>
  {header&&createPortal(
   <form className="dock-search" role="search" aria-label={t.search} data-visible={docked} onSubmit={submit}>
-   <select aria-label={modes.label} value={transaction} onChange={e=>setTransaction(e.target.value as typeof transaction)}>
+   <select aria-label={modes.label} value={transaction} onChange={e=>setTransaction(e.target.value as HomeTransaction)}>
     {transactions.map(value=><option key={value} value={value}>{value?modes[value]:modes.all}</option>)}
    </select>
    <CityField compact query={query} change={setQuery} label={t.query} placeholder={{fr:'Ville',en:'City',zh:'城市'}[lang]}/>
@@ -160,8 +162,8 @@ export function HomeSearchHero({lang,mosaicPreview}:{lang:Language;mosaicPreview
    </div>
    </div>
    <div className="home-search-top">
-   <WorkspaceErrorBoundary lang={lang} fallback={mosaicPreview}>
-    <Suspense fallback={mosaicPreview ?? null}><HomeListingBackdrop lang={lang} loadingPreview={mosaicPreview}/></Suspense>
+   <WorkspaceErrorBoundary lang={lang} fallback={backdropPreview}>
+    <Suspense fallback={backdropPreview ?? null}><HomeListingBackdrop key={transaction} lang={lang} transaction={transaction} loadingPreview={backdropPreview}/></Suspense>
    </WorkspaceErrorBoundary>
    </div>
    </div>

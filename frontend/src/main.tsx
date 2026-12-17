@@ -10,7 +10,7 @@ import './home-editorial.css';
 import {homePath, cityPages, catalogueHref, languageHref, pathLanguage, routeHash, normalizePublicLocation, updateSeo} from "./seo";
 import {readCalculatorAmount} from "./lib/calculator-handoff";
 import {HomePropertyCollections} from './home-property-collections';
-import {homeRentalCopy} from './home-lifestyle';
+import {homeRentalCopy,type HomeTransaction} from './home-lifestyle';
 import {HomeSearchHero} from './home-search-hero';
 import {captureAcquisitionSource} from './lib/acquisition-source';
 import {installGoogleAdsMeasurement,trackSellerFunnelEvent} from './lib/google-ads-measurement.mjs';
@@ -398,6 +398,7 @@ function LiveSiteFooter({lang, seed, allowMeasurement}: {
 }
 
 function Home({ lang, initialPage }: { lang: Language; initialPage?: InitialPage }) {
+  const [transaction,setTransaction]=useState<HomeTransaction>('');
   const featuredRegion = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!featuredRegion.current || typeof ResizeObserver === 'undefined') return;
@@ -412,15 +413,16 @@ function Home({ lang, initialPage }: { lang: Language; initialPage?: InitialPage
   }, []);
   const mosaicPreview = initialPage?.mosaic ? <StaticPreview content={initialPage.mosaic} className="static-mosaic-host" /> : undefined;
   const rentals=initialPage?.rentals;
-  const featuredPreview = initialPage?.featured ? <StaticPreview content={initialPage.featured} /> : undefined;
+  const canUseFeaturedPreview=transaction===''||(transaction==='sale'&&!!rentals);
+  const featuredPreview = initialPage?.featured && canUseFeaturedPreview ? <StaticPreview content={initialPage.featured} /> : undefined;
   return (
     <>
       <HomeOfferAnnouncement lang={lang}/>
-      <HomeSearchHero lang={lang} mosaicPreview={mosaicPreview}/>
+      <HomeSearchHero lang={lang} mosaicPreview={mosaicPreview} transaction={transaction} setTransaction={setTransaction}/>
       <div ref={featuredRegion}>
-        {rentals&&<InitialRentals lang={lang} content={rentals}/>}
+        {rentals&&<InitialRentals lang={lang} content={rentals} hidden={transaction==='sale'}/>}
         <WorkspaceErrorBoundary lang={lang} fallback={featuredPreview}>
-          <Suspense fallback={featuredPreview ?? <div className="featured-loading" role="status">{publicationCopy[lang].loading}</div>}><FeaturedProperties lang={lang} loadingPreview={featuredPreview} salesOnly={!!rentals}/></Suspense>
+          <Suspense fallback={featuredPreview ?? <div className="featured-loading" role="status">{publicationCopy[lang].loading}</div>}><FeaturedProperties lang={lang} loadingPreview={featuredPreview} salesOnly={!!rentals} transaction={transaction}/></Suspense>
         </WorkspaceErrorBoundary>
       </div>
       <HomePropertyCollections lang={lang}/>
@@ -429,7 +431,7 @@ function Home({ lang, initialPage }: { lang: Language; initialPage?: InitialPage
   );
 }
 
-function InitialRentals({lang, content}: {lang:Language;content:NonNullable<InitialPage['rentals']>}) {
+function InitialRentals({lang, content, hidden}: {lang:Language;content:NonNullable<InitialPage['rentals']>;hidden:boolean}) {
   const wrapper=useRef<HTMLDivElement>(null);
   useLayoutEffect(()=>{
     const parent=wrapper.current!;
@@ -444,7 +446,7 @@ function InitialRentals({lang, content}: {lang:Language;content:NonNullable<Init
     }).catch(()=>{/* Keep the working public listing links if the client chunk fails. */});
     return ()=>{active=false;detach?.();};
   },[content,lang]);
-  return <div ref={wrapper}/>;
+  return <div ref={wrapper} hidden={hidden}/>;
 }
 
 if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"].includes(location.hostname)) {

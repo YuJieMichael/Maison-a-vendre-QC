@@ -2,7 +2,7 @@ import {useState,type ReactNode} from 'react';
 import {MapPin} from 'lucide-react';
 import {ShowcaseProgress,useShowcase} from './showcase';
 import {PropertyCard} from './listing-card';
-import {homeHeroCover,homeSaleTitle,isRental,selectFeaturedRentals,selectHomeHeroListings,selectHomeLatestListings} from './home-lifestyle';
+import {homeHeroCover,homeSaleTitle,isRental,matchesHomeTransaction,selectFeaturedRentals,selectHomeHeroListings,selectHomeLatestListings,type HomeTransaction} from './home-lifestyle';
 import {HomeRentals} from './home-rentals';
 import {CatalogueSkeleton} from './catalogue-loading';
 import {cataloguePath,catalogueHref,propertyPath,propertyHeading,cityPages,cityPath,citySlug} from './seo';
@@ -18,23 +18,24 @@ import './property-browsing.css';
 import './property-motion.css';
 import './mobile-property-grid.css';
 
-export function FeaturedProperties({lang,loadingPreview,salesOnly=false}: {lang:Language;loadingPreview?:ReactNode;salesOnly?:boolean}) {
+export function FeaturedProperties({lang,loadingPreview,salesOnly=false,transaction=''}: {lang:Language;loadingPreview?:ReactNode;salesOnly?:boolean;transaction?:HomeTransaction}) {
   const c = listingsCopy[lang];
   const live = usePublicListings();
   const items = publicListingsEnabled ? live.items : listings;
   const pub = publicationCopy[lang];
   if (live.loading && loadingPreview) return loadingPreview;
+  const sales = transaction==='rent'?[]:items.filter(item=>matchesHomeTransaction(item,'sale'));
   return <>
-    {!salesOnly&&<HomeRentals lang={lang} items={selectFeaturedRentals(items)} loading={live.loading} error={live.error}/>}
-    <section className="featured-properties section" id="proprietes">
+    {!salesOnly&&transaction!=='sale'&&<HomeRentals lang={lang} items={selectFeaturedRentals(items)} loading={live.loading} error={live.error}/>}
+    {transaction!=='rent'&&<section className="featured-properties section" id="proprietes">
     <div className="section-heading"><div><h2>{homeSaleTitle[lang]}</h2></div><a href={catalogueHref(lang,'transaction=sale')} className="listing-text-link">{c.viewAll}</a></div>
     {!publicListingsEnabled && <DemoNotice lang={lang} />}
     {live.loading && <><p role="status">{pub.loading}</p><CatalogueSkeleton/></>}
     {live.error && <p role="alert">{pub.actionError}</p>}
-    {publicListingsEnabled && !live.loading && !live.error && !items.length && <p>{pub.noPublic}</p>}
-    <div className="property-grid">{selectHomeLatestListings(items.filter(item=>item.transaction!=='rent')).map(item => <PropertyCard key={item.id} item={item} lang={lang} />)}</div>
+    {publicListingsEnabled && !live.loading && !live.error && !sales.length && <p>{pub.noPublic}</p>}
+    <div className="property-grid">{selectHomeLatestListings(sales).map(item => <PropertyCard key={item.id} item={item} lang={lang} />)}</div>
     {!live.loading&&!live.error&&<HomeCityLinks lang={lang} items={items}/>}
-  </section></>;
+  </section>}</>;
 }
 
 const backdropCopy = {
@@ -43,11 +44,11 @@ const backdropCopy = {
   zh: { listings: '精选房源', photo: (position: number, count: number) => `查看第 ${position} 张照片，共 ${count} 张` },
 };
 
-export function HomeListingBackdrop({lang, loadingPreview}: {lang: Language; loadingPreview?: ReactNode}) {
+export function HomeListingBackdrop({lang, loadingPreview, transaction=''}: {lang: Language; loadingPreview?: ReactNode; transaction?:HomeTransaction}) {
   const live = usePublicListings();
   const [failed, setFailed] = useState<string[]>([]);
   const photos=publicListingsEnabled
-    ? selectHomeHeroListings(live.items.filter(item=>item.image!==listingFallback && !failed.includes(item.image)))
+    ? selectHomeHeroListings(live.items.filter(item=>matchesHomeTransaction(item,transaction) && item.image!==listingFallback && !failed.includes(item.image)))
     : [];
   const count = photos.length;
   const show=useShowcase(live.loading?0:count);
@@ -57,12 +58,13 @@ export function HomeListingBackdrop({lang, loadingPreview}: {lang: Language; loa
 
   if (live.loading) return loadingPreview ?? null;
   if (!item) return null;
+  const rental = transaction==='rent'||(transaction===''&&isRental(item));
 
   return <div className="home-listing-backdrop">
     <div className="home-listing-frame" ref={show.host} data-running={show.running}
       onFocus={e=>{if(e.target.matches(':focus-visible'))show.pause()}}
       onMouseEnter={()=>show.hover(true)} onMouseLeave={()=>show.hover(false)}>
-      <a className="home-listing-photo" {...show.touch} href={propertyPath(lang, item.reference || item.id)+(isRental(item)?'?transaction=rent':'')} aria-label={propertyHeading(lang, item)}>
+      <a className="home-listing-photo" {...show.touch} href={propertyPath(lang, item.reference || item.id)+(rental?'?transaction=rent':'')} aria-label={propertyHeading(lang, item)}>
         <span className="show-window">
           {photos.map((photo,i)=>{
             const lead=homeHeroCover(photo) ?? photo.image;
@@ -79,7 +81,7 @@ export function HomeListingBackdrop({lang, loadingPreview}: {lang: Language; loa
             </picture>;
           })}
         </span>
-        <span className="home-listing-caption" key={item.id}><span>{item.city}</span><strong>{listingPrice(item,lang,isRental(item)?'rent':undefined)}</strong></span>
+        <span className="home-listing-caption" key={item.id}><span>{item.city}</span><strong>{listingPrice(item,lang,rental?'rent':undefined)}</strong></span>
       </a>
       {count>1&&<ShowcaseProgress show={show}/>}
       {count > 1 ? <div className="home-listing-indicators" role="group" aria-label={t.listings}>
