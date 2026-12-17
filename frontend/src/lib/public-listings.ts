@@ -8,7 +8,7 @@ import {compareNewest} from './catalogue-order';
 import {parseProperty} from '../../../supabase/functions/_shared/listing-input';
 import {listingFallback,type Listing} from '../listings-data';
 import {readListingKeywords} from '../keyword-search';
-import photoVersions from '../photo-versions.json';
+import {versionedListingPhoto} from './card-photo';
 export const publicListingsEnabled=backendConfigured&&import.meta.env.VITE_LISTING_PUBLICATION_ENABLED==='true';
 // Public data only, in memory. Refresh before five-minute photo URLs expire.
 const refreshMs=240000;
@@ -19,6 +19,25 @@ let generation=0;
 // listings chunk, so the catalogue code arrives and renders sooner.
 let clientModule:Promise<typeof import('./supabase')>|null=null;
 const loadClient=()=>clientModule??=import('./supabase').catch(error=>{clientModule=null;throw error;});
+async function requestPublishedListings(){
+  // The published table grants the same read access to anonymous and signed-in visitors.
+  const endpoint=new URL('/rest/v1/published_listings',import.meta.env.VITE_SUPABASE_URL.trim());
+  endpoint.search=new URLSearchParams({
+    select:'id,listing_number,property,photo_paths,video_path,published_at,search_keywords',
+    order:'published_at.desc',
+    limit:'1000',
+  }).toString();
+  const response=await fetch(endpoint,{
+    headers:{apikey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY.trim()},
+    credentials:'omit',
+    redirect:'error',
+    signal:AbortSignal.timeout(15000),
+  });
+  if(!response.ok)throw Error('The public catalogue could not be read');
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw Error('Unexpected public catalogue response');
+  return rows.sort(compareNewest);
+}
 export function invalidatePublicListings(){generation++;snapshot=null;pending=null;}
 export function loadPublicListings():Promise<Listing[]>{
   if(snapshot&&snapshot.expires>Date.now())return Promise.resolve(snapshot.items);
@@ -26,14 +45,12 @@ export function loadPublicListings():Promise<Listing[]>{
   if(!publicListingsEnabled)return Promise.resolve([]);
   const requestedGeneration=generation;
   pending=(async()=>{
-    const {supabase:client}=await loadClient();
-    if(!client)return [];
-    const result=await client.from('published_listings').select('id,listing_number,property,photo_paths,video_path,published_at,search_keywords').order('published_at',{ascending:false}).limit(1000);
-    if(result.error)throw result.error;
-    const rows=(result.data||[]).sort(compareNewest);
+    const rows=await requestPublishedListings();
     const privatePaths=[...new Set(rows.flatMap(row=>row.property?.confidential===true?[]:(row.photo_paths as string[]).filter(path=>!isImportedPhotoPath(path))))];
     const signedPhotos=new Map<string,string>();
     if(privatePaths.length){
+      const {supabase:client}=await loadClient();
+      if(!client)throw Error("Photo storage unavailable");
       const signed=await client.storage.from('listing-photos').createSignedUrls(privatePaths,300);
       if(signed.error)throw signed.error;
       for(const photo of signed.data||[]){if(photo.error||!photo.path||!photo.signedUrl)throw Error('photo unavailable');signedPhotos.set(photo.path,photo.signedUrl);}
@@ -47,13 +64,18 @@ export function loadPublicListings():Promise<Listing[]>{
         // Staff may replace a submitted listing's photos with reviewed public assets.
         if(isImportedPhotoPath(path)){
           // A refreshed photo gets a new browser cache key while retaining its reviewed path and order.
-          const version=(photoVersions as Record<string,string>)[path];
-          return version?`${path}?v=${version}`:path;
+          return versionedListingPhoto(path);
         }
         const signed=signedPhotos.get(path);if(!signed)throw Error('photo unavailable');return signed;
       });
       let video:string|undefined;
-      if(row.video_path&&!p.confidential){const signed=await client.storage.from('listing-videos').createSignedUrl(row.video_path,300);if(!signed.error)video=signed.data.signedUrl;}
+      if(row.video_path&&!p.confidential){
+        const {supabase:client}=await loadClient();
+        if(client){
+          const signed=await client.storage.from('listing-videos').createSignedUrl(row.video_path,300);
+          if(!signed.error)video=signed.data.signedUrl;
+        }
+      }
       const reference=/^\d+$/.test(String(row.listing_number))?String(row.listing_number):undefined;
       return publicListingCopy({...p,...reviewedCopy,virtualTourUrl,video,id:row.id,reference,keywords:readListingKeywords(row.search_keywords),district:p.title||p.district,neighbourhood:imported?(p as Listing).neighbourhood:p.district,aliases:`${p.title} ${p.district} ${p.city} ${reference||''}`,date:row.published_at.slice(0,10),image:photos[0]||listingFallback,photos,real:true} satisfies Listing);
     }));

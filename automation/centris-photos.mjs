@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import {createHash} from 'node:crypto';
 
 // Centris's listing page advertises mosaic sizes: the first photo at 640×480 and the rest as 320×240
 // thumbnails. The gallery serves the same photo at full size with sm=m&w=1260&h=1024. Unsupported size
@@ -40,4 +41,21 @@ export async function sourcePhotoWebp(source,{fetchImpl=fetch}={}){
     }catch{/* fall back to the advertised URL */}
   }
   return (await fetchWebp(url,fetchImpl)).image;
+}
+
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex').slice(0,12);
+
+/** Build responsive covers from a published import, keeping its original untouched. */
+export async function importedCoverVariants(path,image){
+  const match=/^\/centris\/(\d{7,8})\/001\.webp$/.exec(path);
+  if(!match)throw Error('Not a public imported cover path');
+  const {width,height}=await sharp(image).metadata();
+  const variants=[];
+  for(const target of [480,768,960]){
+    if(target>=width*.9)continue;
+    const bytes=await sharp(image).resize({width:target,withoutEnlargement:true}).webp({quality:80,effort:5}).toBuffer();
+    if(bytes.length>=image.length*.9)continue;
+    variants.push({url:`/listing-media/${match[1]}-001-${target}w-${hash(bytes)}.webp`,width:target,bytes});
+  }
+  return {version:hash(image),width,height,variants};
 }

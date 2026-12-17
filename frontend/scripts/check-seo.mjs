@@ -2,6 +2,7 @@ import {access,readFile} from 'node:fs/promises';
 import {strict as assert} from 'node:assert';
 import {JSDOM} from 'jsdom';
 import {isImportedPhotoPath} from '../src/lib/imported-photo-path.ts';
+import {cardPhotoSources,cardSizes,desktopHomePhotoMedia,homeBackdropSources,homeRentalSizes} from '../src/lib/card-photo.ts';
 import {montesorriIllustration} from '../src/listing-card-data.ts';
 import {faqItems} from '../src/faq-data.ts';
 import {languageTag,productionOrigin,seoLanguages} from '../src/lib/seo-policy.mjs';
@@ -100,6 +101,26 @@ for(const url of urls){
   }
   if(/^\/(en|fr|zh)\/$/.test(route)){
     assert(doc.querySelector('main.static-home .search-home h1')&&doc.querySelector('.static-home-featured'),`Missing homepage preview: ${url}`);
+    const rentalHost=doc.querySelector('[data-home-rentals]');
+    if(rentalHost){
+      const rentalSeed=JSON.parse(doc.getElementById('home-rentals-seed').textContent);
+      const cover=rentalHost.querySelector('.listing-tile-media > img');
+      assert.equal(rentalHost.querySelectorAll('.property-card').length,rentalSeed.length);
+      assert.equal(cover?.getAttribute('src'),rentalSeed[0].image);
+      assert.equal(cover?.getAttribute('loading'),'eager');
+      assert.equal(cover?.getAttribute('fetchpriority'),'high');
+      assert.equal(cover?.getAttribute('decoding'),'sync');
+      const sources=cardPhotoSources(rentalSeed[0].image,homeRentalSizes);
+      assert.equal(cover?.getAttribute('srcset')??undefined,sources.srcSet);
+      if(sources.srcSet){
+        const preload=doc.querySelector('link[rel="preload"][as="image"][media="(max-width: 600px)"]');
+        assert.equal(preload?.getAttribute('imagesrcset'),sources.srcSet);
+        assert.equal(preload?.getAttribute('imagesizes'),homeRentalSizes);
+        for(const entry of sources.srcSet.split(',')){
+          await access(new URL(entry.trim().split(/[ ?]/)[0].slice(1),dist));
+        }
+      }
+    }
     const collections=doc.querySelector('#home-property-types');
     assert(collections?.querySelector('h2')?.textContent, `Missing property collections heading: ${url}`);
     const categoryLinks=[...collections.querySelectorAll('nav a[href]')];
@@ -137,11 +158,42 @@ for(const url of urls){
     assert(doc.querySelector('.static-catalogue-results')&&listingLinks.size>=propertyCount,`Missing listing links in initial HTML: ${url}`);
   }
   for(const image of doc.querySelectorAll('.static-listing-cover img, .static-home-mosaic img')){
+    const desktopSource=image.closest('.static-home-mosaic')?image.previousElementSibling:null;
+    if(desktopSource){
+      assert.equal(desktopSource.getAttribute('media'),desktopHomePhotoMedia);
+      assert(!image.hasAttribute('src')&&!image.hasAttribute('srcset'));
+      const srcSet=desktopSource.getAttribute('srcset');
+      const entries=srcSet.split(',');
+      const original=entries.at(-1).trim().split(' ')[0];
+      publicPhotoPath(original,url);
+      assert(srcSet===original||srcSet===homeBackdropSources(original).srcSet);
+      for(const entry of entries){
+        await access(new URL(entry.trim().split(/[ ?]/)[0].slice(1),dist));
+      }
+      continue;
+    }
     const src=image.getAttribute('src');
+    const homeCards=image.closest('.static-home-listings');
+    if(homeCards){
+      const lead=homeCards.querySelector('#locations .static-listing-card:first-child .static-listing-cover img');
+      if(image===lead){
+        assert.equal(image.getAttribute('fetchpriority'),'high');
+        assert.notEqual(image.getAttribute('loading'),'lazy');
+      }else{
+        assert.equal(image.getAttribute('fetchpriority'),'low');
+        assert.equal(image.getAttribute('loading'),'lazy');
+      }
+    }
     if(src===montesorriIllustration){
       assert(image.closest('a')?.href.endsWith('/100047/') && image.getAttribute('alt'),`Unexpected listing illustration: ${url}`);
     }
     await access(new URL((src===montesorriIllustration?src:publicPhotoPath(src,url)).slice(1),dist));
+    if(image.getAttribute('srcset')){
+      assert.equal(image.getAttribute('srcset'),cardPhotoSources(src,cardSizes).srcSet);
+      for(const entry of image.getAttribute('srcset').split(',')){
+        await access(new URL(entry.trim().split(/[ ?]/)[0].slice(1),dist));
+      }
+    }
   }
   if(/\/proprietes\/\d+\/$/.test(route)){
     const preview=doc.querySelector('#root > main.static-property > .static-property-content');

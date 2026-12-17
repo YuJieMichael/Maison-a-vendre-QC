@@ -3,7 +3,7 @@ import {SpecializedLinks} from '../src/specialized-links.ts';
 import {DescriptionLayout} from '../src/description-layout.ts';
 import {homeHeroCover,selectHomeHeroListings,selectHomeLatestListings,selectFeaturedRentals,homeLifestyleTitle,homeSearchIntro,homeRentalCopy,homeSaleTitle,isRental} from '../src/home-lifestyle.ts';
 import {createElement} from 'react';
-import {renderToStaticMarkup} from 'react-dom/server';
+import {renderToStaticMarkup,renderToString} from 'react-dom/server';
 import {HomeEditorial,HomeOfferAnnouncement,SiteFooter} from '../src/home-editorial.ts';
 import {faqPath,faqLabel} from '../src/faq-data.ts';
 import {HomePropertyCollections} from '../src/home-property-collections.ts';
@@ -13,7 +13,8 @@ import {publicListingCopy} from '../src/lib/public-property-copy.ts';
 import {access,readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {loadEnv} from 'vite';
+import {createServer,loadEnv} from 'vite';
+import react from '@vitejs/plugin-react';
 import {origin,languages,homePath,catalogueHref,cataloguePath,propertyPath,pageSeo,pageSocialMetadata,seoCopy,categories,categoryPath,categoryCopy,propertyHeading,propertySummary,cityPages,cityPath,citySlug,cityCopy,cityPageSeo,structuredData,structuredDataTags,welcomeTaxPath,welcomeTaxSeo,propertyShareImage} from '../src/seo.ts';
 import {overviewTitle,propertyOverview} from '../src/property-overview.ts';
 import {compactPropertyDescription,propertyDetailCopy} from '../src/property-detail-copy.ts';
@@ -25,7 +26,7 @@ import {commercialIntakeCopy} from '../src/commercial-listing-copy.ts';
 import {listingsCopy} from '../src/listings-copy.ts';
 import {publicationCopy} from '../src/publication-copy.ts';
 import {compareNewest} from '../src/lib/catalogue-order.ts';
-import {cardPhotoSources,cardSizes,homePhotoSizes} from '../src/lib/card-photo.ts';
+import {cardPhotoSources,cardSizes,homePhotoSizes,homeBackdropSources,desktopHomePhotoMedia,versionedListingPhoto} from '../src/lib/card-photo.ts';
 import {virtualTour} from '../src/lib/virtual-tour.ts';
 import {hasSearchFilters} from '../src/lib/seo-policy.mjs';
 import {htmlAlternates,sitemapIndex,sitemapXml} from './seo-xml.mjs';
@@ -37,7 +38,6 @@ const frontend=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.resolve(frontend,'../dist');
 const env={...loadEnv('production',frontend,''),...process.env};
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const photoVersions=JSON.parse(await readFile(path.join(frontend,'src/photo-versions.json'),'utf8'));
 const template=await readFile(path.join(output,'index.html'),'utf8');
 let rows=[];
 if(env.VITE_LISTING_PUBLICATION_ENABLED==='true'){
@@ -52,16 +52,55 @@ const assetExists=asset=>access(path.join(output,asset.split('?')[0])).then(()=>
 const items=await Promise.all(rows.sort(compareNewest).map(async row=>{
   row={...row,property:publicListingCopy(row.property)};
   const photo=publicPhoto(row);
-  const image=photo&&await assetExists(photo)?photo+(photoVersions[photo]?`?v=${photoVersions[photo]}`:''):undefined;
+  const image=photo&&await assetExists(photo)?versionedListingPhoto(photo):undefined;
   const sources=image?cardPhotoSources(image,cardSizes):{};
   const thumbnail=sources.srcSet?.split(' ')[0];
   const coverSources=thumbnail&&await assetExists(thumbnail)?sources:{};
-  const heroPhoto = image && homeHeroCover({reference:String(row.listing_number||row.id),image,photos:(row.photo_paths??[]).filter(isImportedPhotoPath)});
+  const heroPhoto = image && homeHeroCover({reference:String(row.listing_number||row.id),image,photos:(row.photo_paths??[]).filter(isImportedPhotoPath).map(versionedListingPhoto)});
   const heroImage = heroPhoto && (heroPhoto===image || await assetExists(heroPhoto)) ? heroPhoto : image;
   return {...row.property,id:row.id,district:row.property.title||row.property.district,neighbourhood:row.property.district,reference:String(row.listing_number||row.id),publishedAt:row.published_at,image,heroImage,coverSources,real:true,property:row.property};
 }));
 const cities=cityPages(items);
 const resourceIndex=JSON.parse(await readFile(path.join(output,'ressources/index.json'),'utf8'));
+const rentalCards=selectFeaturedRentals(items);
+// Only published card fields. No storage credentials, signed photos, or private fields.
+const rentFields=['id','reference','title','district','neighbourhood','city','postal','type','transaction','price','rentPrice','beds','baths','area','lotArea','parking','parkingSpaces','streetParking','mode','image','real'];
+const rentalSeed=rentalCards.length&&rentalCards.every(item=>item.image&&!item.confidential&&!item.source?.placeholder&&['house','condo','plex'].includes(item.type))
+  ? rentalCards.map(item=>({
+    ...Object.fromEntries(rentFields.map(field=>[field,item[field]])),
+    features:item.features?.filter(feature=>['Stationnement total','parkingDetail'].includes(feature.key)),
+  }))
+  : null;
+const preparedRentals=new Map();
+const rentalPreloads=new Map();
+let homeCardCss='';
+if(rentalSeed){
+  const manifest=JSON.parse(await readFile(path.join(output,'.vite/manifest.json'),'utf8'));
+  const homeStyles=new Set();
+  const seen=new Set(['index.html']);
+  function collectStyles(entry){
+    if(seen.has(entry))return;
+    seen.add(entry);
+    const chunk=manifest[entry];
+    chunk?.imports?.forEach(collectStyles);
+    chunk?.css?.forEach(css=>homeStyles.add(css));
+  }
+  collectStyles('src/home-rentals-client.tsx');
+  homeCardCss=[...homeStyles].map(css=>`<link rel="stylesheet" href="/${escape(css)}">`).join('');
+  if(!homeCardCss)throw Error('Missing initial rental card styles');
+  const renderer=await createServer({root:frontend,configFile:false,mode:'production',appType:'custom',plugins:[react()],server:{middlewareMode:true,watch:null,ws:false}});
+  try {
+    const {HomeRentals}=await renderer.ssrLoadModule('/src/home-rentals.tsx');
+    for(const lang of languages){
+      const html=renderToString(createElement(HomeRentals,{lang,items:rentalSeed,interactive:false}))
+        .replace(/^<link rel="preload" as="image"[^>]+\/>/,tag=>{
+          rentalPreloads.set(lang,tag.replace('/>',' media="(max-width: 600px)"/>'));
+          return '';
+        });
+      preparedRentals.set(lang,`<div data-home-rentals>${html}</div>`);
+    }
+  } finally {await renderer.close();}
+}
 const paths=[];
 const heading=(tag,value)=>`<${tag}>${escape(value)}</${tag}>`;
 const link=(href,text)=>`<a href="${escape(href)}">${escape(text)}</a>`;
@@ -88,16 +127,16 @@ function propertyPreview(item,lang,title){
 function previewCover(item,{lazy=false,priority=false,sizes=cardSizes,alt=''}={}){
   const image=listingIllustration(item)??item.image;
   if(!image)return '';
-  const srcSet=item.coverSources.srcSet;
-  return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''}${priority?' fetchpriority="high"':''} alt="${escape(alt)}" />`;
+  const srcSet=image===item.image?item.coverSources.srcSet:cardPhotoSources(image,sizes).srcSet;
+  return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''}${priority?' fetchpriority="high"':lazy?' fetchpriority="low"':''} alt="${escape(alt)}" />`;
 }
-function previewCards(lang,values,transaction){
+function previewCards(lang,values,transaction,deferSecondary=false){
   if(!values.length)return heading('p',publicationCopy[lang].noPublic);
   return `<ul class="static-listing-grid">${values.map((entry,index)=>{
     const card=listingCardContent(entry,lang,transaction==='rent');
     const media=listingCardMedia(entry);
     const cover=media==='photo'||media==='illustration'
-      ? previewCover(entry,{lazy:index>=3,priority:transaction==='rent'&&index===0,alt:media==='illustration'?card.disclosure:''})
+      ? previewCover(entry,{lazy:deferSecondary?!(transaction==='rent'&&index===0):index>=3,priority:transaction==='rent'&&index===0,alt:media==='illustration'?card.disclosure:''})
       : `<div class="static-listing-placeholder">${escape(card.disclosure)}</div>`;
     const badges=(card.title!==card.type?heading('span',card.type):'')+heading('span',card.transaction);
     const price=`<p class="static-listing-price"><b>${escape(card.price)}</b>${card.suffix?heading('small',card.suffix):''}</p>`;
@@ -112,13 +151,15 @@ function homePreview(lang,articles){
   const saleHref=catalogueHref(lang,'transaction=sale');
   const [cover]=selectHomeHeroListings(items);
   const card=cover?listingCardContent(cover,lang,isRental(cover)):null;
+  const heroSources=cover?.heroImage===cover?.image
+    ? cover?.coverSources.srcSet
+    : cover?.heroImage && homeBackdropSources(cover.heroImage).srcSet;
   const backdrop=cover&&card
-    ? `<div class="home-listing-backdrop static-home-mosaic"><div class="home-listing-frame"><a class="home-listing-photo" href="${escape(propertyPath(lang,cover.reference)+(isRental(cover)?'?transaction=rent':''))}" aria-label="${escape(propertyHeading(lang,cover))}"><img class="home-listing-image" src="${escape(cover.heroImage)}"${cover.heroImage===cover.image&&cover.coverSources.srcSet?` srcset="${escape(cover.coverSources.srcSet)}" sizes="${homePhotoSizes}"`:''} alt="" fetchpriority="high" /><span class="home-listing-caption">${heading('span',cover.city)}${heading('strong',card.price+(card.suffix?' '+card.suffix:''))}</span></a></div></div>`
+    ? `<div class="home-listing-backdrop static-home-mosaic"><div class="home-listing-frame"><a class="home-listing-photo" href="${escape(propertyPath(lang,cover.reference)+(isRental(cover)?'?transaction=rent':''))}" aria-label="${escape(propertyHeading(lang,cover))}"><picture><source media="${desktopHomePhotoMedia}" srcset="${escape(heroSources||cover.heroImage)}"${heroSources?` sizes="${homePhotoSizes}"`:''}/><img class="home-listing-image" alt="" fetchpriority="high" /></picture><span class="home-listing-caption">${heading('span',cover.city)}${heading('strong',card.price+(card.suffix?' '+card.suffix:''))}</span></a></div></div>`
     : '';
   const hero=`<section class="search-home"><div class="home-lifestyle-bar"><div class="home-lifestyle-inner"><div class="home-market-copy">${heading('h1',homeLifestyleTitle[lang])}<p class="home-market-intro">${escape(homeSearchIntro[lang])}</p><a class="home-lifestyle-browse" href="${escape(rentalHref)}">${escape(rentalCopy.browse)}</a>${renderToStaticMarkup(createElement(SpecializedLinks,{lang}))}</div><div class="home-search-top">${backdrop}</div></div></div></section>`;
-  const rentalCards=selectFeaturedRentals(items);
-  const rentals=`<section id="locations" class="static-home-featured static-catalogue featured-rentals"><div class="static-listing-section-heading">${heading('h2',rentalCopy.title)}${link(rentalHref,rentalCopy.browse)}</div>${rentalCards.length?previewCards(lang,rentalCards,'rent'):heading('p',rentalCopy.empty)}</section>`;
-  const featured=`<section id="proprietes" class="static-home-featured static-catalogue"><div class="static-listing-section-heading">${heading('h2',homeSaleTitle[lang])}${link(saleHref,c.viewAll)}</div>${previewCards(lang,selectHomeLatestListings(items.filter(item=>item.transaction!=='rent')))}</section>`;
+  const rentals=preparedRentals.get(lang)??`<section id="locations" class="static-home-featured static-catalogue featured-rentals"><div class="static-listing-section-heading">${heading('h2',rentalCopy.title)}${link(rentalHref,rentalCopy.browse)}</div>${rentalCards.length?previewCards(lang,rentalCards,'rent',true):heading('p',rentalCopy.empty)}</section>`;
+  const featured=`<section id="proprietes" class="static-home-featured static-catalogue"><div class="static-listing-section-heading">${heading('h2',homeSaleTitle[lang])}${link(saleHref,c.viewAll)}</div>${previewCards(lang,selectHomeLatestListings(items.filter(item=>item.transaction!=='rent')),undefined,true)}</section>`;
   const guide=renderToStaticMarkup(createElement(HomeEditorial,{lang,articles}));
   const announcement=renderToStaticMarkup(createElement(HomeOfferAnnouncement,{lang}));
   return announcement+hero+`<div class="static-home-listings">${rentals+featured}</div>`+renderToStaticMarkup(createElement(HomePropertyCollections,{lang}))+guide;
@@ -188,18 +229,20 @@ async function generate(lang,kind,item,type,city){
     const media=!item.confidential&&virtualTour(p.virtualTourUrl);
     if(media)body+=`<section class="static-property-video">${heading('h2',media.provider==='YouTube'?{en:'Property video',fr:'Vidéo de la propriété',zh:'房屋视频'}[lang]:{en:'360° virtual tour',fr:'Visite virtuelle 360°',zh:'360° 实景看房'}[lang])}<a href="${escape(media.url)}" target="_blank" rel="noopener noreferrer">${escape(media.provider==='YouTube'?{en:'Watch on YouTube',fr:'Voir sur YouTube',zh:'在 YouTube 观看'}[lang]:{en:'Open the tour',fr:'Ouvrir la visite',zh:'打开实景看房'}[lang])}</a></section>`;
     const related=relatedListings(item,items);
-    if(related.length)body+=`<section class="detail-related" data-count="${related.length}">${heading('h2',{en:'Keep exploring',fr:'Continuez à explorer',zh:'继续浏览'}[lang])}${previewCards(lang,related)}</section>`;
+    if(related.length)body+=`<section class="detail-related" data-count="${related.length}">${heading('h2',{en:'Keep exploring',fr:'Continuez à explorer',zh:'继续浏览'}[lang])}${previewCards(lang,related,undefined,true)}</section>`;
   }
   const nav=navMarkup(lang,route);
   const languageLinks=Object.fromEntries(languages.map(language=>[language,route(language)]));
   const footer=footerMarkup(lang,languageLinks);
   const homeSeed=kind==='home'?`<script type="application/json" id="home-editorial-seed">${JSON.stringify({lang,articles:homeArticles,cities:footerCities}).replaceAll('<','\\u003c')}</script>`:'';
+  const rentSeed=kind==='home'&&rentalSeed?homeCardCss+`<script type="application/json" id="home-rentals-seed">${JSON.stringify(rentalSeed).replaceAll('<','\\u003c')}</script>`:'';
   const html=template.replace(/<html lang="[^"]*"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
+    .replace('<head>',()=>'<head>'+(kind==='home'?rentalPreloads.get(lang)||'':''))
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(meta.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${escape(meta.description)}" />`)
     .replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${origin}${route(lang)}" />\n<meta name="robots" content="index,follow" />\n${alternates}`)
-    .replace('</head>',()=>`${socialTags}\n${jsonLd}\n${homeSeed}${isCatalogue?catalogueFilterMarker:''}</head>`)
-    .replace('<div id="root"></div>',()=>`<div id="root"><header class="static-page static-public-header">${nav}</header><main class="static-page${previewKind?` static-${previewKind}`:''}">${isProperty?`<div class="static-property-content">${body}</div>`:body}</main>${footer}</div>`);
+    .replace('</head>',()=>`${socialTags}\n${jsonLd}\n${homeSeed}${rentSeed}${isCatalogue?catalogueFilterMarker:''}</head>`)
+    .replace('<div id="root"></div>',()=>`<div id="root"><header class="static-page static-public-header">${nav}</header><main class="static-page${previewKind?` static-${previewKind}`:''}${kind==='home'&&rentalSeed?' marketplace-page':''}">${isProperty?`<div class="static-property-content">${body}</div>`:body}</main>${footer}</div>`);
   const file=path.join(output,route(lang),'index.html');await mkdir(path.dirname(file),{recursive:true});await writeFile(file,html);
   paths.push({path:route(lang),alternates:localizedPaths,images:propertyImage?[propertyImage]:[]});
   if(lang==='fr'&&kind==='home')await writeFile(path.join(output,'index.html'),html);

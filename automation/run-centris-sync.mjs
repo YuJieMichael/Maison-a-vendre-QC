@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {sourcePhotoWebp} from './centris-photos.mjs';
+import {importedCoverVariants,sourcePhotoWebp} from './centris-photos.mjs';
 import sharp from 'sharp';
 import {CentrisClient} from './centris-source.mjs';
 import {prepareSnapshot} from './centris-plan.mjs';
@@ -14,6 +14,7 @@ const site='https://maisonavendreqc.ca';
 const output=process.env.CENTRIS_OUTPUT_DIR||'centris-run';
 const runId=`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`;
 const apply=process.env.CENTRIS_APPLY==='true';
+const coverManifest='frontend/src/imported-photo-variants.json';
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 async function save(name,value){await mkdir(output,{recursive:true});await writeFile(`${output}/${name}`,JSON.stringify(value,null,2)+'\n');}
@@ -36,7 +37,9 @@ async function github(path,method='GET',body){
   return data;
 }
 async function release(paths,phase,summary){
-  if(paths.some(path=>!/^frontend\/public\/centris\/\d{7,8}\/\d{3}\.webp$/.test(path)&&path!=='frontend/public/centris-sync.json'))throw Error('Unexpected release file');
+  if(paths.some(path=>!/^frontend\/public\/centris\/\d{7,8}\/\d{3}\.webp$/.test(path)
+    &&!/^frontend\/public\/listing-media\/\d{7,8}-001-(480|768|960)w-[a-f0-9]{12}\.webp$/.test(path)
+    &&path!==coverManifest&&path!=='frontend/public/centris-sync.json'))throw Error('Unexpected release file');
   git('fetch','origin','main');
   git('checkout','-B',`cloud/centris-${runId}-${phase}`,'FETCH_HEAD');
   git('config','user.name','github-actions[bot]');
@@ -72,9 +75,26 @@ async function waitFor(check,label){
 }
 async function downloadPhotos(photos){
   const paths=[];
+  const previous=await readFile(coverManifest,'utf8');
+  const manifest=JSON.parse(previous);
   for(const photo of photos){
     const image=await sourcePhotoWebp(photo.url);
     const path=`frontend/public${photo.path}`;await mkdir(dirname(path),{recursive:true});await writeFile(path,image);paths.push(path);
+    if(!/^\/centris\/\d{7,8}\/001\.webp$/.test(photo.path))continue;
+    const {variants,...source}=await importedCoverVariants(photo.path,image);
+    await mkdir('frontend/public/listing-media',{recursive:true});
+    for(const variant of variants){
+      const file=`frontend/public${variant.url}`;
+      const existing=await readFile(file).catch(error=>{if(error.code!=='ENOENT')throw error;return null;});
+      if(existing?.equals(variant.bytes))continue;
+      await writeFile(file,variant.bytes);
+      paths.push(file);
+    }
+    manifest[photo.path]={...source,variants:variants.map(({url,width})=>({url,width}))};
+  }
+  if(JSON.stringify(manifest)!==JSON.stringify(JSON.parse(previous))){
+    await writeFile(coverManifest,JSON.stringify(manifest,null,2)+'\n');
+    paths.push(coverManifest);
   }
   return paths;
 }

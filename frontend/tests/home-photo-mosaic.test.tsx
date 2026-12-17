@@ -54,7 +54,10 @@ it('leads with the selected published photo and offers eight distinct slides wit
   ];
   await show();
   expect(href()).toBe('/fr/proprietes/100036/');
-  expect(host.querySelector('.home-listing-image')?.getAttribute('src')).toBe(chosen);
+  const lead=host.querySelector('.home-listing-image');
+  expect(lead?.previousElementSibling?.getAttribute('srcset')).toContain(`${chosen} 1260w`);
+  expect(lead?.previousElementSibling?.getAttribute('media')).toBe('(width > 600px)');
+  expect(lead?.hasAttribute('src')).toBe(false);
   expect(host.querySelectorAll('.home-listing-indicators button')).toHaveLength(8);
   expect(host.querySelector('.show-play')).toBeNull();
   await click('Afficher la photo 8 sur 8');

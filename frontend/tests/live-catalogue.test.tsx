@@ -87,6 +87,16 @@ it('opens the publicly shown neighbourhood in Google Maps or Apple Maps', async 
   expect(google.rel).toContain('noopener');expect(apple.target).toBe('_blank');
 });
 it('shows translated amenities and embeds the exact listing coordinates below the details',async()=>{
+ let revealMap: (()=>void)|undefined;
+ vi.stubGlobal('IntersectionObserver',class {
+  constructor(callback:IntersectionObserverCallback,options:IntersectionObserverInit){
+   if(options.rootMargin==='350px 0px'){
+    revealMap=()=>callback([{isIntersecting:true} as IntersectionObserverEntry],this as unknown as IntersectionObserver);
+   }
+  }
+  observe(){}
+  disconnect(){}
+ });
  const records=importRecords;
  const record=records.find((r:any)=>r.property.source.id==='23484515');
  live.items=[{...parseImportedProperty(record.property),id:record.id,reference:'100005',date:'2026-09-28'}];
@@ -100,6 +110,9 @@ it('shows translated amenities and embeds the exact listing coordinates below th
  const map=document.querySelector<HTMLElement>('.property-location .property-map')!;
  expect(map).not.toBeNull();expect(map.dataset.latitude).toBe('45.51891143');expect(map.dataset.longitude).toBe('-73.71244573');
  expect(map.getAttribute('aria-label')).toContain('2300, Rue Wilfrid-Reid');
+ expect(map.querySelector('iframe')).toBeNull();
+ expect(revealMap).toBeTypeOf('function');
+ await act(async()=>revealMap?.());
  const embed=map.querySelector('iframe')!;
  const mapUrl=new URL(embed.src);
  expect(mapUrl.origin+mapUrl.pathname).toBe('https://www.google.com/maps');

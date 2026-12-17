@@ -2,14 +2,15 @@ import {useState,type ReactNode} from 'react';
 import {MapPin} from 'lucide-react';
 import {ShowcaseProgress,useShowcase} from './showcase';
 import {PropertyCard} from './listing-card';
-import {homeHeroCover,homeRentalCopy,homeSaleTitle,isRental,selectFeaturedRentals,selectHomeHeroListings,selectHomeLatestListings} from './home-lifestyle';
+import {homeHeroCover,homeSaleTitle,isRental,selectFeaturedRentals,selectHomeHeroListings,selectHomeLatestListings} from './home-lifestyle';
+import {HomeRentals} from './home-rentals';
 import {CatalogueSkeleton} from './catalogue-loading';
 import {cataloguePath,catalogueHref,propertyPath,propertyHeading,cityPages,cityPath,citySlug} from './seo';
 import {listingFallback,listings,type Listing} from './listings-data';
 import {listingsCopy} from './listings-copy';
 import {publicationCopy} from './publication-copy';
 import {publicListingsEnabled,usePublicListings} from './lib/public-listings';
-import {cardPhotoSources,fallBackToFullPhoto,homePhotoSizes} from './lib/card-photo';
+import {desktopHomePhotoMedia,fallBackToFullPicturePhoto,homeBackdropSources} from './lib/card-photo';
 import {DemoNotice,listingPrice} from './listing-shared';
 import type {Language} from './seller-copy';
 import './listings.css';
@@ -17,20 +18,14 @@ import './property-browsing.css';
 import './property-motion.css';
 import './mobile-property-grid.css';
 
-export function FeaturedProperties({ lang, loadingPreview }: { lang: Language; loadingPreview?: ReactNode }) {
+export function FeaturedProperties({lang,loadingPreview,salesOnly=false}: {lang:Language;loadingPreview?:ReactNode;salesOnly?:boolean}) {
   const c = listingsCopy[lang];
   const live = usePublicListings();
   const items = publicListingsEnabled ? live.items : listings;
   const pub = publicationCopy[lang];
   if (live.loading && loadingPreview) return loadingPreview;
-  const rentals=selectFeaturedRentals(items);
-  const rentalCopy=homeRentalCopy[lang];
   return <>
-    <section className="featured-properties featured-rentals section" id="locations">
-      <div className="section-heading"><h2>{rentalCopy.title}</h2><a href={catalogueHref(lang,'transaction=rent')} className="listing-text-link">{rentalCopy.browse}</a></div>
-      {live.loading ? <CatalogueSkeleton/> : live.error ? <p role="alert">{pub.actionError}</p> :
-        rentals.length ? <div className="property-grid">{rentals.map((item,i)=><PropertyCard showcase={i===0} eager={i===0} key={item.id} item={item} lang={lang} query="?transaction=rent"/>)}</div> : <p>{rentalCopy.empty}</p>}
-    </section>
+    {!salesOnly&&<HomeRentals lang={lang} items={selectFeaturedRentals(items)} loading={live.loading} error={live.error}/>}
     <section className="featured-properties section" id="proprietes">
     <div className="section-heading"><div><h2>{homeSaleTitle[lang]}</h2></div><a href={catalogueHref(lang,'transaction=sale')} className="listing-text-link">{c.viewAll}</a></div>
     {!publicListingsEnabled && <DemoNotice lang={lang} />}
@@ -72,10 +67,16 @@ export function HomeListingBackdrop({lang, loadingPreview}: {lang: Language; loa
           {photos.map((photo,i)=>{
             const lead=homeHeroCover(photo) ?? photo.image;
             const src=failed.includes(lead)?photo.image:lead;
-            return <img key={photo.id+src} className={i===index?'home-listing-image':undefined}
-              data-current={i===index||undefined} src={src} {...cardPhotoSources(src,homePhotoSizes)}
+            const sources=homeBackdropSources(src);
+            return <picture key={photo.id+src}>
+              <source media={desktopHomePhotoMedia} srcSet={sources.srcSet||src} sizes={sources.sizes}/>
+              <img className={i===index?'home-listing-image':undefined}
+              data-current={i===index||undefined} fetchPriority={i===index?'high':'low'}
               alt="" decoding="async" loading={i===index?'eager':'lazy'}
-              onError={event=>{if(!fallBackToFullPhoto(event.currentTarget,src))setFailed(current=>[...current,src])}}/>;
+              onError={event=>{
+                if(!fallBackToFullPicturePhoto(event.currentTarget,src))setFailed(current=>[...current,src]);
+              }}/>
+            </picture>;
           })}
         </span>
         <span className="home-listing-caption" key={item.id}><span>{item.city}</span><strong>{listingPrice(item,lang,isRental(item)?'rent':undefined)}</strong></span>

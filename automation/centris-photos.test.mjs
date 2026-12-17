@@ -1,10 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import {sourcePhotoWebp,fullSizeUrl} from './centris-photos.mjs';
+import {sourcePhotoWebp,fullSizeUrl,importedCoverVariants} from './centris-photos.mjs';
 
 const source='https://mspublic.centris.ca/media.ashx?id=test&t=pi&w=320&h=240&sm=c';
 const jpeg=(width,height)=>sharp({create:{width,height,channels:3,background:'#ddd'}}).jpeg().toBuffer();
+
+test('public import covers get correctly sized immutable variants without upscaling',async()=>{
+  const source=await jpeg(1260,840);
+  const result=await importedCoverVariants('/centris/13008638/001.webp',source);
+  assert.equal(result.width,1260);
+  assert.equal(result.height,840);
+  assert.match(result.version,/^[a-f0-9]{12}$/);
+  assert.deepEqual(result.variants.map(image=>image.width),[480,768,960]);
+  for(const photo of result.variants){
+    assert.equal((await sharp(photo.bytes).metadata()).width,photo.width);
+    assert.match(photo.url,/^\/listing-media\/13008638-001-\d+w-[a-f0-9]{12}\.webp$/);
+  }
+  assert.deepEqual((await importedCoverVariants('/centris/13008638/001.webp',await jpeg(320,240))).variants,[]);
+  await assert.rejects(()=>importedCoverVariants('/listing-photos/private/001.webp',source),/public imported cover/);
+});
 
 test('requests the full-size gallery photo instead of the mosaic thumbnail',async()=>{
   assert.equal(fullSizeUrl(source).href,'https://mspublic.centris.ca/media.ashx?id=test&t=pi&w=1260&h=1024&sm=m');

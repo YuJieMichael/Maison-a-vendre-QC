@@ -2,6 +2,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Responsive listing variants include a content hash in the file name.
+/listing-media/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /centris/*
   Cache-Control: public, max-age=604800
 

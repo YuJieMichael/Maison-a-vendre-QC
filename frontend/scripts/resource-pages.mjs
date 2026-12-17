@@ -21,7 +21,12 @@ function withPublicFooter(html, lang, pathname) {
 // Keep crawlable article HTML at its own URL and boot the same app entry as the homepage.
 export function resourcePages() {
   let config;
-  const inject = (html, tags) => html.replace('</head>', '<link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' + tags + '\n</head>');
+  const inject = (html, tags) => {
+    const icon = /<link\b[^>]*\brel=["'](?:shortcut )?icon["']/i.test(html)
+      ? '' : '<link rel="icon" href="/favicon.svg?v=navy">';
+    const font = '<link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>';
+    return html.replace('</head>', icon + font + tags + '\n</head>');
+  };
   return {
     name: 'resource-pages',
     configResolved(value) { config = value; },
