@@ -91,13 +91,13 @@ function previewCover(item,{lazy=false,priority=false,sizes=cardSizes,alt=''}={}
   const srcSet=image===item.image?item.coverSources.srcSet:cardPhotoSources(image,sizes).srcSet;
   return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''}${priority?' fetchpriority="high"':lazy?' fetchpriority="low"':''} alt="${escape(alt)}" />`;
 }
-function previewCards(lang,values,transaction,home=false){
+function previewCards(lang,values,transaction,deferSecondary=false){
   if(!values.length)return heading('p',publicationCopy[lang].noPublic);
   return `<ul class="static-listing-grid">${values.map((entry,index)=>{
     const card=listingCardContent(entry,lang,transaction==='rent');
     const media=listingCardMedia(entry);
     const cover=media==='photo'||media==='illustration'
-      ? previewCover(entry,{lazy:home?!(transaction==='rent'&&index===0):index>=3,priority:transaction==='rent'&&index===0,alt:media==='illustration'?card.disclosure:''})
+      ? previewCover(entry,{lazy:deferSecondary?!(transaction==='rent'&&index===0):index>=3,priority:transaction==='rent'&&index===0,alt:media==='illustration'?card.disclosure:''})
       : `<div class="static-listing-placeholder">${escape(card.disclosure)}</div>`;
     const badges=(card.title!==card.type?heading('span',card.type):'')+heading('span',card.transaction);
     const price=`<p class="static-listing-price"><b>${escape(card.price)}</b>${card.suffix?heading('small',card.suffix):''}</p>`;
@@ -191,7 +191,7 @@ async function generate(lang,kind,item,type,city){
     const media=!item.confidential&&virtualTour(p.virtualTourUrl);
     if(media)body+=`<section class="static-property-video">${heading('h2',media.provider==='YouTube'?{en:'Property video',fr:'Vidéo de la propriété',zh:'房屋视频'}[lang]:{en:'360° virtual tour',fr:'Visite virtuelle 360°',zh:'360° 实景看房'}[lang])}<a href="${escape(media.url)}" target="_blank" rel="noopener noreferrer">${escape(media.provider==='YouTube'?{en:'Watch on YouTube',fr:'Voir sur YouTube',zh:'在 YouTube 观看'}[lang]:{en:'Open the tour',fr:'Ouvrir la visite',zh:'打开实景看房'}[lang])}</a></section>`;
     const related=relatedListings(item,items);
-    if(related.length)body+=`<section class="detail-related" data-count="${related.length}">${heading('h2',{en:'Keep exploring',fr:'Continuez à explorer',zh:'继续浏览'}[lang])}${previewCards(lang,related)}</section>`;
+    if(related.length)body+=`<section class="detail-related" data-count="${related.length}">${heading('h2',{en:'Keep exploring',fr:'Continuez à explorer',zh:'继续浏览'}[lang])}${previewCards(lang,related,undefined,true)}</section>`;
   }
   const nav=navMarkup(lang,route);
   const languageLinks=Object.fromEntries(languages.map(language=>[language,route(language)]));
