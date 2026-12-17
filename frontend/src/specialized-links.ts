@@ -3,8 +3,9 @@ import {Hotel, Baby, ArrowUpRight} from 'lucide-react';
 import {categoryPath, type SeoLanguage} from './seo.ts';
 
 // Set only confirmed, operational HTTPS destinations. Language overrides are optional.
+const hotelSite = 'https://motelavendre.ca/fr/';
 export const specializedDomains: Record<'hotel-motel'|'daycare', Partial<Record<SeoLanguage,string>>> = {
-  'hotel-motel': {}, daycare: {},
+  'hotel-motel': {fr:hotelSite,en:hotelSite,zh:hotelSite}, daycare: {},
 };
 const labels = {
   fr: ['Hôtels et motels à vendre','Garderies à vendre'],
