@@ -31,9 +31,12 @@ export function ResourcesMenu({lang,active,onNavigate}:{lang:Language;active:boo
  const close=()=>{setOpen(false);onNavigate();};
  return <details ref={ref} open={open} className={`resources-menu${active?' is-current':''}`}
   onPointerEnter={event=>{if(event.pointerType==='mouse'&&matchMedia('(min-width: 901px) and (hover: hover)').matches)setOpen(true);}}
-  onPointerLeave={event=>{if(event.pointerType==='mouse'&&matchMedia('(min-width: 901px) and (hover: hover)').matches&&!event.currentTarget.contains(document.activeElement))setOpen(false);}}
+  onPointerLeave={event=>{
+   if(event.pointerType==='mouse'&&matchMedia('(min-width: 901px) and (hover: hover)').matches
+    &&!event.currentTarget.querySelector(':focus-visible, .resources-dropdown :focus'))setOpen(false);
+  }}
   onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setOpen(false);}}>
-  <summary ref={trigger} onClick={event=>{event.preventDefault();setOpen(value=>!value);}}
+  <summary ref={trigger} onClick={event=>{event.preventDefault();setOpen(true);}}
    onKeyDown={event=>{if(event.key==='ArrowDown'){event.preventDefault();setOpen(true);requestAnimationFrame(()=>ref.current?.querySelector('a')?.focus());}}}>{labels[lang]}</summary>
   <div className="resources-dropdown">
    <a href={resourceHubPath(lang)} onClick={close}>{articles[lang]}</a>
