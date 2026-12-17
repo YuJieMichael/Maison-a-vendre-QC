@@ -71,4 +71,4 @@ function about(item: OverviewListing, lang: SeoLanguage) {
 export function propertyOverview(lang: SeoLanguage, item: OverviewListing) {
   return [about(item, lang)].filter(Boolean);
 }
-export const overviewTitle = {en: 'Property overview', fr: 'Aperçu de la propriété', zh: '房源概览'};
+export const overviewTitle = {en: 'About this property', fr: 'À propos de cette propriété', zh: '关于这处房源'};

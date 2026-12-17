@@ -190,6 +190,13 @@ it('withholds the gallery and video together for confidential property details',
   expect(host.querySelector('.property-gallery')).toBeNull();
   expect(host.querySelector('#property-tour')).toBeNull();
 });
+it('labels a broken gallery image instead of substituting a home from another listing',async()=>{
+  await act(async()=>root.render(<PropertyGallery photos={['/missing.webp','/other.webp']} title="Condo" lang="en"/>));
+  await act(async()=>host.querySelector('.gallery-tile-0 img')!.dispatchEvent(new Event('error')));
+  expect(host.querySelector('.gallery-tile-0')?.textContent).toBe('Photo unavailable');
+  expect(host.querySelector('.gallery-tile-0 img')).toBeNull();
+  expect(host.querySelector('.gallery-tile-1 img')?.getAttribute('src')).toBe('/other.webp');
+});
 it('keeps content visible with reduced motion and cancels an entrance when the preference changes',async()=>{
   const animate=vi.fn(()=>({cancel:vi.fn()}));
   const original=HTMLElement.prototype.animate;HTMLElement.prototype.animate=animate as any;

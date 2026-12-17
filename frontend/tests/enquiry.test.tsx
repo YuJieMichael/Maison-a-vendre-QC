@@ -94,7 +94,7 @@ it('does not pretend to save while setup is pending',async()=>{
   await act(async()=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
   expect(send).not.toHaveBeenCalled();expect(document.querySelector('[role=alert]')?.textContent).toContain('not been recorded');
 });
-it.each([['en','Request a viewing'],['fr','Demander une visite'],['zh','申请看房']] as const)('submits the short %s viewing form with its reference and preferred date',async(lang,title)=>{
+it.each([['en','Request a viewing'],['fr','Demander une visite'],['zh','预约看房']] as const)('submits the short %s viewing form with the reference, preferred date and time',async(lang,title)=>{
   vi.stubEnv('VITE_ENQUIRY_ENABLED','true');
   const send=vi.fn().mockResolvedValue({ok:true,status:200,json:async()=>({ok:true})});
   vi.stubGlobal('fetch',send);
@@ -108,10 +108,14 @@ it.each([['en','Request a viewing'],['fr','Demander une visite'],['zh','申请�
   await fill(form,'email','test@example.com');
   const date=(form.elements.namedItem('timeline') as HTMLInputElement).min;
   await fill(form,'timeline',date);
+  await fill(form,'viewingTime','17:30');
   expect(form.checkValidity()).toBe(true);
   expect(send).not.toHaveBeenCalled();
   await act(async()=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
-  expect(parseEnquiry(JSON.parse(send.mock.calls[0][1].body))).toMatchObject({kind:'buyer',language:lang,listingReference:'100024',timeline:date,requirements:title});
+  const payload=JSON.parse(send.mock.calls[0][1].body);
+  expect(payload).not.toHaveProperty('viewingTime');
+  expect(parseEnquiry(payload)).toMatchObject({kind:'buyer',language:lang,listingReference:'100024',timeline:date});
+  expect(payload.requirements).toMatch(new RegExp('^'+title+'\\n.*17:30$'));
   expect(document.querySelector('.enquiry-card[role=status]')).not.toBeNull();
 });
 it('preserves entries and idempotency on retry, accepts only confirmed save',async()=>{

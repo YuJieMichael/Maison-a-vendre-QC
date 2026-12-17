@@ -1,21 +1,36 @@
-import {ArrowRight, CalendarDays, MessageCircle} from 'lucide-react';
+import {ArrowRight, CalendarDays} from 'lucide-react';
 import type {Language} from './seller-copy';
-import {publicationCopy} from './publication-copy';
+import {propertyActionCopy, propertyEnquiryHref, viewingKind, viewingLabel, type ViewingPlacement} from './property-actions';
+import {trackPropertyEnquiryEvent} from './lib/google-ads-measurement.mjs';
 
-export function PropertyContact({reference,lang,price,mobile=false}:{reference:string;lang:Language;price:string;mobile?:boolean}){
-  const c={
-    fr:{team:'Équipe Maison à vendre QC',visit:'Demander une visite',note:'Sans compte. Votre demande inclut la référence du bien. La date de visite sera confirmée avec vous.',languages:'Français · English · 中文'},
-    en:{team:'Maison à vendre QC team',visit:'Request a viewing',note:'No account needed. Your request includes this property’s reference. The viewing time will be confirmed with you.',languages:'Français · English · 中文'},
-    zh:{team:'Maison à vendre QC 团队',visit:'申请看房',note:'无需注册，咨询会自动附上房源编号。看房时间需由团队与您确认。',languages:'Français · English · 中文'},
-  }[lang];
-  const href=`#acheter?listing=${encodeURIComponent(reference)}`;
-  const viewingHref=`${href}&intent=viewing`;
-  if(mobile)return <div className="property-contact-mobile"><strong>{price}</strong><a className="catalogue-cta" href={viewingHref}><CalendarDays aria-hidden="true"/>{c.visit}</a></div>;
-  return <aside className="detail-contact">
-    <h2>{publicationCopy[lang].contact}</h2>
-    <div className="contact-team"><span aria-hidden="true">MQ</span><div><strong>{c.team}</strong><small>{c.languages}</small></div></div>
-    <a href={href} className="catalogue-cta"><MessageCircle aria-hidden="true"/>{publicationCopy[lang].enquire}<ArrowRight aria-hidden="true"/></a>
-    <a href={viewingHref} className="contact-viewing"><CalendarDays aria-hidden="true"/>{c.visit}</a>
-    <p className="contact-footnote">{c.note}</p>
+type Contact = {reference:string;lang:Language;propertyType:string;rental?:boolean};
+type ContactCard = Contact & {price:string;placement:'sidebar'|'mobile'|'final'};
+
+export function ViewingLink({reference,lang,propertyType,rental,placement}: Contact & {placement:ViewingPlacement}) {
+  return <a className="catalogue-cta property-viewing-link" href={propertyEnquiryHref(reference,'viewing',placement,rental)}
+    onClick={()=>trackPropertyEnquiryEvent('property_viewing_cta_click',lang,placement)}>
+    <CalendarDays aria-hidden="true" /><span>{viewingLabel(lang,propertyType)}</span><ArrowRight aria-hidden="true" className="property-viewing-arrow" />
+  </a>;
+}
+
+export function PropertyContact({price,placement,...item}: ContactCard) {
+  const c=propertyActionCopy[item.lang];
+  const kind=viewingKind(item.propertyType);
+  const invitation=kind==='landView'?c.land:kind==='privateView'?c.business:c.inPerson;
+  if(placement==='mobile') return <div className="property-contact-mobile">
+    <strong>{price}</strong><ViewingLink {...item} placement={placement}/>
+  </div>;
+  if(placement==='final') return <section className="property-final-contact">
+    <div><h2>{c.final}</h2><p>{c.finalDetail}</p></div><ViewingLink {...item} placement={placement}/>
+  </section>;
+  return <aside className="detail-contact property-contact">
+    <p className="contact-eyebrow">{c.interested}</p>
+    <h2>{invitation}</h2>
+    <p className="contact-price">{price}</p>
+    <ViewingLink {...item} placement={placement}/>
+    <a className="contact-viewing" href={propertyEnquiryHref(item.reference,'question',placement,item.rental)}
+      onClick={()=>trackPropertyEnquiryEvent('property_question_click',item.lang,placement)}>{c.question}</a>
+    <p className="contact-footnote">{c.footnote}</p>
+    <div className="contact-team"><strong>Maison à vendre QC</strong><small>Français · English · 中文</small></div>
   </aside>;
 }

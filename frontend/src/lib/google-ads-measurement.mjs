@@ -187,3 +187,19 @@ export function trackNewsletterEvent(event,language){
  if(!sellerMeasurementAllowed()||!newsletterEvents.has(event))return false;
  try{window.gtag('event',event,{send_to:config.analyticsId,language:['fr','en','zh'].includes(language)?language:'fr',banner_id:'buyer_newsletter_v1',page_location:location.origin+'/',page_referrer:''});return true;}catch{return false;}
 }
+
+const propertyEnquiryEvents = new Set([
+ 'property_viewing_cta_click','property_viewing_form_open','property_viewing_form_submit','property_viewing_request_success',
+ 'property_question_click','property_question_form_open','property_question_form_submit','property_question_success',
+]);
+export function trackPropertyEnquiryEvent(event, language, placement) {
+ if (!sellerMeasurementAllowed() || !propertyEnquiryEvents.has(event)) return false;
+ try {
+  window.gtag('event', event, {
+   send_to:config.analyticsId, language:['fr','en','zh'].includes(language)?language:'fr',
+   placement:['top','sidebar','mobile','final'].includes(placement)?placement:'direct',
+   page_location:location.origin+'/', page_referrer:'',
+  });
+  return true;
+ } catch { return false; }
+}

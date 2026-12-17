@@ -89,7 +89,7 @@ it('shows the subsidy in property details',async()=>{
   expect(document.querySelector('.detail-facts')?.textContent).toContain('Subventionnée');
   expect(document.querySelector<HTMLAnchorElement>('.detail-breadcrumb a[href="/fr/proprietes/garderies/"]')).not.toBeNull();
   expect(document.querySelector('h1')?.textContent).toContain('Garderie');
-  expect(document.querySelector('.property-summary')?.textContent).toContain('1');
+  expect(document.querySelector('.property-metrics')?.textContent).toContain('1');
   expect(document.querySelector('.detail-breadcrumb [aria-current=page]')?.textContent).toBe('Daycare A');
 });
 it('requires an explicit subsidy choice when preparing a daycare listing and clears it when changing type',async()=>{

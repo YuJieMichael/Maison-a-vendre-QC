@@ -1,9 +1,9 @@
 import {flushSync} from 'react-dom';
 import {validCitySlug} from '../seo';
 
-// Public pages are one app: in-site links swap the page without a reload,
-// and Back returns to the list where the visitor left it.
+// The property flow can switch public pages without a reload.
 const publicRoute=/^\/(?:en|fr|zh)\/(?:proprietes\/(?:ville\/([^/]+)\/|[^/]+\/)?|taxe-de-bienvenue\/)?$/;
+export const catalogueLocationChanged = 'catalogue-location-changed';
 
 /** The in-site address a click should open without reloading, or null to let the browser handle it. */
 export function inSiteHref(event:MouseEvent):string|null {
@@ -20,11 +20,11 @@ export function inSiteHref(event:MouseEvent):string|null {
 
 /**
  * Navigates inside the public site. Keep the source URL on the new entry so a
- * listing's Back to results link can restore the exact previous result list.
+ * listing's Back to results link can reopen the exact filtered list.
  */
 export function openInSite(href:string){
   const from=location.pathname+location.search+location.hash;
-  history.replaceState({...(history.state??{}),scrollY:window.scrollY},'');
+  if (href === from) { scrollToPageStart(); return; }
   history.pushState({from},'',href);
   flushSync(()=>dispatchEvent(new PopStateEvent('popstate',{state:null})));
 }
@@ -38,8 +38,13 @@ export function returnToResults(href:string){
   }
 }
 
-/** The scroll position saved for the history entry being returned to. */
-export function savedScroll(event:Event):number|null {
-  const value=(event as PopStateEvent).state?.scrollY;
-  return typeof value==='number'&&Number.isFinite(value)?value:null;
+export function replaceCatalogueLocation(href:string) {
+  history.replaceState(history.state, '', href);
+  dispatchEvent(new Event(catalogueLocationChanged));
+}
+
+export function scrollToPageStart(fragment = location.hash) {
+  const target = fragment && document.getElementById(fragment.slice(1));
+  if (target) target.scrollIntoView({block:'start',behavior:'instant'});
+  else window.scrollTo({top:0,left:0,behavior:'instant'});
 }

@@ -102,30 +102,6 @@
 .decision-card-entry > .decision-card { border:0;border-top:1px solid #f0dbcf;border-radius:0;margin:0;box-shadow:none; }
 .wanted-entry { margin:16px 0 24px;color:#000;font-size:.9rem;line-height:1.7; }
 .wanted-entry a { color:#000;font-weight:650;text-underline-offset:3px; }
-.detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 20px 0 25px; }
-.detail-heading h1 { font-size: clamp(1.9rem, 3.4vw, 3rem); margin: 8px 0; max-width: none; outline: none; }
-.detail-heading p { margin: 0; display: flex; align-items: center; gap: 6px; color: #000; }
-.detail-heading p svg { width: 16px; }
-.detail-price { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
-.detail-price span { color: #000; font-size: .8rem; }
-.detail-price strong { font-size: 2rem; font-weight: 700; letter-spacing: -.03em; }
-.detail-image { height: clamp(270px, 46vw, 520px); border-radius: 14px; overflow: hidden; margin: 0; position: relative; background: var(--site-neutral); }
-.detail-image figcaption { position: absolute; bottom: 18px; right: 18px; background: #ffffffeb; border-radius: 4px; padding: 5px 12px; font-size: .72rem; }
-.detail-columns { display: grid; grid-template-columns: 1.7fr 1fr; align-items: start; gap: 60px; margin-top: 32px; }
-.detail-columns .property-facts { font-size: 1.04rem; gap: 30px; margin: 0 0 32px; }
-.detail-section { padding: 22px 0; }
-.detail-section h2, .detail-contact h2, .detail-related h2 { font-size: 1.35rem; margin: 0 0 15px; letter-spacing: -.025em; }
-.detail-section p { color: #000; line-height: 1.8; font-size: .95rem; }
-.detail-facts { margin: 0; }
-.detail-facts > div { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; font-size: .85rem; }
-.detail-facts dt { color: #000; }.detail-facts dd { margin: 0; text-align: right; font-weight: 550; }
-.detail-contact { padding: 30px; border: 1px solid var(--site-line); border-radius: 12px; background: var(--public-surface, #fff); }
-.detail-contact-icon { display: grid; place-items: center; width: 44px; height: 44px; background: var(--site-tint); border-radius: 50%; margin-bottom: 20px; color: #000; }
-.detail-contact p { color: #000; font-size: .88rem; line-height: 1.8; margin-bottom: 25px; }
-.detail-contact .catalogue-cta { width: 100%; }
-.detail-contact .listing-text-link { display: flex; justify-content: center; margin-top: 17px; font-size: .8rem; }
-.detail-related { margin-top: 38px; }
-.detail-related h2 { margin-bottom: 24px; }
 .main-nav a[aria-current=page] { color: #000; text-decoration: underline; text-underline-offset: 7px; }
 @media (max-width: 1150px) {
   .filter-main { grid-template-columns: minmax(190px, 1.7fr) repeat(3, minmax(90px, 1fr)); }

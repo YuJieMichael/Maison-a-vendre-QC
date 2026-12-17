@@ -1,4 +1,6 @@
-import {propertyFeatureGroups} from '../src/property-feature-groups.ts';
+import {detailFeatures,propertyFeatureGroups,roomCount,roomDimensions} from '../src/property-feature-groups.ts';
+import {propertyHighlights} from '../src/property-highlights.ts';
+import {propertyActionCopy,propertyEnquiryHref,viewingLabel} from '../src/property-actions.ts';
 import {SpecializedLinks} from '../src/specialized-links.ts';
 import {DescriptionLayout} from '../src/description-layout.ts';
 import {homeHeroCover,selectHomeHeroListings,selectHomeLatestListings,selectFeaturedRentals,homeLifestyleTitle,homeSearchIntro,homeRentalCopy,homeSaleTitle,isRental} from '../src/home-lifestyle.ts';
@@ -17,7 +19,7 @@ import {createServer,loadEnv} from 'vite';
 import react from '@vitejs/plugin-react';
 import {origin,languages,homePath,catalogueHref,cataloguePath,propertyPath,pageSeo,pageSocialMetadata,seoCopy,categories,categoryPath,categoryCopy,propertyHeading,propertySummary,cityPages,cityPath,citySlug,cityCopy,cityPageSeo,structuredData,structuredDataTags,welcomeTaxPath,welcomeTaxSeo,propertyShareImage} from '../src/seo.ts';
 import {overviewTitle,propertyOverview} from '../src/property-overview.ts';
-import {compactPropertyDescription,propertyDetailCopy} from '../src/property-detail-copy.ts';
+import {propertyDetailCopy} from '../src/property-detail-copy.ts';
 import {relatedListings} from '../src/listing-navigation.ts';
 import {isImportedPhotoPath} from '../src/lib/imported-photo-path.ts';
 import {hotelAcquisitionCopy} from '../src/hotel-acquisition-copy.ts';
@@ -26,7 +28,7 @@ import {commercialIntakeCopy} from '../src/commercial-listing-copy.ts';
 import {listingsCopy} from '../src/listings-copy.ts';
 import {publicationCopy} from '../src/publication-copy.ts';
 import {compareNewest} from '../src/lib/catalogue-order.ts';
-import {cardPhotoSources,cardSizes,homePhotoSizes,homeBackdropSources,desktopHomePhotoMedia,versionedListingPhoto} from '../src/lib/card-photo.ts';
+import {cardPhotoSources,cardSizes,galleryPhotoSizes,listingPhotoDimensions,homePhotoSizes,homeBackdropSources,desktopHomePhotoMedia,versionedListingPhoto} from '../src/lib/card-photo.ts';
 import {virtualTour} from '../src/lib/virtual-tour.ts';
 import {hasSearchFilters} from '../src/lib/seo-policy.mjs';
 import {htmlAlternates,sitemapIndex,sitemapXml} from './seo-xml.mjs';
@@ -58,7 +60,7 @@ const items=await Promise.all(rows.sort(compareNewest).map(async row=>{
   const coverSources=thumbnail&&await assetExists(thumbnail)?sources:{};
   const heroPhoto = image && homeHeroCover({reference:String(row.listing_number||row.id),image,photos:(row.photo_paths??[]).filter(isImportedPhotoPath).map(versionedListingPhoto)});
   const heroImage = heroPhoto && (heroPhoto===image || await assetExists(heroPhoto)) ? heroPhoto : image;
-  return {...row.property,id:row.id,district:row.property.title||row.property.district,neighbourhood:row.property.district,reference:String(row.listing_number||row.id),publishedAt:row.published_at,image,heroImage,coverSources,real:true,property:row.property};
+  return {...row.property,id:row.id,district:row.property.title||row.property.district,neighbourhood:row.property.district,reference:String(row.listing_number||row.id),publishedAt:row.published_at,image,galleryCount:new Set(row.photo_paths||[]).size,heroImage,coverSources,real:true,property:row.property};
 }));
 const cities=cityPages(items);
 const resourceIndex=JSON.parse(await readFile(path.join(output,'ressources/index.json'),'utf8'));
@@ -110,7 +112,7 @@ function cards(lang,type,values=items){return '<ul>'+values.filter(item=>!type||
 }).join('')+'</ul>';}
 function priceText(item,lang,rent=false){
   const value=rent?item.rentPrice:item.price;
-  if(typeof value!=='number'||!Number.isFinite(value))return '';
+  if(typeof value!=='number'||!Number.isFinite(value)||value<=0)return '';
   const monthly=rent||item.transaction==='rent';
   return new Intl.NumberFormat(lang==='zh'?'zh-CN':`${lang}-CA`,{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(value)
     +(monthly?{en:'/month',fr:'/mois',zh:'/月'}[lang]:'');
@@ -122,7 +124,19 @@ function propertyPreview(item,lang,title){
   // Use only reviewed, permanent images already included in the public build.
   if(!item.image)return '';
   const illustration=item.source?.placeholder===true;
-  return `<figure class="static-property-media${illustration?' property-media-illustration':''}"><img src="${escape(item.image)}" alt="${escape(illustration?listingIllustrationLabel[lang]:title)}" fetchpriority="high" />${illustration?`<figcaption>${escape(listingPhotoWithheld[lang])}</figcaption>`:''}</figure>`;
+  const sizes=galleryPhotoSizes(item.galleryCount);
+  const {srcSet}=item.coverSources;
+  const {width,height}=listingPhotoDimensions(item.image);
+  return `<figure class="static-property-media${illustration?' property-media-illustration':''}"><img src="${escape(item.image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${width&&height?` width="${width}" height="${height}"`:''} alt="${escape(illustration?listingIllustrationLabel[lang]:title)}" loading="eager" fetchpriority="high" decoding="sync" />${illustration?`<figcaption>${escape(listingPhotoWithheld[lang])}</figcaption>`:''}</figure>`;
+}
+
+function propertySpecsMarkup(groups,lang){
+  return groups.map(group=>{
+    const rows=group.id==='rooms'?group.entries.flatMap(feature=>roomDimensions(feature.value[lang])):[];
+    const entries=group.id==='rooms'?group.entries.filter(feature=>!roomDimensions(feature.value[lang]).length):group.entries;
+    const room={fr:'Pièce',en:'Room',zh:'房间'}[lang], dimensions={fr:'Dimensions',en:'Dimensions',zh:'尺寸'}[lang];
+    return `<section class="detail-section property-specification">${heading('h2',group.title)}${rows.length?`<table><thead><tr><th scope="col">${room}</th><th scope="col">${dimensions}</th></tr></thead><tbody>${rows.map(row=>`<tr><th scope="row">${escape(row.room)}</th><td>${escape(row.dimensions)}</td></tr>`).join('')}</tbody></table>`:''}${entries.length?`<dl class="detail-facts">${entries.map(feature=>`<div>${heading('dt',feature.label[lang])}${heading('dd',feature.value[lang])}</div>`).join('')}</dl>`:''}</section>`;
+  }).join('');
 }
 function previewCover(item,{lazy=false,priority=false,sizes=cardSizes,alt=''}={}){
   const image=listingIllustration(item)??item.image;
@@ -213,23 +227,32 @@ async function generate(lang,kind,item,type,city){
   }
   else {
     const p=item.property;
-    const title=propertyHeading(lang,item),summary=propertySummary(lang,item);
-    const price=priceText(item,lang);
+    const title=propertyHeading(lang,item);
+    const price=priceText(item,lang)||(item.confidential?propertyActionCopy[lang].confidentialPrice:'');
     const deal=commercialSummaryRows(item,lang);
     const category=categories.includes(item.type)?categoryCopy(lang,item.type):undefined;
+    const features=detailFeatures(p.features,lang,{hasParking:item.parking!=null||!!item.parkingSpaces,hasLot:!!item.lotArea});
+    const groups=propertyFeatureGroups(features,lang);
+    const highlights=propertyHighlights(features,lang);
+    const facts=listingCardContent(item,lang).facts;
+    const total=item.type==='hotel-motel'?null:roomCount(p.features,lang);
+    const viewLink=placement=>`<a class="static-property-viewing" href="${escape(propertyEnquiryHref(item.reference,'viewing',placement,item.transaction==='rent'))}">${escape(viewingLabel(lang,item.type))}</a>`;
+    const final=propertyActionCopy[lang];
     const breadcrumb=`<nav aria-label="${{en:'Breadcrumb',fr:'Fil d’Ariane',zh:'位置导航'}[lang]}">${link(cataloguePath(lang),seoCopy[lang].catalogue)}${category?' · '+link(categoryPath(lang,item.type),category.title):''}</nav>`;
-    body=breadcrumb+`<div class="static-property-heading"><div>${heading('h1',title)}${heading('p',`${item.city}, Québec · ${item.reference}`)}</div>${price?`<strong class="static-property-price">${escape(price)}</strong>`:''}</div>`+
-      propertyPreview(item,lang,title)+
-      (deal.length?heading('h2',commercialSummaryCopy[lang].title)+'<dl>'+deal.map(([label,value])=>heading('dt',label)+heading('dd',value)).join('')+'</dl>':'')+
+    body=breadcrumb+propertyPreview(item,lang,title)+`<div class="static-property-heading"><div>${heading('h1',title)}${heading('p',`${item.city}, Québec · ${item.reference}`)}</div>${price?`<strong class="static-property-price">${escape(price)}</strong>`:''}</div>`+
       (item.transaction==='sale-rent'&&priceText(item,lang,true)?heading('p',`${{en:'Also for rent',fr:'Également à louer',zh:'也可出租'}[lang]} : ${priceText(item,lang,true)}`):'')+
-      (summary!==title?`<p class="property-summary">${escape(summary)}</p>`:'')+
-      `<section class="listing-overview">${heading('h2',overviewTitle[lang])}${renderToStaticMarkup(createElement(DescriptionLayout,{text:item.descriptionTranslations?.[lang]||item.description||propertyOverview(lang,item)[0]}))}</section>`+
-      `<section class="property-details-fold">${heading('h2',propertyDetailCopy[lang].details)}<div class="property-details-body">${propertyFeatureGroups((p.features||[]).filter(f=>!['guestRooms','capacity','Genre de commerce'].includes(f.key)&&f.value[lang]?.trim()),lang).map(group=>heading('h3',group.title)+'<dl class="detail-facts">'+group.entries.map(f=>'<div>'+heading('dt',f.label[lang])+heading('dd',f.value[lang])+'</div>').join('')+'</dl>').join('')}</div></section>`+
-      `<section class="property-document-request">${heading('h2',propertyDetailCopy[lang].documents)}${heading('p',propertyDetailCopy[lang].intro)}${link(homePath(lang)+'#acheter?listing='+encodeURIComponent(item.reference)+'&intent=documents',propertyDetailCopy[lang].documents)}</section>`;
+      viewLink('top')+
+      (facts.length||total?`<ul class="static-property-facts">${facts.map(fact=>heading('li',fact.text)).join('')}${total?heading('li',`${total} ${{en:'rooms',fr:'pièces',zh:'间房'}[lang]}`):''}</ul>`:'')+
+      (highlights.length?`<section class="property-highlights">${heading('h2',{fr:'Ce qui distingue cette propriété',en:'What makes this property special',zh:'房源亮点'}[lang])}<ul>${highlights.map(highlight=>`<li>${heading('strong',highlight.title)} ${escape(highlight.detail)}</li>`).join('')}</ul></section>`:'')+
+      `<section class="listing-overview">${heading('h2',overviewTitle[lang])}${renderToStaticMarkup(createElement(DescriptionLayout,{lang,text:item.descriptionTranslations?.[lang]||item.description||propertyOverview(lang,item)[0]}))}</section>`+
+      (deal.length?heading('h2',commercialSummaryCopy[lang].title)+'<dl>'+deal.map(([label,value])=>heading('dt',label)+heading('dd',value)).join('')+'</dl>':'');
     const media=!item.confidential&&virtualTour(p.virtualTourUrl);
     if(media)body+=`<section class="static-property-video">${heading('h2',media.provider==='YouTube'?{en:'Property video',fr:'Vidéo de la propriété',zh:'房屋视频'}[lang]:{en:'360° virtual tour',fr:'Visite virtuelle 360°',zh:'360° 实景看房'}[lang])}<a href="${escape(media.url)}" target="_blank" rel="noopener noreferrer">${escape(media.provider==='YouTube'?{en:'Watch on YouTube',fr:'Voir sur YouTube',zh:'在 YouTube 观看'}[lang]:{en:'Open the tour',fr:'Ouvrir la visite',zh:'打开实景看房'}[lang])}</a></section>`;
+    body+=propertySpecsMarkup(groups,lang)+
+      `<section class="property-document-request">${heading('h2',propertyDetailCopy[lang].documents)}${heading('p',propertyDetailCopy[lang].intro)}${link(homePath(lang)+'#acheter?listing='+encodeURIComponent(item.reference)+'&intent=documents',propertyDetailCopy[lang].documents)}</section>`;
     const related=relatedListings(item,items);
     if(related.length)body+=`<section class="detail-related" data-count="${related.length}">${heading('h2',{en:'Keep exploring',fr:'Continuez à explorer',zh:'继续浏览'}[lang])}${previewCards(lang,related,undefined,true)}</section>`;
+    body+=`<section class="static-property-final">${heading('h2',final.final)}${heading('p',final.finalDetail)}${viewLink('final')}</section>`;
   }
   const nav=navMarkup(lang,route);
   const languageLinks=Object.fromEntries(languages.map(language=>[language,route(language)]));

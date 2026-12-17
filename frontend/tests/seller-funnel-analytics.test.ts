@@ -51,3 +51,13 @@ it('newsletter analytics require consent and include only fixed non-personal fie
  const events=gtag.mock.calls.filter(c=>c[0]==='event');expect(events.map(c=>c[1])).toEqual(['newsletter_banner_view','newsletter_banner_dismiss']);
  expect(events[0][2]).toEqual({send_to:'G-TEST123456',language:'zh',banner_id:'buyer_newsletter_v1',page_location:location.origin+'/',page_referrer:''});
 });
+it('records only recognized viewing events and placement after consent',()=>{
+ setup();
+ expect(measurement.trackPropertyEnquiryEvent('property_viewing_cta_click','en','mobile')).toBe(false);
+ accept();
+ history.replaceState(null,'','/fr/#acheter?listing=100050&intent=viewing&placement=sidebar');
+ measurement.trackPropertyEnquiryEvent('property_viewing_form_submit','fr','sidebar');
+ const last=gtag.mock.calls.find(call=> call[1]==='property_viewing_form_submit');
+ expect(last?.[2]).toEqual({send_to:'G-TEST123456',language:'fr',placement:'sidebar',page_location:location.origin+'/',page_referrer:''});
+ history.replaceState(null,'','/');
+});

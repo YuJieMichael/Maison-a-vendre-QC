@@ -4,6 +4,7 @@ import {ArrowLeft, ArrowRight, Grid2X2, LoaderCircle, Play, X} from 'lucide-reac
 import type {Language} from './seller-copy';
 import {listingFallback} from './listings-data';
 import {listingIllustrationLabel,listingPhotoWithheld} from './listing-card-data';
+import {cardPhotoSources,fallBackToFullPhoto,galleryPhotoSizes,listingPhotoDimensions} from './lib/card-photo';
 import './photo-viewer.css';
 
 const copy = {
@@ -33,7 +34,8 @@ export function PropertyGallery({photos, title, lang, illustration=false,onVideo
   return <>
     <section className={`property-gallery gallery-count-${Math.min(images.length,5)}`} aria-label={c.photos}>
       {images.slice(0,5).map((src,index)=><button type="button" key={src} className={`gallery-tile gallery-tile-${index}`} aria-label={`${c.open} · ${index+1} / ${images.length}`} onClick={event=>open(index,event.currentTarget)}>
-        <ViewerPhoto src={src} alt={illustration?listingIllustrationLabel[lang]:`${title} · ${c.photos} ${index+1}`} eager={index===0}/>
+        <ViewerPhoto src={src} lang={lang} alt={illustration?listingIllustrationLabel[lang]:`${title} · ${c.photos} ${index+1}`} eager={index===0}
+          sizes={index===0?galleryPhotoSizes(images.length):'(max-width: 760px) 30vw, 25vw'}/>
       </button>)}
       <div className="gallery-media-actions">
         {onVideo&&<button type="button" className="gallery-video" aria-controls="property-tour" onClick={onVideo}><Play aria-hidden="true"/>{{fr:'Vidéo',en:'Video tour',zh:'视频看房'}[lang]}</button>}
@@ -45,8 +47,15 @@ export function PropertyGallery({photos, title, lang, illustration=false,onVideo
   </>;
 }
 
-function ViewerPhoto({src,alt,eager=false}:{src:string;alt:string;eager?:boolean}) {
-  return <img src={src} alt={alt} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':undefined} onError={event=>{if(!event.currentTarget.src.endsWith('/propriete-en-vente-hero.png'))event.currentTarget.src=listingFallback;}}/>;
+function ViewerPhoto({src,alt,lang,eager=false,sizes}:{src:string;alt:string;lang:Language;eager?:boolean;sizes?:string}) {
+  const [failed,setFailed]=useState(false);
+  if(failed)return <span className="gallery-photo-unavailable">{{fr:'Photo indisponible',en:'Photo unavailable',zh:'照片暂不可用'}[lang]}</span>;
+  return <img src={src} {...sizes&&cardPhotoSources(src,sizes)} {...listingPhotoDimensions(src)}
+    alt={alt} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':undefined} decoding={eager?'sync':'async'}
+    onError={event=>{
+      const image=event.currentTarget;
+      if(!fallBackToFullPhoto(image,src))setFailed(true);
+    }}/>;
 }
 
 // A viewer closed during React's development remount is reopened at once; its
@@ -72,13 +81,11 @@ export function PhotoViewer({images, start, title, lang, illustration=false, ill
     const overflow=document.body.style.overflow;
     document.body.style.overflow='hidden';
     modal?.showModal();
-    return ()=>{modal?.close();document.body.style.overflow=overflow;opener?.focus();};
+    return ()=>{modal?.close();document.body.style.overflow=overflow;opener?.focus({preventScroll:true});};
   },[opener]);
   useEffect(()=>{
     if(leaving?.token===token){window.clearTimeout(leaving.timer);leaving=null;}
     else{
-      // The page keeps its scroll position when Back returns to it.
-      history.replaceState({...(history.state??{}),scrollY:window.scrollY},'');
       history.pushState({photoViewer:token},'');
     }
     const back=()=>{if(history.state?.photoViewer!==token)close.current();};
@@ -118,6 +125,6 @@ export function PhotoViewer({images, start, title, lang, illustration=false, ill
       {images.length>1&&<button type="button" className="gallery-next" aria-label={c.next} onClick={()=>move(1)}><ArrowRight/></button>}
     </div>
     {(illustration||photoCredit)&&<p className="gallery-modal-disclosure">{illustration?(illustrationLabel||listingPhotoWithheld[lang]):photoCredit}</p>}
-    <div className="gallery-thumbnails" ref={thumbnails}>{images.map((src,index)=><button key={src} type="button" aria-label={`${c.photos} ${index+1}`} aria-current={active===index?'true':undefined} onClick={()=>setActive(index)}><ViewerPhoto src={src} alt={`${title} · ${c.photos} ${index+1}`}/></button>)}</div>
+    <div className="gallery-thumbnails" ref={thumbnails}>{images.map((src,index)=><button key={src} type="button" aria-label={`${c.photos} ${index+1}`} aria-current={active===index?'true':undefined} onClick={()=>setActive(index)}><ViewerPhoto src={src} lang={lang} alt={`${title} · ${c.photos} ${index+1}`}/></button>)}</div>
   </dialog>,portalTarget||document.body);
 }
