@@ -49,6 +49,20 @@ it('does not cache failed loads and signs stored photos in one batch',async()=>{
  expect((await loadPublicListings())[0].photos).toHaveLength(2);
  expect(mock.sign).toHaveBeenCalledExactlyOnceWith(row.photo_paths,300);
 });
+it('keeps other published photos when storage cannot sign one upload',async()=>{
+ const paths=['private/unavailable.webp','/centris/13008638/001.webp','private/ok.webp'];
+ const row={...records[0],listing_number:100050,published_at:'2026-09-28T00:00:00Z',photo_paths:paths};
+ mock.query.mockResolvedValue({data:[row],error:null});
+ mock.sign.mockResolvedValue({data:[
+  {path:paths[0],error:'not found'},
+  {path:paths[2],signedUrl:'https://photos.test/signed.webp'},
+ ],error:null});
+ const {loadPublicListings}=await import('../src/lib/public-listings.ts');
+ const [listing]=await loadPublicListings();
+ expect(listing.photos).toEqual([paths[1],'https://photos.test/signed.webp']);
+ expect(listing.image).toBe(paths[1]);
+ expect(JSON.stringify(listing)).not.toContain(paths[0]);
+});
 it('invalidates keyword snapshots after staff saves without letting an older in-flight load refill the cache',async()=>{
  let finish!:(value:unknown)=>void;
  mock.query.mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve;}));

@@ -49,32 +49,35 @@ export function loadPublicListings():Promise<Listing[]>{
     const privatePaths=[...new Set(rows.flatMap(row=>row.property?.confidential===true?[]:(row.photo_paths as string[]).filter(path=>!isImportedPhotoPath(path))))];
     const signedPhotos=new Map<string,string>();
     if(privatePaths.length){
-      const {supabase:client}=await loadClient();
-      if(!client)throw Error("Photo storage unavailable");
-      const signed=await client.storage.from('listing-photos').createSignedUrls(privatePaths,300);
-      if(signed.error)throw signed.error;
-      for(const photo of signed.data||[]){if(photo.error||!photo.path||!photo.signedUrl)throw Error('photo unavailable');signedPhotos.set(photo.path,photo.signedUrl);}
+      try {
+        const {supabase:client}=await loadClient();
+        const signed=await client?.storage.from('listing-photos').createSignedUrls(privatePaths,300);
+        for(const photo of signed?.data||[]){
+          if(!photo.error&&photo.path&&photo.signedUrl)signedPhotos.set(photo.path,photo.signedUrl);
+        }
+      } catch { /* Keep the published records and public photos usable during a storage outage. */ }
     }
     const values=await Promise.all(rows.map(async row=>{
       const imported=['centris','editorial'].includes(row.property?.source?.provider);
       const p=imported?parseImportedProperty(row.property):parseProperty(row.property);
       const reviewedCopy=imported?{}:parsePublishedCopy(row.property);
       const virtualTourUrl=row.property?.confidential===true?undefined:virtualTour(row.property?.virtualTourUrl)?.url;
-      const photos=(p.confidential?[]:row.photo_paths as string[]).map(path=>{
+      const photos=(p.confidential?[]:row.photo_paths as string[]).flatMap(path=>{
         // Staff may replace a submitted listing's photos with reviewed public assets.
         if(isImportedPhotoPath(path)){
           // A refreshed photo gets a new browser cache key while retaining its reviewed path and order.
-          return versionedListingPhoto(path);
+          return [versionedListingPhoto(path)];
         }
-        const signed=signedPhotos.get(path);if(!signed)throw Error('photo unavailable');return signed;
+        const signed=signedPhotos.get(path);
+        return signed?[signed]:[];
       });
       let video:string|undefined;
       if(row.video_path&&!p.confidential){
-        const {supabase:client}=await loadClient();
-        if(client){
-          const signed=await client.storage.from('listing-videos').createSignedUrl(row.video_path,300);
-          if(!signed.error)video=signed.data.signedUrl;
-        }
+        try {
+          const {supabase:client}=await loadClient();
+          const signed=await client?.storage.from('listing-videos').createSignedUrl(row.video_path,300);
+          if(signed&&!signed.error)video=signed.data.signedUrl;
+        } catch { /* A missing optional video must not hide the listing. */ }
       }
       const reference=/^\d+$/.test(String(row.listing_number))?String(row.listing_number):undefined;
       return publicListingCopy({...p,...reviewedCopy,virtualTourUrl,video,id:row.id,reference,keywords:readListingKeywords(row.search_keywords),district:p.title||p.district,neighbourhood:imported?(p as Listing).neighbourhood:p.district,aliases:`${p.title} ${p.district} ${p.city} ${reference||''}`,date:row.published_at.slice(0,10),image:photos[0]||listingFallback,photos,real:true} satisfies Listing);
@@ -87,11 +90,13 @@ export function usePublicListings(){
   const fresh=snapshot&&snapshot.expires>Date.now()?snapshot:null;
   const [items,setItems]=useState<Listing[]>(fresh?.items||[]),[loading,setLoading]=useState(publicListingsEnabled&&!fresh),[error,setError]=useState(false);
   useEffect(()=>{
+    let request=0;
     let active=true;
     async function load(){
-      try{const values=await loadPublicListings();if(active){setItems(values);setError(false);}}
-      catch{if(active){setItems([]);setError(true);}}
-      finally{if(active)setLoading(false);}
+      const current=++request;
+      try{const values=await loadPublicListings();if(active&&current===request){setItems(values);setError(false);}}
+      catch{if(active&&current===request){setItems([]);setError(true);}}
+      finally{if(active&&current===request)setLoading(false);}
     }
     void load();const interval=setInterval(()=>void load(),refreshMs);
     return()=>{active=false;clearInterval(interval);};
