@@ -1,13 +1,25 @@
-# Buyer newsletter frontend
+# Property alerts frontend
 
-The banner is frontend-only. No database migrations, subscriber storage, email delivery, or backend calls are included.
+The property-alerts modal appears after 60 seconds in a visible tab. The clock survives internal navigation, and the modal waits for eligible public routes and for active forms, menus and dialogs to clear. Dismissal suppresses it for seven days. The first-month-free offer is still available through its embedded placements and listing flow.
 
-It appears after 60 seconds of visible-tab browsing, carries elapsed time across navigation, defers while forms or other promotions are active, and suppresses dismissal for seven days. Copy follows the current French, English or Simplified Chinese language. Fixed positioning does not move page content. The component and styles load only after the timer completes.
+The newsletter module and stylesheet are lazy. The responsive AVIF photo is preloaded when a visible, eligible visit reaches 55 seconds. WebP is the fallback and loads through the picture element. The newsletter image is decorative and serves from the site's own assets.
 
-## Connecting the backend later
+## Connecting the backend
 
-NewsletterBanner accepts a typed subscribe callback (NewsletterSubscribe in frontend/src/newsletter-banner.tsx). Pass the production adapter from NewsletterGate after implementing and testing the service. The payload includes normalized email, language, explicit consent, source and pathname; it excludes query strings and fragments. Return { subscribed: true } only after the server confirms a successful subscription. That result displays inline confirmation and suppresses the banner permanently on the device. Pending double-opt-in responses will need a separate pending state when that backend flow is chosen.
+`NewsletterGate` accepts an optional `subscribe: NewsletterSubscribe` prop. Implement the adapter separately and pass it from the gate's caller. The form passes a normalized lowercase email, the visitor's language, explicit consent, `sourceWebsite` (the origin), `page` (the pathname, without query or hash) and `source: 'buyer_banner'`.
 
-Without an adapter, the form validates but displays an honest unavailable message. It does not transmit or persist the entered email, simulate success, or suppress future invitations as though the visitor subscribed. Analytics record view, dismissal, attempted submit and error; success is reserved for a confirmed adapter response. Consent-aware analytics never receive form values.
+| Adapter response | Frontend behaviour |
+| --- | --- |
+| `{subscribed: true}` | Confirms the completed subscription, clears the input and permanently suppresses the modal on the device. Return this only after the service verifies a completed subscription. |
+| `{status: 'pending'}` | Asks the visitor to check their inbox. Return this only when the service sent a confirmation email. |
+| `{status: 'already-subscribed'}` | Shows that the address was already enrolled. |
+| `{status: 'unavailable'}` | Shows the localized unavailable notice and keeps the entered email in the form. |
+| `{status: 'error'}` or rejected promise | Shows a retryable error and keeps the entered email in the form. |
 
-Before accepting real subscriptions, add the verified legal sender identity and postal address beside the consent, update the privacy notice to match actual processing, and implement server validation, rate limits, spam protection, private subscriber storage, unsubscribe and delivery. These are intentionally deferred at the owner's request. No backend secrets or dependencies are needed for this frontend.
+Pending and already-subscribed responses do not create a permanent browser suppression. Without an adapter, validation works and a valid submission displays the localized unavailable notice. The frontend has no subscription network calls or local email persistence. Existing consent-aware analytics keep view, dismiss, attempted submit, error and confirmed success events free of form values.
+
+Before connecting delivery, supply the verified legal sender identity and postal address, update the privacy notice to match actual processing, and implement server validation, rate limiting, subscriber protection, confirmation and unsubscribe handling.
+
+## Development preview
+
+Run the frontend dev server and open `/newsletter-preview.html?lang=fr&state=idle`. Use `fr`, `en` or `zh` for the language. Use `idle`, `focused`, `invalid`, `submitting`, `pending`, `success`, `already-subscribed`, `error` or `unavailable` for the state. The preview starts immediately and does not run analytics, send submissions, or change newsletter suppression. It is excluded from the production build.

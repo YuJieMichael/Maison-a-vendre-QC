@@ -145,7 +145,7 @@ export function SiteFooter({lang, cities, settings, languageLinks}: FooterProps)
   const email = 'info@maisonavendreqc.ca';
   const languages = {fr:'Français',en:'English',zh:'中文'} as const;
   const hasCities = cities.length > 0;
-  return h('footer', {className:'home-editorial-footer', 'data-seller-popup-blocker':''},
+  return h('footer', {className:'home-editorial-footer'},
     h(FooterClosing, {lang}),
     h('div', {className:'home-footer-shell'},
       h('div', {className:hasCities?'home-footer-columns has-cities':'home-footer-columns'},
