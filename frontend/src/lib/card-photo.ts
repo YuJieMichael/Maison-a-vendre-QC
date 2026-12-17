@@ -12,6 +12,13 @@ const curatedVariants:Record<string,string> = {
   '/centris/22331551/054.webp': '22331551-054-768w-81a41cae800d.webp 768w',
   '/centris/27777524/001.webp': '27777524-001-768w-7cf3f853bb7d.webp 768w',
   '/centris/14236984/003.webp': '14236984-003-768w-134e8a13c4e8.webp 768w',
+  '/centris/15262438/001.webp': '15262438-001-768w-977a8591e085.webp 768w',
+  '/centris/24374381/001.webp': '24374381-001-768w-764a311b9895.webp 768w',
+  '/illustrations/montesorri-daycare.jpg': 'montesorri-daycare-768w-6361f168d9e7.webp 768w',
+};
+const fullWidths:Record<string,number> = {
+  '/centris/11203229/001.webp':1600,
+  '/illustrations/montesorri-daycare.jpg':1200,
 };
 
 /** Responsive sources shared by the static HTML and live listing components. */
@@ -22,7 +29,7 @@ export function cardPhotoSources(src:string,sizes:string):{srcSet?:string;sizes?
   const sources=[];
   if(match)sources.push(`${match[1]}-640w.webp${match[2]||''} 640w`);
   if(variant)sources.push('/listing-media/'+variant);
-  sources.push(src+(src.split('?')[0]==='/centris/11203229/001.webp'?' 1600w':' 1260w'));
+  sources.push(src+' '+(fullWidths[src.split('?')[0]]||1260)+'w');
   return {srcSet:sources.join(', '),sizes};
 }
 

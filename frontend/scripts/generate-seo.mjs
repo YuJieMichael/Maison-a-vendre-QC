@@ -88,7 +88,7 @@ function propertyPreview(item,lang,title){
 function previewCover(item,{lazy=false,priority=false,sizes=cardSizes,alt=''}={}){
   const image=listingIllustration(item)??item.image;
   if(!image)return '';
-  const srcSet=item.coverSources.srcSet;
+  const srcSet=image===item.image?item.coverSources.srcSet:cardPhotoSources(image,sizes).srcSet;
   return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''}${priority?' fetchpriority="high"':lazy?' fetchpriority="low"':''} alt="${escape(alt)}" />`;
 }
 function previewCards(lang,values,transaction,home=false){
