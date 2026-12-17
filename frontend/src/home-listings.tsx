@@ -9,7 +9,7 @@ import {listingFallback,listings,type Listing} from './listings-data';
 import {listingsCopy} from './listings-copy';
 import {publicationCopy} from './publication-copy';
 import {publicListingsEnabled,usePublicListings} from './lib/public-listings';
-import {cardPhotoSources,fallBackToFullPhoto,homePhotoSizes} from './lib/card-photo';
+import {desktopHomePhotoMedia,fallBackToFullPicturePhoto,homeBackdropSources} from './lib/card-photo';
 import {DemoNotice,listingPrice} from './listing-shared';
 import type {Language} from './seller-copy';
 import './listings.css';
@@ -72,10 +72,16 @@ export function HomeListingBackdrop({lang, loadingPreview}: {lang: Language; loa
           {photos.map((photo,i)=>{
             const lead=homeHeroCover(photo) ?? photo.image;
             const src=failed.includes(lead)?photo.image:lead;
-            return <img key={photo.id+src} className={i===index?'home-listing-image':undefined}
-              data-current={i===index||undefined} src={src} {...cardPhotoSources(src,homePhotoSizes)}
+            const sources=homeBackdropSources(src);
+            return <picture key={photo.id+src}>
+              <source media={desktopHomePhotoMedia} srcSet={sources.srcSet||src} sizes={sources.sizes}/>
+              <img className={i===index?'home-listing-image':undefined}
+              data-current={i===index||undefined} fetchPriority={i===index?'high':'low'}
               alt="" decoding="async" loading={i===index?'eager':'lazy'}
-              onError={event=>{if(!fallBackToFullPhoto(event.currentTarget,src))setFailed(current=>[...current,src])}}/>;
+              onError={event=>{
+                if(!fallBackToFullPicturePhoto(event.currentTarget,src))setFailed(current=>[...current,src]);
+              }}/>
+            </picture>;
           })}
         </span>
         <span className="home-listing-caption" key={item.id}><span>{item.city}</span><strong>{listingPrice(item,lang,isRental(item)?'rent':undefined)}</strong></span>

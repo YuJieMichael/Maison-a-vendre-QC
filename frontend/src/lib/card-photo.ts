@@ -1,10 +1,33 @@
 // Imported cover photos have a 640 px thumbnail beside them (scripts/make-photo-thumbnails.mjs).
 const cover=/^(\/centris\/\d{7,8}\/001)\.webp(\?v=[a-f0-9]{12})?$/;
 
-/** Responsive sources for a card-sized photo; other photos are used as they are. */
+// Exact source URLs keep these derivatives tied to the reviewed photo. An
+// updated catalogue photo adds a version query and falls back to its new source.
+const curatedVariants:Record<string,string> = {
+  '/centris/13008638/001.webp': '13008638-001-768w-11c507be2372.webp 768w, /listing-media/13008638-001-960w-36bf472f0a99.webp 960w',
+  '/centris/13008638/002.webp': '13008638-002-768w-c868d314daac.webp 768w',
+  '/centris/13008638/003.webp': '13008638-003-768w-4d3cf21aa04c.webp 768w',
+  '/centris/11203229/001.webp': '11203229-001-768w-17de93c1a576.webp 768w',
+  '/centris/11809271/001.webp': '11809271-001-768w-8538e919ca9c.webp 768w',
+  '/centris/22331551/054.webp': '22331551-054-768w-81a41cae800d.webp 768w',
+  '/centris/27777524/001.webp': '27777524-001-768w-7cf3f853bb7d.webp 768w',
+  '/centris/14236984/003.webp': '14236984-003-768w-134e8a13c4e8.webp 768w',
+};
+
+/** Responsive sources shared by the static HTML and live listing components. */
 export function cardPhotoSources(src:string,sizes:string):{srcSet?:string;sizes?:string}{
   const match=cover.exec(src);
-  return match?{srcSet:`${match[1]}-640w.webp${match[2]||''} 640w, ${src} 1260w`,sizes}:{};
+  const variant=curatedVariants[src];
+  if(!match&&!variant)return {};
+  const sources=[];
+  if(match)sources.push(`${match[1]}-640w.webp${match[2]||''} 640w`);
+  if(variant)sources.push('/listing-media/'+variant);
+  sources.push(src+(src.split('?')[0]==='/centris/11203229/001.webp'?' 1600w':' 1260w'));
+  return {srcSet:sources.join(', '),sizes};
+}
+
+export function homeBackdropSources(src:string){
+  return cardPhotoSources(src,homePhotoSizes);
 }
 
 /** If the thumbnail is missing, show the full photo instead of an error. Returns true when it switched. */
@@ -14,6 +37,16 @@ export function fallBackToFullPhoto(image:HTMLImageElement,src:string){
   return true;
 }
 
+/** Retain the picture's media condition if a responsive derivative fails. */
+export function fallBackToFullPicturePhoto(image:HTMLImageElement,src:string){
+  const source=image.previousElementSibling;
+  if(!(source instanceof HTMLSourceElement)||source.srcset===src)return false;
+  source.srcset=src;
+  return true;
+}
+
 // Card widths: two columns on phones, about 300 px on wider screens.
 export const cardSizes='(max-width: 600px) 92vw, 370px';
 export const homePhotoSizes='(max-width: 820px) 94vw, (max-width: 96rem) 44vw, 42rem';
+export const desktopHomePhotoMedia='(width > 600px)';
+export const mobileRentalPhotoMedia='(width <= 600px)';

@@ -25,7 +25,7 @@ import {commercialIntakeCopy} from '../src/commercial-listing-copy.ts';
 import {listingsCopy} from '../src/listings-copy.ts';
 import {publicationCopy} from '../src/publication-copy.ts';
 import {compareNewest} from '../src/lib/catalogue-order.ts';
-import {cardPhotoSources,cardSizes,homePhotoSizes} from '../src/lib/card-photo.ts';
+import {cardPhotoSources,cardSizes,homePhotoSizes,homeBackdropSources,desktopHomePhotoMedia} from '../src/lib/card-photo.ts';
 import {virtualTour} from '../src/lib/virtual-tour.ts';
 import {hasSearchFilters} from '../src/lib/seo-policy.mjs';
 import {htmlAlternates,sitemapIndex,sitemapXml} from './seo-xml.mjs';
@@ -89,15 +89,15 @@ function previewCover(item,{lazy=false,priority=false,sizes=cardSizes,alt=''}={}
   const image=listingIllustration(item)??item.image;
   if(!image)return '';
   const srcSet=item.coverSources.srcSet;
-  return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''}${priority?' fetchpriority="high"':''} alt="${escape(alt)}" />`;
+  return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''}${priority?' fetchpriority="high"':lazy?' fetchpriority="low"':''} alt="${escape(alt)}" />`;
 }
-function previewCards(lang,values,transaction){
+function previewCards(lang,values,transaction,home=false){
   if(!values.length)return heading('p',publicationCopy[lang].noPublic);
   return `<ul class="static-listing-grid">${values.map((entry,index)=>{
     const card=listingCardContent(entry,lang,transaction==='rent');
     const media=listingCardMedia(entry);
     const cover=media==='photo'||media==='illustration'
-      ? previewCover(entry,{lazy:index>=3,priority:transaction==='rent'&&index===0,alt:media==='illustration'?card.disclosure:''})
+      ? previewCover(entry,{lazy:home?!(transaction==='rent'&&index===0):index>=3,priority:transaction==='rent'&&index===0,alt:media==='illustration'?card.disclosure:''})
       : `<div class="static-listing-placeholder">${escape(card.disclosure)}</div>`;
     const badges=(card.title!==card.type?heading('span',card.type):'')+heading('span',card.transaction);
     const price=`<p class="static-listing-price"><b>${escape(card.price)}</b>${card.suffix?heading('small',card.suffix):''}</p>`;
@@ -112,13 +112,16 @@ function homePreview(lang,articles){
   const saleHref=catalogueHref(lang,'transaction=sale');
   const [cover]=selectHomeHeroListings(items);
   const card=cover?listingCardContent(cover,lang,isRental(cover)):null;
+  const heroSources=cover?.heroImage===cover?.image
+    ? cover?.coverSources.srcSet
+    : cover?.heroImage && homeBackdropSources(cover.heroImage).srcSet;
   const backdrop=cover&&card
-    ? `<div class="home-listing-backdrop static-home-mosaic"><div class="home-listing-frame"><a class="home-listing-photo" href="${escape(propertyPath(lang,cover.reference)+(isRental(cover)?'?transaction=rent':''))}" aria-label="${escape(propertyHeading(lang,cover))}"><img class="home-listing-image" src="${escape(cover.heroImage)}"${cover.heroImage===cover.image&&cover.coverSources.srcSet?` srcset="${escape(cover.coverSources.srcSet)}" sizes="${homePhotoSizes}"`:''} alt="" fetchpriority="high" /><span class="home-listing-caption">${heading('span',cover.city)}${heading('strong',card.price+(card.suffix?' '+card.suffix:''))}</span></a></div></div>`
+    ? `<div class="home-listing-backdrop static-home-mosaic"><div class="home-listing-frame"><a class="home-listing-photo" href="${escape(propertyPath(lang,cover.reference)+(isRental(cover)?'?transaction=rent':''))}" aria-label="${escape(propertyHeading(lang,cover))}"><picture><source media="${desktopHomePhotoMedia}" srcset="${escape(heroSources||cover.heroImage)}"${heroSources?` sizes="${homePhotoSizes}"`:''}/><img class="home-listing-image" alt="" fetchpriority="high" /></picture><span class="home-listing-caption">${heading('span',cover.city)}${heading('strong',card.price+(card.suffix?' '+card.suffix:''))}</span></a></div></div>`
     : '';
   const hero=`<section class="search-home"><div class="home-lifestyle-bar"><div class="home-lifestyle-inner"><div class="home-market-copy">${heading('h1',homeLifestyleTitle[lang])}<p class="home-market-intro">${escape(homeSearchIntro[lang])}</p><a class="home-lifestyle-browse" href="${escape(rentalHref)}">${escape(rentalCopy.browse)}</a>${renderToStaticMarkup(createElement(SpecializedLinks,{lang}))}</div><div class="home-search-top">${backdrop}</div></div></div></section>`;
   const rentalCards=selectFeaturedRentals(items);
-  const rentals=`<section id="locations" class="static-home-featured static-catalogue featured-rentals"><div class="static-listing-section-heading">${heading('h2',rentalCopy.title)}${link(rentalHref,rentalCopy.browse)}</div>${rentalCards.length?previewCards(lang,rentalCards,'rent'):heading('p',rentalCopy.empty)}</section>`;
-  const featured=`<section id="proprietes" class="static-home-featured static-catalogue"><div class="static-listing-section-heading">${heading('h2',homeSaleTitle[lang])}${link(saleHref,c.viewAll)}</div>${previewCards(lang,selectHomeLatestListings(items.filter(item=>item.transaction!=='rent')))}</section>`;
+  const rentals=`<section id="locations" class="static-home-featured static-catalogue featured-rentals"><div class="static-listing-section-heading">${heading('h2',rentalCopy.title)}${link(rentalHref,rentalCopy.browse)}</div>${rentalCards.length?previewCards(lang,rentalCards,'rent',true):heading('p',rentalCopy.empty)}</section>`;
+  const featured=`<section id="proprietes" class="static-home-featured static-catalogue"><div class="static-listing-section-heading">${heading('h2',homeSaleTitle[lang])}${link(saleHref,c.viewAll)}</div>${previewCards(lang,selectHomeLatestListings(items.filter(item=>item.transaction!=='rent')),undefined,true)}</section>`;
   const guide=renderToStaticMarkup(createElement(HomeEditorial,{lang,articles}));
   const announcement=renderToStaticMarkup(createElement(HomeOfferAnnouncement,{lang}));
   return announcement+hero+`<div class="static-home-listings">${rentals+featured}</div>`+renderToStaticMarkup(createElement(HomePropertyCollections,{lang}))+guide;

@@ -372,13 +372,15 @@ function AccountSession({ lang }: { lang: Language }) {
 function LiveHomeEditorial({lang,seed}: {lang:Language; seed?:HomeEditorialSeed|null}) {
   const [live,setLive] = useState<{lang:Language;articles:HomeEditorialSeed['articles']}>();
   useEffect(()=>{
+    // The generated homepage and resource index come from the same build.
+    if(seed?.lang===lang)return;
     const controller = new AbortController();
     void fetch(resourceIndexPath,{signal:controller.signal,cache:'no-cache'})
       .then(response=>response.ok?response.json():Promise.reject())
       .then(index=>{if(!controller.signal.aborted && Array.isArray(index))setLive({lang,articles:selectHomeResources(index,lang).slice(0,3)});})
       .catch(()=>{});
     return ()=>controller.abort();
-  },[lang]);
+  },[lang,seed]);
   return <HomeEditorial lang={lang} articles={live?.lang===lang?live.articles:seed?.lang===lang?seed.articles:[]} />;
 }
 

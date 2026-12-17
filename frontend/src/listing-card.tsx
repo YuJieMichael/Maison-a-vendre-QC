@@ -5,7 +5,7 @@ import {
   Baby, BedDouble, Bath, BriefcaseBusiness, Building2, CalendarDays, CarFront,
   Droplets, Hotel, House, LandPlot, MapPin, ShieldCheck, Square, Users,
 } from 'lucide-react';
-import {cardPhotoSources,cardSizes,fallBackToFullPhoto} from './lib/card-photo';
+import {cardPhotoSources,cardSizes,fallBackToFullPhoto,fallBackToFullPicturePhoto,mobileRentalPhotoMedia} from './lib/card-photo';
 import {listingCardContent, listingCardMedia, listingIllustration, type ListingCardFact} from './listing-card-data';
 import {listingsCopy} from './listings-copy';
 import type {Listing} from './listings-data';
@@ -84,7 +84,15 @@ function Card({item,lang,query='',eager=false,compare,showFavorite=true,gallery}
     <a className="property-card-link listing-tile-link" href={propertyPath(lang,id)+query} draggable={false}>
       <div className="listing-tile-media" data-slide={gallery?.show.position} ref={gallery?.show.host} {...gallery?.show.touch}>
         <CardPhoto key={item.image} item={item} disclosure={card.disclosure} missingDisclosure={card.missingDisclosure} eager={eager}/>
-        {gallery?.sources.slice(1).map((src,i)=><img className="show-extra" key={src} loading="lazy" decoding="async" alt="" src={src} data-current={gallery.show.position===i+1||undefined} onError={()=>gallery.fail(src)}/>)}
+        {gallery?.sources.slice(1).map((src,i)=>{
+          const sources=cardPhotoSources(src,cardSizes);
+          return <picture key={src}>
+            <source media={mobileRentalPhotoMedia} srcSet={sources.srcSet||src} sizes={sources.sizes}/>
+            <img className="show-extra" loading="lazy" fetchPriority="low" decoding="async" alt=""
+              data-current={gallery.show.position===i+1||undefined}
+              onError={event=>{if(!fallBackToFullPicturePhoto(event.currentTarget,src))gallery.fail(src);}}/>
+          </picture>;
+        })}
       </div>
       <div className="listing-tile-body">
         <div className="listing-caption">
