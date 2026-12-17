@@ -112,7 +112,6 @@ export function installGoogleAdsMeasurement(options) {
     if (loaded) window.gtag('consent', 'update', value === 'granted' ? consentState() : denied);
     else if (value === 'granted') loadTag();
     loadAnalytics();
-    if(value!=='granted'){try{sessionStorage.removeItem('seller-popup-attribution:v1');}catch{}}
     dialog.close();
   };
   const accept = button('', () => choose('granted'));
@@ -169,15 +168,6 @@ export function trackGoogleAdsLead(kind, requestId) {
 // Custom seller funnel events share the existing consent UI and Google tag.
 // A GA4 destination is optional; no events are queued retroactively without consent.
 export function sellerMeasurementAllowed(){return loaded&&analyticsLoaded&&preference==='granted'&&sellerPreference==='granted'&&!privacySignal()&&location.origin===config?.origin;}
-const sellerEvents=new Set(['seller_popup_impression','seller_popup_dismissed','seller_popup_cta_clicked']);
-export function trackSellerPopupEvent(event,details={}){
- if(!sellerMeasurementAllowed()||!sellerEvents.has(event))return false;
- try{
-  window.gtag('event',event,{send_to:config.analyticsId,...sellerEventContext(),popup_id:'first_month_free_v1',placement:details.placement==='mobile'?'mobile':'desktop',language:['fr','en','zh'].includes(details.language)?details.language:'fr'});
-  if(event==='seller_popup_cta_clicked')try{sessionStorage.setItem('seller-popup-attribution:v1',String(Date.now()));}catch{}
-  return true;
- }catch{return false;}
-}
 export function trackSellerFunnelEvent(event,language){
  if(!sellerMeasurementAllowed()||!['seller_listing_started','seller_offer_cta_clicked'].includes(event))return false;
  try {
@@ -189,9 +179,7 @@ export function trackSellerFunnelEvent(event,language){
 export function trackSellerListingSubmitted(requestId){
  if(!sellerMeasurementAllowed()||!/^[a-f\d-]{36}$/i.test(requestId))return;
  const key='seller_listing_submitted:'+requestId;if(reported.has(key))return;
- let source='other';
- try{const at=Number(sessionStorage.getItem('seller-popup-attribution:v1'));if(at>0&&at<=Date.now()&&Date.now()-at<30*60*1000)source='seller_popup';}catch{}
- try{window.gtag('event','seller_listing_submitted',{send_to:config.analyticsId,...sellerEventContext(),popup_id:'first_month_free_v1',submission_source:source,transaction_id:requestId});reported.add(key);try{sessionStorage.removeItem('seller-popup-attribution:v1');}catch{}}catch{}
+ try{window.gtag('event','seller_listing_submitted',{send_to:config.analyticsId,...sellerEventContext(),submission_source:'other',transaction_id:requestId});reported.add(key);}catch{}
 }
 
 const newsletterEvents=new Set(['newsletter_banner_view','newsletter_banner_dismiss','newsletter_banner_submit','newsletter_banner_success','newsletter_banner_error']);

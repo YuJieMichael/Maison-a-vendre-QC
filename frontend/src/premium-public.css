@@ -89,8 +89,6 @@ html body .site-header.public-site-header :is(.main-nav > a, .main-nav summary):
 .auth-card .auth-notice, .enquiry-shell .selling-selection { background: var(--site-ivory); }
 .resources-hub .resource-cards article { background: var(--site-paper); }
 .site-faq summary:hover, .site-faq details[open] > summary { background: var(--site-ivory); }
-.seller-popup .seller-popup-badge { background: #f1e5d4; color: #543e2e; }
-.seller-popup .seller-popup-cta { background: var(--site-navy); }
 
 @media (max-width: 600px) {
   .public-site-header .nav-home .nav-brand-name { font-size: clamp(1.1rem, 4.8vw, 1.45rem); }

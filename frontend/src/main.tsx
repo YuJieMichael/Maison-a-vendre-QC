@@ -1,6 +1,5 @@
 import {NewsletterGate} from './newsletter-gate';
 import {useButtonMotion} from './button-motion';
-import {SellerPopup} from './seller-popup';
 import {ResourcesMenu} from './resources-menu';
 import {FaqSection} from './faq';
 import {Resources} from './resources';
@@ -323,7 +322,6 @@ function App({initialPage}: {initialPage: InitialPage}) {
           </Suspense></WorkspaceErrorBoundary>
         </main>
       {!workspacePage && <LiveSiteFooter lang={lang} seed={initialPage.editorial} allowMeasurement={!authRoute} />}
-      <SellerPopup lang={lang} eligible={!authRoute&&!admin&&!projects&&!demo&&!publishing&&!selling&&!wanted&&!legalPage&&!modelDemo&&!hash.startsWith('#acheter')&&!auth.loading&&!auth.staffRole}/>
       <NewsletterGate lang={lang} eligible={!authRoute&&!admin&&!projects&&!demo&&!publishing&&!selling&&!hash.startsWith('#acheter')&&!auth.loading&&!auth.staffRole&&!legalPage}/>
       </ProjectProvider>
       </div>

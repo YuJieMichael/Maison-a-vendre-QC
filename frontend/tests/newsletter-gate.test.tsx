@@ -10,11 +10,12 @@ const render=async(eligible=true,lang:'fr'|'en'|'zh'='fr')=>act(async()=>root.re
 const advance=async(ms:number)=>act(async()=>vi.advanceTimersByTime(ms));
 beforeEach(()=>{
  vi.useFakeTimers();Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});
+ vi.stubGlobal('matchMedia',()=>({matches:false}));
  localStorage.clear();sessionStorage.clear();visibility='visible';
  vi.spyOn(document,'visibilityState','get').mockImplementation(()=>visibility as DocumentVisibilityState);
  host=document.createElement('div');document.body.append(host);root=createRoot(host);
 });
-afterEach(async()=>{await act(async()=>root.unmount());host.remove();vi.restoreAllMocks();vi.useRealTimers();});
+afterEach(async()=>{await act(async()=>root.unmount());host.remove();document.getElementById('newsletter-photo-preload')?.remove();vi.restoreAllMocks();vi.unstubAllGlobals();vi.useRealTimers();});
 it('waits sixty visible seconds across navigation and pauses in a hidden tab',async()=>{
  await render();await advance(25000);visibility='hidden';await act(async()=>document.dispatchEvent(new Event('visibilitychange')));
  await advance(120000);expect(host.querySelector('aside')).toBeNull();
@@ -28,4 +29,12 @@ it('defers excluded pages and follows the current language without resetting tim
 });
 it('does not load for a previously dismissed visitor',async()=>{
  suppressNewsletter();await render();await advance(120000);expect(host.querySelector('aside')).toBeNull();
+});
+it('preloads the photo shortly before eligibility, without opening the modal early',async()=>{
+ await render();await advance(54000);
+ expect(document.getElementById('newsletter-photo-preload')).toBeNull();
+ await advance(1000);await act(async()=>vi.dynamicImportSettled());
+ expect(document.querySelector('link#newsletter-photo-preload')?.getAttribute('type')).toBe('image/avif');
+ expect(host.querySelector('aside')).toBeNull();
+ await advance(5000);expect(host.textContent).toBe('fr');
 });

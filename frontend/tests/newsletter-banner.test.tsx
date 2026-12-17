@@ -5,9 +5,8 @@ import {beforeEach,afterEach,it,expect,vi} from 'vitest';
 import {NewsletterBanner,type NewsletterSubscribe} from '../src/newsletter-banner';
 import {newsletterCopy} from '../src/newsletter-copy';
 import {newsletterSuppressed} from '../src/lib/newsletter-session';
-import {sellerPopupPlacement} from '../src/seller-popup';
 const analytics=vi.hoisted(()=>({track:vi.fn()}));
-vi.mock('../src/lib/google-ads-measurement.mjs',()=>({trackNewsletterEvent:analytics.track,trackSellerPopupEvent:vi.fn()}));
+vi.mock('../src/lib/google-ads-measurement.mjs',()=>({trackNewsletterEvent:analytics.track}));
 let root:ReturnType<typeof createRoot>,host:HTMLDivElement;
 const render=async(lang:'fr'|'en'|'zh'='fr',eligible=true,subscribe?:NewsletterSubscribe)=>act(async()=>root.render(<NewsletterBanner lang={lang} eligible={eligible} subscribe={subscribe}/>));
 const advance=async()=>act(async()=>vi.advanceTimersByTime(500));
@@ -21,7 +20,7 @@ beforeEach(()=>{
 });
 afterEach(async()=>{await act(async()=>root.unmount());document.body.innerHTML='';vi.restoreAllMocks();vi.unstubAllGlobals();vi.useRealTimers();});
 for(const lang of ['fr','en','zh'] as const)it(`shows the polished signup in ${lang} without automatic network requests`,async()=>{
- await render(lang);expect(showing()).not.toBeNull();expect(host.textContent).toContain(newsletterCopy[lang].title);expect(host.textContent).not.toContain('Coming soon');
+ await render(lang);expect(showing()).not.toBeNull();expect(host.querySelector('h2')?.textContent).toBe(newsletterCopy[lang].titleStart+' '+newsletterCopy[lang].titleAccent);expect(host.textContent).not.toContain(newsletterCopy[lang].unavailable);
  expect(host.querySelector<HTMLInputElement>('input[type=email]')!.disabled).toBe(false);expect(host.querySelector<HTMLButtonElement>('.newsletter-submit')!.disabled).toBe(false);
  expect(host.querySelector('dialog[open]')).not.toBeNull();expect(document.activeElement).toBe(host.querySelector('.newsletter-close'));
  expect(fetch).not.toHaveBeenCalled();expect(analytics.track.mock.calls).toEqual([['newsletter_banner_view',lang]]);
@@ -33,16 +32,16 @@ async function fill(){
 }
 const submit=()=>act(async()=>host.querySelector('form')!.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
 it('does not fabricate a subscription without a backend and retains the entered email',async()=>{
- await render('en');await fill();await submit();expect(host.querySelector('[role=alert]')?.textContent).toContain('has not been saved');
+ await render('en');await fill();await submit();expect(host.querySelector('[role=status]')?.textContent).toBe(newsletterCopy.en.unavailable);
  expect(host.querySelector<HTMLInputElement>('input[type=email]')!.value).toBe('Buyer@Example.com');expect(newsletterSuppressed()).toBe(false);expect(fetch).not.toHaveBeenCalled();
  expect(analytics.track.mock.calls.map(c=>c[0])).toEqual(['newsletter_banner_view','newsletter_banner_submit','newsletter_banner_error']);
 });
 it('requires explicit consent and prevents duplicate in-flight submissions when an adapter is connected',async()=>{
  let resolve!:(value:{subscribed:true})=>void;const adapter=vi.fn(()=>new Promise<{subscribed:true}>(r=>{resolve=r;}));
  await render('en',true,adapter);await submit();expect(adapter).not.toHaveBeenCalled();await fill();await submit();await submit();expect(adapter).toHaveBeenCalledTimes(1);
- expect(adapter).toHaveBeenCalledWith({email:'buyer@example.com',language:'en',consent:true,source:'buyer_banner',page:'/'});
- expect(host.querySelector('.newsletter-submit')?.textContent).toContain('Keep me informed');
- await act(async()=>resolve({subscribed:true}));expect(host.querySelector('[role=status]')?.textContent).toContain("You're on the list.");expect(newsletterSuppressed(Date.now()+3650*86400000)).toBe(true);
+ expect(adapter).toHaveBeenCalledWith({email:'buyer@example.com',language:'en',consent:true,sourceWebsite:location.origin,source:'buyer_banner',page:'/'});
+ expect(host.querySelector('.newsletter-submit')?.textContent).toContain(newsletterCopy.en.cta);
+ await act(async()=>resolve({subscribed:true}));expect(host.querySelector('[role=status]')?.textContent).toContain(newsletterCopy.en.success);expect(newsletterSuppressed(Date.now()+3650*86400000)).toBe(true);
  await act(async()=>host.querySelector<HTMLButtonElement>('.newsletter-close')!.click());expect(newsletterSuppressed(Date.now()+3650*86400000)).toBe(true);
 });
 it('never treats a missing confirmation or backend error as a successful subscription',async()=>{
@@ -53,16 +52,29 @@ it('never treats a missing confirmation or backend error as a successful subscri
  await act(async()=>host.querySelector('dialog')!.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})));
  await advance();expect(showing()).toBeNull();expect(newsletterSuppressed()).toBe(true);expect(analytics.track).toHaveBeenLastCalledWith('newsletter_banner_dismiss','en');
 });
-it('defers active forms and the first-month-free dialog, and yields to other promotional banners',async()=>{
+it('defers active forms and existing dialogs and yields to other promotional banners',async()=>{
  const input=document.createElement('input');document.body.append(input);input.focus();await render();expect(showing()).toBeNull();input.blur();await advance();expect(showing()).not.toBeNull();
  const dialog=document.createElement('dialog');dialog.open=true;document.body.append(dialog);vi.spyOn(dialog,'getBoundingClientRect').mockReturnValue({width:300,height:200} as DOMRect);await advance();expect(showing()).toBeNull();
  dialog.remove();await advance();expect(showing()).not.toBeNull();
  const other=document.createElement('aside');other.dataset.promotionalBanner='';document.body.append(other);vi.spyOn(other,'getBoundingClientRect').mockReturnValue({width:300,height:200} as DOMRect);await advance();expect(showing()).toBeNull();
 });
-it('blocks the existing seller popup when visible on desktop and mobile and hides on excluded routes',async()=>{
- await render();const card=showing()!;vi.spyOn(card,'getBoundingClientRect').mockReturnValue({width:370,height:420,top:100,bottom:520} as DOMRect);
- expect(sellerPopupPlacement()).toBeNull();vi.stubGlobal('innerWidth',390);expect(sellerPopupPlacement()).toBeNull();
+it('hides on excluded routes',async()=>{
+ await render();expect(showing()).not.toBeNull();
  await render('fr',false);expect(showing()).toBeNull();
+});
+it.each(['pending','already-subscribed'] as const)('shows the %s response without permanently suppressing the modal', async status=>{
+ await render('en',true,async()=>({status}));
+ await fill();await submit();
+ expect(host.querySelector('[role=status] h2')?.textContent).toBe(status==='pending'?newsletterCopy.en.pending:newsletterCopy.en.already);
+ expect(newsletterSuppressed()).toBe(false);
+ expect(analytics.track.mock.calls.some(c=>c[0]==='newsletter_banner_success')).toBe(false);
+});
+it('associates localized invalid-email feedback with the input',async()=>{
+ await render('fr');await submit();
+ const email=host.querySelector('input[type=email]');
+ expect(email?.getAttribute('aria-invalid')).toBe('true');
+ expect(email?.getAttribute('aria-describedby')).toBe('newsletter-feedback');
+ expect(host.querySelector('[role=alert]')?.textContent).toBe(newsletterCopy.fr.invalid);
 });
 it('honours dismissal in another tab',async()=>{
  await render();localStorage.setItem('buyer-newsletter-suppression:v1',JSON.stringify({until:Date.now()+86400000}));await act(async()=>window.dispatchEvent(new Event('storage')));expect(showing()).toBeNull();
