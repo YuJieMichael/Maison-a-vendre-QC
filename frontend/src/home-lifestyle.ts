@@ -1,4 +1,5 @@
 export const homeLatestListingLimit = 8;
+export type HomeTransaction = '' | 'rent' | 'sale';
 
 type LatestListing = {
   reference?: string;
@@ -37,6 +38,10 @@ export function selectHomeLatestListings<T extends LatestListing>(newestFirst: r
 
 export function isRental(item: {transaction?: string}) {
   return item.transaction === 'rent' || item.transaction === 'sale-rent';
+}
+
+export function matchesHomeTransaction(item: {transaction?: string}, transaction: HomeTransaction) {
+  return transaction === 'rent' ? isRental(item) : transaction !== 'sale' || item.transaction !== 'rent';
 }
 
 export function selectFeaturedRentals<T extends LatestListing>(items: readonly T[]): T[] {

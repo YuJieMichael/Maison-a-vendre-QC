@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
-import {act} from 'react';
+import {act,useState} from 'react';
 import {createRoot,type Root} from 'react-dom/client';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {HomePropertyCollections} from '../src/home-property-collections';
 import {HomeSearchHero} from '../src/home-search-hero';
+import type {HomeTransaction} from '../src/home-lifestyle';
 vi.mock('../src/lib/public-listings',()=>({publicListingsEnabled:false,usePublicListings:()=>({items:[],loading:false,error:false})}));
 import {ListingsPage} from '../src/listings';
 import {readFilters} from '../src/listings-data';
@@ -17,7 +18,11 @@ beforeEach(()=>{
  history.replaceState(null,'','/fr/');host=document.createElement('div');document.body.append(host);root=createRoot(host);
 });
 afterEach(async()=>{await act(async()=>root.unmount());host.remove();vi.restoreAllMocks();vi.unstubAllGlobals();});
-async function show(lang:'en'|'fr'|'zh'='fr'){await act(async()=>root.render(<><HomeSearchHero lang={lang}/><HomePropertyCollections lang={lang}/></>));}
+function HomeSearch({lang}:{lang:'en'|'fr'|'zh'}){
+ const [transaction,setTransaction]=useState<HomeTransaction>('');
+ return <><HomeSearchHero lang={lang} transaction={transaction} setTransaction={setTransaction}/><HomePropertyCollections lang={lang}/></>;
+}
+async function show(lang:'en'|'fr'|'zh'='fr'){await act(async()=>root.render(<HomeSearch lang={lang}/>));}
 async function set(name:string,value:string){
  const input=host.querySelector<HTMLInputElement|HTMLSelectElement>(`[name=${name}]`)!;
  const prototype=input instanceof HTMLSelectElement?HTMLSelectElement.prototype:HTMLInputElement.prototype;
@@ -35,6 +40,9 @@ it.each(['en','fr','zh'] as const)('keeps motel/daycare and browse/wanted entry 
  ]);
  expect(categories.every(a=>a.textContent?.trim()&&a.querySelector('img[loading="lazy"][width][height][srcset]'))).toBe(true);
  expect(host.querySelector('.home-lifestyle-bar .home-search-form')).not.toBeNull();
+ const modes=[...host.querySelectorAll('.home-search-modes button')];
+ expect(modes.map(button=>button.textContent?.trim())).toEqual({fr:['Tout','Louer','Acheter'],en:['All','Rent','Buy'],zh:['全部','租房','买房']}[lang]);
+ expect(modes.map(button=>button.getAttribute('aria-pressed'))).toEqual(['true','false','false']);
  expect(host.querySelector(`a[href="/${lang}/proprietes/"]`)).not.toBeNull();
  expect(host.querySelector(`a[href="/${lang}/#recherches"]`)).not.toBeNull();
  expect(host.querySelector('h1')?.textContent).toBe({fr:'Trouvez votre place au Québec.',en:'Find your place in Québec.',zh:'在魁北克，找到适合您的地方。'}[lang]);
@@ -44,14 +52,14 @@ it.each([['hotel-motel','/fr/proprietes/hotels-motels/'],['daycare','/fr/proprie
  await show();await set('query','  Montréal, un motel avec stationnement  ');await set('propertyType',type);await submit();
  const path=new URL(href,location.origin);
  expect(location.pathname).toBe(path.pathname);
- expect(readFilters(routeHash(location.pathname,location.search,location.hash))).toMatchObject({type,transaction:'rent'});expect(location.href).not.toContain('stationnement');
+ expect(readFilters(routeHash(location.pathname,location.search,location.hash))).toMatchObject({type,transaction:''});expect(location.href).not.toContain('stationnement');
  expect(takeSearchIntent()).toBe('Montréal, un motel avec stationnement');expect(takeSearchIntent()).toBe('');
 });
 it('opens the results directly for a known public city alias',async()=>{
  await show('zh');await set('query','蒙特利尔');await submit();
  expect(location.pathname).toBe('/zh/proprietes/');
  expect(new URLSearchParams(location.search).get('q')).toBe('Montréal');
- expect(new URLSearchParams(location.search).get('transaction')).toBe('rent');
+ expect(new URLSearchParams(location.search).has('transaction')).toBe(false);
  expect(takeSearchIntent()).toBe('');
 });
 
@@ -60,7 +68,7 @@ it('retains the query and selected category if private browser storage is blocke
  vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw Error('blocked');});
  await submit();expect(location.pathname).toBe('/fr/');
  expect((host.querySelector('[name=query]') as HTMLInputElement).value).toBe('Montréal 80 places');
- expect(host.querySelector('[role=alert]')).not.toBeNull();expect(host.querySelector('[role=alert] a')?.getAttribute('href')).toBe('/fr/proprietes/garderies/?transaction=rent');
+ expect(host.querySelector('[role=alert]')).not.toBeNull();expect(host.querySelector('[role=alert] a')?.getAttribute('href')).toBe('/fr/proprietes/garderies/');
 });
 it('can browse a category with an empty query when browser storage is unavailable',async()=>{
  await show();await set('propertyType','hotel-motel');vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw Error('blocked');});
@@ -77,7 +85,7 @@ it.each(['hotel-motel','daycare'] as const)('keeps selected %s through catalogue
  expect(host.querySelector('.smart-search-preview dl')?.textContent).toContain(type==='daycare'?'Garderie':'Hôtel / motel');
  await act(async()=>host.querySelector<HTMLButtonElement>('.smart-search-confirm')!.click());
  const applied=readFilters(routeHash(location.pathname,location.search,location.hash));
- expect(applied).toMatchObject({q:'Montréal',type,transaction:'rent'});
+ expect(applied).toMatchObject({q:'Montréal',type,transaction:''});
 });
 
 it.each([['Acheter','sale'], ['Louer','rent']])('combines the %s tab with the selected property type',async (label,transaction)=>{
