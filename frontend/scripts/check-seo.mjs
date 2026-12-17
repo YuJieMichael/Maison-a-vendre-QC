@@ -2,7 +2,7 @@ import {access,readFile} from 'node:fs/promises';
 import {strict as assert} from 'node:assert';
 import {JSDOM} from 'jsdom';
 import {isImportedPhotoPath} from '../src/lib/imported-photo-path.ts';
-import {cardPhotoSources,cardSizes,desktopHomePhotoMedia,homeBackdropSources} from '../src/lib/card-photo.ts';
+import {cardPhotoSources,cardSizes,desktopHomePhotoMedia,homeBackdropSources,homeRentalSizes} from '../src/lib/card-photo.ts';
 import {montesorriIllustration} from '../src/listing-card-data.ts';
 import {faqItems} from '../src/faq-data.ts';
 import {languageTag,productionOrigin,seoLanguages} from '../src/lib/seo-policy.mjs';
@@ -101,6 +101,26 @@ for(const url of urls){
   }
   if(/^\/(en|fr|zh)\/$/.test(route)){
     assert(doc.querySelector('main.static-home .search-home h1')&&doc.querySelector('.static-home-featured'),`Missing homepage preview: ${url}`);
+    const rentalHost=doc.querySelector('[data-home-rentals]');
+    if(rentalHost){
+      const rentalSeed=JSON.parse(doc.getElementById('home-rentals-seed').textContent);
+      const cover=rentalHost.querySelector('.listing-tile-media > img');
+      assert.equal(rentalHost.querySelectorAll('.property-card').length,rentalSeed.length);
+      assert.equal(cover?.getAttribute('src'),rentalSeed[0].image);
+      assert.equal(cover?.getAttribute('loading'),'eager');
+      assert.equal(cover?.getAttribute('fetchpriority'),'high');
+      assert.equal(cover?.getAttribute('decoding'),'sync');
+      const sources=cardPhotoSources(rentalSeed[0].image,homeRentalSizes);
+      assert.equal(cover?.getAttribute('srcset')??undefined,sources.srcSet);
+      if(sources.srcSet){
+        const preload=doc.querySelector('link[rel="preload"][as="image"][media="(max-width: 600px)"]');
+        assert.equal(preload?.getAttribute('imagesrcset'),sources.srcSet);
+        assert.equal(preload?.getAttribute('imagesizes'),homeRentalSizes);
+        for(const entry of sources.srcSet.split(',')){
+          await access(new URL(entry.trim().split(/[ ?]/)[0].slice(1),dist));
+        }
+      }
+    }
     const collections=doc.querySelector('#home-property-types');
     assert(collections?.querySelector('h2')?.textContent, `Missing property collections heading: ${url}`);
     const categoryLinks=[...collections.querySelectorAll('nav a[href]')];

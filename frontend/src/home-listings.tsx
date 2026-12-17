@@ -2,7 +2,8 @@ import {useState,type ReactNode} from 'react';
 import {MapPin} from 'lucide-react';
 import {ShowcaseProgress,useShowcase} from './showcase';
 import {PropertyCard} from './listing-card';
-import {homeHeroCover,homeRentalCopy,homeSaleTitle,isRental,selectFeaturedRentals,selectHomeHeroListings,selectHomeLatestListings} from './home-lifestyle';
+import {homeHeroCover,homeSaleTitle,isRental,selectFeaturedRentals,selectHomeHeroListings,selectHomeLatestListings} from './home-lifestyle';
+import {HomeRentals} from './home-rentals';
 import {CatalogueSkeleton} from './catalogue-loading';
 import {cataloguePath,catalogueHref,propertyPath,propertyHeading,cityPages,cityPath,citySlug} from './seo';
 import {listingFallback,listings,type Listing} from './listings-data';
@@ -17,20 +18,14 @@ import './property-browsing.css';
 import './property-motion.css';
 import './mobile-property-grid.css';
 
-export function FeaturedProperties({ lang, loadingPreview }: { lang: Language; loadingPreview?: ReactNode }) {
+export function FeaturedProperties({lang,loadingPreview,salesOnly=false}: {lang:Language;loadingPreview?:ReactNode;salesOnly?:boolean}) {
   const c = listingsCopy[lang];
   const live = usePublicListings();
   const items = publicListingsEnabled ? live.items : listings;
   const pub = publicationCopy[lang];
   if (live.loading && loadingPreview) return loadingPreview;
-  const rentals=selectFeaturedRentals(items);
-  const rentalCopy=homeRentalCopy[lang];
   return <>
-    <section className="featured-properties featured-rentals section" id="locations">
-      <div className="section-heading"><h2>{rentalCopy.title}</h2><a href={catalogueHref(lang,'transaction=rent')} className="listing-text-link">{rentalCopy.browse}</a></div>
-      {live.loading ? <CatalogueSkeleton/> : live.error ? <p role="alert">{pub.actionError}</p> :
-        rentals.length ? <div className="property-grid">{rentals.map((item,i)=><PropertyCard showcase={i===0} eager={i===0} key={item.id} item={item} lang={lang} query="?transaction=rent"/>)}</div> : <p>{rentalCopy.empty}</p>}
-    </section>
+    {!salesOnly&&<HomeRentals lang={lang} items={selectFeaturedRentals(items)} loading={live.loading} error={live.error}/>}
     <section className="featured-properties section" id="proprietes">
     <div className="section-heading"><div><h2>{homeSaleTitle[lang]}</h2></div><a href={catalogueHref(lang,'transaction=sale')} className="listing-text-link">{c.viewAll}</a></div>
     {!publicListingsEnabled && <DemoNotice lang={lang} />}

@@ -1,11 +1,11 @@
 import {homeCover} from './home-lifestyle';
 import {PhoneControls,useShowcase} from './showcase';
-import {useCallback,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import {
   Baby, BedDouble, Bath, BriefcaseBusiness, Building2, CalendarDays, CarFront,
   Droplets, Hotel, House, LandPlot, MapPin, ShieldCheck, Square, Users,
 } from 'lucide-react';
-import {cardPhotoSources,cardSizes,fallBackToFullPhoto,fallBackToFullPicturePhoto,mobileRentalPhotoMedia} from './lib/card-photo';
+import {cardPhotoSources,cardSizes,homeRentalSizes,listingPhotoDimensions,fallBackToFullPhoto,fallBackToFullPicturePhoto,mobileRentalPhotoMedia} from './lib/card-photo';
 import {listingCardContent, listingCardMedia, listingIllustration, type ListingCardFact} from './listing-card-data';
 import {listingsCopy} from './listings-copy';
 import type {Listing} from './listings-data';
@@ -26,7 +26,7 @@ const factIcons: Record<ListingCardFact['icon'], typeof House> = {
   land: LandPlot, services: Droplets, calendar: CalendarDays,
 };
 
-function CardPhoto({item, disclosure, missingDisclosure, eager}: {item: Listing; disclosure: string; missingDisclosure: string; eager: boolean}) {
+function CardPhoto({item, disclosure, missingDisclosure, eager, sizes}: {item: Listing; disclosure: string; missingDisclosure: string; eager: boolean;sizes:string}) {
   const [failed, setFailed] = useState(false);
   const [fadeIn, setFadeIn] = useState(false);
   const pending = useRef(false);
@@ -37,13 +37,13 @@ function CardPhoto({item, disclosure, missingDisclosure, eager}: {item: Listing;
   const image = listingIllustration(item) ?? item.image;
   if ((media === 'photo' || media === 'illustration') && !failed) {
     return <img ref={attach}
-      src={image} {...cardPhotoSources(image, cardSizes)} alt={media === 'illustration' ? disclosure : ''} draggable={false}
-      loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async"
+      src={image} {...cardPhotoSources(image,sizes)} {...listingPhotoDimensions(image)} alt={media === 'illustration' ? disclosure : ''} draggable={false}
+      loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding={eager?'sync':'async'}
       data-photo-fade={fadeIn||undefined}
       onLoad={event=>{
         if(!pending.current)return;
         pending.current=false;
-        if(media!=='photo')return;
+        if(eager||media!=='photo')return;
         const timing=performance.getEntriesByName?.(event.currentTarget.currentSrc,'resource').at(-1) as PerformanceResourceTiming|undefined;
         if(timing?.transferSize===0&&timing.decodedBodySize>0)return;
         setFadeIn(true);
@@ -59,7 +59,7 @@ function CardPhoto({item, disclosure, missingDisclosure, eager}: {item: Listing;
 
 type CompareToggle = {selected: boolean; disabled: boolean; toggle: () => void};
 
-type CardProps = { showcase?:boolean;
+type CardProps = { showcase?:boolean; sizes?:string;
   item: Listing; lang: Language; query?: string; eager?: boolean; compare?: CompareToggle; showFavorite?: boolean;
 };
 export function PropertyCard(props:CardProps){
@@ -68,12 +68,28 @@ export function PropertyCard(props:CardProps){
 }
 function FirstRental(props:CardProps){
   const [broken,setBroken]=useState<string[]>([]);
+  const [visited,setVisited]=useState<string[]>([]);
   const sources=[...new Set([props.item.image,homeCover(props.item.image,props.item.photos),...(props.item.photos||[])])].filter(src=>src&&!broken.includes(src)).slice(0,3);
   const show=useShowcase(sources.length,true);
-  return <Card {...props} gallery={{show,sources,fail:src=>setBroken(prev=>[...prev,src])}}/>;
+  const current=sources[show.position];
+  const next=sources[(show.position+1)%sources.length];
+  useEffect(()=>{
+    if(!current||show.position===0)return;
+    setVisited(previous=>previous.includes(current)?previous:[...previous,current]);
+  },[current,show.position]);
+  useEffect(()=>{
+    // The carousel advances after eight visible seconds. Fetch just its next
+    // slide halfway through the current one, or immediately on manual selection.
+    if(!show.running||!next||next===sources[0])return;
+    const timer=window.setTimeout(()=>{
+      setVisited(previous=>previous.includes(next)?previous:[...previous,next]);
+    },4000);
+    return ()=>window.clearTimeout(timer);
+  },[show.running,next,sources[0]]);
+  return <Card {...props} gallery={{show,sources,visited,fail:src=>setBroken(prev=>[...prev,src])}}/>;
 }
-function Card({item,lang,query='',eager=false,compare,showFavorite=true,gallery}:CardProps & {
- gallery?:{show:ReturnType<typeof useShowcase>;sources:string[];fail:(src:string)=>void}
+function Card({item,lang,query='',eager=false,compare,showFavorite=true,sizes=cardSizes,gallery}:CardProps & {
+ gallery?:{show:ReturnType<typeof useShowcase>;sources:string[];visited:string[];fail:(src:string)=>void}
 }){
   const c = listingsCopy[lang];
   const rentalSearch = new URLSearchParams(query).get('transaction') === 'rent';
@@ -83,13 +99,15 @@ function Card({item,lang,query='',eager=false,compare,showFavorite=true,gallery}
   return <article className="property-card listing-tile" data-running={gallery?.show.running}>
     <a className="property-card-link listing-tile-link" href={propertyPath(lang,id)+query} draggable={false}>
       <div className="listing-tile-media" data-slide={gallery?.show.position} ref={gallery?.show.host} {...gallery?.show.touch}>
-        <CardPhoto key={item.image} item={item} disclosure={card.disclosure} missingDisclosure={card.missingDisclosure} eager={eager}/>
+        <CardPhoto key={item.image} item={item} disclosure={card.disclosure} missingDisclosure={card.missingDisclosure} eager={eager} sizes={sizes}/>
         {gallery?.sources.slice(1).map((src,i)=>{
-          const sources=cardPhotoSources(src,cardSizes);
+          const selected=gallery.show.position===i+1;
+          if(!selected&&!gallery.visited.includes(src))return null;
+          const sources=cardPhotoSources(src,homeRentalSizes);
           return <picture key={src}>
             <source media={mobileRentalPhotoMedia} srcSet={sources.srcSet||src} sizes={sources.sizes}/>
-            <img className="show-extra" loading="lazy" fetchPriority="low" decoding="async" alt=""
-              data-current={gallery.show.position===i+1||undefined}
+            <img className="show-extra" loading={selected?'eager':'lazy'} fetchPriority={selected?'auto':'low'} decoding="async" alt=""
+              data-current={selected||undefined}
               onError={event=>{if(!fallBackToFullPicturePhoto(event.currentTarget,src))gallery.fail(src);}}/>
           </picture>;
         })}

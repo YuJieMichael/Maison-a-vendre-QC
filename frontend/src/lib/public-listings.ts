@@ -8,7 +8,7 @@ import {compareNewest} from './catalogue-order';
 import {parseProperty} from '../../../supabase/functions/_shared/listing-input';
 import {listingFallback,type Listing} from '../listings-data';
 import {readListingKeywords} from '../keyword-search';
-import photoVersions from '../photo-versions.json';
+import {versionedListingPhoto} from './card-photo';
 export const publicListingsEnabled=backendConfigured&&import.meta.env.VITE_LISTING_PUBLICATION_ENABLED==='true';
 // Public data only, in memory. Refresh before five-minute photo URLs expire.
 const refreshMs=240000;
@@ -64,8 +64,7 @@ export function loadPublicListings():Promise<Listing[]>{
         // Staff may replace a submitted listing's photos with reviewed public assets.
         if(isImportedPhotoPath(path)){
           // A refreshed photo gets a new browser cache key while retaining its reviewed path and order.
-          const version=(photoVersions as Record<string,string>)[path];
-          return version?`${path}?v=${version}`:path;
+          return versionedListingPhoto(path);
         }
         const signed=signedPhotos.get(path);if(!signed)throw Error('photo unavailable');return signed;
       });

@@ -32,6 +32,7 @@ import { ProjectProvider, useProject } from "./project";
 import { AuthProvider, useAuth } from "./auth";
 import { ProjectStatus } from "./project-status";
 import type { Language } from "./seller-copy";
+import type { Listing } from './listings-data';
 import "./original.css";
 import "./styles.css";
 import "./publication.css";
@@ -117,6 +118,7 @@ type InitialPage = {
   catalogue: HTMLElement | null;
   mosaic: HTMLElement | null;
   featured: HTMLElement | null;
+  rentals: {host: HTMLElement; items: Listing[]} | null;
   editorial: HomeEditorialSeed | null;
 };
 
@@ -415,20 +417,40 @@ function Home({ lang, initialPage }: { lang: Language; initialPage?: InitialPage
     return () => observer.disconnect();
   }, []);
   const mosaicPreview = initialPage?.mosaic ? <StaticPreview content={initialPage.mosaic} className="static-mosaic-host" /> : undefined;
+  const rentals=initialPage?.rentals;
   const featuredPreview = initialPage?.featured ? <StaticPreview content={initialPage.featured} /> : undefined;
   return (
     <>
       <HomeOfferAnnouncement lang={lang}/>
       <HomeSearchHero lang={lang} mosaicPreview={mosaicPreview}/>
       <div ref={featuredRegion}>
+        {rentals&&<InitialRentals lang={lang} content={rentals}/>}
         <WorkspaceErrorBoundary lang={lang} fallback={featuredPreview}>
-          <Suspense fallback={featuredPreview ?? <div className="featured-loading" role="status">{publicationCopy[lang].loading}</div>}><FeaturedProperties lang={lang} loadingPreview={featuredPreview} /></Suspense>
+          <Suspense fallback={featuredPreview ?? <div className="featured-loading" role="status">{publicationCopy[lang].loading}</div>}><FeaturedProperties lang={lang} loadingPreview={featuredPreview} salesOnly={!!rentals}/></Suspense>
         </WorkspaceErrorBoundary>
       </div>
       <HomePropertyCollections lang={lang}/>
       <LiveHomeEditorial lang={lang} seed={initialPage?.editorial} />
     </>
   );
+}
+
+function InitialRentals({lang, content}: {lang:Language;content:NonNullable<InitialPage['rentals']>}) {
+  const wrapper=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const parent=wrapper.current!;
+    parent.append(content.host);
+    return ()=>{if(content.host.parentElement===parent)content.host.remove();};
+  },[content]);
+  useEffect(()=>{
+    let active=true;
+    let detach:(()=>void)|undefined;
+    void import('./home-rentals-client').then(({attachHomeRentals})=>{
+      if(active)detach=attachHomeRentals(content.host,lang,content.items);
+    }).catch(()=>{/* Keep the working public listing links if the client chunk fails. */});
+    return ()=>{active=false;detach?.();};
+  },[content,lang]);
+  return <div ref={wrapper}/>;
 }
 
 if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"].includes(location.hostname)) {
@@ -440,6 +462,14 @@ if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"]
   if (editorialSeed?.textContent) {
     try { editorial = JSON.parse(editorialSeed.textContent); } catch { /* Use the current resource index instead. */ }
   }
+  const rentalsHost=container.querySelector<HTMLElement>('[data-home-rentals]');
+  let rentals: InitialPage['rentals']=null;
+  if(rentalsHost){
+    try {
+      const items=JSON.parse(document.getElementById('home-rentals-seed')?.textContent||'null');
+      if(Array.isArray(items)&&items.length)rentals={host:rentalsHost,items};
+    } catch { /* Use the combined listing preview. */ }
+  }
   const initialPage: InitialPage = {
     editorial,
     article: container.querySelector('article.resource-story'),
@@ -448,7 +478,8 @@ if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"]
     property: container.querySelector(":scope > main.static-property > .static-property-content"),
     catalogue: container.querySelector(":scope > main.static-catalogue > .static-catalogue-content"),
     mosaic: container.querySelector(":scope > main.static-home .static-home-mosaic"),
-    featured: container.querySelector(":scope > main.static-home > .static-home-listings"),
+    featured: container.querySelector(rentals?".static-home-listings > #proprietes":":scope > main.static-home > .static-home-listings"),
+    rentals,
   };
   const root = createRoot(container);
   root.render(

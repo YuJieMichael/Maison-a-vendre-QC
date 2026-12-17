@@ -1,0 +1,18 @@
+/* Match the live rental grid before the shared catalogue stylesheet arrives. */
+[data-home-rentals] .property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,17rem),1fr));
+}
+[data-home-rentals] .featured-properties > .section-heading {
+  align-items: center;
+}
+[data-home-rentals] .listing-text-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: .88rem;
+  font-weight: 650;
+}
+@media (max-width: 600px) {
+  [data-home-rentals] .property-grid {grid-template-columns: minmax(0,1fr)}
+  [data-home-rentals] .listing-text-link {font-size: .8rem}
+}

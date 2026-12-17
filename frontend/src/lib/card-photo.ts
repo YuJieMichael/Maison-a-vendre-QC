@@ -1,10 +1,21 @@
+import importVariants from '../imported-photo-variants.json' with {type:'json'};
+import photoVersions from '../photo-versions.json' with {type:'json'};
+
+type ImportedVariant = {version:string;width:number;height:number;variants:{url:string;width:number}[]};
+const imported=importVariants as Record<string,ImportedVariant>;
+
+export function versionedListingPhoto(path:string){
+  const version=(photoVersions as Record<string,string>)[path]??imported[path]?.version;
+  return version?`${path}?v=${version}`:path;
+}
+
 // Imported cover photos have a 640 px thumbnail beside them (scripts/make-photo-thumbnails.mjs).
 const cover=/^(\/centris\/\d{7,8}\/001)\.webp(\?v=[a-f0-9]{12})?$/;
 
 // Exact source URLs keep these derivatives tied to the reviewed photo. An
 // updated catalogue photo adds a version query and falls back to its new source.
 const curatedVariants:Record<string,string> = {
-  '/centris/13008638/001.webp': '13008638-001-768w-11c507be2372.webp 768w, /listing-media/13008638-001-960w-36bf472f0a99.webp 960w',
+  '/centris/13008638/001.webp': '13008638-001-768w-11c507be2372.webp 768w, /listing-media/13008638-001-828w-907a946ab327.webp 828w, /listing-media/13008638-001-960w-36bf472f0a99.webp 960w, /listing-media/13008638-001-1080w-420546420bf0.webp 1080w',
   '/centris/13008638/002.webp': '13008638-002-768w-c868d314daac.webp 768w',
   '/centris/13008638/003.webp': '13008638-003-768w-4d3cf21aa04c.webp 768w',
   '/centris/11203229/001.webp': '11203229-001-768w-17de93c1a576.webp 768w',
@@ -23,10 +34,19 @@ const fullWidths:Record<string,number> = {
 
 /** Responsive sources shared by the static HTML and live listing components. */
 export function cardPhotoSources(src:string,sizes:string):{srcSet?:string;sizes?:string}{
+  const [path,query]=src.split('?');
+  const generated=imported[path];
+  if(generated&&query===`v=${generated.version}`){
+    if(!generated.variants.length)return {};
+    const sources=generated.variants.map(variant=>`${variant.url} ${variant.width}w`);
+    sources.push(`${src} ${generated.width}w`);
+    return {srcSet:sources.join(', '),sizes};
+  }
   const match=cover.exec(src);
   const variant=curatedVariants[src];
   if(!match&&!variant)return {};
   const sources=[];
+  if(src==='/centris/13008638/001.webp')sources.push('/listing-media/13008638-001-480w-e2fc3d4b3671.webp 480w');
   if(match)sources.push(`${match[1]}-640w.webp${match[2]||''} 640w`);
   if(variant)sources.push('/listing-media/'+variant);
   sources.push(src+' '+(fullWidths[src.split('?')[0]]||1260)+'w');
@@ -35,6 +55,13 @@ export function cardPhotoSources(src:string,sizes:string):{srcSet?:string;sizes?
 
 export function homeBackdropSources(src:string){
   return cardPhotoSources(src,homePhotoSizes);
+}
+
+export function listingPhotoDimensions(src:string):{width?:number;height?:number}{
+  const [path,query]=src.split('?');
+  const generated=imported[path];
+  if(generated&&query===`v=${generated.version}`)return {width:generated.width,height:generated.height};
+  return src==='/centris/13008638/001.webp'?{width:1260,height:706}:{};
 }
 
 /** If the thumbnail is missing, show the full photo instead of an error. Returns true when it switched. */
@@ -54,6 +81,7 @@ export function fallBackToFullPicturePhoto(image:HTMLImageElement,src:string){
 
 // Card widths: two columns on phones, about 300 px on wider screens.
 export const cardSizes='(max-width: 600px) 92vw, 370px';
+export const homeRentalSizes='(max-width: 600px) calc(100vw - 20px), (max-width: 820px) 46vw, (max-width: 96rem) 31vw, 464px';
 export const homePhotoSizes='(max-width: 820px) 94vw, (max-width: 96rem) 44vw, 42rem';
 export const desktopHomePhotoMedia='(width > 600px)';
 export const mobileRentalPhotoMedia='(width <= 600px)';
