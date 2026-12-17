@@ -22,6 +22,7 @@ import {SmartSearch} from './smart-search-panel';
 import {DecisionCard} from './decision-card';
 import {trackPropertyView} from './lib/traffic-metrics';
 import {queuePropertyQuestions,takeSearchIntent} from './lib/discovery-handoff';
+import {replaceCatalogueLocation} from './lib/public-navigation';
 import {PropertyLocation,propertyMapLinks} from './property-location';
 import {PropertyOverview} from './property-overview-section';
 import {PropertyDetails,PropertyDocumentRequest} from './property-details';
@@ -196,7 +197,6 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
     });
   }
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
     heading.current?.focus({ preventScroll: true });
   }, [detailId]);
 
@@ -214,13 +214,12 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
   useEffect(()=>{if(ville&&!detailId)updateSeo(lang,hash,undefined,false,cityInfo);},[lang,hash,ville,cityInfo?.count,detailId]);
 
   function collectionQuery(next:Filters,value=collection){const params=new URLSearchParams(filterQuery(next).replace(/^\?/,''));if(value==='saved'||value==='recent')params.set('collection',value);if(ville)params.set('ville',ville);return params.size?'?'+params.toString():'';}
-  function chooseCollection(value:string){setCollection(value);history.replaceState(history.state,'',catalogueHref(lang,collectionQuery(appliedFilters,value)));window.dispatchEvent(new PopStateEvent('popstate'));}
+  function chooseCollection(value:string){setCollection(value);replaceCatalogueLocation(catalogueHref(lang,collectionQuery(appliedFilters,value)));}
   function applyFilters(next:Filters){
     window.clearTimeout(pendingApply.current);
     setAppliedFilters(next);
     lastApplied.current=filterQuery(next);
-    history.replaceState(history.state,"",catalogueHref(lang,collectionQuery(next)));
-    window.dispatchEvent(new PopStateEvent("popstate"));
+    replaceCatalogueLocation(catalogueHref(lang,collectionQuery(next)));
     // Filtering keeps the visitor's scroll position and current input focus.
   }
   // Results follow the filters as they change: choices apply at once, typed
@@ -370,7 +369,7 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
     </aside>
     <div className="catalogue-results">
     <QuickAmenityFilters lang={lang} filters={filters} disabled={invalid} onChange={patch=>change(patch,true)} hasActiveFilters={active.length>0||!!ville} onReset={reset} resetLabel={c.reset}>
-      {ville&&<button className="active-filter-chip" type="button" aria-label={`${c.remove}: ${cityInfo?.name||ville}`} onClick={()=>{const params=new URLSearchParams(collectionQuery(appliedFilters).replace(/^\?/,""));params.delete("ville");history.replaceState(history.state,"",catalogueHref(lang,params.size?`?${params}`:""));window.dispatchEvent(new PopStateEvent("popstate"));}}><MapPin aria-hidden="true"/>{cityInfo?.name||ville}<X aria-hidden="true"/></button>}
+      {ville&&<button className="active-filter-chip" type="button" aria-label={`${c.remove}: ${cityInfo?.name||ville}`} onClick={()=>{const params=new URLSearchParams(collectionQuery(appliedFilters).replace(/^\?/,""));params.delete("ville");replaceCatalogueLocation(catalogueHref(lang,params.size?`?${params}`:""));}}><MapPin aria-hidden="true"/>{cityInfo?.name||ville}<X aria-hidden="true"/></button>}
       {active.filter(key=>key!=='pool'&&key!=='parking'&&key!=='elevator').map(key=><button className="active-filter-chip" key={key} type="button" aria-label={`${c.remove}: ${chip(key)}`} onClick={()=>change({[key]:defaultFilters[key]},true)}>{chip(key)}<X aria-hidden="true"/></button>)}
     </QuickAmenityFilters>    <details className="smart-search-entry" open={!!initialSentence}><summary><MessageSquareText aria-hidden="true"/><span>{{fr:'Recherche par critères',en:'Search by description',zh:'按描述搜索'}[lang]}</span><ChevronRight aria-hidden="true"/></summary>
     <SmartSearch lang={lang} items={catalogueItems} initialText={initialSentence} initialType={initialType} initialTransaction={initialTransaction} onApply={patch=>{
@@ -386,7 +385,7 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
     {publicListingsEnabled && !live.loading && !live.error && !live.items.length && <p>{pub.noPublic}</p>}
     {!publicListingsEnabled && <DemoNotice lang={lang} />}
     <div className="catalogue-result-content" aria-busy={live.loading||filterPending}>
-    {live.loading ? <CatalogueSkeleton list={view==='list'}/> : view==="map"&&filtered.length ? <MapView items={filtered} lang={lang} query={query}/> : view==="swipe"&&filtered.length ? <Suspense fallback={<CatalogueSkeleton/>}><SwipeDeck lang={lang} cards={filtered} query={query} onCompare={ids=>{setCompared(ids.slice(0,compareLimit));setComparing(true);}}/></Suspense> : filtered.length ? <div className={`property-grid ${view === "list" ? "property-list" : ""}`}>{filtered.map((item, index) => <PropertyCard key={item.id} item={item} lang={lang} query={query} eager={index < 3} compare={{selected:compared.includes(item.id),disabled:!compared.includes(item.id)&&compared.length>=compareLimit,toggle:()=>setCompared(ids=>ids.includes(item.id)?ids.filter(id=>id!==item.id):ids.length>=compareLimit?ids:[...ids,item.id])}} />)}</div> : live.error ? null : <div className="listing-empty"><Search aria-hidden="true" /><h2>{collection==='all'?c.empty:libraryCopy.empty}</h2><p>{collection==='all'?c.emptyHelp:libraryCopy.help}</p><button type="button" onClick={()=>{setFilters(defaultFilters);setAppliedFilters(defaultFilters);setCollection('all');history.replaceState(history.state,'',cataloguePath(lang));window.dispatchEvent(new PopStateEvent('popstate'));}}>{collection==='all'?c.reset:libraryCopy.browse}</button></div>}
+    {live.loading ? <CatalogueSkeleton list={view==='list'}/> : view==="map"&&filtered.length ? <MapView items={filtered} lang={lang} query={query}/> : view==="swipe"&&filtered.length ? <Suspense fallback={<CatalogueSkeleton/>}><SwipeDeck lang={lang} cards={filtered} query={query} onCompare={ids=>{setCompared(ids.slice(0,compareLimit));setComparing(true);}}/></Suspense> : filtered.length ? <div className={`property-grid ${view === "list" ? "property-list" : ""}`}>{filtered.map((item, index) => <PropertyCard key={item.id} item={item} lang={lang} query={query} eager={index < 3} compare={{selected:compared.includes(item.id),disabled:!compared.includes(item.id)&&compared.length>=compareLimit,toggle:()=>setCompared(ids=>ids.includes(item.id)?ids.filter(id=>id!==item.id):ids.length>=compareLimit?ids:[...ids,item.id])}} />)}</div> : live.error ? null : <div className="listing-empty"><Search aria-hidden="true" /><h2>{collection==='all'?c.empty:libraryCopy.empty}</h2><p>{collection==='all'?c.emptyHelp:libraryCopy.help}</p><button type="button" onClick={()=>{setFilters(defaultFilters);setAppliedFilters(defaultFilters);setCollection('all');replaceCatalogueLocation(cataloguePath(lang));}}>{collection==='all'?c.reset:libraryCopy.browse}</button></div>}
     </div>
     <CategoryGuide lang={lang} type={appliedFilters.type} />
     <section className="catalogue-seller-banner"><div><h2>{c.sellerTitle}<span className="catalogue-free-badge">{freeListingCopy[lang].badge}</span></h2><p>{c.sellerText}</p></div><a href="#publier" className="catalogue-cta">{pub.publish}<ArrowRight aria-hidden="true" /></a></section>

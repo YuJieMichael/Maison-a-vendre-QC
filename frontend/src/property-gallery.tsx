@@ -72,13 +72,11 @@ export function PhotoViewer({images, start, title, lang, illustration=false, ill
     const overflow=document.body.style.overflow;
     document.body.style.overflow='hidden';
     modal?.showModal();
-    return ()=>{modal?.close();document.body.style.overflow=overflow;opener?.focus();};
+    return ()=>{modal?.close();document.body.style.overflow=overflow;opener?.focus({preventScroll:true});};
   },[opener]);
   useEffect(()=>{
     if(leaving?.token===token){window.clearTimeout(leaving.timer);leaving=null;}
     else{
-      // The page keeps its scroll position when Back returns to it.
-      history.replaceState({...(history.state??{}),scrollY:window.scrollY},'');
       history.pushState({photoViewer:token},'');
     }
     const back=()=>{if(history.state?.photoViewer!==token)close.current();};

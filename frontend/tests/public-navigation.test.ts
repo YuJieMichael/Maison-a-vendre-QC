@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {afterEach,describe,expect,it,vi} from 'vitest';
-import {inSiteHref,openInSite,returnToResults,savedScroll} from '../src/lib/public-navigation';
+import {catalogueLocationChanged,inSiteHref,openInSite,replaceCatalogueLocation,returnToResults,scrollToPageStart} from '../src/lib/public-navigation';
 
 function click(href:string,init:MouseEventInit={},attributes:Record<string,string>={}){
   document.body.innerHTML='';
@@ -50,7 +50,7 @@ describe('in-site navigation',()=>{
     returnToResults(results);
     expect(location.pathname+location.search).toBe(results);
   });
-  it('saves the scroll position on the page being left and restores only saved positions',()=>{
+  it('navigates without saving an old scroll offset',()=>{
     window.history.replaceState(null,'','/fr/proprietes/');
     vi.stubGlobal('scrollY',840);
     const events:PopStateEvent[]=[];const listen=(event:PopStateEvent)=>events.push(event);
@@ -58,9 +58,27 @@ describe('in-site navigation',()=>{
     openInSite('/fr/proprietes/100029/');
     removeEventListener('popstate',listen);
     expect(location.pathname).toBe('/fr/proprietes/100029/');
-    expect(events).toHaveLength(1);expect(savedScroll(events[0])).toBeNull();
-    expect(savedScroll(new PopStateEvent('popstate',{state:{scrollY:840}}))).toBe(840);
-    expect(savedScroll(new PopStateEvent('popstate',{state:{scrollY:'840'}}))).toBeNull();
-    expect(savedScroll(new Event('hashchange'))).toBeNull();
+    expect(events).toHaveLength(1);
+    expect(history.state).toEqual({from:'/fr/proprietes/'});
+  });
+  it('starts ordinary routes at the top and honours intentional section links',()=>{
+    const top=vi.spyOn(window,'scrollTo').mockImplementation(()=>{});
+    const heading=document.createElement('h2');
+    heading.id='locations';
+    heading.scrollIntoView=vi.fn();
+    document.body.append(heading);
+    scrollToPageStart('#locations');
+    expect(heading.scrollIntoView).toHaveBeenCalledOnce();
+    expect(top).not.toHaveBeenCalled();
+    scrollToPageStart('#acheter?listing=100029');
+    expect(top).toHaveBeenCalledWith({top:0,left:0,behavior:'instant'});
+    top.mockRestore();
+  });
+  it('signals filter changes separately from page navigation',()=>{
+    const change=vi.fn();
+    addEventListener(catalogueLocationChanged,change,{once:true});
+    replaceCatalogueLocation('/fr/proprietes/?q=Laval');
+    expect(change).toHaveBeenCalledOnce();
+    expect(location.search).toBe('?q=Laval');
   });
 });

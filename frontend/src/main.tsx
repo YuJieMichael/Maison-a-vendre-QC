@@ -17,7 +17,7 @@ import {installGoogleAdsMeasurement,trackSellerFunnelEvent} from './lib/google-a
 import './google-ads-measurement.css';
 import {trackSiteVisit} from './lib/traffic-metrics';
 import {readEnquiryPreset,readConfidentialRequest,readViewingRequest,readDocumentRequest} from './lib/enquiry-route';
-import {inSiteHref,openInSite,returnToResults,savedScroll} from './lib/public-navigation';
+import {catalogueLocationChanged,inSiteHref,openInSite,returnToResults,scrollToPageStart} from './lib/public-navigation';
 import {SiteUpdate} from "./site-update";
 import React, { lazy, Suspense, startTransition, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -134,8 +134,11 @@ function StaticPreview({content, className}: {content: HTMLElement; className?: 
 
 function App({initialPage}: {initialPage: InitialPage}) {
   const auth = useAuth();
-  const [lang, setLang] = useState<Language>(() => pathLanguage(location.pathname));
-  const [hash, setHash] = useState(()=>{captureAcquisitionSource();return normalizePublicLocation();});
+  const [navigation, setNavigation] = useState(() => {
+    captureAcquisitionSource();
+    return {hash:normalizePublicLocation(), lang:pathLanguage(location.pathname), keepScroll:false};
+  });
+  const {hash, lang} = navigation;
   const publishing = hash.startsWith("#publier");
   const wanted = hash.startsWith('#recherches');
   const modelDemo = hash==='#visite-3d';
@@ -201,17 +204,19 @@ function App({initialPage}: {initialPage: InitialPage}) {
     const publicView=!hash||['#top','#approche','#processus','#parcours','#locations','#questions'].includes(hash)||catalogue;
     if(!auth.loading&&!auth.error&&!authRoute&&!auth.staffRole&&publicView)void trackSiteVisit();
   },[auth.loading,auth.error,auth.staffRole,authRoute,hash,catalogue]);
-  const restoreScroll=useRef<number|null>(null);
-  const previousHash=useRef(hash);
   useEffect(() => {
+    let lastAddress = location.href;
     const change = (event:Event) => {
-      restoreScroll.current=savedScroll(event);
       warmRoute(location.hash);
       const nextHash=normalizePublicLocation();
+      // Gallery history entries are used to close the overlay on Back.
+      if (event.type === 'popstate' && location.href === lastAddress) return;
+      lastAddress = location.href;
       const nextLang=pathLanguage(location.pathname);
-      startTransition(()=>{setHash(nextHash);setLang(nextLang);});
+      startTransition(()=>setNavigation({hash:nextHash,lang:nextLang,keepScroll:event.type===catalogueLocationChanged}));
       setMenu(false);
     };
+    const resume = (event:PageTransitionEvent) => { if (event.persisted) scrollToPageStart(); };
     const intent=(event:Event)=>{const anchor=(event.target as Element)?.closest?.("a[href]");if(anchor)warmRoute(anchor.getAttribute("href")||"");};
     const follow=(event:MouseEvent)=>{
       const target=(event.target as Element|null);
@@ -221,30 +226,21 @@ function App({initialPage}: {initialPage: InitialPage}) {
       const href=inSiteHref(event);
       if(href){event.preventDefault();if(target?.closest(".listing-back"))returnToResults(href);else openInSite(href);}
     };
-    history.scrollRestoration="manual";
     warmRoute(location.hash);
     addEventListener("hashchange", change);
     addEventListener("popstate", change);
+    addEventListener(catalogueLocationChanged, change);
+    addEventListener('pageshow', resume);
     document.addEventListener("pointerdown",intent,{passive:true});document.addEventListener("pointerover",intent);document.addEventListener("focusin",intent);document.addEventListener("click",follow);
-    return () => {removeEventListener("hashchange", change);removeEventListener("popstate", change);document.removeEventListener("pointerdown",intent);document.removeEventListener("pointerover",intent);document.removeEventListener("focusin",intent);document.removeEventListener("click",follow);};
+    return () => {removeEventListener("hashchange", change);removeEventListener("popstate", change);removeEventListener(catalogueLocationChanged, change);removeEventListener('pageshow', resume);document.removeEventListener("pointerdown",intent);document.removeEventListener("pointerover",intent);document.removeEventListener("focusin",intent);document.removeEventListener("click",follow);};
   }, []);
+  useLayoutEffect(() => { history.scrollRestoration = 'manual'; }, []);
   useEffect(() => {
     if (hash !== "#faq" && !hash.startsWith("#ressources") && !hash.startsWith("#propriete/") && !/^#proprietes\?(?:.*&)?ville=/.test(hash)) updateSeo(lang,hash);
   }, [lang,hash]);
-  useEffect(() => {
-    const from=previousHash.current;previousHash.current=hash;
-    const restore=restoreScroll.current;restoreScroll.current=null;
-    // Runs after the page's own effects, so it overrides their scroll to the top.
-    if(restore!==null){window.scrollTo({top:restore,behavior:"instant"});return;}
-    // Changing filters keeps the visitor where they are in the results.
-    if(from!==hash&&from.startsWith("#proprietes")&&hash.startsWith("#proprietes"))return;
-    if (publishing || wanted || modelDemo || catalogue || selling || browsing || dashboard || !hash || hash === "#top")
-      window.scrollTo({ top: 0, behavior: "instant" });
-    else
-      document
-        .getElementById(hash.slice(1))
-        ?.scrollIntoView({ block: "start" });
-  }, [hash, publishing, wanted, modelDemo, catalogue, selling, browsing, dashboard]);
+  useLayoutEffect(() => {
+    if (!navigation.keepScroll) scrollToPageStart();
+  }, [navigation]);
   return (
     <>
       {signingOut && <p className="account-session" role="status">{{ fr: "Enregistrement et déconnexion…", en: "Saving and signing out…", zh: "正在保存并退出…" }[lang]}</p>}
