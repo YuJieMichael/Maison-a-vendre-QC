@@ -198,6 +198,16 @@ for(const url of urls){
   if(/\/proprietes\/\d+\/$/.test(route)){
     const preview=doc.querySelector('#root > main.static-property > .static-property-content');
     assert(preview?.querySelector('h1'),`Missing initial property preview: ${url}`);
+    const propertyReference=route.split('/').at(-2);
+    const viewingLinks=[...preview.querySelectorAll('.static-property-viewing')];
+    assert.equal(viewingLinks.length,2,`Missing viewing actions in initial property HTML: ${url}`);
+    for(const [index,anchor] of viewingLinks.entries()){
+      const href=new URL(anchor.getAttribute('href'),url);
+      const params=new URLSearchParams(href.hash.split('?')[1]);
+      assert.equal(params.get('listing'),propertyReference,`Incorrect viewing reference: ${url}`);
+      assert.equal(params.get('intent'),'viewing');
+      assert.equal(params.get('placement'),index===0?'top':'final');
+    }
     const previewImage=preview.querySelector('.static-property-media img');
     if(previewImage){
       const src=previewImage.getAttribute('src');
@@ -206,6 +216,12 @@ for(const url of urls){
         assert(route.endsWith('/100047/') && previewImage.parentElement.querySelector('figcaption')?.textContent,`Missing illustration disclosure: ${url}`);
       }
       await access(new URL((src===montesorriIllustration?src:publicPhotoPath(src,url)).slice(1),dist));
+      if(previewImage.hasAttribute('srcset'))assert.equal(previewImage.getAttribute('srcset'),cardPhotoSources(src,'').srcSet);
+      for(const source of (previewImage.getAttribute('srcset')||'').split(',').filter(Boolean)){
+        const photo=source.trim().split(/\s+/)[0];
+        if(!/^\/listing-media\/[a-z0-9-]+\.webp$/i.test(photo))publicPhotoPath(photo.replace(/-640w(?=\.webp(?:\?|$))/i,''),url);
+        await access(new URL(photo.split('?')[0].slice(1),dist));
+      }
     }
     assert(!/^(?:Property|Propriété|房源) \d+/.test(doc.title),`Reference leads the search title: ${url}`);
     assert(doc.querySelector('.publication-description')?.textContent.trim()||doc.querySelector('.property-summary')?.textContent.trim(),`Missing factual property introduction: ${url}`);

@@ -81,6 +81,11 @@ export function fallBackToFullPicturePhoto(image:HTMLImageElement,src:string){
 
 // Card widths: two columns on phones, about 300 px on wider screens.
 export const cardSizes='(max-width: 600px) 92vw, 370px';
+export function galleryPhotoSizes(count:number) {
+  if(count<2)return '(max-width: 82rem) calc(100vw - 32px), 78rem';
+  const mobile='(max-width: 480px) calc(100vw - 32px), ';
+  return mobile+(count<4?'(max-width: 82rem) 63vw, 830px':'(max-width: 760px) 62vw, (max-width: 82rem) 47vw, 625px');
+}
 export const homeRentalSizes='(max-width: 600px) calc(100vw - 20px), (max-width: 820px) 46vw, (max-width: 96rem) 31vw, 464px';
 export const homePhotoSizes='(max-width: 820px) 94vw, (max-width: 96rem) 44vw, 42rem';
 export const desktopHomePhotoMedia='(width > 600px)';

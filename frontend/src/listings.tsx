@@ -1,5 +1,5 @@
 import {BusinessInformation,NdaRequestLink} from './business-information';
-import {commercialSummaryCopy,commercialSummaryRows} from './commercial-summary';
+import {commercialSummaryCopy,commercialSummaryRows,daycareTransactionFacts} from './commercial-summary';
 import {commercialIntakeCopy} from './commercial-listing-copy';
 import {PropertyGallery} from './property-gallery';
 import {PropertyCard} from './listing-card';
@@ -12,11 +12,13 @@ import {PropertyModels} from './property-models';
 import {listingModels} from './generated-listing-models';
 import {motelExample} from './property-model-example-data';
 import {CatalogueSkeleton,catalogueFeedback} from './catalogue-loading';
-import {PropertyContact} from './property-contact';
+import {PropertyContact,ViewingLink} from './property-contact';
+import {propertyActionCopy} from './property-actions';
+import {roomCount} from './property-feature-groups';
 import {SaveProperty,usePropertyLibrary,rememberProperty,clearRecent} from './property-library';
 import {CategoryGuide} from "./category-guide";
 import {hotelGuestRooms,propertyPlace} from './seo';
-import {origin, cataloguePath, catalogueHref, propertyPath, updateSeo, categoryCopy, categoryPath, propertyHeading, propertySummary, homePath, cityCopy, cityName, citySlug, validCitySlug, type CityPage, type SeoCategory} from "./seo";
+import {origin, cataloguePath, catalogueHref, propertyPath, updateSeo, categoryCopy, categoryPath, propertyHeading, homePath, cityCopy, cityName, citySlug, validCitySlug, type CityPage, type SeoCategory} from "./seo";
 import {relatedListings} from './listing-navigation';
 import {SmartSearch} from './smart-search-panel';
 import {DecisionCard} from './decision-card';
@@ -25,7 +27,7 @@ import {queuePropertyQuestions,takeSearchIntent} from './lib/discovery-handoff';
 import {replaceCatalogueLocation} from './lib/public-navigation';
 import {PropertyLocation,propertyMapLinks} from './property-location';
 import {PropertyOverview} from './property-overview-section';
-import {PropertyDetails,PropertyDocumentRequest} from './property-details';
+import {PropertyDetails,PropertyDocumentRequest,PropertyHighlights} from './property-details';
 import {CommutePanel,commuteCopy} from './commute-panel';
 import {commuteRadiusKm,withinCommute,type Anchor} from './lib/commute';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -35,6 +37,7 @@ import { listingsCopy } from "./listings-copy";
 import { defaultFilters, filterQuery, invalidPriceRange, listingSearchPrice, listings, readFilters, selectListings, type Filters, type Listing, type PropertyType } from "./listings-data";
 import "./listings.css";
 import "./property-browsing.css";
+import "./property-detail.css";
 import "./property-motion.css";
 import "./mobile-property-grid.css";
 import './commercial-listing.css';
@@ -55,14 +58,20 @@ function transactionLabel(item:Listing,lang:Language){
 function PropertyMetrics({item,lang}:{item:Listing;lang:Language}){
   const c=listingsCopy[lang];
   const rooms=hotelGuestRooms(lang,item);
+  const capacity=item.type==='daycare'?daycareTransactionFacts(item,lang).capacity:'';
+  const totalRooms=item.type==='hotel-motel'?null:roomCount(item.features,lang);
+  const area=item.type==='land'?item.lotArea:item.area;
+  const roomLabel={fr:'pièces',en:'rooms',zh:'间房'}[lang];
   const text={fr:{beds:'ch.',baths:'s. de bain',parking:'places',outdoor:'Extérieur'},en:{beds:'beds',baths:'baths',parking:'spaces',outdoor:'Outdoor'},zh:{beds:'卧室',baths:'浴室',parking:'车位',outdoor:'户外空间'}}[lang];
   const parkingCount=typeof item.parkingSpaces==='number'&&Number.isFinite(item.parkingSpaces)&&item.parkingSpaces>0?item.parkingSpaces:null;
   const parkingUnit=parkingCount===1?({fr:'place',en:'space',zh:'车位'}[lang]):text.parking;
   return <div className="property-metrics">
     {rooms&&<span><Hotel aria-hidden="true"/><span className="property-summary">{rooms.summary}</span></span>}
+    {capacity&&<span><Building2 aria-hidden="true"/><strong>{capacity}</strong><small>{commercialSummaryCopy[lang].capacity}</small></span>}
     {item.beds!==null&&<span title={c.beds}><BedDouble aria-hidden="true"/><strong>{item.beds}</strong><small>{text.beds}</small></span>}
     {item.baths!==null&&<span title={c.baths}><Bath aria-hidden="true"/><strong>{item.baths}</strong><small>{text.baths}</small></span>}
-    {item.area!==null&&<span title={c.livingArea}><Square aria-hidden="true"/><strong>{number(item.area,lang)}</strong><small>{c.sqft}</small></span>}
+    {!!area&&<span title={item.type==='land'?({fr:'Terrain',en:'Lot area',zh:'土地面积'}[lang]):c.livingArea}><Square aria-hidden="true"/><strong>{number(area,lang)}</strong><small>{c.sqft}</small></span>}
+    {totalRooms&&<span><LayoutGrid aria-hidden="true"/><strong>{totalRooms}</strong><small>{roomLabel}</small></span>}
     {(parkingCount!==null||item.parking!=null)&&<span title={c.parking}><CarFront aria-hidden="true"/><strong>{parkingCount!==null?number(parkingCount,lang):item.parking?c.yes:c.no}</strong>{parkingCount!==null&&<small>{parkingUnit}</small>}</span>}
     {item.outdoor!==null&&<span title={c.outdoor}><Trees aria-hidden="true"/><small>{text.outdoor}</small><strong>{item.outdoor?c.yes:c.no}</strong></span>}
     {item.streetParking&&<span><CarFront aria-hidden="true"/><small>{publicationCopy[lang].streetParking}</small></span>}
@@ -271,39 +280,45 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
     const googleMapHref=mapLinks?.google;
     const appleMapHref=mapLinks?.apple;
     const category=item?categoryCopy(lang,item.type):undefined;
-    const rentalDetail=appliedFilters.transaction==='rent' && item && isRental(item);
+    const rentalDetail=!!(appliedFilters.transaction==='rent'&&item&&isRental(item));
     const title=item?propertyHeading(lang,item):'';
-    const specialistSummary=item?.type==='daycare' ? propertySummary(lang,item) : '';
     const transactionSummary=item?.real?commercialSummaryRows(item,lang):[];
     const related=item?relatedListings(item,catalogueItems):[];
+    const displayedPrice=item?(listingSearchPrice(item,rentalDetail?'rent':undefined)===null&&item.confidential?propertyActionCopy[lang].confidentialPrice:listingPrice(item,lang,rentalDetail?'rent':undefined)):'';
+    const contact=item?.real?{reference:reference||item.id,lang,price:displayedPrice,propertyType:item.type,rental:rentalDetail}:null;
     return <div className="catalogue property-detail"><div className="catalogue-shell">
       <a className="listing-back" href={catalogueHref(lang,query)}><ArrowLeft aria-hidden="true" />{c.back}</a>
       {item ? <>
         {!item.real && <DemoNotice lang={lang} />}
         <nav className="detail-breadcrumb" aria-label={{fr:'Fil d’Ariane',en:'Breadcrumb',zh:'当前位置'}[lang]}><ol><li><a href={cataloguePath(lang)}>{c.all}</a></li>{category&&<li><a href={categoryPath(lang,item.type as SeoCategory)}>{category.title}</a></li>}<li aria-current="page">{propertyPlace(lang,item)}</li></ol></nav>
-        <div className="detail-heading"><div><p className="eyebrow">{c.types[item.type]}</p><h1 ref={heading} tabIndex={-1}><span className="listing-sr-only">{c.types[item.type]} · </span>{propertyPlace(lang,item)||title}</h1><p><MapPin aria-hidden="true" />{item.city}, Québec{item.postal?` · ${item.postal}`:""}</p>{!item.source&&!item.confidential&&<nav className="detail-map-links" aria-label={c.mapLinks}><a href={googleMapHref} target="_blank" rel="noopener noreferrer">{c.googleMaps}<ExternalLink aria-hidden="true" /></a><a href={appleMapHref} target="_blank" rel="noopener noreferrer">{c.appleMaps}<ExternalLink aria-hidden="true" /></a><span>{c.mapAreaHint}</span></nav>}</div><div className="detail-price"><span className="detail-transaction">{transactionLabel(item,lang)}</span><span>{rentalDetail||item.transaction==='rent'?({fr:'Loyer mensuel',en:'Monthly rent',zh:'月租金'}[lang]):c.price}</span><strong>{listingPrice(item, lang,rentalDetail?'rent':undefined)}</strong><NdaRequestLink item={item} lang={lang}/></div></div>
         {illustration ? <figure className="static-property-media property-media-illustration">
           <img src={illustration} alt={listingIllustrationLabel[lang]} width="1200" height="800" decoding="async"/>
           <figcaption>{listingPhotoWithheld[lang]}</figcaption>
-        </figure> : item.confidential?<p className="confidential-detail-media"><Building2 aria-hidden="true"/>{commercialIntakeCopy[lang].withheld}</p>:<PropertyGallery key={item.id} photos={item.real?[item.image,...(item.photos||[])]:[item.image]} title={title} lang={lang} illustration={item.source?.placeholder||!item.real} onVideo={item.real&&virtualTour(item.virtualTourUrl)?.provider==='YouTube'?()=>propertyTour.current?.open():undefined}/>}
-        {specialistSummary&&specialistSummary!==title&&<p className="property-summary">{specialistSummary}</p>}
-        {!!transactionSummary.length&&<section className="commercial-summary" aria-labelledby="commercial-summary-title">
+        </figure> : item.confidential?<p className="confidential-detail-media"><Building2 aria-hidden="true"/>{commercialIntakeCopy[lang].withheld}</p>
+          : item.real&&listingCardMedia(item)==='missing'?null
+          : <PropertyGallery key={item.id} photos={item.real?[item.image,...(item.photos||[])]:[item.image]} title={title} lang={lang} illustration={item.source?.placeholder||!item.real} onVideo={item.real&&virtualTour(item.virtualTourUrl)?.provider==='YouTube'?()=>propertyTour.current?.open():undefined}/>}
+        <div className="detail-heading"><div><p className="eyebrow">{c.types[item.type]}</p><h1 ref={heading} tabIndex={-1}><span className="listing-sr-only">{c.types[item.type]} · </span>{propertyPlace(lang,item)||title}</h1><p><MapPin aria-hidden="true" />{item.city}, Québec{item.postal?` · ${item.postal}`:""}</p>{!item.source&&!item.confidential&&<nav className="detail-map-links" aria-label={c.mapLinks}><a href={googleMapHref} target="_blank" rel="noopener noreferrer">{c.googleMaps}<ExternalLink aria-hidden="true" /></a><a href={appleMapHref} target="_blank" rel="noopener noreferrer">{c.appleMaps}<ExternalLink aria-hidden="true" /></a><span>{c.mapAreaHint}</span></nav>}</div><div className="detail-price"><span className="detail-transaction">{transactionLabel(item,lang)}</span><span>{rentalDetail||item.transaction==='rent'?({fr:'Loyer mensuel',en:'Monthly rent',zh:'月租金'}[lang]):c.price}</span><strong>{displayedPrice}</strong><NdaRequestLink item={item} lang={lang}/></div></div>
+        {item.transaction==="sale-rent"&&rentalDetail&&<p>{({fr:"Également à vendre",en:"Also for sale",zh:"同时出售"}[lang])} · {listingPrice(item,lang)}</p>}{item.transaction==="sale-rent"&&!rentalDetail&&item.rentPrice!=null&&<p>{({fr:"Également à louer",en:"Also for rent",zh:"也可出租"}[lang])} : {money(item.rentPrice!,lang)}{({fr:"/mois",en:"/month",zh:"/月"}[lang])}</p>}
+        <div className="property-detail-utility">
+        <div className="detail-actions"><SaveProperty id={item.reference||item.id} lang={lang} label/><ShareProperty url={origin+propertyPath(lang,reference||item.id)} title={title} lang={lang}/><a href={cataloguePath(lang)+'?collection=saved'}>{libraryCopy.saved}</a>{!!listingModels(item)?.length&&<button className="property-3d-entry" type="button" onClick={()=>{const fold=document.getElementById('property-models-fold') as HTMLDetailsElement|null;if(fold)fold.open=true;const section=document.getElementById('property-models');section?.scrollIntoView({block:'start',behavior:'instant'});section?.focus({preventScroll:true});}}><Rotate3D aria-hidden="true"/>{{fr:'Voir en 3D',en:'View in 3D',zh:'3D看房'}[lang]}</button>}{contact&&<ViewingLink {...contact} placement="top"/>}</div>
+        {reference&&<p className="listing-reference">{c.reference} : {reference}</p>}
+        </div>
+        <PropertyMetrics item={item} lang={lang}/>
+        <PropertyHighlights item={item} lang={lang}/>
+        <div className="detail-columns"><div>
+          {item.real?<PropertyOverview key={`overview-${item.id}`} item={item} lang={lang}/>:<section className="detail-section"><h2>{c.overview}</h2><p className="publication-description">{item.descriptionTranslations?.[lang]||item.description||c.about[item.type]}</p></section>}
+          {!!transactionSummary.length&&<section className="commercial-summary" aria-labelledby="commercial-summary-title">
           <h2 id="commercial-summary-title">{commercialSummaryCopy[lang].title}</h2>
           <dl>{transactionSummary.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         </section>}
-        {item.transaction==="sale-rent"&&rentalDetail&&<p>{({fr:"Également à vendre",en:"Also for sale",zh:"同时出售"}[lang])} · {listingPrice(item,lang)}</p>}{item.transaction==="sale-rent"&&!rentalDetail&&item.rentPrice!=null&&<p>{({fr:"Également à louer",en:"Also for rent",zh:"也可出租"}[lang])} : {money(item.rentPrice!,lang)}{({fr:"/mois",en:"/month",zh:"/月"}[lang])}</p>}
-        <div className="property-detail-utility">
-        <div className="detail-actions"><SaveProperty id={item.reference||item.id} lang={lang} label/><ShareProperty url={origin+propertyPath(lang,reference||item.id)} title={title} lang={lang}/><a href={cataloguePath(lang)+'?collection=saved'}>{libraryCopy.saved}</a>{!!listingModels(item)?.length&&<button className="property-3d-entry" type="button" onClick={()=>{const fold=document.getElementById('property-models-fold') as HTMLDetailsElement|null;if(fold)fold.open=true;const section=document.getElementById('property-models');section?.scrollIntoView({block:'start',behavior:'instant'});section?.focus({preventScroll:true});}}><Rotate3D aria-hidden="true"/>{{fr:'Voir en 3D',en:'View in 3D',zh:'3D看房'}[lang]}</button>}{item.real&&<a className="catalogue-cta" href={`#acheter?listing=${encodeURIComponent(reference||item.id)}`}>{pub.enquire}<ArrowRight aria-hidden="true"/></a>}</div>
-        {reference&&<p className="listing-reference">{c.reference} : {reference}</p>}
-        </div>
         <PropertyTour key={`tour-${item.id}`} url={item.real&&!item.confidential?item.virtualTourUrl:undefined} lang={lang} controls={propertyTour}/>
-        <PropertyMetrics item={item} lang={lang}/>
-        {item.video&&<section className="detail-section"><h2>{lang==='fr'?'Vidéo de la propriété':lang==='en'?'Property video':'房屋视频'}</h2><video src={item.video} controls playsInline preload="metadata" style={{width:'100%',maxHeight:560}}/></section>}
-        <div className="detail-columns"><div>
-          {item.real?<PropertyOverview key={`overview-${item.id}`} item={item} lang={lang}/>:<section className="detail-section"><h2>{c.overview}</h2><p className="publication-description">{item.descriptionTranslations?.[lang]||item.description||c.about[item.type]}</p></section>}
-          <PropertyDetails item={item} lang={lang} facts={[
-            [c.type, c.types[item.type]], ...(item.type==='daycare'&&item.daycareSubsidy?[[daycareLabels[lang].title,daycareLabels[lang][item.daycareSubsidy]]]:[]), ... (item.lotArea!=null?[[({fr:"Superficie du terrain",en:"Lot area",zh:"土地面积"}[lang]),`${number(item.lotArea,lang)} ${c.sqft}`]]:[]), [c.mode, item.mode === "owner" ? c.owner : c.broker], [item.real ? ({en:"Published",fr:"Publication",zh:"发布日期"}[lang]) : c.date, new Intl.DateTimeFormat(locale(lang), { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${item.date}T12:00:00Z`))],
+        {item.video&&<section className="detail-section"><h2>{lang==='fr'?'Vidéo de la propriété':lang==='en'?'Property video':'房屋视频'}</h2><video src={item.video} controls playsInline preload="none" style={{width:'100%',maxHeight:560}}/></section>}
+          <PropertyDetails item={item} lang={lang} section="main" facts={[
+            [c.type, c.types[item.type]], ...(item.type==='daycare'&&item.daycareSubsidy?[[daycareLabels[lang].title,daycareLabels[lang][item.daycareSubsidy]]]:[]), ... (item.lotArea&&item.type!=='land'?[[({fr:"Superficie du terrain",en:"Lot area",zh:"土地面积"}[lang]),`${number(item.lotArea,lang)} ${c.sqft}`]]:[]), [c.mode, item.mode === "owner" ? c.owner : c.broker], ...(Number.isFinite(Date.parse(item.date))?[[item.real ? ({en:"Published",fr:"Publication",zh:"发布日期"}[lang]) : c.date, new Intl.DateTimeFormat(locale(lang), { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${item.date}T12:00:00Z`))]]:[]),
           ]}/>
+          {item.source&&!item.confidential&&<PropertyLocation item={item} lang={lang}/>}
+          <PropertyDetails item={item} lang={lang} section="location" facts={[]}/>
+          <PropertyDetails item={item} lang={lang} section="inclusions" facts={[]}/>
           <PropertyDocumentRequest item={item} lang={lang}/>
         <details className="decision-card-entry" key={`decision-${lang}-${item.id}`}><summary><span>{{en:'Prepare questions',fr:'Préparer mes questions',zh:'准备咨询问题'}[lang]}</span><ChevronRight aria-hidden="true"/></summary>
           <DecisionCard lang={lang} item={item} initialCriteria={appliedFilters} onAsk={questions=>{
@@ -313,15 +328,15 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
         </details>
           <BusinessInformation item={item} lang={lang}/>
         </div>
-          {item.real?<PropertyContact reference={reference||item.id} lang={lang} price={listingPrice(item,lang)}/>:<aside className="detail-contact"><h2>{c.contactTitle}</h2><p>{c.contactText}</p><a href="#vendre" className="catalogue-cta">{c.contactLink}</a></aside>}
+          {contact?<PropertyContact {...contact} placement="sidebar"/>:<aside className="detail-contact"><h2>{c.contactTitle}</h2><p>{c.contactText}</p><a href="#vendre" className="catalogue-cta">{c.contactLink}</a></aside>}
         </div>
-        {item.real&&<PropertyContact reference={reference||item.id} lang={lang} price={listingPrice(item,lang,rentalDetail?'rent':undefined)} mobile/>}
-        {item.source&&<PropertyLocation item={item} lang={lang}/>}
+        {contact&&<PropertyContact {...contact} placement="mobile"/>}
         {!!listingModels(item)?.length&&<details className="decision-card-entry property-models-fold" id="property-models-fold" key={`models-fold-${item.id}`}><summary><span><Rotate3D aria-hidden="true"/>{{fr:'Modèle 3D schématique · ouvrir au besoin',en:'3D schematic model · open when needed',zh:'3D示意模型 · 需要时展开'}[lang]}</span><ChevronRight aria-hidden="true"/></summary>
         <PropertyModels key={`models-${item.id}`} models={listingModels(item)} lang={lang}/>
         </details>}
         {item.real&&item.reference===motelExample.reference&&item.source?.id===motelExample.sourceId&&<a className="property-model-case-link" href={`${homePath(lang)}#visite-3d`}><Rotate3D aria-hidden="true"/><span>{{en:'Explore the 3D schematic example',fr:'Explorer l’exemple 3D schématique',zh:'体验这套房源的3D示意案例'}[lang]}<small>{{en:'Photo-based models with real listing photos',fr:'Modèles d’après photos et images réelles de l’annonce',zh:'根据照片制作模型，点位打开房源实拍'}[lang]}</small></span><ArrowUpRight aria-hidden="true"/></a>}
         {!!related.length&&<section className="detail-related" data-count={related.length}><h2>{c.nearby}</h2><div className="property-grid">{related.map(other => <PropertyCard key={other.id} item={other} lang={lang} query={query} />)}</div></section>}
+        {contact&&<PropertyContact {...contact} placement="final"/>}
       </> : <div className="listing-empty"><House aria-hidden="true" /><h1 ref={heading} tabIndex={-1}>{c.notFound}</h1><a href={catalogueHref(lang,query)} className="catalogue-cta">{c.back}</a></div>}
     </div></div>;
   }

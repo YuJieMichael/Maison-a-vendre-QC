@@ -73,13 +73,15 @@ it('filters saved listings without resurrecting unavailable properties and keeps
   expect(host.querySelector('.listing-back')?.getAttribute('href')).toContain('collection=saved');
   expect(readLibrary().recent[0]).toBe('100002');
 });
-it('passes the listing and viewing request to the enquiry without confirming a booking',async()=>{
-  await act(async()=>root.render(<><PropertyContact lang="en" reference="100002" price="$500,000"/><PropertyContact lang="en" reference="100002" price="$500,000" mobile/></>));
-  expect(host.querySelector('.detail-contact .catalogue-cta')?.getAttribute('href')).toBe('#acheter?listing=100002');
-  for(const selector of ['.contact-viewing','.property-contact-mobile a']){
-    expect(host.querySelector(selector)?.getAttribute('href')).toBe('#acheter?listing=100002&intent=viewing');
+it('makes viewing primary at every contact placement while preserving the question route',async()=>{
+  await act(async()=>root.render(<>{(['sidebar','mobile','final'] as const).map(placement=><PropertyContact key={placement} lang="en" reference="100002" price="$500,000" propertyType="hotel-motel" placement={placement}/>)}</>));
+  expect(host.querySelector('.detail-contact .contact-viewing')?.getAttribute('href')).toBe('#acheter?listing=100002&intent=question&placement=sidebar');
+  for(const [selector,placement] of [['.detail-contact','sidebar'],['.property-contact-mobile','mobile'],['.property-final-contact','final']]){
+    const link=host.querySelector(selector+' .catalogue-cta');
+    expect(link?.getAttribute('href')).toBe(`#acheter?listing=100002&intent=viewing&placement=${placement}`);
+    expect(link?.textContent).toBe('Request a private viewing');
   }
-  expect(host.textContent).toContain('will be confirmed with you');
+  expect(host.textContent).toContain('contact you to confirm a viewing time');
 });
 it('keeps saved actions usable in this tab when storage cannot be written',()=>{
   const write=vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw new Error('Quota');});

@@ -29,18 +29,24 @@ export function daycareTransactionFacts(item:SummaryListing,lang:Language){
 export function commercialSummaryRows(item:SummaryListing,lang:Language): [string,string][] {
   if(!isCommercialType(item.type)||item.transaction==='rent')return [];
   const c=commercialSummaryCopy[lang], intake=commercialIntakeCopy[lang];
-  const rows:[string,string][]=[[intake.scope,item.commercial?saleScopeCopy[lang][item.commercial.scope]:intake.unknown]];
+  const rows:[string,string][]=[];
+  const scope=item.commercial&&saleScopeCopy[lang][item.commercial.scope];
+  if(scope)rows.push([intake.scope,scope]);
   const rooms=hotelGuestRooms(lang,item);
   if(rooms)rows.push([rooms.label,rooms.value]);
   if(item.type==='daycare'){
     const {capacity,building}=daycareTransactionFacts(item,lang);
-    rows.push([c.capacity,capacity||intake.unknown],[c.subsidy,item.daycareSubsidy?daycareLabels[lang][item.daycareSubsidy]:intake.unknown],[c.building,building||intake.unknown]);
+    if(capacity)rows.push([c.capacity,capacity]);
+    if(item.daycareSubsidy)rows.push([c.subsidy,daycareLabels[lang][item.daycareSubsidy]]);
+    if(building)rows.push([c.building,building]);
   }
   const commercialRent=feature(item,'commercialRent',lang),residentialRent=feature(item,'residentialRent',lang);
   if(commercialRent)rows.push([c.commercialRent,commercialRent]);
   if(residentialRent)rows.push([c.residentialRent,residentialRent]);
   if(commercialRent||residentialRent){
-    rows.push([c.leaseExpiry,feature(item,'leaseExpiry',lang)||intake.unknown],[c.noi,feature(item,'netOperatingIncome',lang)||intake.unknown]);
+    const lease=feature(item,'leaseExpiry',lang), income=feature(item,'netOperatingIncome',lang);
+    if(lease)rows.push([c.leaseExpiry,lease]);
+    if(income)rows.push([c.noi,income]);
   }
   return rows;
 }

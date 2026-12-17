@@ -1,4 +1,5 @@
 import {isCommercialEnquiryType} from '../commercial-routes';
+import {viewingPlacements} from '../property-actions';
 
 /** A public campaign intent may preselect the property type, never submit a form. */
 export function readEnquiryPreset(hash:string){
@@ -21,6 +22,11 @@ export function readConfidentialRequest(hash:string):boolean{
 
 export function readViewingRequest(hash:string):boolean{
  return hasListingIntent(hash,'viewing');
+}
+
+export function readViewingPlacement(hash:string){
+ const placement=new URLSearchParams(hash.split('?')[1]||'').get('placement');
+ return viewingPlacements.find(value=>value===placement);
 }
 
 export function readDocumentRequest(hash:string):boolean{

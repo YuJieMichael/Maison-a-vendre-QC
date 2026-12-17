@@ -38,7 +38,7 @@
         .static-public-header nav { min-height: 60px; }
       }
       #root .static-property {
-        width: 100%; margin: 0 auto;
+        width: 100%; max-width: 82rem; margin: 0 auto;
         padding: clamp(20px, 3vw, 42px) var(--site-gutter, 1rem) 48px;
         color: #000;
         overflow-wrap: anywhere;
@@ -58,10 +58,10 @@
       }
       .static-property-media {
         overflow: hidden; margin: 0 0 24px; border-radius: 14px;
-        background: #ebe3dc; aspect-ratio: 2.65; position: relative;
+        background: #ebe3dc; height: 460px; position: relative;
       }
       .static-property-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      .static-property-media.property-media-illustration { aspect-ratio: auto; max-width: 50rem; background: transparent; border-radius: 0; }
+      .static-property-media.property-media-illustration { height: auto; max-width: 50rem; background: transparent; border-radius: 0; }
       .property-media-illustration img { height: auto; aspect-ratio: 3 / 2; border-radius: 10px; }
       .static-property-media figcaption {
         margin-top: .5rem; color: #465b66; font-size: .8rem;
@@ -69,6 +69,16 @@
       .static-property-withheld {
         padding: 14px 18px; border: 1px solid #daded8; border-radius: 12px; background: var(--site-paper,#f8f4ec);
       }
+      #root .static-property .static-property-viewing {
+        display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px;
+        background: var(--site-blue, #2d5265); color: white; border-radius: 8px; text-decoration: none; font-weight: 600;
+      }
+      .static-property-facts { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; }
+      #root .static-property-facts li { margin: 0; }
+      .static-property :is(.listing-overview,.property-specification,.property-highlights,.static-property-final) { margin-block: 28px; }
+      @media (max-width: 1000px) { .static-property-media:not(.property-media-illustration) { height: 380px; } }
+      @media (max-width: 760px) { .static-property-media:not(.property-media-illustration) { height: 340px; } }
+      @media (max-width: 480px) { .static-property-media:not(.property-media-illustration) { height: clamp(210px, 64vw, 285px); } }
       #root > .static-home { max-width: none; padding: 0; }
       #root .static-home .search-home a { text-decoration: none; }
       #root .static-home .home-search-submit { color: white; min-height: 44px; }
@@ -110,7 +120,6 @@
       @media (max-width: 600px) {
         #root .static-listing-grid { grid-template-columns: minmax(0, 1fr); }
         .static-property-heading { align-items: flex-start; flex-direction: column; }
-        .static-property-media { aspect-ratio: 1.55; }
       }
     </style>
   </head>
