@@ -1,3 +1,4 @@
+import {observeListingImpression} from './lib/traffic-metrics';
 import {homeCover} from './home-lifestyle';
 import {PhoneControls,useShowcase} from './showcase';
 import {useCallback,useEffect,useRef,useState} from 'react';
@@ -96,7 +97,11 @@ function Card({item,lang,query='',eager=false,compare,showFavorite=true,sizes=ca
   const card = listingCardContent(item, lang, rentalSearch);
   const id = item.reference || item.id;
   const ownerLabel = item.mode === 'owner' ? (item.real ? publicationCopy[lang].hybrid : c.owner) : null;
-  return <article className="property-card listing-tile" data-running={gallery?.show.running}>
+  const impression=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    if(item.real&&item.reference&&impression.current)return observeListingImpression(impression.current,item.reference);
+  },[item.real,item.reference]);
+  return <article ref={impression} className="property-card listing-tile" data-running={gallery?.show.running}>
     <a className="property-card-link listing-tile-link" href={propertyPath(lang,id)+query} draggable={false}>
       <div className="listing-tile-media" data-slide={gallery?.show.position} ref={gallery?.show.host} {...gallery?.show.touch}>
         <CardPhoto key={item.image} item={item} disclosure={card.disclosure} missingDisclosure={card.missingDisclosure} eager={eager} sizes={sizes}/>

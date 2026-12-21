@@ -7,7 +7,7 @@ const metrics = vi.hoisted(()=>({source:'facebook'}));
 const publicContext=vi.hoisted(()=>({items:[] as import('../src/listings-data').Listing[],loading:false,error:false}));
 vi.mock('../src/lib/public-listings',()=>({publicListingsEnabled:true,usePublicListings:()=>publicContext}));
 vi.mock('../src/auth', () => ({ useAuth: () => auth }));
-vi.mock('../src/lib/traffic-metrics',()=>({enquiryAnalyticsSource:()=>metrics.source}));
+vi.mock('../src/lib/traffic-metrics',()=>({enquiryAnalyticsSource:()=>metrics.source,trackEngagement:vi.fn(async()=>undefined)}));
 import { EnquiryForm, PublicationEntry } from '../src/enquiry';
 import { parseEnquiry, enquiriesCsv } from '../../supabase/functions/_shared/enquiry';
 import { enquiriesSummaryCsv } from '../../supabase/functions/_shared/enquiry-csv';

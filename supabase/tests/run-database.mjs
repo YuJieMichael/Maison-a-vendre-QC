@@ -29,6 +29,7 @@ try {
     path.join(testsDirectory, 'centris-cloud.sql'),
     path.join(testsDirectory, 'free-listings.sql'),
     path.join(testsDirectory, 'confidential-commercial-listings.sql'),
+    path.join(testsDirectory, 'engagement-metrics.sql'),
   ];
   for (const file of files) {
     try {

@@ -142,3 +142,23 @@ describe('bounded tab-window event deduplication',()=>{
     await metrics.trackPropertyView('100002');expect(send).toHaveBeenCalledTimes(2);
   });
 });
+
+
+it('records only allowlisted engagement actions, deduplicates impressions and excludes QA sessions',async()=>{
+  const metrics=await api();
+  await metrics.trackEngagement('listing_impression','100001');
+  await metrics.trackEngagement('listing_impression','100001');
+  await metrics.trackEngagement('favorite_saved','100001');
+  await metrics.trackEngagement('site_search','',true);
+  await metrics.trackEngagement('site_search','',true);
+  await metrics.trackEngagement('site_search','private text');
+  expect(send.mock.calls.map(call=>JSON.parse((call[1] as RequestInit).body as string))).toEqual([
+    {event:'listing_impression',source:'facebook',reference:'100001'},
+    {event:'favorite_saved',source:'facebook',reference:'100001'},
+    {event:'site_search',source:'facebook',reference:''},
+    {event:'site_search',source:'facebook',reference:''}
+  ]);
+  vi.stubGlobal('location',new URL('https://maisonavendreqc.ca/fr/?qa=1'));
+  await metrics.trackEngagement('calculator_use');
+  expect(send).toHaveBeenCalledTimes(4);
+});

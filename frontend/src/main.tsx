@@ -15,7 +15,7 @@ import {HomeSearchHero} from './home-search-hero';
 import {captureAcquisitionSource} from './lib/acquisition-source';
 import {installGoogleAdsMeasurement,trackSellerFunnelEvent} from './lib/google-ads-measurement.mjs';
 import './google-ads-measurement.css';
-import {trackSiteVisit} from './lib/traffic-metrics';
+import {trackEngagement,trackSiteVisit} from './lib/traffic-metrics';
 import {readEnquiryPreset,readConfidentialRequest,readViewingRequest,readDocumentRequest} from './lib/enquiry-route';
 import {catalogueLocationChanged,inSiteHref,openInSite,returnToResults,scrollToPageStart} from './lib/public-navigation';
 import {SiteUpdate} from "./site-update";
@@ -226,6 +226,8 @@ function App({initialPage}: {initialPage: InitialPage}) {
       if(!event.defaultPrevented&&target?.closest('.home-seller-copy a[href$="#publier"]')){
         trackSellerFunnelEvent('seller_offer_cta_clicked',pathLanguage(location.pathname));
       }
+      const specialist=target?.closest<HTMLElement>('[data-specialist-referral]')?.dataset.specialistReferral;
+      if(!event.defaultPrevented&&(specialist==='hotel-motel'||specialist==='daycare'))void trackEngagement(specialist==='hotel-motel'?'specialist_motel_referral':'specialist_daycare_referral');
       const href=inSiteHref(event);
       if(href){event.preventDefault();if(target?.closest(".listing-back"))returnToResults(href);else openInSite(href);}
     };

@@ -3,7 +3,8 @@ import { enquiryDateRange } from './platform-date.ts';
 
 export const TRAFFIC_SOURCES = ['direct', 'google', 'bing', 'facebook', 'instagram', 'linkedin', 'wechat', 'xiaohongshu', 'other', 'unknown'] as const;
 export type TrafficSource = typeof TRAFFIC_SOURCES[number];
-type TrafficEvent = { event: 'site_visit' | 'property_view'; source: TrafficSource; reference: string };
+const TRAFFIC_EVENTS = ["site_visit","property_view","site_search","search_no_results","listing_impression","favorite_saved","comparison_open","viewing_start","seller_start","calculator_use","newsletter_signup_start","specialist_motel_referral","specialist_daycare_referral"] as const;
+type TrafficEvent = { event: typeof TRAFFIC_EVENTS[number]; source: TrafficSource; reference: string };
 type Environment = (name: string) => string | undefined;
 
 export function trafficSource(value: unknown): TrafficSource {
@@ -14,13 +15,14 @@ export function trafficEvent(value: unknown): TrafficEvent | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const body = value as Record<string, unknown>;
   if (Object.keys(body).some(key => !['event', 'source', 'reference'].includes(key))) return null;
-  if (body.event !== 'site_visit' && body.event !== 'property_view') return null;
+  if (typeof body.event !== 'string' || !(TRAFFIC_EVENTS as readonly string[]).includes(body.event)) return null;
   const source = body.source === undefined ? 'unknown' : trafficSource(body.source);
   if (body.source !== undefined && source !== body.source) return null;
   const reference = body.reference ?? '';
   if (typeof reference !== 'string' || reference.length > 36 || reference !== reference.trim()) return null;
-  if (body.event === 'site_visit' ? reference !== '' : !/^(?:[0-9]+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(reference)) return null;
-  return { event: body.event, source, reference };
+  const propertyEvent=['property_view','listing_impression','favorite_saved'].includes(body.event);
+  if (propertyEvent ? !/^(?:[0-9]+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(reference) : reference !== '') return null;
+  return { event: body.event as TrafficEvent['event'], source, reference };
 }
 
 // Match the submit-enquiry gateway, including the modern publishable-key map.

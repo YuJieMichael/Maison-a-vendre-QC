@@ -1,12 +1,15 @@
+import {engagementEvents} from './lib/traffic-metrics';
 import type {Language} from './seller-copy';
 import {buildCampaignLink} from './lib/campaign-links';
 
 export const trafficEvents=['site_visit','property_view','enquiry_success'] as const;
-export type TrafficCounts=Record<typeof trafficEvents[number],number>;
-export type TrafficSummary={started_at:string|null;days:number;totals:TrafficCounts;sources:({source:string}&TrafficCounts)[];daily:({day:string}&TrafficCounts)[];properties:{reference:string;property_view:number;enquiry_success:number}[]};
+export type TrafficCounts=Record<typeof trafficEvents[number],number>&{engagement_count?:number};
+export const businessEvents=[...engagementEvents,'seller_submission_success','commercial_enquiry_success'] as const;
+export type BusinessCounts=Record<typeof businessEvents[number],number>;
+export type TrafficSummary={started_at:string|null;days:number;totals:TrafficCounts;sources:({source:string}&TrafficCounts)[];daily:({day:string}&TrafficCounts)[];properties:{reference:string;property_view:number;enquiry_success:number}[];engagement?:{startedAt:string;counts:BusinessCounts}};
 const object=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const count=(value:unknown):number=>{if(typeof value!=='number'||!Number.isSafeInteger(value)||value<0)throw Error('invalid_traffic_summary');return value;};
-const counts=(value:Record<string,unknown>):TrafficCounts=>({site_visit:count(value.site_visit),property_view:count(value.property_view),enquiry_success:count(value.enquiry_success)});
+const counts=(value:Record<string,unknown>):TrafficCounts=>({site_visit:count(value.site_visit),property_view:count(value.property_view),enquiry_success:count(value.enquiry_success),...(value.engagement_count===undefined?{}:{engagement_count:count(value.engagement_count)})});
 const dayPattern=/^\d{4}-\d{2}-\d{2}$/;
 
 /** Read contract of the existing staff-only get_traffic_summary RPC. Missing values are never replaced with zero. */
@@ -24,10 +27,17 @@ export function parseTrafficSummary(value:unknown):TrafficSummary{
     if(!object(row)||(typeof row.reference!=='string'&&!(typeof row.reference==='number'&&Number.isSafeInteger(row.reference)))||String(row.reference).length>64)throw Error('invalid_traffic_summary');
     return {reference:String(row.reference),property_view:count(row.property_view),enquiry_success:count(row.enquiry_success)};
   });
-  return {started_at:value.started_at as string|null,days:Number(value.days),totals:counts(value.totals),sources,daily,properties};
+  let engagement:TrafficSummary['engagement'];
+  if(value.engagement!==undefined){
+    if(!object(value.engagement)||typeof value.engagement_started_at!=='string'||!Number.isFinite(Date.parse(value.engagement_started_at)))throw Error('invalid_engagement_summary');
+    const recorded=value.engagement;
+    const counts=Object.fromEntries(businessEvents.map(event=>[event,count(recorded[event])])) as BusinessCounts;
+    engagement={startedAt:value.engagement_started_at,counts};
+  }
+  return {started_at:value.started_at as string|null,days:Number(value.days),totals:counts(value.totals),sources,daily,properties,...(engagement?{engagement}:{})};
 }
 
-export const hasRecordedEvents=(row:TrafficCounts)=>trafficEvents.some(event=>row[event]>0);
+export const hasRecordedEvents=(row:TrafficCounts)=>trafficEvents.some(event=>row[event]>0)||(row.engagement_count??0)>0;
 export function trafficCoverage(summary:TrafficSummary){
   const active=summary.daily.filter(hasRecordedEvents);
   return {firstDay:summary.daily[0]?.day??null,lastDay:summary.daily.at(-1)?.day??null,lastRecordedDay:active.at(-1)?.day??null,daysWithEvents:active.length,daysWithoutRecords:summary.daily.length-active.length,hasEvents:hasRecordedEvents(summary.totals)};

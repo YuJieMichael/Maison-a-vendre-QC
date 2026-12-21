@@ -1,3 +1,4 @@
+import {trackEngagement} from './lib/traffic-metrics';
 import {trackGoogleAdsLead,trackSellerFunnelEvent,trackSellerListingSubmitted} from './lib/google-ads-measurement.mjs';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Language } from './seller-copy';
@@ -149,7 +150,7 @@ export function PublishProperty({lang}:{lang:Language}) {
       <div className="publication-actions"><button type="button" onClick={()=>{setPreview(false);setError(null);}} disabled={busy}>{c.edit}</button><button type="button" className="wide-cta" onClick={()=>void submit()} disabled={busy}>{busy?c.sending:c.submit}</button></div>
     </div>}
     <form className="enquiry-card" hidden={preview} onSubmit={prepare} onChange={()=>{
-      if(publicationEnabled&&!trackedStart.current)trackedStart.current=trackSellerFunnelEvent('seller_listing_started',lang);
+      if(publicationEnabled){void trackEngagement('seller_start');if(!trackedStart.current)trackedStart.current=trackSellerFunnelEvent('seller_listing_started',lang);}
     }}>
       <fieldset disabled={busy||loadingPhotos}><legend>{c.public}</legend><div className="enquiry-grid">
         <label>{c.type} *<select name="type" value={propertyType} onChange={event=>changeType(event.target.value)}>{[...selectablePropertyTypes,'commercial' as const].map(type=><option value={type} key={type}>{listingsCopy[lang].types[type]}</option>)}</select></label>

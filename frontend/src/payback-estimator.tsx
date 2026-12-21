@@ -1,3 +1,4 @@
+import {trackEngagement} from './lib/traffic-metrics';
 import {useId, useState} from 'react';
 import {ChevronDown, TrendingUp} from 'lucide-react';
 import type {Language} from './seller-copy';
@@ -42,7 +43,7 @@ function Slider({label, value, min, max, step, display, badge, onChange}: Slider
   return <div className="payback-slider">
     <label htmlFor={id}>{label}{badge && <small>{badge}</small>}</label>
     <output htmlFor={id}>{display}</output>
-    <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={event => onChange(Number(event.target.value))}/>
+    <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={event => {void trackEngagement('calculator_use');onChange(Number(event.target.value));}}/>
   </div>;
 }
 

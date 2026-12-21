@@ -22,7 +22,7 @@ import {origin, cataloguePath, catalogueHref, propertyPath, updateSeo, categoryC
 import {relatedListings} from './listing-navigation';
 import {SmartSearch} from './smart-search-panel';
 import {DecisionCard} from './decision-card';
-import {trackPropertyView} from './lib/traffic-metrics';
+import {trackEngagement,trackPropertyView} from './lib/traffic-metrics';
 import {queuePropertyQuestions,takeSearchIntent} from './lib/discovery-handoff';
 import {replaceCatalogueLocation} from './lib/public-navigation';
 import {PropertyLocation,propertyMapLinks} from './property-location';
@@ -255,6 +255,17 @@ export function ListingsPage({ lang, hash, handoffReady=true, metricsReady=false
   const filtered = collection==='saved'?selected.filter(item=>library.saved.includes(item.reference||item.id)):collection==='recent'?selected.filter(item=>library.recent.includes(item.reference||item.id)).sort((a,b)=>library.recent.indexOf(a.reference||a.id)-library.recent.indexOf(b.reference||b.id)):selected;
   const invalid = invalidPriceRange(filters);
   const filterPending=!invalid&&filterQuery(filters)!==filterQuery(appliedFilters);
+  const measuredSearch=useRef('');
+  useEffect(()=>{
+    if(!metricsReady||detailId||live.loading||live.error||filterPending||invalid||collection!=='all')return;
+    const search=filterQuery({...appliedFilters,sort:'newest'});
+    if(!search){measuredSearch.current='';return;}
+    if(measuredSearch.current===search)return;
+    measuredSearch.current=search;
+    void trackEngagement('site_search','',true);
+    if(filtered.length===0)void trackEngagement('search_no_results','',true);
+  },[metricsReady,detailId,live.loading,live.error,filterPending,invalid,collection,query,filtered.length]);
+  useEffect(()=>{if(metricsReady&&comparing)void trackEngagement('comparison_open');},[metricsReady,comparing]);
   const feedback=catalogueFeedback[lang];
   const active = (Object.keys(defaultFilters) as (keyof Filters)[]).filter(key => key !== "sort" && Boolean(appliedFilters[key]));
   const extraCount = [filters.baths, filters.mode, filters.parking, filters.outdoor].filter(Boolean).length;
