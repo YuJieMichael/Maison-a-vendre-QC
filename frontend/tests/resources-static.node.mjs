@@ -8,7 +8,7 @@ import {faqDocument} from '../scripts/faq-html.mjs';
 import {resourceSitemap} from '../scripts/resource-seo.mjs';
 import {languageHref,pathLanguage,routeHash} from '../src/seo.ts';
 import {selectHomeResources} from '../src/resource-articles.ts';
-import {publicationIndex} from '../scripts/resource-publication.mjs';
+import {publicationIndex,baselineResourceSlugs} from '../scripts/resource-publication.mjs';
 const languages=['fr','en','zh'];
 const root=new URL('../public/ressources/',import.meta.url);
 const posts=JSON.parse(await readFile(new URL('index.json',root),'utf8'));
@@ -19,7 +19,7 @@ test('excludes drafts and rejects a new edition that repeats passages from anoth
   const source='https://www.quebec.ca/test-resource';
   const base={date:'2026-12-10',status:'published',review:{intent:'Prepare an original property comparison',
    originalContribution:'A tested checklist for recording property characteristics',
-   reviewedOn:'2026-12-09',translationsReviewed:true,sensitivity:'standard',imageRightsReference:'asset-approved',primarySources:[source]}};
+   reviewedOn:'2026-12-09',translationsReviewed:true,sensitivity:'standard',imageRightsReference:'asset-approved',crossDomainReviewReference:'Reviewed specialist domain overlap',primarySources:[source]}};
   const candidate=(slug,title)=>({...base,slug,editions:Object.fromEntries(languages.map(lang=>[
     lang,{title,summary:'A complete introduction to the reporting checklist',imageAlt:'Review illustration',audience:'Property owners'},
   ]))});
@@ -52,7 +52,9 @@ test('excludes drafts and rejects a new edition that repeats passages from anoth
  } finally { await rm(scratch,{recursive:true,force:true}); }
 });
 test('all handoff guides have three complete local editions and images',async()=>{
- assert.equal(posts.length,25);
+ assert(posts.length>=25);
+ assert.equal(new Set(posts.map(post=>post.slug)).size,posts.length);
+ for(const slug of baselineResourceSlugs)assert(posts.some(post=>post.slug===slug));
  for(const post of posts)for(const lang of languages){
   const edition=post.editions[lang];assert(edition.title&&edition.summary);
   const html=await readFile(new URL(`${post.slug}/${lang}/index.html`,root),'utf8');
@@ -75,7 +77,7 @@ test('resource routing is localized and existing catalogue/form routes retain th
   assert.equal(routeHash(`/${lang}/proprietes/100053/`),'#propriete/100053');
   assert.equal(routeHash(`/${lang}/`,'','#acheter'),'#acheter');
  }
- const sitemap=resourceSitemap(posts);assert.equal((sitemap.match(/<loc>/g)||[]).length,84);
+ const sitemap=resourceSitemap(posts);assert.equal((sitemap.match(/<loc>/g)||[]).length,languages.length*(posts.length+3));
  for(const lang of languages)assert(faqItems('hub',lang).some(item=>item.href===`/ressources/publier-une-annonce/${lang}/`));
 });
 test('homepage resources follow new publications and skip drafts and incomplete editions',()=>{

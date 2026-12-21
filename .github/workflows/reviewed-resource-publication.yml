@@ -1,0 +1,84 @@
+name: Reviewed resource publication
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - editorial/queue/**
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+    inputs:
+      create_pr:
+        description: Open a pull request for due, reviewed editions
+        type: boolean
+        default: false
+
+concurrency:
+  group: reviewed-resource-publication
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  reviewed-resources:
+    if: github.repository_id == '1381834923' && github.repository_owner_id == '107652194' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix frontend
+      - name: Test isolated publication, then review the current queue
+        run: |
+          node --test frontend/tests/resources-static.node.mjs frontend/tests/resource-publication-pipeline.node.mjs
+          node frontend/scripts/publish-reviewed-resources.mjs
+      - name: Stage due approved editions
+        if: github.event_name != 'workflow_dispatch' || inputs.create_pr
+        run: node frontend/scripts/publish-reviewed-resources.mjs --apply
+      - name: Validate the candidate production build
+        if: github.event_name != 'workflow_dispatch' || inputs.create_pr
+        run: |
+          if git diff --quiet -- frontend/public/ressources; then
+            echo "No due reviewed editions."
+            exit 0
+          fi
+          npm run build
+      - name: Open publication pull request
+        if: github.event_name != 'workflow_dispatch' || inputs.create_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- frontend/public/ressources
+          if git diff --cached --quiet; then exit 0; fi
+          if [ -n "$(git diff --cached --name-only | grep -v '^frontend/public/ressources/' || true)" ] ||
+             [ -n "$(git diff --cached --diff-filter=D --name-only)" ]; then
+            echo "Unexpected publication changes."
+            exit 1
+          fi
+          branch="automation/reviewed-resources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          if [ "$(gh pr list --base main --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/reviewed-resources"))] | length')" -gt 0 ]; then
+            echo "There is already an open reviewed publication pull request."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -m "Publish due reviewed resources"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Publish due reviewed resources" \
+            --body "All due editions passed editorial validation and the isolated publication and production build checks. Review before merging to main."

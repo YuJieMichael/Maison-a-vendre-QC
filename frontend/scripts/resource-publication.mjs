@@ -4,7 +4,7 @@ import {seoLanguages} from '../src/lib/seo-policy.mjs';
 import {JSDOM} from 'jsdom';
 import {commercialPages} from './commercial-plan.mjs';
 
-const existing = new Set(`acheter-commerce-stock charges-condo-comparer condo-demenagement-ascenseur entrepot-livraisons
+export const baselineResourceSlugs = new Set(`acheter-commerce-stock charges-condo-comparer condo-demenagement-ascenseur entrepot-livraisons
 entreprise-passation fenetres-maison garderie-amenagement garderie-repas hotel-lingerie immeuble-commercial-vacance
 local-commercial-loyer-additionnel loyer-et-electricite maison-chauffee-hiver motel-nuitees plex-compteur-commun
 plex-occupation-revenus preparer-maison-vente terrain-acces-hiver terrain-branchement vendre-commerce-abonnements
@@ -27,14 +27,24 @@ function closeDuplicate(first,second) {
   return comparable>=4&&[...first].filter(passage=>second.has(passage)).length/comparable>=0.65;
 }
 
+
+export function validPrimarySource(value) {
+  if(typeof value!=='string')return false;
+  try {
+    const url=new URL(value);
+    return url.protocol==='https:'&&!url.username&&!url.password&&url.hostname.includes('.');
+  } catch {
+    return false;
+  }
+}
 function validateReview(post) {
   const review=post.review;
   if (post.status!=='published'||!review||!useful(review.intent,12)||!useful(review.originalContribution,30)||
-      !date(review.reviewedOn)||review.reviewedOn>post.date||!review.translationsReviewed||
+      !date(review.reviewedOn)||review.reviewedOn>post.date||review.translationsReviewed!==true||
       !['standard','sensitive'].includes(review.sensitivity)||
       review.sensitivity==='sensitive'&&!useful(review.subjectMatterReviewReference,6)||
-      !useful(review.imageRightsReference,6)||!Array.isArray(review.primarySources)||!review.primarySources.length||
-      review.primarySources.some(source=>!/^https:\/\//i.test(source)||!useful(source,14))) {
+      !useful(review.imageRightsReference,6)||!useful(review.crossDomainReviewReference,12)||!Array.isArray(review.primarySources)||!review.primarySources.length||
+      review.primarySources.some(source=>!validPrimarySource(source))) {
     throw Error('Incomplete editorial review for '+post.slug);
   }
 }
@@ -47,13 +57,13 @@ export async function publicationIndex(root,{checkFiles=true,now=new Date()}={})
   const signatures=new Set();
   const approved=[];
   const commercialIntents=new Set();
-  const compareEditions=checkFiles&&raw.some(post=>post&&!existing.has(post.slug));
+  const compareEditions=checkFiles&&raw.some(post=>post&&!baselineResourceSlugs.has(post.slug));
   const editions=[];
   for (const post of raw) {
     if (!post||!slugPattern.test(post.slug)||slugs.has(post.slug)||!date(post.date)||post.date>today||post.draft||
         (post.updated&&(!date(post.updated)||post.updated<post.date||post.updated>today)))throw Error('Invalid, duplicate or unpublished resource in the public tree');
     slugs.add(post.slug);
-    if (!existing.has(post.slug)){
+    if (!baselineResourceSlugs.has(post.slug)){
       validateReview(post);
       const intent=post.review.commercialIntent;
       if(intent!==undefined||commercialTypes.has(post.propertyType)){
@@ -81,7 +91,7 @@ export async function publicationIndex(root,{checkFiles=true,now=new Date()}={})
             const article=dom.window.document.querySelector('article.resource-story');
             const headings=[...article.querySelectorAll('h2')];
             const links=[...article.querySelectorAll('a[href]')].map(node=>node.getAttribute('href'));
-            if(!existing.has(post.slug)&&(article.textContent.replace(/\s/g,'').length<500||headings.length<2||
+            if(!baselineResourceSlugs.has(post.slug)&&(article.textContent.replace(/\s/g,'').length<500||headings.length<2||
                 !post.review.primarySources.every(source=>links.includes(source))||
                 !links.some(link=>/^\/(?:fr|en|zh|ressources)\//.test(link)))) {
               throw Error('Missing substantive content, cited sources or discovery links '+post.slug+'/'+language);
@@ -100,7 +110,7 @@ export async function publicationIndex(root,{checkFiles=true,now=new Date()}={})
     }
   }
   for(const edition of editions){
-    if(existing.has(edition.slug))continue;
+    if(baselineResourceSlugs.has(edition.slug))continue;
     const duplicate=editions.find(other=>other.slug!==edition.slug&&other.language===edition.language&&
       closeDuplicate(edition.passages,other.passages));
     if(duplicate)throw Error(`Overlapping resource passages: ${edition.slug}/${edition.language} and ${duplicate.slug}`);
