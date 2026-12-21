@@ -291,7 +291,7 @@ async function generate(lang,kind,item,type,city){
   const homeSeed=kind==='home'?`<script type="application/json" id="home-editorial-seed">${JSON.stringify({lang,articles:homeArticles,cities:footerCities}).replaceAll('<','\\u003c')}</script>`:'';
   const rentSeed=kind==='home'&&rentalSeed?homeCardCss+`<script type="application/json" id="home-rentals-seed">${JSON.stringify(rentalSeed).replaceAll('<','\\u003c')}</script>`:'';
   const html=template.replace(/<html lang="[^"]*"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
-    .replace('<head>',()=>'<head>'+(kind==='home'?rentalPreloads.get(lang)||'':kind==='welcome-tax'?taxStyles+taxPreloads:isProperty||isCatalogue?cataloguePreloads:''))
+    .replace(/(<meta\s+charset=[^>]+>)/i,(_,charset)=>charset+(kind==='home'?rentalPreloads.get(lang)||'':kind==='welcome-tax'?taxStyles+taxPreloads:isProperty||isCatalogue?cataloguePreloads:''))
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(meta.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${escape(meta.description)}" />`)
     .replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${origin}${route(lang)}" />\n<meta name="robots" content="index,follow" />\n${alternates}`)

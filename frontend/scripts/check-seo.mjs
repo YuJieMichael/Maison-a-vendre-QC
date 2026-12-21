@@ -78,6 +78,7 @@ const propertyCount=urls.filter(url=>/\/proprietes\/\d+\/$/.test(new URL(url).pa
 for(const url of urls){
   const route=new URL(url).pathname;
   const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
+  assert(/<meta\s+charset=["']?utf-8["']?\s*\/?\s*>/i.test(Buffer.from(html).subarray(0,1024).toString('utf8')),'UTF-8 declaration must appear in the first 1,024 bytes '+url);
   const doc=new JSDOM(html).window.document;
   validateDiscovery(doc,url,coreXml);
   assert.equal(doc.querySelector('link[rel=canonical]').href,url);
@@ -283,6 +284,7 @@ for(const url of resourceUrls){
   const route=new URL(url).pathname;
   const lang=route.split('/')[route.startsWith('/ressources/')?3:1];
   const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
+  assert(/<meta\s+charset=["']?utf-8["']?\s*\/?\s*>/i.test(Buffer.from(html).subarray(0,1024).toString('utf8')),'UTF-8 declaration must appear in the first 1,024 bytes '+url);
   const doc=new JSDOM(html,{url}).window.document;
   validateDiscovery(doc,url,resourcesXml);
   if(route.startsWith('/ressources/')&&route!==sellerGuidePath(lang)){
@@ -308,6 +310,7 @@ for(const url of commercialUrls){
   const lang=route.split('/')[1];
   assert(/^\/(?:en|fr|zh)\/commercial\/(?:[a-z0-9-]+\/)?$/.test(route));
   const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
+  assert(/<meta\s+charset=["']?utf-8["']?\s*\/?\s*>/i.test(Buffer.from(html).subarray(0,1024).toString('utf8')),'UTF-8 declaration must appear in the first 1,024 bytes '+url);
   const doc=new JSDOM(html,{url}).window.document;
   validateDiscovery(doc,url,commercialXml);
   if(doc.querySelector('[data-commercial-tool]')){
