@@ -59,7 +59,12 @@ try {
           assert.equal(await page.locator('main form').first().evaluate(form=>form.checkValidity()),false,'Empty enquiry is valid');
         });
         const article=await checkPage(page,site.sampleArticle);
-        const auth=await checkPage(page,origin+(origin.includes('motel')?'/fr/compte/':'/fr/#login'),async()=>{await page.locator('input[type=email]').first().waitFor({state:'visible',timeout:12000});});
+        const auth=await checkPage(page,origin+(origin.includes('motel')?'/fr/compte/':'/fr/#login'),async()=>{
+          if(origin.includes('garderie')){
+            // Garderie has isolated public intake and no configured account service.
+            await page.locator('main .auth-notice a[href="#acheter"],main input[type=email]').first().waitFor({state:'visible',timeout:12000});
+          }else await page.locator('main input[type=email]:visible').first().waitFor({state:'visible',timeout:12000});
+        });
         if(findings.length)throw Error(findings.join(' | '));
         checks.push({origin,viewport:viewport.width,home,catalogue,property,article,auth});
       }catch(error){errors.push({origin,viewport:viewport.width,error:error.message,findings});}
