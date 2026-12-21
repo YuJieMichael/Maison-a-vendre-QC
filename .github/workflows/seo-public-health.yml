@@ -43,3 +43,43 @@ jobs:
           path: seo-health/
           if-no-files-found: warn
           retention-days: 30
+
+  network:
+    if: github.repository_id == '1381834923' && github.repository_owner_id == '107652194' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Retrieve the previous healthy snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          previous=$(gh run list --workflow seo-public-health.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$previous" ]; then
+            gh run download "$previous" --name public-network-health --dir health-previous || echo 'No prior combined health snapshot'
+          fi
+      - name: Check all three public sitemaps and linked URLs
+        env:
+          SEO_PUBLIC_CATALOGUE_KEY: ${{ vars.SEO_PUBLIC_CATALOGUE_KEY }}
+        run: node scripts/public-network-health.mjs
+      - name: Check public browser navigation and form readiness
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.66.0
+          HEALTH_CHROME_PATH=$(which google-chrome) node scripts/public-browser-health.mjs
+      - name: Retain combined health evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-network-health
+          path: public-health/
+          if-no-files-found: warn
+          retention-days: 30

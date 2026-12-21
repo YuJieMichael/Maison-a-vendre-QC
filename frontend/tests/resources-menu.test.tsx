@@ -3,35 +3,31 @@ import {act} from 'react';
 import {createRoot} from 'react-dom/client';
 import {expect, it, vi} from 'vitest';
 import {ResourcesMenu} from '../src/resources-menu';
+import {resourceHubPath} from '../src/resource-articles';
+import {faqPath} from '../src/faq-routes';
+import {welcomeTaxPath} from '../src/seo';
 
-it.each([true, false])('keeps the resource links open on repeated activation (hover: %s)', async hover => {
+it.each(['fr','en','zh'] as const)('renders separate direct links and identifies the active route (%s)', async lang => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  vi.stubGlobal('matchMedia', () => ({matches: hover}));
-  const container = document.createElement('div');
+  const original=location.pathname;
+  const container=document.createElement('div');
   document.body.append(container);
-  const root = createRoot(container);
-
+  const root=createRoot(container);
+  const navigate=vi.fn();
+  const paths=[resourceHubPath(lang),faqPath(lang),welcomeTaxPath(lang)];
   try {
-    await act(async () => root.render(<ResourcesMenu lang="fr" active={false} onNavigate={vi.fn()} />));
-    const menu = container.querySelector('details')!;
-    const trigger = menu.querySelector('summary')!;
-    const enter = new PointerEvent('pointerover', {bubbles: true, pointerType: hover ? 'mouse' : 'touch'});
-    await act(async () => { trigger.dispatchEvent(enter); });
-    expect(menu.open).toBe(hover);
-
-    await act(async () => trigger.click());
-    expect(menu.open).toBe(true);
-    await act(async () => trigger.click());
-    expect(menu.open).toBe(true);
-
-    menu.querySelector('a')!.focus();
-    const escape = new KeyboardEvent('keydown', {key: 'Escape', bubbles: true});
-    await act(async () => { document.activeElement!.dispatchEvent(escape); });
-    expect(menu.open).toBe(false);
-    expect(document.activeElement).toBe(trigger);
+    for(const path of paths){
+      history.replaceState(null,'',path);
+      await act(async()=>root.render(<ResourcesMenu lang={lang} active onNavigate={navigate}/>));
+      const links=[...container.querySelectorAll('a')];
+      expect(links.map(link=>link.getAttribute('href'))).toEqual(paths);
+      expect(container.querySelector('details')).toBeNull();
+      expect(links.filter(link=>link.getAttribute('aria-current')==='page').map(link=>link.getAttribute('href'))).toEqual([path]);
+      await act(async()=>links.find(link=>link.getAttribute('href')===path)!.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})));
+    }
+    expect(navigate).toHaveBeenCalledTimes(3);
   } finally {
-    await act(async () => root.unmount());
-    container.remove();
-    vi.unstubAllGlobals();
+    history.replaceState(null,'',original);
+    await act(async()=>root.unmount());container.remove();vi.unstubAllGlobals();
   }
 });
