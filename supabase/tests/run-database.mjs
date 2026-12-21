@@ -30,6 +30,7 @@ try {
     path.join(testsDirectory, 'free-listings.sql'),
     path.join(testsDirectory, 'confidential-commercial-listings.sql'),
     path.join(testsDirectory, 'engagement-metrics.sql'),
+    path.join(testsDirectory, 'permanent-projection-integrity.sql'),
   ];
   for (const file of files) {
     try {
