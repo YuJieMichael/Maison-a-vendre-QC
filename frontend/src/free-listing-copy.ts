@@ -88,3 +88,21 @@ export const freeListingCopy: Record<Language, {
 export function freeUntil(iso: string, lang: Language) {
   return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : `${lang}-CA`, { dateStyle: 'medium' }).format(new Date(iso));
 }
+
+export const permanentListingCopy: Record<Language,{title:string;description:string;savedNote:string}> = {
+  fr: {
+    title: 'Publication permanente',
+    description: 'Votre compte autorisé permet une publication sans date d’expiration automatique, après approbation.',
+    savedNote: 'Après approbation, votre annonce reste publiée jusqu’à son retrait autorisé.',
+  },
+  en: {
+    title: 'Permanent publication',
+    description: 'Your authorized account is eligible for publication without an automatic expiry date, once approved.',
+    savedNote: 'After approval, your listing remains published until authorized removal.',
+  },
+  zh: {
+    title: '长期发布',
+    description: '您的授权账户可在审核通过后长期发布房源，不设自动到期日期。',
+    savedNote: '审核通过后，您的房源将持续展示，直至获得授权后下架。',
+  },
+};

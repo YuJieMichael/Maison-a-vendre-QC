@@ -14,7 +14,7 @@ Deno.serve(async request=>{
   const origin='https://maisonavendreqc.ca';
   const requestOrigin=request.headers.get('origin');
   const allowed=[origin,'https://proprieteenvente.ca','http://127.0.0.1:5173'];
-  const headers={'Access-Control-Allow-Origin':allowed.includes(requestOrigin||'')?requestOrigin!:origin,'Access-Control-Allow-Headers':'content-type,apikey','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store','Vary':'Origin'};
+  const headers={'Access-Control-Allow-Origin':allowed.includes(requestOrigin||'')?requestOrigin!:origin,'Access-Control-Allow-Headers':'content-type,apikey,authorization','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store','Vary':'Origin'};
   const reply=(status:number,body:unknown)=>Response.json(body,{status,headers});
   if(!allowed.includes(requestOrigin||''))return reply(403,{error:'forbidden'});
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
@@ -28,15 +28,26 @@ Deno.serve(async request=>{
     const salt=Deno.env.get('ENQUIRY_RATE_SALT') || secret;
     if(!secret||!salt)return reply(503,{error:'unavailable'});
     const db=createClient(Deno.env.get('SUPABASE_URL')!,secret,{auth:{persistSession:false}});
+    // Only Auth-verified bearer tokens can attach a submission to an account.
+    const authorization=request.headers.get('authorization');
+    let userId:string|undefined;
+    if(authorization){
+      const token=/^Bearer ([^\s]+)$/i.exec(authorization)?.[1];
+      if(!token)return reply(401,{error:'unauthorized'});
+      const {data,error}=await db.auth.getUser(token);
+      if(error||!data.user?.email_confirmed_at)return reply(401,{error:'unauthorized'});
+      userId=data.user.id;
+    }
     const paths=input.photos.map((photo,i)=>`${input.id}/${i}.${photo.ext}`);
     const clientHash=await digest(salt+(request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'unknown'));
-    const reservation=input.property.confidential?'reserve_confidential_listing':'reserve_listing';
-    const reserved=await db.rpc(reservation,{p_id:input.id,p_fingerprint:fingerprint,p_property:input.property,p_contact:input.contact,p_paths:paths,p_client_hash:clientHash});
+    const reservation=userId?'reserve_authenticated_listing':input.property.confidential?'reserve_confidential_listing':'reserve_listing';
+    const reserved=await db.rpc(reservation,{p_id:input.id,p_fingerprint:fingerprint,p_property:input.property,p_contact:input.contact,p_paths:paths,p_client_hash:clientHash,...(userId?{p_user_id:userId}:{})});
     if(reserved.error)return reply(reserved.error.message.includes('rate_limit')?429:503,{error:'not_saved'});
-    const receipt=await db.from('listing_submissions').select('listing_number').eq('id',input.id).single();
+    const receipt=await db.from('listing_submissions').select('listing_number,permanent_publication').eq('id',input.id).single();
     if(receipt.error||!receipt.data?.listing_number)throw Error('reference_unavailable');
     const reference=String(receipt.data.listing_number);
-    if(reserved.data!=='uploading')return reply(200,{ok:true,reference});
+    const permanentPublication=receipt.data.permanent_publication===true;
+    if(reserved.data!=='uploading')return reply(200,{ok:true,reference,permanentPublication});
     for(let i=0;i<input.photos.length;i++){
       const photo=input.photos[i];
       // Retried uploads are immutable: existing objects are never overwritten.
@@ -50,6 +61,6 @@ Deno.serve(async request=>{
     }
     const saved=await db.from('listing_submissions').update({status:'pending',video_path:videoPath}).eq('id',input.id).eq('status','uploading');
     if(saved.error)throw saved.error;
-    return reply(200,{ok:true,reference});
+    return reply(200,{ok:true,reference,permanentPublication});
   }catch{return reply(503,{error:'not_saved'});}
 });
