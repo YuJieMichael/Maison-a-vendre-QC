@@ -26,3 +26,6 @@ jobs:
       - run: npm run test:domains
       - run: npm run build
       - run: npm --prefix frontend test -- tests/seo.test.ts tests/city-pages.test.ts tests/seller-popup-analytics.test.ts
+      - run: npm install --no-save --package-lock=false --prefix frontend playwright@1.66.0
+      - run: node frontend/node_modules/playwright/cli.js install --with-deps webkit
+      - run: node frontend/tests/browser-compatibility.mjs
