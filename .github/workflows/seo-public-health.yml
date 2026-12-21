@@ -1,0 +1,45 @@
+name: Public production SEO and inventory health
+
+on:
+  schedule:
+    - cron: '37 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-production-seo-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    if: github.repository_id == '1381834923' && github.repository_owner_id == '107652194' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Verify production sitemap and catalogue revision without mutations
+        env:
+          SEO_CRAWL_BUDGET: '5000'
+          SEO_PUBLIC_CATALOGUE_URL: ${{ vars.SEO_PUBLIC_CATALOGUE_URL }}
+          SEO_PUBLIC_CATALOGUE_KEY: ${{ vars.SEO_PUBLIC_CATALOGUE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p seo-health
+          node scripts/run-seo-monitor.mjs | tee seo-health/crawl.json
+          node scripts/run-seo-monitor.mjs --catalogue-only | tee seo-health/catalogue.json
+          node --input-type=module -e 'import fs from "node:fs";const crawl=JSON.parse(fs.readFileSync("seo-health/crawl.json"));const catalogue=JSON.parse(fs.readFileSync("seo-health/catalogue.json"));if(!crawl.sitemapUrls||crawl.verifiedEligible!==crawl.sitemapUrls||crawl.pagesChecked!==crawl.sitemapUrls||catalogue.catalogueBuild!=="current"||catalogue.count<1)throw Error("Production sitemap or catalogue revision requires investigation");'
+      - name: Retain public health evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-seo-health-${{ github.run_id }}
+          path: seo-health/
+          if-no-files-found: warn
+          retention-days: 30
