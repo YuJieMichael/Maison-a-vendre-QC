@@ -4,12 +4,14 @@ import {createRoot} from 'react-dom/client';
 import {beforeEach,afterEach,it,expect,vi} from 'vitest';
 import {NewsletterGate} from '../src/newsletter-gate';
 import {suppressNewsletter} from '../src/lib/newsletter-session';
+const senderStub=vi.hoisted(()=>vi.fn());
+vi.mock('../src/lib/newsletter-api',()=>({newsletterSender:senderStub,subscribeNewsletter:vi.fn()}));
 vi.mock('../src/newsletter-banner',()=>({NewsletterBanner:({eligible,lang}:{eligible:boolean;lang:string})=>eligible?<aside>{lang}</aside>:null}));
 let root:ReturnType<typeof createRoot>,host:HTMLDivElement,visibility='visible';
 const render=async(eligible=true,lang:'fr'|'en'|'zh'='fr')=>act(async()=>root.render(<NewsletterGate lang={lang} eligible={eligible}/>));
 const advance=async(ms:number)=>act(async()=>vi.advanceTimersByTime(ms));
 beforeEach(()=>{
- vi.useFakeTimers();Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});
+ senderStub.mockResolvedValue({name:'Example sender',mailingAddress:'Example address',email:'mail@example.test'});vi.useFakeTimers();Object.assign(globalThis,{IS_REACT_ACT_ENVIRONMENT:true});
  vi.stubGlobal('matchMedia',()=>({matches:false}));
  localStorage.clear();sessionStorage.clear();visibility='visible';
  vi.spyOn(document,'visibilityState','get').mockImplementation(()=>visibility as DocumentVisibilityState);
@@ -37,4 +39,10 @@ it('preloads the photo shortly before eligibility, without opening the modal ear
  expect(document.querySelector('link#newsletter-photo-preload')?.getAttribute('type')).toBe('image/avif');
  expect(host.querySelector('aside')).toBeNull();
  await advance(5000);expect(host.textContent).toBe('fr');
+});
+it('does not offer an unavailable production subscription or preload its visual',async()=>{
+ senderStub.mockResolvedValue(null);
+ await render();await advance(60000);await act(async()=>vi.dynamicImportSettled());
+ expect(host.querySelector('aside')).toBeNull();
+ expect(document.getElementById('newsletter-photo-preload')).toBeNull();
 });

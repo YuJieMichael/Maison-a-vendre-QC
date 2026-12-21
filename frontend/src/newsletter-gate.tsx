@@ -1,6 +1,7 @@
 import {lazy, Suspense, useEffect, useState} from 'react';
 import type {Language} from './seller-copy';
 import type {NewsletterSubscribe} from './newsletter-banner';
+import {newsletterSender,subscribeNewsletter,type NewsletterSender} from './lib/newsletter-api';
 import {advanceNewsletterTime, newsletterDelay, newsletterSuppressed, readNewsletterTime, saveNewsletterTime} from './lib/newsletter-session';
 
 const loadBanner = () => import('./newsletter-banner');
@@ -10,6 +11,14 @@ const photoLeadTime = 5_000;
 export function NewsletterGate({lang, eligible, subscribe}: {lang: Language; eligible: boolean; subscribe?: NewsletterSubscribe}) {
   const [warm, setWarm] = useState(false);
   const [ready, setReady] = useState(false);
+  const [sender,setSender]=useState<NewsletterSender|null>(null);
+  const available=!!subscribe||!!sender;
+  useEffect(()=>{
+    if(!warm||!eligible||subscribe||newsletterSuppressed())return;
+    let active=true;
+    void newsletterSender().then(result=>{if(active)setSender(result);});
+    return ()=>{active=false;};
+  },[warm,eligible,subscribe]);
 
   useEffect(() => {
     if (newsletterSuppressed()) return;
@@ -40,15 +49,15 @@ export function NewsletterGate({lang, eligible, subscribe}: {lang: Language; eli
   }, []);
 
   useEffect(() => {
-    if (!warm || !eligible || newsletterSuppressed() || document.visibilityState !== 'visible') return;
+    if (!warm || !eligible || !available || newsletterSuppressed() || document.visibilityState !== 'visible') return;
     void import('./newsletter-photo').then(module => {
       if (document.visibilityState === 'visible' && !newsletterSuppressed()) module.preloadNewsletterPhoto();
     }).catch(() => { /* The picture can still load when the modal opens. */ });
     void loadBanner().catch(() => { /* Let React handle module errors if the modal is opened. */ });
     if (lang !== 'zh') void document.fonts?.load('530 60px "Cormorant Garamond"').catch(() => {});
-  }, [warm, eligible, lang]);
+  }, [warm, eligible, lang,available]);
 
-  return ready && eligible
-    ? <Suspense fallback={null}><Banner lang={lang} eligible={eligible} subscribe={subscribe} /></Suspense>
+  return ready && eligible && available
+    ? <Suspense fallback={null}><Banner lang={lang} eligible={eligible} subscribe={subscribe??subscribeNewsletter} sender={sender??undefined} /></Suspense>
     : null;
 }
