@@ -3,8 +3,8 @@ import type {CommercialPage} from './commercial-content-types.ts';
 export const commercialCollections = [
   {
     id:'commercial-hub',intent:'explore-quebec-commercial-acquisitions',sector:'all',kind:'hub',
-    related:['hotels-for-sale','motels-for-sale','restaurants-for-sale','daycare-acquisition','business-records','commercial-building','income-properties','commercial-land','selling-commercial'],
-    resources:['local-commercial-loyer-additionnel'],sources:['purchase'],updated:'2026-12-15',review:'editorial-ready',
+    related:['hotels-for-sale','motels-for-sale','laurentides-lodging','hotel-acquisition','motel-evaluation','hotel-occupancy-tool','selling-hospitality','restaurants-for-sale','restaurant-acquisition','restaurant-equipment','restaurant-premises','restaurant-margin','restaurant-seller','daycare-acquisition','daycare-premises','daycare-status','daycare-seller','business-records','commercial-building','income-properties','commercial-land','selling-commercial'],
+    resources:['local-commercial-loyer-additionnel'],sources:['purchase'],updated:'2026-12-21',review:'editorial-ready',
     editions:{
       en:{slug:'',title:'Commercial real estate and business acquisitions in Québec',intro:'Explore Québec commercial listings and practical acquisition guides for hotels, restaurants, daycares and other operating businesses.',sections:[
         ['What are you buying?', 'Establish whether the asking price covers the operating business, the property or both. Ask for a written list of included assets, leases and exclusions before comparing two asking prices. Look for a separate description of the premises and the assets that generate income.'],
