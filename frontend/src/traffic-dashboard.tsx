@@ -3,13 +3,60 @@ import {ArrowUpRight,BarChart3,Copy,RefreshCw,ShieldCheck} from 'lucide-react';
 import {useAuth} from './auth';
 import {supabase} from './lib/supabase';
 import type {Language} from './seller-copy';
-import {hasRecordedEvents,hotelCampaignChannels,hotelCampaignLink,parseTrafficSummary,trafficCoverage,type HotelCampaignChannel,type TrafficSummary} from './traffic-dashboard-data';
+import {businessEvents,hasRecordedEvents,hotelCampaignChannels,hotelCampaignLink,parseTrafficSummary,trafficCoverage,type HotelCampaignChannel,type TrafficSummary} from './traffic-dashboard-data';
 import './traffic-dashboard.css';
 
 const copy={
   en:{title:'Recorded website activity',intro:'Counts of recorded events, grouped by platform, reporting date and property.',staff:'Verified staff access is required to view these private statistics.',period:'Reporting window',days:'days',refresh:'Refresh',loading:'Loading recorded activity…',error:'Statistics could not be loaded. No visitor count can be inferred from this error.',retry:'Try again',unconfigured:'The statistics service is not configured.',permission:'Staff access could not be verified by the reporting service. Return to staff verification before retrying.',events:{site_visit:'Site-visit events',property_view:'Property-view events',enquiry_success:'Successful enquiry events'},definition:'These are recorded event counts, not unique visitors. Repeat actions may count again. They do not provide a visitor-based conversion rate.',started:'Recording configured since (UTC)',last:'Latest day with recorded events in this window',unknown:'Not provided',noneRecorded:'None in this window',window:'Dates in this report',recordedDays:'Days with at least one recorded event',coverage:'Recording coverage',empty:'No events were returned for this window. This means no recorded events, not zero visitors.',gap:'Some reporting days have no recorded events. Missing records do not show whether the site had visitors or whether collection was working.',health:'The latest event date is not a collection-health heartbeat. No continuous coverage is inferred.',noRecord:'No recorded event · traffic unknown',source:'Platform source',direct:'Direct / no identified referral',other:'Other / partner referral',unknownSource:'Unknown',daily:'By reporting date',bySource:'By platform source',byProperty:'By property reference',date:'Date',reference:'Property reference',noSources:'No source records for this window.',noProperties:'No property-specific records for this window.',noDaily:'No daily records were returned.',viewProperty:'View property',recorded:'recorded',links:'Hotel campaign links',linksIntro:'Choose a page language and platform, then copy the public category link for promotion.',language:'Destination language',channel:'Promotion channel',channels:{facebook:'Facebook page or group',wechat:'WeChat',linkedin:'LinkedIn',partner:'Partner referral'},link:'Generated public link',copy:'Copy link',copied:'Link copied.',copyFailed:'Automatic copy was unavailable. Select and copy the complete link below.',attribution:'The current report groups events by platform source. Facebook pages, posts and groups are combined. Campaign and medium labels in the URL are not separate breakdowns in this report.',public:'These links open public hotel-category pages; they contain no account information.',linksNote:'Creating or copying a link does not publish a post or send a message.'},
   fr:{title:'Activité enregistrée du site',intro:'Nombre d’événements enregistrés, regroupés par plateforme, date du rapport et propriété.',staff:'L’accès vérifié du personnel est nécessaire pour consulter ces statistiques privées.',period:'Période du rapport',days:'jours',refresh:'Actualiser',loading:'Chargement de l’activité enregistrée…',error:'Impossible de charger les statistiques. Cette erreur ne permet pas de déduire le nombre de visiteurs.',retry:'Réessayer',unconfigured:'Le service de statistiques n’est pas configuré.',permission:'Le service de rapport n’a pas pu vérifier l’accès du personnel. Revenez à la vérification avant de réessayer.',events:{site_visit:'Événements de visite du site',property_view:'Événements de consultation de propriété',enquiry_success:'Événements de demande envoyée avec succès'},definition:'Il s’agit de nombres d’événements enregistrés, pas de visiteurs uniques. Des actions répétées peuvent être comptées à nouveau. Aucun taux de conversion par visiteur n’en est déduit.',started:'Enregistrement configuré depuis (UTC)',last:'Dernier jour avec des événements enregistrés dans cette période',unknown:'Non renseigné',noneRecorded:'Aucun dans cette période',window:'Dates de ce rapport',recordedDays:'Jours avec au moins un événement enregistré',coverage:'Couverture de l’enregistrement',empty:'Aucun événement retourné pour cette période. Cela signifie aucune trace enregistrée, pas zéro visiteur.',gap:'Certains jours du rapport n’ont aucun événement enregistré. Ces données manquantes ne prouvent ni l’absence de visiteurs ni le bon fonctionnement de la collecte.',health:'La date du dernier événement n’est pas un signal de santé de la collecte. Elle ne prouve pas une couverture continue.',noRecord:'Aucune trace enregistrée · fréquentation inconnue',source:'Plateforme d’origine',direct:'Direct / provenance non identifiée',other:'Autre / recommandation partenaire',unknownSource:'Inconnue',daily:'Par date du rapport',bySource:'Par plateforme d’origine',byProperty:'Par référence de propriété',date:'Date',reference:'Référence de propriété',noSources:'Aucune origine enregistrée pour cette période.',noProperties:'Aucun enregistrement lié à une propriété dans cette période.',noDaily:'Aucun enregistrement quotidien retourné.',viewProperty:'Voir la propriété',recorded:'enregistrés',links:'Liens de campagne hôtels',linksIntro:'Choisissez la langue de la page et la plateforme, puis copiez le lien public de la catégorie.',language:'Langue de destination',channel:'Canal de promotion',channels:{facebook:'Page ou groupe Facebook',wechat:'WeChat',linkedin:'LinkedIn',partner:'Recommandation partenaire'},link:'Lien public généré',copy:'Copier le lien',copied:'Lien copié.',copyFailed:'La copie automatique est indisponible. Sélectionnez et copiez le lien complet ci-dessous.',attribution:'Ce rapport regroupe les événements par plateforme. Les pages, publications et groupes Facebook sont réunis. Les libellés de campagne et de support dans l’URL ne sont pas des ventilations distinctes de ce rapport.',public:'Ces liens ouvrent les catégories publiques d’hôtels; ils ne contiennent aucune information de compte.',linksNote:'Créer ou copier un lien ne publie rien et n’envoie aucun message.'},
   zh:{title:'网站已记录活动',intro:'查看按平台来源、报告日期及房源汇总的记录事件数。',staff:'这些统计保持私密，仅完成验证的工作人员可以查看。',period:'报告时间段',days:'天',refresh:'刷新',loading:'正在加载活动记录…',error:'统计加载失败，不能据此判断网站访客数量。',retry:'重试',unconfigured:'统计读取服务尚未配置。',permission:'统计服务未能确认工作人员权限，请先返回完成工作人员验证后再重试。',events:{site_visit:'网站访问记录事件数',property_view:'房源浏览记录事件数',enquiry_success:'咨询成功记录事件数'},definition:'这里统计已记录的事件，不是独立访客；重复操作可能再次计数。不能据此计算按独立访客划分的转化率。',started:'记录配置起始时间（UTC）',last:'选定时间段最近有事件记录的日期',unknown:'未提供',noneRecorded:'此时间段暂无',window:'本报告日期范围',recordedDays:'至少有一条事件记录的天数',coverage:'记录覆盖情况',empty:'本时间段没有返回事件记录。这表示暂无记录，不能理解为零访客。',gap:'部分报告日期未收到事件记录。缺少记录不能证明当天没有访客，也不能证明采集正常。',health:'最近事件日期并非采集健康心跳，不能由此推断持续完整采集。',noRecord:'暂无事件记录 · 访问情况未知',source:'平台来源',direct:'直接访问／未识别的推荐来源',other:'其他／合作转介',unknownSource:'未知来源',daily:'按报告日期',bySource:'按平台来源',byProperty:'按房源编号',date:'日期',reference:'房源编号',noSources:'本时间段暂无来源记录。',noProperties:'本时间段暂无对应房源的记录。',noDaily:'未返回每日记录。',viewProperty:'查看房源',recorded:'已记录',links:'酒店推广链接',linksIntro:'选择页面语言和平台，复制酒店分类的公开推广链接。',language:'目标页面语言',channel:'推广渠道',channels:{facebook:'Facebook 专页或群组',wechat:'WeChat 微信',linkedin:'LinkedIn',partner:'合作转介'},link:'生成的公开链接',copy:'复制链接',copied:'已复制链接。',copyFailed:'未能自动复制，请选中下方完整链接后手动复制。',attribution:'当前统计仅按平台来源归因；Facebook 专页、帖子和群组会合并计数。链接中的 campaign 与 medium 标签不会在本报告中分别统计。',public:'链接仅打开公开酒店分类页面，不含账号资料。',linksNote:'生成或复制链接不会发布帖子，也不会向他人发送消息。'},
+} as const;
+const businessLabels={
+  "en": {
+    "site_search": "Searches",
+    "search_no_results": "Zero-result searches",
+    "listing_impression": "Visible listing impressions",
+    "favorite_saved": "Favorites added",
+    "comparison_open": "Comparisons opened",
+    "viewing_start": "Viewing forms opened",
+    "seller_start": "Listing forms started",
+    "calculator_use": "Calculator interactions",
+    "newsletter_signup_start": "Newsletter signup attempts",
+    "specialist_motel_referral": "Motel referrals",
+    "specialist_daycare_referral": "Daycare referrals",
+    "seller_submission_success": "Completed listing submissions",
+    "commercial_enquiry_success": "Completed commercial enquiries"
+  },
+  "fr": {
+    "site_search": "Recherches",
+    "search_no_results": "Recherches sans résultat",
+    "listing_impression": "Impressions visibles des annonces",
+    "favorite_saved": "Ajouts aux favoris",
+    "comparison_open": "Comparaisons ouvertes",
+    "viewing_start": "Formulaires de visite ouverts",
+    "seller_start": "Formulaires de publication commencés",
+    "calculator_use": "Interactions avec un calculateur",
+    "newsletter_signup_start": "Tentatives d’inscription à l’infolettre",
+    "specialist_motel_referral": "Renvois vers Motel",
+    "specialist_daycare_referral": "Renvois vers Garderie",
+    "seller_submission_success": "Annonces soumises avec succès",
+    "commercial_enquiry_success": "Demandes commerciales reçues"
+  },
+  "zh": {
+    "site_search": "房源搜索",
+    "search_no_results": "无结果搜索",
+    "listing_impression": "可见房源曝光",
+    "favorite_saved": "新增收藏",
+    "comparison_open": "打开对比",
+    "viewing_start": "打开看房表单",
+    "seller_start": "开始发布房源",
+    "calculator_use": "计算器互动",
+    "newsletter_signup_start": "尝试订阅简报",
+    "specialist_motel_referral": "转至旅馆网站",
+    "specialist_daycare_referral": "转至幼儿园网站",
+    "seller_submission_success": "成功提交房源",
+    "commercial_enquiry_success": "已收到商业询盘"
+  }
 } as const;
 const locale=(lang:Language)=>lang==='zh'?'zh-CN':`${lang}-CA`;
 const formatDay=(day:string,lang:Language)=>new Intl.DateTimeFormat(locale(lang),{dateStyle:'medium',timeZone:'UTC'}).format(new Date(`${day}T12:00:00Z`));
@@ -69,6 +116,7 @@ export function TrafficDashboard({lang}:{lang:Language}){
     {error&&<div role="alert" className="traffic-error"><p>{c[error]}</p><button type="button" onClick={()=>void load()}>{c.retry}</button></div>}
     {summary&&coverage&&<>
       <div className="traffic-metrics">{(['site_visit','property_view','enquiry_success'] as const).map(event=><article key={event}><span>{c.events[event]}</span><strong>{number(summary.totals[event])}</strong><small>{c.recorded}</small></article>)}</div><p className="traffic-small">{c.definition}</p>
+      {summary.engagement&&<section aria-labelledby={`${id}-engagement`}><h3 id={`${id}-engagement`}>{({fr:'Interactions et conversions',en:'Engagement and conversions',zh:'互动与转化'})[lang]}</h3><p className="traffic-small">{({fr:'Enregistrement de ces événements depuis le',en:'These events have been recorded since',zh:'这些事件的记录始于'})[lang]} {new Intl.DateTimeFormat(locale(lang),{dateStyle:'medium',timeZone:'UTC'}).format(new Date(summary.engagement.startedAt))}.</p><div className="traffic-metrics">{businessEvents.map(event=><article key={event}><span>{businessLabels[lang][event]}</span><strong>{number(summary.engagement!.counts[event])}</strong><small>{c.recorded}</small></article>)}</div></section>}
       <section className="traffic-coverage" aria-labelledby={`${id}-coverage`}><h3 id={`${id}-coverage`}>{c.coverage}</h3><dl><div><dt>{c.started}</dt><dd>{summary.started_at?new Intl.DateTimeFormat(locale(lang),{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'}).format(new Date(summary.started_at)):c.unknown}</dd></div><div><dt>{c.window}</dt><dd>{coverage.firstDay&&coverage.lastDay?`${formatDay(coverage.firstDay,lang)} – ${formatDay(coverage.lastDay,lang)}`:c.unknown}</dd></div><div><dt>{c.last}</dt><dd>{coverage.lastRecordedDay?formatDay(coverage.lastRecordedDay,lang):c.noneRecorded}</dd></div><div><dt>{c.recordedDays}</dt><dd>{coverage.daysWithEvents} / {summary.daily.length}</dd></div></dl>
         {!coverage.hasEvents&&<p className="traffic-missing" role="status">{c.empty}</p>}{coverage.daysWithoutRecords>0&&<p className="traffic-missing">{c.gap}</p>}<p className="traffic-small">{c.health}</p>
       </section>

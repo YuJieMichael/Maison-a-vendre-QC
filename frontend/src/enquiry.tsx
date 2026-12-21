@@ -12,7 +12,7 @@ import { publicationCopy } from './publication-copy';
 import { assistanceIds, enquiryOptions } from './enquiry-options';
 import { useAuth } from './auth';
 import {takePropertyQuestions} from './lib/discovery-handoff';
-import {enquiryAnalyticsSource} from './lib/traffic-metrics';
+import {enquiryAnalyticsSource,trackEngagement} from './lib/traffic-metrics';
 import {trackGoogleAdsLead,trackPropertyEnquiryEvent} from './lib/google-ads-measurement.mjs';
 import {EnquiryProperty} from './enquiry-property';
 
@@ -138,6 +138,7 @@ function ActiveEnquiryForm({ kind, lang, onContinue, listingReference = '', init
     if (measuredOpen.current || (!viewing && !question)) return;
     measuredOpen.current=true;
     trackPropertyEnquiryEvent(viewing?'property_viewing_form_open':'property_question_form_open',lang,placement);
+    if(viewing)void trackEngagement('viewing_start');
   }, [viewing,question,lang,placement]);
   useEffect(() => { if (linkedBuyer) heading.current?.focus({ preventScroll: true }); }, [linkedBuyer]);
   useEffect(() => { if (state === 'done') receipt.current?.focus(); }, [state]);

@@ -1,3 +1,4 @@
+import {trackEngagement} from './lib/traffic-metrics';
 import {useEffect, useRef, useState, type FormEvent} from 'react';
 import {ArrowRight, BellRing, Check, Mail, X} from 'lucide-react';
 import type {Language} from './seller-copy';
@@ -161,6 +162,7 @@ export function NewsletterBanner({
     }
 
     track('newsletter_banner_submit');
+    if(!preview&&subscribe)void trackEngagement('newsletter_signup_start');
     if (!subscribe || preview) {
       setState('unavailable');
       track('newsletter_banner_error');

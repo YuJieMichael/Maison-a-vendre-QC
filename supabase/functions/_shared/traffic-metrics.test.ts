@@ -41,3 +41,10 @@ test('abuse hashes rotate with the Québec day and secret',async()=>{
   assert.notEqual(one,await trafficClientHash('test-a','192.0.2.1',new Date('2026-10-29T12:00:00Z')));
   assert.notEqual(one,await trafficClientHash('test-b','192.0.2.1',new Date('2026-10-28T12:00:00Z')));
 });
+
+
+test('accepts public engagement event names without private values, but rejects forged server conversions',()=>{
+  assert.deepEqual(trafficEvent({event:'listing_impression',source:'google',reference:'100046'}),{event:'listing_impression',source:'google',reference:'100046'});
+  assert.deepEqual(trafficEvent({event:'site_search',source:'direct'}),{event:'site_search',source:'direct',reference:''});
+  for(const payload of [{event:'site_search',reference:'private search'},{event:'listing_impression'},{event:'seller_submission_success'},{event:'commercial_enquiry_success'},{event:'newsletter_signup_start',email:'private@example.test'}])assert.equal(trafficEvent(payload),null);
+});

@@ -1,3 +1,4 @@
+import {trackEngagement} from './lib/traffic-metrics';
 import {useEffect, useId, useRef, useState} from 'react';
 import {ArrowRight, Calculator, ChevronDown} from 'lucide-react';
 import type {Language} from './seller-copy';
@@ -72,7 +73,7 @@ export function WelcomeTaxCard({item, lang}: {item: Listing; lang: Language}) {
   const scale = taxScaleForCity(item.city);
   const {total} = welcomeTax(item.price, scale);
   return <section className="welcome-tax-card">
-    <button type="button" className="welcome-tax-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}><Calculator aria-hidden="true"/>{c.ask}<ChevronDown aria-hidden="true"/></button>
+    <button type="button" className="welcome-tax-toggle" aria-expanded={open} aria-controls={id} onClick={() => {if(!open)void trackEngagement('calculator_use');setOpen(value => !value);}}><Calculator aria-hidden="true"/>{c.ask}<ChevronDown aria-hidden="true"/></button>
     {open && <div id={id} className="welcome-tax-body">
       <p className="welcome-tax-total"><span>{c.card}</span><strong>{money(total, lang)}</strong></p>
       <p className="welcome-tax-note">{c.cardNote(scale)}</p>
@@ -104,7 +105,7 @@ export function WelcomeTaxPage({lang, hash}: {lang: Language; hash: string}) {
     <p className="eyebrow">2026–2027</p>
     <h1 ref={heading} tabIndex={-1}>{c.title}</h1>
     <p className="welcome-tax-intro">{c.intro}</p>
-    <form className="welcome-tax-form" onSubmit={event => event.preventDefault()}>
+    <form className="welcome-tax-form" onChange={()=>void trackEngagement('calculator_use')} onSubmit={event => event.preventDefault()}>
       <label htmlFor={`${id}-price`}>{c.price}</label>
       <input id={`${id}-price`} inputMode="numeric" autoComplete="off" value={price ? new Intl.NumberFormat(locale(lang)).format(Number(price)) : ''} onChange={event => setPrice(event.target.value.replace(/\D/g, '').slice(0, 10))}/>
       <label htmlFor={`${id}-year`}>{c.year}</label>

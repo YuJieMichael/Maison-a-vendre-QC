@@ -1,3 +1,4 @@
+import {trackEngagement} from './lib/traffic-metrics';
 import {useEffect,useState} from 'react';
 import {Heart} from 'lucide-react';
 import type {Language} from './seller-copy';
@@ -14,7 +15,7 @@ export function readLibrary():PropertyLibrary{
 }
 function writeLibrary(value:PropertyLibrary){memory=value;try{localStorage.setItem(key,JSON.stringify(value));storageUnavailable=false;}catch{storageUnavailable=true;}window.dispatchEvent(new Event(changeEvent));}
 export function rememberProperty(id:string){const current=readLibrary();if(current.recent[0]!==id)writeLibrary({...current,recent:[id,...current.recent.filter(value=>value!==id)].slice(0,20)});}
-export function toggleSaved(id:string){const current=readLibrary();writeLibrary({...current,saved:current.saved.includes(id)?current.saved.filter(value=>value!==id):[id,...current.saved].slice(0,200)});}
+export function toggleSaved(id:string){const current=readLibrary();const adding=!current.saved.includes(id);writeLibrary({...current,saved:adding?[id,...current.saved].slice(0,200):current.saved.filter(value=>value!==id)});if(adding)void trackEngagement('favorite_saved',id);}
 export function clearRecent(){writeLibrary({...readLibrary(),recent:[]});}
 export function usePropertyLibrary(){
   const [library,setLibrary]=useState<PropertyLibrary>(readLibrary);
