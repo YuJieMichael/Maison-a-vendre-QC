@@ -6,10 +6,10 @@ import {importedCoverVariants,sourcePhotoWebp} from './centris-photos.mjs';
 import sharp from 'sharp';
 import {CentrisClient} from './centris-source.mjs';
 import {prepareSnapshot} from './centris-plan.mjs';
-import {validateSnapshot,CENTRIS_AUDIENCE} from '../supabase/functions/_shared/centris-cloud.mjs';
+import {validateSnapshot,CENTRIS_AUDIENCE,CENTRIS_REPOSITORY} from '../supabase/functions/_shared/centris-cloud.mjs';
 
 const endpoint='https://usngcexxobcpjncuwaxo.supabase.co/functions/v1/centris-cloud-sync';
-const repository='YuJieMichael/Propriete-En-Vente';
+const repository=CENTRIS_REPOSITORY;
 const site='https://maisonavendreqc.ca';
 const output=process.env.CENTRIS_OUTPUT_DIR||'centris-run';
 const runId=`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`;

@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import {assertCloudClaims,validateSnapshot} from '../supabase/functions/_shared/centris-cloud.mjs';
 import {parseCards,parseDetail} from './centris-source.mjs';
 import {prepareSnapshot} from './centris-plan.mjs';
-const claims={repository:'YuJieMichael/Propriete-En-Vente',repository_id:'1381834923',repository_owner_id:'107652194',ref:'refs/heads/main',ref_type:'branch',runner_environment:'github-hosted',workflow_ref:'YuJieMichael/Propriete-En-Vente/.github/workflows/centris-sync.yml@refs/heads/main',event_name:'schedule',sub:'repo:YuJieMichael@107652194/Propriete-En-Vente@1381834923:ref:refs/heads/main',run_id:'123',run_attempt:'1'};
+const claims={repository:'YuJieMichael/Maison-a-vendre-QC',repository_id:'1381834923',repository_owner_id:'107652194',ref:'refs/heads/main',ref_type:'branch',runner_environment:'github-hosted',workflow_ref:'YuJieMichael/Maison-a-vendre-QC/.github/workflows/centris-sync.yml@refs/heads/main',event_name:'schedule',sub:'repo:YuJieMichael@107652194/Maison-a-vendre-QC@1381834923:ref:refs/heads/main',run_id:'123',run_attempt:'1'};
 test('cloud identity is limited to the exact repository, workflow, branch and event',()=>{
   assert.equal(assertCloudClaims(claims),'123-1');
+  assert.equal(assertCloudClaims({...claims,sub:'repo:YuJieMichael/Maison-a-vendre-QC:ref:refs/heads/main',event_name:'workflow_dispatch'}),'123-1');
   assert.equal(assertCloudClaims({...claims,job_workflow_ref:claims.workflow_ref}),'123-1');
   assert.throws(()=>assertCloudClaims({...claims,job_workflow_ref:claims.workflow_ref.replace('main','evil')}));
-  for(const [key,value] of Object.entries({repository_id:'9',repository_owner_id:'9',ref:'refs/heads/evil',workflow_ref:'other',event_name:'pull_request',runner_environment:'self-hosted',sub:'wrong',job_workflow_ref:'reusable'}))assert.throws(()=>assertCloudClaims({...claims,[key]:value}));
+  assert.throws(()=>assertCloudClaims({...claims,sub:'repo:YuJieMichael@107652194/Maison-a-vendre-QC@9:ref:refs/heads/main'}));
+  assert.throws(()=>assertCloudClaims({...claims,repository:'YuJieMichael/Propriete-En-Vente',workflow_ref:claims.workflow_ref.replace('Maison-a-vendre-QC','Propriete-En-Vente'),sub:claims.sub.replace('Maison-a-vendre-QC','Propriete-En-Vente')}));
+  for(const [key,value] of Object.entries({repository:'YuJieMichael/Propriete-En-Vente',repository_id:'9',repository_owner_id:'9',ref:'refs/heads/evil',ref_type:'tag',workflow_ref:'other',event_name:'pull_request',runner_environment:'self-hosted',sub:'wrong',job_workflow_ref:'reusable',run_id:'wrong',run_attempt:'wrong'}))assert.throws(()=>assertCloudClaims({...claims,[key]:value}));
 });
 const card={sourceId:'12345678',url:'https://www.centris.ca/fr/maison~a-vendre~test/12345678',title:'123, Rue Test',city:'Montréal',category:'Maison à vendre',transaction:'sale',price:500000,rentPrice:null,taxExtra:false};
 const snapshot=cards=>({brokerId:'e6356',capturedAt:new Date().toISOString(),total:cards.length,complete:true,cards});

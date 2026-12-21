@@ -1,9 +1,12 @@
 export const CENTRIS_AUDIENCE='proprieteenvente.ca:centris:e6356';
 export const CENTRIS_ISSUER='https://token.actions.githubusercontent.com';
-const repo='YuJieMichael/Propriete-En-Vente';
+export const CENTRIS_REPOSITORY='YuJieMichael/Maison-a-vendre-QC';
+const ownerId='107652194';
+const repositoryId='1381834923';
 export function assertCloudClaims(c){
-  const subjects=[`repo:${repo}:ref:refs/heads/main`,'repo:YuJieMichael@107652194/Propriete-En-Vente@1381834923:ref:refs/heads/main'];
-  const expected={repository:repo,repository_id:'1381834923',repository_owner_id:'107652194',ref:'refs/heads/main',ref_type:'branch',runner_environment:'github-hosted',workflow_ref:`${repo}/.github/workflows/centris-sync.yml@refs/heads/main`};
+  const [owner,name]=CENTRIS_REPOSITORY.split('/');
+  const subjects=[`repo:${CENTRIS_REPOSITORY}:ref:refs/heads/main`,`repo:${owner}@${ownerId}/${name}@${repositoryId}:ref:refs/heads/main`];
+  const expected={repository:CENTRIS_REPOSITORY,repository_id:repositoryId,repository_owner_id:ownerId,ref:'refs/heads/main',ref_type:'branch',runner_environment:'github-hosted',workflow_ref:`${CENTRIS_REPOSITORY}/.github/workflows/centris-sync.yml@refs/heads/main`};
   for(const [key,value] of Object.entries(expected))if(c[key]!==value)throw Error(`Untrusted workflow claim: ${key}`);
   if(!['schedule','workflow_dispatch'].includes(c.event_name))throw Error('Untrusted workflow claim: event_name');
   if(!subjects.includes(c.sub))throw Error('Untrusted workflow claim: sub');

@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   nearby:
-    if: github.repository == 'YuJieMichael/Propriete-En-Vente'
+    if: github.repository == 'YuJieMichael/Maison-a-vendre-QC' && github.repository_id == '1381834923' && github.repository_owner_id == '107652194' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
