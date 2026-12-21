@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {faqPath,faqLabel} from './faq-data';
+import {faqPath,faqLabel} from './faq-routes';
 import {resourceHubPath} from './resource-articles';
 import {welcomeTaxPath,welcomeTaxSeo} from './seo';
 import type {Language} from './seller-copy';

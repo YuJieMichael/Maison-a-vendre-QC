@@ -153,7 +153,8 @@ function previewCover(item,{lazy=false,priority=false,sizes=cardSizes,alt=''}={}
   const image=listingIllustration(item)??item.image;
   if(!image)return '';
   const srcSet=image===item.image?item.coverSources.srcSet:cardPhotoSources(image,sizes).srcSet;
-  return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${lazy?' loading="lazy"':''}${priority?' fetchpriority="high"':lazy?' fetchpriority="low"':''} alt="${escape(alt)}" />`;
+  const dimensions=listingPhotoDimensions(image);
+  return `<img src="${escape(image)}"${srcSet?` srcset="${escape(srcSet)}" sizes="${escape(sizes)}"`:''}${dimensions.width&&dimensions.height?` width="${dimensions.width}" height="${dimensions.height}"`:''}${lazy?' loading="lazy"':' loading="eager"'}${priority?' fetchpriority="high" decoding="sync"':lazy?' fetchpriority="low" decoding="async"':''} alt="${escape(alt)}" />`;
 }
 function previewCards(lang,values,transaction,deferSecondary=false){
   if(!values.length)return heading('p',publicationCopy[lang].noPublic);
@@ -161,7 +162,7 @@ function previewCards(lang,values,transaction,deferSecondary=false){
     const card=listingCardContent(entry,lang,transaction==='rent');
     const media=listingCardMedia(entry);
     const cover=media==='photo'||media==='illustration'
-      ? previewCover(entry,{lazy:deferSecondary?!(transaction==='rent'&&index===0):index>=3,priority:transaction==='rent'&&index===0,alt:media==='illustration'?card.disclosure:''})
+      ? previewCover(entry,{lazy:deferSecondary?!(transaction==='rent'&&index===0):index!==0,priority:index===0&&(!deferSecondary||transaction==='rent'),alt:media==='illustration'?card.disclosure:''})
       : `<div class="static-listing-placeholder">${escape(card.disclosure)}</div>`;
     const badges=(card.title!==card.type?heading('span',card.type):'')+heading('span',card.transaction);
     const price=`<p class="static-listing-price"><b>${escape(card.price)}</b>${card.suffix?heading('small',card.suffix):''}</p>`;
