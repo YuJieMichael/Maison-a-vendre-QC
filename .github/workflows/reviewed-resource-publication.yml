@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - editorial/queue/**
+  schedule:
+    - cron: '17 12 * * *'
   workflow_dispatch:
     inputs:
       create_pr:
@@ -21,7 +23,7 @@ permissions:
 
 jobs:
   reviewed-resources:
-    if: github.repository == 'YuJieMichael/Maison-a-vendre-QC'
+    if: github.repository_id == '1381834923' && github.repository_owner_id == '107652194' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -68,14 +70,10 @@ jobs:
             echo "Unexpected publication changes."
             exit 1
           fi
-          branch="automation/reviewed-resources"
-          if [ "$(gh pr list --base main --head "$branch" --state open --json number --jq 'length')" -gt 0 ]; then
+          branch="automation/reviewed-resources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          if [ "$(gh pr list --base main --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/reviewed-resources"))] | length')" -gt 0 ]; then
             echo "There is already an open reviewed publication pull request."
             exit 0
-          fi
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-            echo "Previous publication branch exists. Review it before opening another."
-            exit 1
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
