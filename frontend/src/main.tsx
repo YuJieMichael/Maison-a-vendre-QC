@@ -126,9 +126,10 @@ type InitialPage = {
   editorial: HomeEditorialSeed | null;
   homeEditorial: HTMLElement | null;
   resourcePreview: HTMLElement | null;
+  calculatorPreview: HTMLElement | null;
 };
 
-function StaticPreview({content, className}: {content: HTMLElement; className?: string}) {
+function StaticPreview({content, className, busy}: {content: HTMLElement; className?: string;busy?:boolean}) {
   const target = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const host = target.current!;
@@ -136,7 +137,7 @@ function StaticPreview({content, className}: {content: HTMLElement; className?: 
     host.append(content);
     return () => { if (content.parentElement === host) content.remove(); };
   }, [content]);
-  return <div className={className} ref={target} />;
+  return <div className={className} ref={target} aria-busy={busy||undefined} inert={busy||undefined} />;
 }
 
 function App({initialPage}: {initialPage: InitialPage}) {
@@ -175,6 +176,9 @@ function App({initialPage}: {initialPage: InitialPage}) {
     listingPreview = <StaticPreview content={initialPage.property} className="static-property" />;
   } else if (initialRoute && initialPage.catalogue && hash.startsWith("#proprietes")) {
     listingPreview = <StaticPreview content={initialPage.catalogue} className="static-catalogue" />;
+  }
+  if(initialRoute&&initialPage.calculatorPreview&&hash==='#taxe-de-bienvenue'){
+    listingPreview=<StaticPreview content={initialPage.calculatorPreview} busy/>;
   }
   if(initialRoute&&initialPage.resourcePreview&&(hash==="#faq"||hash==="#ressources")){
     listingPreview=<StaticPreview content={initialPage.resourcePreview}/>;
@@ -491,6 +495,7 @@ if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"]
     editorial,
     homeEditorial:container.querySelector(":scope > main.static-home .home-editorial"),
     resourcePreview,
+    calculatorPreview:container.querySelector(':scope > main > .welcome-tax-page'),
     article: container.querySelector('article.resource-story'),
     path: location.pathname,
     search: location.search,
@@ -505,8 +510,8 @@ if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"]
   const initialHash=routeHash(location.pathname,location.search,location.hash);
   if(initialHash.startsWith("#proprietes")||initialHash.startsWith("#propriete/")){
     void loadPublicListings().catch(()=>{});
-    warmRoute(location.href);
   }
+  warmRoute(location.href);
   const root = createRoot(container);
   root.render(
     <React.StrictMode>

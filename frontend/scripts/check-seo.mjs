@@ -95,6 +95,7 @@ for(const url of urls){
   const lang=/^\/(en|fr|zh)\//.exec(route)?.[1];assert(lang);
   assertPublicFooter(doc,lang,url);
   const reference=/\/proprietes\/(\d+)\/$/.exec(route)?.[1];
+  if(route.includes('/taxe-de-bienvenue/'))assert([...doc.querySelectorAll('link[rel=modulepreload]')].some(link=>/\/assets\/welcome-tax-.*\.js$/.test(link.getAttribute('href'))),'Missing calculator module preload '+url);
   const own=reference?`social/properties/${reference}-${lang}.jpg`:'';
   const hasOwn=own&&await readFile(new URL(own,dist)).then(jpeg=>{assertShareJpeg(jpeg,own);return true;},()=>false);
   const image=hasOwn?`https://maisonavendreqc.ca/${own}`:`https://maisonavendreqc.ca/social/og-${lang}.png`;

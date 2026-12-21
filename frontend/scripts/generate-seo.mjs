@@ -79,6 +79,21 @@ const rentalSeed=rentalCards.length&&rentalCards.every(item=>item.image&&!item.c
 const preparedRentals=new Map();
 const taxPages=new Map();
 const manifest=JSON.parse(await readFile(path.join(output,'.vite/manifest.json'),'utf8'));
+function routePreloads(entry){
+  const seen=new Set(),preloads=[];
+  function visit(key){
+    if(seen.has(key))return;
+    seen.add(key);
+    const chunk=manifest[key];
+    if(!chunk)return;
+    if(chunk.file&&!template.includes('/'+chunk.file))preloads.push('<link rel="modulepreload" crossorigin href="/'+escape(chunk.file)+'">');
+    for(const dependency of chunk.imports??[])visit(dependency);
+  }
+  visit(entry);
+  return preloads.join('');
+}
+const taxPreloads=routePreloads('src/welcome-tax.tsx');
+const cataloguePreloads=routePreloads('src/listings.tsx');
 const taxStyles=(manifest['src/welcome-tax.tsx']?.css||[]).map(css=>`<link rel="stylesheet" href="/${escape(css)}">`).join('');
 if(!taxStyles)throw Error('Missing calculator styles');
 const rentalPreloads=new Map();
@@ -276,7 +291,7 @@ async function generate(lang,kind,item,type,city){
   const homeSeed=kind==='home'?`<script type="application/json" id="home-editorial-seed">${JSON.stringify({lang,articles:homeArticles,cities:footerCities}).replaceAll('<','\\u003c')}</script>`:'';
   const rentSeed=kind==='home'&&rentalSeed?homeCardCss+`<script type="application/json" id="home-rentals-seed">${JSON.stringify(rentalSeed).replaceAll('<','\\u003c')}</script>`:'';
   const html=template.replace(/<html lang="[^"]*"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
-    .replace('<head>',()=>'<head>'+(kind==='home'?rentalPreloads.get(lang)||'':kind==='welcome-tax'?taxStyles:''))
+    .replace('<head>',()=>'<head>'+(kind==='home'?rentalPreloads.get(lang)||'':kind==='welcome-tax'?taxStyles+taxPreloads:isProperty||isCatalogue?cataloguePreloads:''))
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(meta.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${escape(meta.description)}" />`)
     .replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${origin}${route(lang)}" />\n<meta name="robots" content="index,follow" />\n${alternates}`)
