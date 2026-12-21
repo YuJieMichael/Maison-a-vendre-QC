@@ -40,6 +40,7 @@ it.each(['en','fr','zh'] as const)('keeps motel/daycare and browse/wanted entry 
  ]);
  expect(categories.every(a=>a.textContent?.trim()&&a.querySelector('img[loading="lazy"][width][height][srcset]'))).toBe(true);
  expect(host.querySelector('.home-lifestyle-bar .home-search-form')).not.toBeNull();
+ expect(host.querySelector('.home-sale-shortcut')?.getAttribute('href')).toBe(`/${lang}/proprietes/?transaction=sale`);
  const modes=[...host.querySelectorAll('.home-search-modes button')];
  expect(modes.map(button=>button.textContent?.trim())).toEqual({fr:['Tout','Louer','Acheter'],en:['All','Rent','Buy'],zh:['全部','租房','买房']}[lang]);
  expect(modes.map(button=>button.getAttribute('aria-pressed'))).toEqual(['true','false','false']);

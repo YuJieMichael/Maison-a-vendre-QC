@@ -41,6 +41,19 @@ it('preloads only adjacent photos after opening, handles failed photos and recov
   expect(document.querySelector('.gallery-image')?.getAttribute('aria-busy')).toBe('false');
   expect(document.querySelector('.gallery-image img')?.getAttribute('class')).toBe('is-ready');
 });
+it.each(['cancel','button'] as const)('restores gallery opener focus after %s',async method=>{
+  await act(async()=>root.render(<PropertyGallery photos={['/1.webp','/2.webp']} title="House" lang="en"/>));
+  const opener=host.querySelector<HTMLButtonElement>('.gallery-all')!;
+  opener.focus();
+  await act(async()=>opener.click());
+  const modal=document.querySelector<HTMLDialogElement>('.gallery-dialog')!;
+  const close=modal.querySelector<HTMLButtonElement>('header button')!;
+  close.focus();
+  expect(document.activeElement).toBe(close);
+  await act(async()=>{if(method==='cancel')modal.dispatchEvent(new Event('cancel',{cancelable:true}));else close.click();});
+  expect(document.querySelector('.gallery-dialog')).toBeNull();
+  expect(document.activeElement).toBe(opener);
+});
 it('does not preload gallery photos when the visitor requests data saving',async()=>{
   vi.stubGlobal('navigator',{connection:{saveData:true}});
   const create=vi.fn();vi.stubGlobal('Image',class{constructor(){create();}});
