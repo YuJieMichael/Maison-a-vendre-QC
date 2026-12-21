@@ -74,10 +74,21 @@ const rentalSeed=rentalCards.length&&rentalCards.every(item=>item.image&&!item.c
   }))
   : null;
 const preparedRentals=new Map();
+const taxPages=new Map();
+const manifest=JSON.parse(await readFile(path.join(output,'.vite/manifest.json'),'utf8'));
+const taxStyles=(manifest['src/welcome-tax.tsx']?.css||[]).map(css=>`<link rel="stylesheet" href="/${escape(css)}">`).join('');
+if(!taxStyles)throw Error('Missing calculator styles');
 const rentalPreloads=new Map();
 let homeCardCss='';
+{
+  const renderer=await createServer({root:frontend,configFile:false,mode:'production',appType:'custom',plugins:[react()],server:{middlewareMode:true,watch:null,ws:false}});
+  try {
+    const {WelcomeTaxPage}=await renderer.ssrLoadModule('/src/welcome-tax.tsx');
+    for(const lang of languages) taxPages.set(lang,renderToStaticMarkup(createElement(WelcomeTaxPage,{lang,hash:'#taxe-de-bienvenue'})));
+  } finally {await renderer.close();}
+}
 if(rentalSeed){
-  const manifest=JSON.parse(await readFile(path.join(output,'.vite/manifest.json'),'utf8'));
+
   const homeStyles=new Set();
   const seen=new Set(['index.html']);
   function collectStyles(entry){
@@ -169,7 +180,7 @@ function homePreview(lang,articles){
     ? cover?.coverSources.srcSet
     : cover?.heroImage && homeBackdropSources(cover.heroImage).srcSet;
   const backdrop=cover&&card
-    ? `<div class="home-listing-backdrop static-home-mosaic"><div class="home-listing-frame"><a class="home-listing-photo" href="${escape(propertyPath(lang,cover.reference)+(isRental(cover)?'?transaction=rent':''))}" aria-label="${escape(propertyHeading(lang,cover))}"><picture><source media="${desktopHomePhotoMedia}" srcset="${escape(heroSources||cover.heroImage)}"${heroSources?` sizes="${homePhotoSizes}"`:''}/><img class="home-listing-image" alt="" fetchpriority="high" /></picture><span class="home-listing-caption">${heading('span',cover.city)}${heading('strong',card.price+(card.suffix?' '+card.suffix:''))}</span></a></div></div>`
+    ? `<div class="home-listing-backdrop static-home-mosaic"><div class="home-listing-frame"><a class="home-listing-photo" href="${escape(propertyPath(lang,cover.reference)+(isRental(cover)?'?transaction=rent':''))}" aria-label="${escape(propertyHeading(lang,cover)+' · '+cover.city+' · '+card.price+(card.suffix?' '+card.suffix:''))}"><picture><source media="${desktopHomePhotoMedia}" srcset="${escape(heroSources||cover.heroImage)}"${heroSources?` sizes="${homePhotoSizes}"`:''}/><img class="home-listing-image" alt="" fetchpriority="high" /></picture><span class="home-listing-caption">${heading('span',cover.city)}${heading('strong',card.price+(card.suffix?' '+card.suffix:''))}</span></a></div></div>`
     : '';
   const hero=`<section class="search-home"><div class="home-lifestyle-bar"><div class="home-lifestyle-inner"><div class="home-market-copy">${heading('h1',homeLifestyleTitle[lang])}<p class="home-market-intro">${escape(homeSearchIntro[lang])}</p><a class="home-lifestyle-browse" href="${escape(cataloguePath(lang))}">${escape(c.viewAll)}</a>${renderToStaticMarkup(createElement(SpecializedLinks,{lang}))}</div><div class="home-search-top">${backdrop}</div></div></div></section>`;
   const rentals=preparedRentals.get(lang)??`<section id="locations" class="static-home-featured static-catalogue featured-rentals"><div class="static-listing-section-heading">${heading('h2',rentalCopy.title)}${link(rentalHref,rentalCopy.browse)}</div>${rentalCards.length?previewCards(lang,rentalCards,'rent',true):heading('p',rentalCopy.empty)}</section>`;
@@ -189,7 +200,7 @@ const footerCities=cities.slice(0,3).map(({slug,name})=>({slug,name}));
 const footerMarkup=(lang,languageLinks)=>renderToStaticMarkup(createElement(SiteFooter,{lang,cities:footerCities,languageLinks}));
 function navMarkup(lang,route){
   const navigationCopy={en:['Buy','Sell','About','Resources','My account'],fr:['Acheter','Vendre','À propos','Ressources','Mon compte'],zh:['买房','卖房','关于我们','资源','用户中心']}[lang];
-  return `<div class="static-public-languages">${link(homePath(lang)+'#login',navigationCopy[4])}${['fr','en','zh'].map(l=>`<a href="${escape(route(l))}" lang="${l}"${l===lang?' aria-current="page"':''}>${l==='zh'?'中文':l.toUpperCase()}</a>`).join('')}</div><nav>${link(homePath(lang),'Maison à vendre Québec')}<div class="static-public-primary">${link(catalogueHref(lang,'transaction=rent'),homeRentalCopy[lang].navigation)+link(catalogueHref(lang,'transaction=sale'),navigationCopy[0])}${link(homePath(lang)+'#publier',navigationCopy[1])}${`<details class="static-resources-menu"><summary>${navigationCopy[3]}</summary><div class="static-resources-links">${link(homePath(lang)+(lang==='fr'?'ressources/':'resources/'),{fr:"Articles et guides",en:"Articles and guides",zh:"文章与指南"}[lang])}${link(faqPath(lang),faqLabel[lang])}</div></details>`}</div></nav>`;
+  return `<div class="static-public-languages">${link(homePath(lang)+'#login',navigationCopy[4])}${['fr','en','zh'].map(l=>`<a href="${escape(route(l))}" lang="${l}"${l===lang?' aria-current="page"':''}>${l==='zh'?'中文':l.toUpperCase()}</a>`).join('')}</div><nav>${link(homePath(lang),'Maison à vendre Québec')}<div class="static-public-primary">${link(catalogueHref(lang,'transaction=rent'),homeRentalCopy[lang].navigation)+link(catalogueHref(lang,'transaction=sale'),navigationCopy[0])}${link(homePath(lang)+'#publier',navigationCopy[1])}${`<details class="static-resources-menu"><summary>${navigationCopy[3]}</summary><div class="static-resources-links">${link(homePath(lang)+(lang==='fr'?'ressources/':'resources/'),{fr:"Articles et guides",en:"Articles and guides",zh:"文章与指南"}[lang])}${link(faqPath(lang),faqLabel[lang])}${link(welcomeTaxPath(lang),welcomeTaxSeo[lang].heading)}</div></details>`}</div></nav>`;
 }
 async function generate(lang,kind,item,type,city){
   const route=l=>kind==='welcome-tax'?welcomeTaxPath(l):kind==='city'?cityPath(l,city.slug):kind==='property'?propertyPath(l,item.reference):kind==='catalogue'?type?categoryPath(l,type):cataloguePath(l):homePath(l);
@@ -214,6 +225,7 @@ async function generate(lang,kind,item,type,city){
     }
     body=homePreview(lang,homeArticles);
   }
+  else if(kind==='welcome-tax') body=taxPages.get(lang);
   else if(kind==='catalogue') {
     const guide=categoryCopy(lang,type);
     const extra='';
@@ -260,7 +272,7 @@ async function generate(lang,kind,item,type,city){
   const homeSeed=kind==='home'?`<script type="application/json" id="home-editorial-seed">${JSON.stringify({lang,articles:homeArticles,cities:footerCities}).replaceAll('<','\\u003c')}</script>`:'';
   const rentSeed=kind==='home'&&rentalSeed?homeCardCss+`<script type="application/json" id="home-rentals-seed">${JSON.stringify(rentalSeed).replaceAll('<','\\u003c')}</script>`:'';
   const html=template.replace(/<html lang="[^"]*"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
-    .replace('<head>',()=>'<head>'+(kind==='home'?rentalPreloads.get(lang)||'':''))
+    .replace('<head>',()=>'<head>'+(kind==='home'?rentalPreloads.get(lang)||'':kind==='welcome-tax'?taxStyles:''))
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(meta.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${escape(meta.description)}" />`)
     .replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${origin}${route(lang)}" />\n<meta name="robots" content="index,follow" />\n${alternates}`)
@@ -270,7 +282,7 @@ async function generate(lang,kind,item,type,city){
   paths.push({path:route(lang),alternates:localizedPaths,images:propertyImage?[propertyImage]:[]});
   if(lang==='fr'&&kind==='home')await writeFile(path.join(output,'index.html'),html);
 }
-for(const lang of languages){await generate(lang,'home');await generate(lang,'catalogue');for(const type of categories)await generate(lang,'catalogue',undefined,type);for(const city of cities)await generate(lang,'city',undefined,undefined,city);for(const item of items)await generate(lang,'property',item);}
+for(const lang of languages){await generate(lang,'home');await generate(lang,'welcome-tax');await generate(lang,'catalogue');for(const type of categories)await generate(lang,'catalogue',undefined,type);for(const city of cities)await generate(lang,'city',undefined,undefined,city);for(const item of items)await generate(lang,'property',item);}
 await writeFile(path.join(output,'sitemap.xml'),sitemapXml(paths));
 const commercial=await writeCommercialPages({output,template,items,resources:resourceIndex,existingPaths:paths.map(entry=>entry.path),
   navMarkup,footerMarkup,previewCards});

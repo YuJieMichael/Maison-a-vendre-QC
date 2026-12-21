@@ -27,6 +27,7 @@ it('shows one published photo and skips fallback, illustrative and confidential 
   await show();
   expect(href()).toBe('/fr/proprietes/100004/');
   expect(host.querySelectorAll('.home-listing-image')).toHaveLength(1);
+  expect(host.querySelectorAll('.show-window picture')).toHaveLength(1);
   expect(host.querySelectorAll('.home-listing-indicators button')).toHaveLength(2);
   await click('Afficher la photo 2 sur 2');
   expect(href()).toBe('/fr/proprietes/100005/');

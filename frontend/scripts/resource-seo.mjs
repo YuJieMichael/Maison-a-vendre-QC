@@ -1,4 +1,5 @@
 import {faqPath,faqLabel} from '../src/faq-data.ts';
+import {pageSocialMetadata,structuredDataTags} from '../src/seo.ts';
 import {productionOrigin,seoLanguages} from '../src/lib/seo-policy.mjs';
 import {htmlAlternates,sitemapXml} from './seo-xml.mjs';
 import {firstResourceCard,resourceArticlePath,sellerGuidePath} from '../src/resource-articles.ts';
@@ -9,15 +10,28 @@ const title = {fr:'Ressources immobilières au Québec',en:'Québec real estate 
 const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const article = (slug,lang) => '/ressources/'+slug+'/'+lang+'/';
 const editionPaths = pathFor => Object.fromEntries([...locales.map(lang=>[lang,pathFor(lang)]),['x-default',pathFor('fr')]]);
-export function metadata(lang,pathFor,title,summary){
+export function metadata(lang,pathFor,title,summary,articleImage){
+  const url=origin+pathFor(lang);
+  const social=pageSocialMetadata(lang,url,{title,description:summary});
+  if(articleImage){
+    social.property['og:type']='article';
+    social.property['og:image']=social.name['twitter:image']=articleImage;
+    social.property['og:image:alt']=social.name['twitter:image:alt']=title;
+    delete social.property['og:image:type'];
+    delete social.property['og:image:width'];
+    delete social.property['og:image:height'];
+  }
+  const socialTags=Object.entries(social).flatMap(([attribute,fields])=>Object.entries(fields).map(([name,value])=>'<meta '+attribute+'="'+esc(name)+'" content="'+esc(value)+'">')).join('');
   return '<meta name="robots" content="index,follow"><link rel="canonical" href="'+origin+pathFor(lang)+'">'+
-    htmlAlternates(editionPaths(pathFor))+'<meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(summary)+'"><meta property="og:url" content="'+origin+pathFor(lang)+'">';
+    htmlAlternates(editionPaths(pathFor))+socialTags;
 }
 export function renderHub(lang,posts){
  const cards=posts.map(post=>'<article><h2><a href="'+article(post.slug,lang)+'">'+esc(post.editions[lang].title)+'</a></h2><p>'+esc(post.editions[lang].summary)+'</p></article>').join('');
+ const pageUrl=origin+hub(lang);
+ const schema=structuredDataTags([{'@context':'https://schema.org','@type':'CollectionPage','@id':pageUrl+'#page',url:pageUrl,name:title[lang],inLanguage:lang,mainEntity:{'@type':'ItemList',itemListElement:posts.map((post,index)=>({'@type':'ListItem',position:index+1,name:post.editions[lang].title,url:origin+article(post.slug,lang)}))}}],hub(lang));
  const lead=firstResourceCard(posts);
  const preload=lead?'<link rel="preload" as="image" fetchpriority="high" href="'+esc(resourceArticlePath(lead.slug,lang)+(lead.editions[lang].image??'thumbnail.webp'))+'">':'';
- return '<!doctype html><html lang="'+(lang==='zh'?'zh-Hans':lang)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title[lang]+'</title><meta name="description" content="'+title[lang]+' · Maison à vendre QC">'+metadata(lang,hub,title[lang],title[lang])+preload+'<script type="application/json" id="resource-index-seed">'+JSON.stringify(posts).replaceAll('<','\\u003c')+'</script></head><body><div id="root"><main class="section resources-hub"><header class="resource-heading"><h1>'+title[lang]+'</h1><a href="'+faqPath(lang)+'">'+esc(faqLabel[lang])+'</a></header><div class="resource-cards resource-fallback">'+cards+'</div></main></div></body></html>';
+ return '<!doctype html><html lang="'+(lang==='zh'?'zh-Hans':lang)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title[lang]+'</title><meta name="description" content="'+title[lang]+' · Maison à vendre QC">'+metadata(lang,hub,title[lang],title[lang]+' · Maison à vendre QC')+schema+preload+'<script type="application/json" id="resource-index-seed">'+JSON.stringify(posts).replaceAll('<','\\u003c')+'</script></head><body><div id="root"><main class="section resources-hub"><header class="resource-heading"><h1>'+title[lang]+'</h1><a href="'+faqPath(lang)+'">'+esc(faqLabel[lang])+'</a></header><div class="resource-cards resource-fallback">'+cards+'</div></main></div></body></html>';
 }
 export function decorateArticle(html,post,lang){
  const e=post.editions[lang],paths=l=>article(post.slug,l),url=origin+paths(lang);
@@ -36,7 +50,7 @@ export function decorateArticle(html,post,lang){
   .replace(/(href=")(\.\.\/\.\.\/[a-z0-9-]+\/(?:en|fr|zh)\/)index\.html(?="|#)/g,'$1$2')
   .replaceAll('href="/'+lang+'/#ressources"','href="'+hub(lang)+'"')
   .replace(/<link\b[^>]*\brel="(?:canonical|alternate)"[^>]*>|<meta\b[^>]*\b(?:property="og:[^"]+"|name="robots")[^>]*>/gi,'')
-  .replace('</head>',()=>metadata(lang,paths,e.title,e.summary)+'<meta property="og:image" content="'+esc(image)+'"><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script></head>');
+  .replace('</head>',()=>metadata(lang,paths,e.title,e.summary,image)+'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script></head>');
 }
 export function resourceSitemap(posts){
  const generate = (pathFor,lastmod) => locales.map(l=>({path:pathFor(l),alternates:editionPaths(pathFor),lastmod}));

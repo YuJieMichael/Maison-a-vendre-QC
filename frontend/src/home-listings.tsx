@@ -64,17 +64,17 @@ export function HomeListingBackdrop({lang, loadingPreview, transaction=''}: {lan
     <div className="home-listing-frame" ref={show.host} data-running={show.running}
       onFocus={e=>{if(e.target.matches(':focus-visible'))show.pause()}}
       onMouseEnter={()=>show.hover(true)} onMouseLeave={()=>show.hover(false)}>
-      <a className="home-listing-photo" {...show.touch} href={propertyPath(lang, item.reference || item.id)+(rental?'?transaction=rent':'')} aria-label={propertyHeading(lang, item)}>
+      <a className="home-listing-photo" {...show.touch} href={propertyPath(lang, item.reference || item.id)+(rental?'?transaction=rent':'')} aria-label={`${propertyHeading(lang, item)} · ${item.city} · ${listingPrice(item,lang,rental?'rent':undefined)}`}>
         <span className="show-window">
-          {photos.map((photo,i)=>{
+          {[item].map(photo=>{
             const lead=homeHeroCover(photo) ?? photo.image;
             const src=failed.includes(lead)?photo.image:lead;
             const sources=homeBackdropSources(src);
             return <picture key={photo.id+src}>
               <source media={desktopHomePhotoMedia} srcSet={sources.srcSet||src} sizes={sources.sizes}/>
-              <img className={i===index?'home-listing-image':undefined}
-              data-current={i===index||undefined} fetchPriority={i===index?'high':'low'}
-              alt="" decoding="async" loading={i===index?'eager':'lazy'}
+              <img className="home-listing-image"
+              data-current={true} fetchPriority="high"
+              alt="" decoding="async" loading="eager"
               onError={event=>{
                 if(!fallBackToFullPicturePhoto(event.currentTarget,src))setFailed(current=>[...current,src]);
               }}/>

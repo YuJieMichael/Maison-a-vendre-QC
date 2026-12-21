@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {faqPath,faqLabel} from './faq-data';
 import {resourceHubPath} from './resource-articles';
+import {welcomeTaxPath,welcomeTaxSeo} from './seo';
 import type {Language} from './seller-copy';
 
 const labels = {fr:'Ressources',en:'Resources',zh:'资源'};
@@ -41,6 +42,7 @@ export function ResourcesMenu({lang,active,onNavigate}:{lang:Language;active:boo
   <div className="resources-dropdown">
    <a href={resourceHubPath(lang)} onClick={close}>{articles[lang]}</a>
    <a href={faqPath(lang)} onClick={close}>{faqLabel[lang]}</a>
+   <a href={welcomeTaxPath(lang)} onClick={close}>{welcomeTaxSeo[lang].heading}</a>
   </div>
  </details>;
 }

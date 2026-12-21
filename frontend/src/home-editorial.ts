@@ -6,7 +6,7 @@ import {homeEditorialCopy} from './home-editorial-copy.ts';
 import {homePropertyTypeLabels} from './home-property-collections.ts';
 import {listingsCopy} from './listings-copy.ts';
 import {resourceHubPath, type HomeResource} from './resource-articles.ts';
-import {catalogueHref, cataloguePath, categories, categoryPath, cityPath, homePath, type SeoLanguage} from './seo.ts';
+import {catalogueHref, cataloguePath, categories, categoryPath, cityPath, homePath, welcomeTaxPath, welcomeTaxSeo, type SeoLanguage} from './seo.ts';
 import {socialProfiles} from './social-profiles.ts';
 
 type Props = {lang: SeoLanguage};
@@ -102,13 +102,13 @@ export function HomeEditorial({lang, articles}: Props & {articles:HomeResource[]
 }
 
 type FooterLink = {href:string; label:string; title?:string};
-function FooterGroup({title, mobileTitle, links, className = ''}: {
-  title:string; mobileTitle:string; links:FooterLink[]; className?:string;
+function FooterGroup({title, mobileTitle, links, landmarkLabel, className = ''}: {
+  title:string; mobileTitle:string; links:FooterLink[]; landmarkLabel:string; className?:string;
 }) {
   const list = h('ul', null, ...links.map(({href,label,title})=>
     h('li', {key:href}, h('a', {href,title}, label))));
 
-  return h('nav', {className:`home-footer-group ${className}`.trim(), 'aria-label':title},
+  return h('nav', {className:`home-footer-group ${className}`.trim(), 'aria-label':landmarkLabel},
     h('div', {className:'home-footer-group-desktop'}, h('h2', null, title), list),
     h('details', {className:'home-footer-group-mobile'},
       h('summary', null, mobileTitle, h(Plus, {'aria-hidden':true, size:18})),
@@ -145,6 +145,7 @@ export function SiteFooter({lang, cities, settings, languageLinks}: FooterProps)
   const email = 'info@maisonavendreqc.ca';
   const languages = {fr:'Français',en:'English',zh:'中文'} as const;
   const hasCities = cities.length > 0;
+  const footerLabel=(label:string)=>({en:`Footer: ${label}`,fr:`Pied de page : ${label}`,zh:`页脚：${label}`}[lang]);
   return h('footer', {className:'home-editorial-footer'},
     h(FooterClosing, {lang}),
     h('div', {className:'home-footer-shell'},
@@ -156,20 +157,21 @@ export function SiteFooter({lang, cities, settings, languageLinks}: FooterProps)
           h('a', {href:`mailto:${email}`, className:'home-footer-email', 'aria-label':`${t.contact} · ${email}`}, email),
           h('nav', {className:'home-footer-socials', 'aria-label':t.socials},
             ...Object.entries(socialProfiles).map(([label,href])=>h('a', {key:href, href, target:'_blank', rel:'noopener noreferrer'}, label)))),
-        h(FooterGroup, {title:t.categories, mobileTitle:t.mobileCategories, links:[
+        h(FooterGroup, {title:t.categories, landmarkLabel:footerLabel(t.categories), mobileTitle:t.mobileCategories, links:[
           {href:cataloguePath(lang),label:t.allProperties},
           {href:catalogueHref(lang,'type=house'),label:homePropertyTypeLabels[lang].house},
           {href:catalogueHref(lang,'type=condo'),label:homePropertyTypeLabels[lang].condo},
           ...categories.map(type=>({href:categoryPath(lang,type),label:listingsCopy[lang].types[type]})),
         ]}),
-        h(FooterGroup, {title:t.links, mobileTitle:t.mobileLinks, links:[
+        h(FooterGroup, {title:t.links, landmarkLabel:footerLabel(t.links), mobileTitle:t.mobileLinks, links:[
           {href:resourceHubPath(lang),label:t.resources}, {href:faqPath(lang),label:faqLabel[lang],title:faqTitle[lang]},
+          {href:welcomeTaxPath(lang),label:welcomeTaxSeo[lang].heading},
           {href:home+'#approche',label:{fr:'À propos',en:'About',zh:'关于我们'}[lang]},
           {href:home+'#processus',label:{fr:'Comment ça marche',en:'How it works',zh:'发布流程'}[lang]},
           {href:home+'#publier',label:t.seller}, {href:home+'#acheter',label:t.buyer},
           {href:home+'#recherches',label:t.requests}, {href:home+'#visite-3d',label:t.tours},
         ]}),
-        hasCities && h(FooterGroup, {title:t.cities, mobileTitle:t.mobileCities, className:'home-footer-cities', links:cities.map(city=>({href:cityPath(lang,city.slug),label:city.name}))})),
+        hasCities && h(FooterGroup, {title:t.cities, landmarkLabel:footerLabel(t.cities), mobileTitle:t.mobileCities, className:'home-footer-cities', links:cities.map(city=>({href:cityPath(lang,city.slug),label:city.name}))})),
       h('div', {className:'home-footer-bottom'},
         h('nav', {className:'home-footer-languages', 'aria-label':t.languages},
           h(Globe, {'aria-hidden':true, size:16}),

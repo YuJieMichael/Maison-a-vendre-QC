@@ -47,6 +47,7 @@ import { freeListingCopy } from './free-listing-copy';
 const loadAuth = () => import("./auth-page");
 const loadPublish = () => import("./publish-property");
 const loadListings = () => import("./listings");
+const loadWelcomeTax = () => import("./welcome-tax");
 const loadEnquiry = () => import("./enquiry");
 const loadAdmin = () => import("./admin");
 const loadProjects = () => import("./projects");
@@ -54,7 +55,7 @@ const loadWanted = () => import('./wanted-board');
 function warmRoute(href:string){
   const target=new URL(href,location.href);
   const hash=routeHash(target.pathname,target.search,target.hash).slice(1);
-  const load=/^(login|register|forgot-password|reset-password|set-password)/.test(hash)?loadAuth:hash.startsWith("propriet")?loadListings:hash.startsWith("recherches")?loadWanted:hash.startsWith("acheter")||hash.startsWith("vendre")?loadEnquiry:hash.startsWith("admin")?loadAdmin:hash.startsWith("projects")||hash.startsWith("dashboard")?loadProjects:hash.startsWith("publier")?loadPublish:null;
+  const load=/^(login|register|forgot-password|reset-password|set-password)/.test(hash)?loadAuth:hash.startsWith("propriet")?loadListings:hash.startsWith("taxe-de-bienvenue")?loadWelcomeTax:hash.startsWith("recherches")?loadWanted:hash.startsWith("acheter")||hash.startsWith("vendre")?loadEnquiry:hash.startsWith("admin")?loadAdmin:hash.startsWith("projects")||hash.startsWith("dashboard")?loadProjects:hash.startsWith("publier")?loadPublish:null;
   if(load)void load().catch(()=>{});
 }
 const PublishProperty = lazy(() => loadPublish().then(module => ({ default: module.PublishProperty })));
@@ -65,6 +66,7 @@ const AdminPage = lazy(() => loadAdmin().then(module => ({ default: module.Admin
 const EnquiryForm = lazy(() => loadEnquiry().then(module => ({ default: module.EnquiryForm })));
 const PublicationEntry = lazy(() => loadEnquiry().then(module => ({ default: module.PublicationEntry })));
 const ListingsPage = lazy(() => loadListings().then(module => ({ default: module.ListingsPage })));
+const WelcomeTaxPage = lazy(() => loadWelcomeTax().then(module => ({ default: module.WelcomeTaxPage })));
 const FeaturedProperties = lazy(() => import("./home-listings").then(module => ({ default: module.FeaturedProperties })));
 const AuthPage = lazy(() => loadAuth().then(module => ({ default: module.AuthPage })));
 const WantedBoard = lazy(() => loadWanted().then(module=>({default:module.WantedBoard})));
@@ -143,6 +145,7 @@ function App({initialPage}: {initialPage: InitialPage}) {
   const wanted = hash.startsWith('#recherches');
   const modelDemo = hash==='#visite-3d';
   const catalogue = hash.startsWith("#proprietes") || hash.startsWith("#propriete/");
+  const welcomeTax = hash.startsWith("#taxe-de-bienvenue");
   const selling = hash.startsWith("#vendre");
   const dashboard = hash.startsWith("#dashboard");
   const projects = hash.startsWith('#projects') || dashboard;
@@ -201,9 +204,9 @@ function App({initialPage}: {initialPage: InitialPage}) {
   const navHrefs = [catalogueHref(lang,"transaction=sale"), "#publier"];
   const resourcesLabel = { fr: "Ressources", en: "Resources", zh: "资源" }[lang];
   useEffect(()=>{
-    const publicView=!hash||['#top','#approche','#processus','#parcours','#locations','#questions'].includes(hash)||catalogue;
+    const publicView=!hash||['#top','#approche','#processus','#parcours','#locations','#questions'].includes(hash)||catalogue||welcomeTax;
     if(!auth.loading&&!auth.error&&!authRoute&&!auth.staffRole&&publicView)void trackSiteVisit();
-  },[auth.loading,auth.error,auth.staffRole,authRoute,hash,catalogue]);
+  },[auth.loading,auth.error,auth.staffRole,authRoute,hash,catalogue,welcomeTax]);
   useEffect(() => {
     let lastAddress = location.href;
     const change = (event:Event) => {
@@ -256,7 +259,7 @@ function App({initialPage}: {initialPage: InitialPage}) {
         >
           <a href={rentalHref} aria-current={catalogue&&activeTransaction==="rent"?"page":undefined} onClick={()=>setMenu(false)}>{homeRentalCopy[lang].navigation}</a>
           {([0,1,'resources'] as const).map(item => item === 'resources' ? (
-            <ResourcesMenu key={item} lang={lang} active={hash === "#faq" || hash.startsWith("#ressources")} onNavigate={() => setMenu(false)}/>
+            <ResourcesMenu key={item} lang={lang} active={hash === "#faq" || hash.startsWith("#ressources") || welcomeTax} onNavigate={() => setMenu(false)}/>
           ) : (
             <a key={item} className={item === 1 ? "nav-publish" : undefined}
               href={navHrefs[item]} onClick={() => setMenu(false)}
@@ -312,7 +315,7 @@ function App({initialPage}: {initialPage: InitialPage}) {
         <SiteUpdate lang={lang}/>
         <main className={marketplaceHome ? "marketplace-page" : workspacePage ? undefined : "public-page-content"}>
           <WorkspaceErrorBoundary key={initialPage.property && listingPreview ? "initial-property" : undefined} lang={lang} fallback={listingPreview}><Suspense fallback={listingPreview ?? <LoadingWorkspace lang={lang} />}>
-          {authRoute ? <AuthPage lang={lang} /> : admin ? <AdminPage lang={lang} /> : legalPage ? <LegalPage lang={lang} kind={hash === "#privacy" ? "privacy" : "terms"} /> : wanted ? <WantedBoard lang={lang}/> : modelDemo ? <PropertyModelDemo lang={lang}/> : demo ? <ProjectProvider mode="demo"><Dashboard lang={lang} /></ProjectProvider> : publishing ? <PublishProperty lang={lang} /> : catalogue ? <ListingsPage lang={lang} hash={hash} handoffReady={!auth.loading} metricsReady={!auth.loading&&!auth.error&&!auth.staffRole&&!authRoute} loadingPreview={listingPreview} /> : selling ? <PublicationEntry lang={lang} /> : projects ? (
+          {authRoute ? <AuthPage lang={lang} /> : admin ? <AdminPage lang={lang} /> : legalPage ? <LegalPage lang={lang} kind={hash === "#privacy" ? "privacy" : "terms"} /> : wanted ? <WantedBoard lang={lang}/> : modelDemo ? <PropertyModelDemo lang={lang}/> : demo ? <ProjectProvider mode="demo"><Dashboard lang={lang} /></ProjectProvider> : publishing ? <PublishProperty lang={lang} /> : welcomeTax ? <WelcomeTaxPage key={hash} lang={lang} hash={hash}/> : catalogue ? <ListingsPage lang={lang} hash={hash} handoffReady={!auth.loading} metricsReady={!auth.loading&&!auth.error&&!auth.staffRole&&!authRoute} loadingPreview={listingPreview} /> : selling ? <PublicationEntry lang={lang} /> : projects ? (
             auth.loading ? <LoadingWorkspace lang={lang} /> : !auth.user ? <AuthPage lang={lang} /> : !projectId ? <Projects lang={lang}/> : <PrivateWorkspace lang={lang}>{editingProject?<SellerFlow key={projectId} lang={lang}/>:<Dashboard key={projectId} lang={lang} />}</PrivateWorkspace>
           ) : browsing ? auth.loading ? <LoadingWorkspace lang={lang}/> : <EnquiryForm key={`buyer-${enquiryReference}-${enquiryPreset}-${confidentialRequest}-${viewingRequest}-${documentRequest}-${readCalculatorAmount(hash,"buyer")}`} kind="buyer" lang={lang} initialAmount={readCalculatorAmount(hash,"buyer")} listingReference={enquiryReference} initialPropertyType={enquiryPreset} confidentialRequest={confidentialRequest} viewingRequest={viewingRequest} documentRequest={documentRequest} onContinue={() => {location.hash="proprietes";}} /> : hash.startsWith("#ressources/") && initialPage.article ? <StaticPreview content={initialPage.article} /> : hash === "#faq" ? <FaqSection page="hub" lang={lang}/> : hash === "#ressources" ? <Resources lang={lang} title={resourcesLabel} /> : <Home lang={lang} initialPage={initialRoute ? initialPage : undefined} />}
           </Suspense></WorkspaceErrorBoundary>
