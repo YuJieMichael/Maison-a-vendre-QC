@@ -174,6 +174,12 @@ for(const url of urls){
       continue;
     }
     const src=image.getAttribute('src');
+    const catalogueCards=image.closest('.static-catalogue-results');
+    if(catalogueCards){
+      const lead=catalogueCards.querySelector('.static-listing-card:first-child .static-listing-cover img');
+      assert.equal(image.getAttribute('loading'),image===lead?'eager':'lazy',url);
+      assert.equal(image.getAttribute('fetchpriority'),image===lead?'high':'low',url);
+    }
     const homeCards=image.closest('.static-home-listings');
     if(homeCards){
       const lead=homeCards.querySelector('#locations .static-listing-card:first-child .static-listing-cover img');

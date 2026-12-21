@@ -1,4 +1,4 @@
-import {faqPath,faqLabel} from './faq-data';
+import {faqPath,faqLabel} from './faq-routes';
 import {firstResourceCard,resourceCollections,resourceIndexPath} from './resource-articles';
 import {useEffect, useState} from "react";
 import type {Language} from "./seller-copy";

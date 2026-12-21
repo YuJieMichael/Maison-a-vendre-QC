@@ -34,7 +34,7 @@ export function pathLanguage(path: string): SeoLanguage {
   if (resource) return resource[2] as SeoLanguage;
   return /^\/(en|fr|zh)(?:\/|$)/.exec(path)?.[1] as SeoLanguage || 'fr';
 }
-import {faqPath,faqRoute} from './faq-data.ts';
+import {faqPath,faqRoute} from './faq-routes.ts';
 export function routeHash(path: string, search = '', hash = '') {
   if (faqRoute.test(path) && (!hash || /^#(?:questions|(?:faq|topic)-[a-z0-9-]+)$/.test(hash))) return '#faq';
   if (/^#taxe-de-bienvenue(?:\?|$)/.test(hash)) return hash;

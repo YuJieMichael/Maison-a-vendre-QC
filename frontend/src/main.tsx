@@ -1,11 +1,10 @@
 import {NewsletterGate} from './newsletter-gate';
 import {useButtonMotion} from './button-motion';
 import {ResourcesMenu} from './resources-menu';
-import {FaqSection} from './faq';
-import {Resources} from './resources';
-import {HomeEditorial, HomeOfferAnnouncement, SiteFooter, type HomeEditorialSeed} from './home-editorial';
+import {HomeOfferAnnouncement,SiteFooter} from './site-footer';
+import type {HomeEditorialSeed} from './home-editorial';
 import {resourceIndexPath, selectHomeResources} from './resource-articles';
-import {usePublicListings} from './lib/public-listings';
+import {loadPublicListings,usePublicListings} from './lib/public-listings';
 import './home-editorial.css';
 import {homePath, cityPages, catalogueHref, languageHref, pathLanguage, routeHash, normalizePublicLocation, updateSeo} from "./seo";
 import {readCalculatorAmount} from "./lib/calculator-handoff";
@@ -44,6 +43,9 @@ import { publicationCopy } from "./publication-copy";
 import { WorkspaceErrorBoundary } from "./workspace-error-boundary";
 import { freeListingCopy } from './free-listing-copy';
 
+const FaqSection=lazy(()=>import('./faq').then(module=>({default:module.FaqSection})));
+const Resources=lazy(()=>import('./resources').then(module=>({default:module.Resources})));
+const HomeEditorial=lazy(()=>import('./home-editorial').then(module=>({default:module.HomeEditorial})));
 const loadAuth = () => import("./auth-page");
 const loadPublish = () => import("./publish-property");
 const loadListings = () => import("./listings");
@@ -121,6 +123,8 @@ type InitialPage = {
   featured: HTMLElement | null;
   rentals: {host: HTMLElement; items: Listing[]} | null;
   editorial: HomeEditorialSeed | null;
+  homeEditorial: HTMLElement | null;
+  resourcePreview: HTMLElement | null;
 };
 
 function StaticPreview({content, className}: {content: HTMLElement; className?: string}) {
@@ -169,6 +173,9 @@ function App({initialPage}: {initialPage: InitialPage}) {
     listingPreview = <StaticPreview content={initialPage.property} className="static-property" />;
   } else if (initialRoute && initialPage.catalogue && hash.startsWith("#proprietes")) {
     listingPreview = <StaticPreview content={initialPage.catalogue} className="static-catalogue" />;
+  }
+  if(initialRoute&&initialPage.resourcePreview&&(hash==="#faq"||hash==="#ressources")){
+    listingPreview=<StaticPreview content={initialPage.resourcePreview}/>;
   }
   const [menu, setMenu] = useState(false);
   const menuButton=useRef<HTMLButtonElement>(null);
@@ -370,7 +377,7 @@ function AccountSession({ lang }: { lang: Language }) {
   return authIssue ? <div className="account-session">{authIssue}</div> : null;
 }
 
-function LiveHomeEditorial({lang,seed}: {lang:Language; seed?:HomeEditorialSeed|null}) {
+function LiveHomeEditorial({lang,seed,preview}: {lang:Language; seed?:HomeEditorialSeed|null; preview?:HTMLElement|null}) {
   const [live,setLive] = useState<{lang:Language;articles:HomeEditorialSeed['articles']}>();
   useEffect(()=>{
     // The generated homepage and resource index come from the same build.
@@ -382,7 +389,7 @@ function LiveHomeEditorial({lang,seed}: {lang:Language; seed?:HomeEditorialSeed|
       .catch(()=>{});
     return ()=>controller.abort();
   },[lang,seed]);
-  return <HomeEditorial lang={lang} articles={live?.lang===lang?live.articles:seed?.lang===lang?seed.articles:[]} />;
+  return <Suspense fallback={preview?<StaticPreview content={preview}/>:null}><HomeEditorial lang={lang} articles={live?.lang===lang?live.articles:seed?.lang===lang?seed.articles:[]}/></Suspense>;
 }
 
 function LiveSiteFooter({lang, seed, allowMeasurement}: {
@@ -431,7 +438,7 @@ function Home({ lang, initialPage }: { lang: Language; initialPage?: InitialPage
         </WorkspaceErrorBoundary>
       </div>
       <HomePropertyCollections lang={lang}/>
-      <LiveHomeEditorial lang={lang} seed={initialPage?.editorial} />
+      <LiveHomeEditorial lang={lang} seed={initialPage?.editorial} preview={initialPage?.homeEditorial}/>
     </>
   );
 }
@@ -471,8 +478,17 @@ if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"]
       if(Array.isArray(items)&&items.length)rentals={host:rentalsHost,items};
     } catch { /* Use the combined listing preview. */ }
   }
+  const resourceMain=container.querySelector<HTMLElement>(":scope > main.resources-hub");
+  let resourcePreview=container.querySelector<HTMLElement>(":scope > main > .faq-hub");
+  if(resourceMain){
+    resourcePreview=document.createElement("div");
+    resourcePreview.className=resourceMain.className;
+    resourcePreview.append(...resourceMain.childNodes);
+  }
   const initialPage: InitialPage = {
     editorial,
+    homeEditorial:container.querySelector(":scope > main.static-home .home-editorial"),
+    resourcePreview,
     article: container.querySelector('article.resource-story'),
     path: location.pathname,
     search: location.search,
@@ -482,6 +498,13 @@ if (["www.maisonavendreqc.ca", "proprieteenvente.ca", "www.proprieteenvente.ca"]
     featured: container.querySelector(rentals?".static-home-listings > #proprietes":":scope > main.static-home > .static-home-listings"),
     rentals,
   };
+  // Begin the public catalogue read and lazy route load before React mounts.
+  // The shared request cache lets the catalogue and footer reuse the same response.
+  const initialHash=routeHash(location.pathname,location.search,location.hash);
+  if(initialHash.startsWith("#proprietes")||initialHash.startsWith("#propriete/")){
+    void loadPublicListings().catch(()=>{});
+    warmRoute(location.href);
+  }
   const root = createRoot(container);
   root.render(
     <React.StrictMode>
