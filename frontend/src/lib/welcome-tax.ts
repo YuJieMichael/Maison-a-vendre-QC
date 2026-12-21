@@ -34,7 +34,8 @@ export type TaxLine = {from: number; to: number; rate: number; amount: number};
 export function welcomeTax(base: number, scale: TaxScale, year: TaxYear = welcomeTaxYear) {
   const lines: TaxLine[] = [];
   let from = 0;
-  if (Number.isFinite(base) && base > 0) for (const [index, bracket] of taxScales[scale].entries()) {
+  // Québec exempts transfers whose tax base is below $5,000.
+  if (Number.isFinite(base) && base >= 5_000) for (const [index, bracket] of taxScales[scale].entries()) {
     const upTo = year === 2027 && index < 2 ? [64_400, 322_600][index] : bracket.upTo;
     const to = Math.min(base, upTo);
     if (to > from) lines.push({from, to, rate: bracket.rate, amount: Math.round((to - from) * bracket.rate * 100) / 100});

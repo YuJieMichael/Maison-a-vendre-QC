@@ -16,7 +16,12 @@ describe('transfer duty scales',()=>{
   it('matches the worked example published by the City of Montréal',()=>{
     expect(welcomeTax(700000,'montreal',2026).total).toBe(9349);
   });
+  it.each(['montreal','quebec','provincial'] as const)('applies the statutory exemption only below $5,000 in %s',scale=>{
+    expect(welcomeTax(4999,scale,2026)).toEqual({lines:[],total:0});
+    expect(welcomeTax(5000,scale,2027).total).toBe(25);
+  });
   it('matches the published 2027 example and updated provincial thresholds',()=>{
+    expect(welcomeTax(350000,'provincial',2027).total).toBe(3315);
     expect(welcomeTax(700000,'montreal',2027).total).toBe(9303.5);
     expect(welcomeTax(1000000,'quebec',2027).total).toBe(19315);
     expect(welcomeTax(1000000,'provincial',2027).total).toBe(13065);
