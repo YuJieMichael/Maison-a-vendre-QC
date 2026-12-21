@@ -13,7 +13,7 @@ import { photoCopy } from './photo-copy';
 import { VIDEO_LIMIT, parseVideo } from '../../supabase/functions/_shared/listing-video';
 import {videoCopy} from './video-copy';
 import {ListingCheckup} from './listing-checkup';
-import {freeListingCopy,permanentListingCopy} from './free-listing-copy';
+import {freeListingCopy,permanentListingCopy,publicationPendingCopy} from './free-listing-copy';
 import './enquiry.css';
 import './publication.css';
 import './commercial-listing.css';
@@ -41,7 +41,7 @@ export function PublishProperty({lang}:{lang:Language}) {
   const [loadingPhotos,setLoadingPhotos]=useState(false);
   const [error,setError]=useState<'invalid'|'error'|'unavailable'|null>(null);
   const [reference,setReference]=useState('');
-  const [permanent,setPermanent]=useState(false);
+  const [permanent,setPermanent]=useState<boolean|null>(supabase&&publicationEnabled?null:false);
   const [savedPermanent,setSavedPermanent]=useState(false);
   const request=useRef({body:'',id:''});
   const sending=useRef(false);
@@ -57,7 +57,7 @@ export function PublishProperty({lang}:{lang:Language}) {
     let active=true;
     const db=supabase;
     void db.auth.getSession().then(async ({data})=>{
-      if(!data.session)return;
+      if(!data.session){if(active)setPermanent(false);return;}
       const {data:eligible,error}=await db.rpc('current_listing_permanence');
       if(active&&!error)setPermanent(eligible===true);
     }).catch(()=>{});
@@ -122,11 +122,11 @@ export function PublishProperty({lang}:{lang:Language}) {
   if(reference)return <section className="enquiry-shell"><h1>{c.saved}</h1><p role="status">{c.savedText} <strong>{reference}</strong></p><p>{savedPermanent?permanentListingCopy[lang].savedNote:freeListingCopy[lang].savedNote}</p><a href="#proprietes">{c.listings}</a></section>;
   return <section className="enquiry-shell publication-form"><a href="#proprietes">← {c.listings}</a><h1>{c.title}</h1><p>{c.intro}</p>
     <aside className="free-listing-banner" aria-labelledby="free-listing-title">
-      <h2 id="free-listing-title">{permanent?permanentListingCopy[lang].title:freeListingCopy[lang].bannerTitle}</h2>
+      <h2 id="free-listing-title">{permanent===null?publicationPendingCopy[lang].title:permanent?permanentListingCopy[lang].title:freeListingCopy[lang].bannerTitle}</h2>
       <div className="free-listing-details">
-        <p className="free-listing-benefit">{permanent?permanentListingCopy[lang].description:freeListingCopy[lang].bannerText}</p>
-        {!permanent&&<p>{freeListingCopy[lang].bannerReminder}</p>}
-        {!permanent&&<a href="#terms">{freeListingCopy[lang].termsLink}</a>}
+        <p className="free-listing-benefit">{permanent===null?publicationPendingCopy[lang].description:permanent?permanentListingCopy[lang].description:freeListingCopy[lang].bannerText}</p>
+        {permanent===false&&<p>{freeListingCopy[lang].bannerReminder}</p>}
+        {permanent===false&&<a href="#terms">{freeListingCopy[lang].termsLink}</a>}
       </div>
     </aside>
     {!publicationEnabled&&<p className="catalogue-notice" role="status">{c.unavailable}</p>}
