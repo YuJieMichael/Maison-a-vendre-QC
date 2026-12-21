@@ -15,6 +15,14 @@ const cover=/^(\/centris\/\d{7,8}\/001)\.webp(\?v=[a-f0-9]{12})?$/;
 // Exact source URLs keep these derivatives tied to the reviewed photo. An
 // updated catalogue photo adds a version query and falls back to its new source.
 const curatedVariants:Record<string,string> = {
+  '/centris/17908403/001.webp': '17908403-001-768w-8b32ba401aeb.webp 768w, /listing-media/17908403-001-960w-b85d23550759.webp 960w',
+  '/centris/14236984/001.webp': '14236984-001-768w-f37acef335cc.webp 768w, /listing-media/14236984-001-960w-02deab3de618.webp 960w',
+  '/centris/27905590/001.webp': '27905590-001-768w-97b25bd6517b.webp 768w, /listing-media/27905590-001-960w-80fe82905149.webp 960w',
+  '/centris/23484515/001.webp': '23484515-001-768w-60d5cfb4371a.webp 768w, /listing-media/23484515-001-960w-ae3a6b81d2e2.webp 960w',
+  '/centris/19489343/001.webp': '19489343-001-768w-0954a2dcdcb7.webp 768w, /listing-media/19489343-001-960w-6a87269d868e.webp 960w',
+  '/centris/28004437/001.webp': '28004437-001-768w-d77e7b85c245.webp 768w, /listing-media/28004437-001-960w-729243ac510a.webp 960w',
+  '/centris/24397299/001.webp?v=327e0ac89e02': '24397299-001-768w-be4b4cdd8ad4.webp 768w, /listing-media/24397299-001-960w-2edc47f39619.webp 960w',
+  '/centris/19192949/001.webp?v=f18bed84c3b5': '19192949-001-768w-951426f4e556.webp 768w, /listing-media/19192949-001-960w-623df9c8af7d.webp 960w',
   '/centris/13008638/001.webp': '13008638-001-768w-11c507be2372.webp 768w, /listing-media/13008638-001-828w-907a946ab327.webp 828w, /listing-media/13008638-001-960w-36bf472f0a99.webp 960w, /listing-media/13008638-001-1080w-420546420bf0.webp 1080w',
   '/centris/13008638/002.webp': '13008638-002-768w-c868d314daac.webp 768w',
   '/centris/13008638/003.webp': '13008638-003-768w-4d3cf21aa04c.webp 768w',
