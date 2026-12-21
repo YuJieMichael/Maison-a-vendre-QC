@@ -1,3 +1,4 @@
+import './browser-compatibility.css';
 import {NewsletterGate} from './newsletter-gate';
 import {useButtonMotion} from './button-motion';
 import {ResourcesMenu} from './resources-menu';
