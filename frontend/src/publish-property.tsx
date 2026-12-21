@@ -5,7 +5,7 @@ import { publicationCopy, publicationTransactionCopy } from './publication-copy'
 import { listingsCopy } from './listings-copy';
 import { selectablePropertyTypes, daycareLabels } from './property-categories';
 import { QuebecCityOptions, QUEBEC_CITY_LIST_ID } from './quebec-cities';
-import { backendConfigured } from './lib/supabase';
+import { backendConfigured, supabase } from './lib/supabase';
 import { isCommercialType, parseProperty, parseReviewAddress, saleScopes, type PublicProperty } from '../../supabase/functions/_shared/listing-input';
 import { commercialIntakeCopy, commercialScopeOptions } from './commercial-listing-copy';
 import { prepareListingPhoto, type PhotoError } from './lib/listing-photo';
@@ -13,7 +13,7 @@ import { photoCopy } from './photo-copy';
 import { VIDEO_LIMIT, parseVideo } from '../../supabase/functions/_shared/listing-video';
 import {videoCopy} from './video-copy';
 import {ListingCheckup} from './listing-checkup';
-import {freeListingCopy} from './free-listing-copy';
+import {freeListingCopy,permanentListingCopy} from './free-listing-copy';
 import './enquiry.css';
 import './publication.css';
 import './commercial-listing.css';
@@ -41,6 +41,8 @@ export function PublishProperty({lang}:{lang:Language}) {
   const [loadingPhotos,setLoadingPhotos]=useState(false);
   const [error,setError]=useState<'invalid'|'error'|'unavailable'|null>(null);
   const [reference,setReference]=useState('');
+  const [permanent,setPermanent]=useState(false);
+  const [savedPermanent,setSavedPermanent]=useState(false);
   const request=useRef({body:'',id:''});
   const sending=useRef(false);
   const previewHeading=useRef<HTMLHeadingElement>(null);
@@ -50,6 +52,17 @@ export function PublishProperty({lang}:{lang:Language}) {
       previewHeading.current?.focus({preventScroll:true});
     }
   },[preview,draft]);
+  useEffect(()=>{
+    if(!supabase||!publicationEnabled)return;
+    let active=true;
+    const db=supabase;
+    void db.auth.getSession().then(async ({data})=>{
+      if(!data.session)return;
+      const {data:eligible,error}=await db.rpc('current_listing_permanence');
+      if(active&&!error)setPermanent(eligible===true);
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[]);
   function changeType(type:string){
     if(isCommercialType(type)!==confidential){
       setPhotos([]);setPhotoError(null);setVideo('');setVideoConsent(false);setVideoError(false);
@@ -89,26 +102,31 @@ export function PublishProperty({lang}:{lang:Language}) {
     if(sending.current||!draft)return;
     if(!publicationEnabled){setError('unavailable');return;}
     const body=JSON.stringify({...draft,photos,video,videoConsent});
-    if(body!==request.current.body)request.current={body,id:crypto.randomUUID()};
     sending.current=true;setBusy(true);setError(null);
     try {
-      const response=await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-listing`,{method:'POST',headers:{'Content-Type':'application/json',apikey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({...JSON.parse(body),requestId:request.current.id}),signal:AbortSignal.timeout(120000)});
+      const sessionResult=await supabase?.auth.getSession();
+      if(sessionResult?.error)throw sessionResult.error;
+      const session=sessionResult?.data.session;
+      const reservationKey=JSON.stringify([session?.user.id??null,body]);
+      if(reservationKey!==request.current.body)request.current={body:reservationKey,id:crypto.randomUUID()};
+      const response=await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-listing`,{method:'POST',headers:{'Content-Type':'application/json',apikey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,...(session?{Authorization:'Bearer '+session.access_token}:{})},body:JSON.stringify({...JSON.parse(body),requestId:request.current.id}),signal:AbortSignal.timeout(120000)});
       const result=await response.json();if(!response.ok||result.ok!==true)throw Error();
       if(!/^\d+$/.test(String(result.reference)))throw Error('missing_reference');
       setReference(String(result.reference));
+      setSavedPermanent(result.permanentPublication===true);
       trackGoogleAdsLead('seller', request.current.id);
       trackSellerListingSubmitted(request.current.id);
     } catch {setError('error');} finally {sending.current=false;setBusy(false);}
   }
   const photoFields=<><p>{confidential?commercialCopy.photoHint:photoCopy[lang].hint}</p>{photoError&&<p role="alert">{photoCopy[lang][photoError]}</p>}<input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-label={confidential?commercialCopy.photos:c.photos} onChange={e=>{void addPhotos(Array.from(e.target.files||[]));e.target.value='';}}/>{loadingPhotos&&<p role="status">{c.loading}</p>}<div className="publication-photos">{photos.map((photo,i)=><figure key={i}><img src={photo} alt={`${confidential?commercialCopy.photos:c.photos} ${i+1}`}/><button type="button" onClick={()=>setPhotos(current=>current.filter((_,index)=>index!==i))}>{c.remove} {i+1}</button></figure>)}</div></>;
-  if(reference)return <section className="enquiry-shell"><h1>{c.saved}</h1><p role="status">{c.savedText} <strong>{reference}</strong></p><p>{freeListingCopy[lang].savedNote}</p><a href="#proprietes">{c.listings}</a></section>;
+  if(reference)return <section className="enquiry-shell"><h1>{c.saved}</h1><p role="status">{c.savedText} <strong>{reference}</strong></p><p>{savedPermanent?permanentListingCopy[lang].savedNote:freeListingCopy[lang].savedNote}</p><a href="#proprietes">{c.listings}</a></section>;
   return <section className="enquiry-shell publication-form"><a href="#proprietes">← {c.listings}</a><h1>{c.title}</h1><p>{c.intro}</p>
     <aside className="free-listing-banner" aria-labelledby="free-listing-title">
-      <h2 id="free-listing-title">{freeListingCopy[lang].bannerTitle}</h2>
+      <h2 id="free-listing-title">{permanent?permanentListingCopy[lang].title:freeListingCopy[lang].bannerTitle}</h2>
       <div className="free-listing-details">
-        <p className="free-listing-benefit">{freeListingCopy[lang].bannerText}</p>
-        <p>{freeListingCopy[lang].bannerReminder}</p>
-        <a href="#terms">{freeListingCopy[lang].termsLink}</a>
+        <p className="free-listing-benefit">{permanent?permanentListingCopy[lang].description:freeListingCopy[lang].bannerText}</p>
+        {!permanent&&<p>{freeListingCopy[lang].bannerReminder}</p>}
+        {!permanent&&<a href="#terms">{freeListingCopy[lang].termsLink}</a>}
       </div>
     </aside>
     {!publicationEnabled&&<p className="catalogue-notice" role="status">{c.unavailable}</p>}
