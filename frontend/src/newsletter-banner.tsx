@@ -7,6 +7,7 @@ import {newsletterSuppressed, suppressNewsletter} from './lib/newsletter-session
 import {trackNewsletterEvent} from './lib/google-ads-measurement.mjs';
 import {homePath} from './seo';
 import {NewsletterPhoto} from './newsletter-photo';
+import type {NewsletterSender} from './lib/newsletter-api';
 import './newsletter-banner.css';
 
 export type NewsletterSignup = {
@@ -40,8 +41,8 @@ export function newsletterBlocked(card: HTMLElement | null) {
 }
 
 export function NewsletterBanner({
-  lang, eligible, subscribe, previewState,
-}: {lang: Language; eligible: boolean; subscribe?: NewsletterSubscribe; previewState?: NewsletterPreviewState}) {
+  lang, eligible, subscribe, previewState, sender,
+}: {lang: Language; eligible: boolean; subscribe?: NewsletterSubscribe; previewState?: NewsletterPreviewState; sender?:NewsletterSender}) {
   const preview = import.meta.env.DEV ? previewState : undefined;
   const copy = newsletterCopy[lang];
   const card = useRef<HTMLDialogElement>(null);
@@ -254,6 +255,7 @@ export function NewsletterBanner({
                   aria-describedby={state === 'invalid' ? 'newsletter-feedback' : undefined}
                   onChange={event => {setEmail(event.target.value); if (state !== 'submitting') setState('idle');}} />
               </label>
+              {sender&&<p className="newsletter-micro">{sender.name} · {sender.mailingAddress} · {sender.email}</p>}
               <label className="newsletter-consent">
                 <input ref={checkbox} type="checkbox" required checked={consent}
                   aria-invalid={state === 'consent-required' || undefined}

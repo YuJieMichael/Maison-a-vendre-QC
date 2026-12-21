@@ -1,0 +1,7 @@
+# Maison property alert subscriptions
+
+The newsletter popup loads only when the Maison Edge Function confirms that the mail provider and explicit sender identity are configured. Set the authorized Edge secrets `NEWSLETTER_ENABLED=true`, `NEWSLETTER_BUSINESS_NAME`, `NEWSLETTER_POSTAL_ADDRESS`, `NEWSLETTER_CONTACT_EMAIL`, `NEWSLETTER_EMAIL_FROM`, and `RESEND_API_KEY`. Use a verified sender address and actual business name, contact and mailing address. The public capability response exposes only the sender contact information that must be disclosed to recipients. Missing configuration causes a non-writing unavailable response.
+
+The subscriber explicitly opts in and confirms the link from their mailbox. Confirmation / cancellation requires an explicit button press to prevent email scanners from changing consent. Both actions remain available when new subscriptions are disabled. The private ledger records request, confirmation and withdrawal. Only confirmed, non-withdrawn subscriptions are eligible for any future newsletter delivery. Keep opt-out links usable and suppress withdrawn recipients. Retain consent records according to the organization's approved retention policy. Source: https://crtc.gc.ca/eng/com500/faq500.htm
+
+No recurring promotional campaign is enabled by this adapter. Campaign delivery requires an approved Maison sender, message schedule and unsubscribe-aware dispatcher. Never export unconfirmed contacts for marketing.
