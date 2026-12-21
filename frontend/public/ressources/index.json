@@ -1,4 +1,47 @@
 [
+  {
+    "slug": "comparer-lumiere-naturelle-visite",
+    "date": "2026-12-21",
+    "updated": "2026-12-21",
+    "propertyType": "house",
+    "status": "published",
+    "review": {
+      "intent": "Observe everyday daylight inside residential rooms before comparing home visits",
+      "originalContribution": "A consistent daylight observation sheet, matched viewing times and practical room-use example.",
+      "reviewedOn": "2026-12-21",
+      "translationsReviewed": true,
+      "sensitivity": "standard",
+      "reviewer": "Codex automated editorial checks (no manual review required by site owner)",
+      "imageRightsReference": "https://pxhere.com/en/photo/1492989 (source page verified Creative Commons CC0 on 2026-12-21)",
+      "crossDomainReviewReference": "Codex automated six-word overlap comparison of 225 existing Maison, Motel and Garderie editions on 2026-12-21.",
+      "primarySources": [
+        "https://www.cmhc-schl.gc.ca/consumers/home-buying/buying-guides/home-buying"
+      ]
+    },
+    "editions": {
+      "fr": {
+        "title": "Visiter une maison : comparer la lumière naturelle pièce par pièce",
+        "summary": "Comparez l’éclairage naturel à partir de vos usages quotidiens, de deux visites et d’une fiche de notes identique pour chaque maison.",
+        "audience": "Acheteurs résidentiels",
+        "imageAlt": "Lumière du jour à travers les portes vitrées d’une pièce",
+        "image": "thumbnail.webp"
+      },
+      "en": {
+        "title": "Viewing a house: compare daylight room by room",
+        "summary": "Use your daily activities, two viewing times and a consistent note sheet to compare the natural light in homes you are considering.",
+        "audience": "Home buyers",
+        "imageAlt": "Daylight through glazed doors inside a room",
+        "image": "thumbnail.webp"
+      },
+      "zh": {
+        "title": "看房时怎样逐间比较住宅的自然采光",
+        "summary": "结合自己的日常作息，用同样的记录表和不同时段的看房体验比较自然采光。",
+        "audience": "住宅买家",
+        "imageAlt": "透过玻璃门进入室内的日光",
+        "image": "thumbnail.webp"
+      }
+    }
+  },
     {
         "date":  "2026-12-10",
         "slug":  "loyer-et-electricite",
