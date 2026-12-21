@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArrowLeft, ArrowRight, Grid2X2, LoaderCircle, Play, X} from 'lucide-react';
 import type {Language} from './seller-copy';
@@ -74,14 +74,19 @@ export function PhotoViewer({images, start, title, lang, illustration=false, ill
   const touch=useRef<{x:number;y:number}|null>(null);
   const thumbnails=useRef<HTMLDivElement>(null);
   const warmed=useRef(new Set<string>());
-  const close=useRef(onClose);close.current=onClose;
+  const dismiss=()=>{
+    if(dialog.current?.open)dialog.current.close();
+    opener?.focus({preventScroll:true});
+    onClose();
+  };
+  const close=useRef(dismiss);close.current=dismiss;
   const move=(step:number)=>setActive(index=>(index+step+images.length)%images.length);
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const modal=dialog.current;
     const overflow=document.body.style.overflow;
     document.body.style.overflow='hidden';
     modal?.showModal();
-    return ()=>{modal?.close();document.body.style.overflow=overflow;opener?.focus({preventScroll:true});};
+    return ()=>{if(modal?.open)modal.close();document.body.style.overflow=overflow;opener?.focus({preventScroll:true});};
   },[opener]);
   useEffect(()=>{
     if(leaving?.token===token){window.clearTimeout(leaving.timer);leaving=null;}
@@ -111,11 +116,11 @@ export function PhotoViewer({images, start, title, lang, illustration=false, ill
       const preload=new Image();preload.decoding='async';preload.src=src;
     }
   },[previous,next]);
-  return createPortal(<dialog ref={dialog} className="gallery-dialog" aria-label={`${c.photos} · ${title}`} onCancel={event=>{event.preventDefault();onClose();}} onKeyDown={event=>{
+  return createPortal(<dialog ref={dialog} className="gallery-dialog" aria-label={`${c.photos} · ${title}`} onCancel={event=>{event.preventDefault();dismiss();}} onKeyDown={event=>{
     if(event.key==='ArrowRight'){event.preventDefault();move(1);}
     if(event.key==='ArrowLeft'){event.preventDefault();move(-1);}
   }}>
-    <header><div><span>{title}</span><strong aria-live="polite">{active+1} / {images.length}</strong></div><button type="button" autoFocus onClick={onClose} aria-label={c.close}><X/></button></header>
+    <header><div><span>{title}</span><strong aria-live="polite">{active+1} / {images.length}</strong></div><button type="button" autoFocus onClick={dismiss} aria-label={c.close}><X/></button></header>
     <div className="gallery-stage" onTouchStart={event=>{const p=event.touches[0];touch.current={x:p.clientX,y:p.clientY};}} onTouchEnd={event=>{
       const p=event.changedTouches[0],start=touch.current;touch.current=null;
       if(start&&Math.abs(p.clientX-start.x)>50&&Math.abs(p.clientX-start.x)>Math.abs(p.clientY-start.y))move(p.clientX<start.x?1:-1);

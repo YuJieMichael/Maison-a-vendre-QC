@@ -4,7 +4,7 @@ import {useId,useEffect,useRef,lazy,Suspense,useState,type FormEvent,type ReactN
 import {MapPin,Search} from 'lucide-react';
 import {homePropertyTypeLabels} from './home-property-collections';
 import type {Language} from './seller-copy';
-import {homeLifestyleTitle,homeSearchIntro,type HomeTransaction} from './home-lifestyle';
+import {homeLifestyleTitle,homeSearchIntro,homeSaleBrowseLabel,type HomeTransaction} from './home-lifestyle';
 import {catalogueHref} from './seo';
 import {cityKeywordAliases} from './keyword-search';
 import {QUEBEC_CITIES} from './quebec-cities';
@@ -157,6 +157,7 @@ export function HomeSearchHero({lang,mosaicPreview,transaction,setTransaction}:{
       </button>
      </div>
     </form>
+    <a className="home-sale-shortcut" href={catalogueHref(lang,'transaction=sale')}>{homeSaleBrowseLabel[lang]}</a>
     <SpecializedLinks lang={lang}/>
     {error&&!docked&&<p className="home-search-note home-search-error" role="alert">{t.error} <a href={href}>{t.open}</a></p>}
    </div>

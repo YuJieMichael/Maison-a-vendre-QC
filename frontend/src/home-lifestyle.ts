@@ -1,5 +1,6 @@
 export const homeLatestListingLimit = 8;
 export type HomeTransaction = '' | 'rent' | 'sale';
+export const homeSaleBrowseLabel = {en:'Browse properties for sale',fr:'Voir les propriétés à vendre',zh:'浏览在售房源'};
 
 type LatestListing = {
   reference?: string;
