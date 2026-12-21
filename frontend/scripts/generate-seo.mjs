@@ -304,7 +304,7 @@ async function generate(lang,kind,item,type,city){
 for(const lang of languages){await generate(lang,'home');await generate(lang,'welcome-tax');await generate(lang,'catalogue');for(const type of categories)await generate(lang,'catalogue',undefined,type);for(const city of cities)await generate(lang,'city',undefined,undefined,city);for(const item of items)await generate(lang,'property',item);}
 await writeFile(path.join(output,'sitemap.xml'),sitemapXml(paths));
 const commercial=await writeCommercialPages({output,template,items,resources:resourceIndex,existingPaths:paths.map(entry=>entry.path),
-  navMarkup,footerMarkup,previewCards});
+  navMarkup,footerMarkup,previewCards,toolMetricsScript:manifest['src/commercial-tool-metrics.ts']?.file});
 await writeFile(path.join(output,'sitemap-index.xml'),sitemapIndex(['/sitemap.xml','/resources-sitemap.xml','/commercial-sitemap.xml']));
 const trainingRules=env.SEO_ALLOW_GPTBOT==='true'?'':'\nUser-agent: GPTBot\nDisallow: /\n';
 await writeFile(path.join(output,'robots.txt'),`User-agent: *\nAllow: /\n${trainingRules}\nSitemap: ${origin}/sitemap-index.xml\n`);

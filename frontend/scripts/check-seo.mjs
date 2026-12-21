@@ -310,10 +310,19 @@ for(const url of commercialUrls){
   const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
   const doc=new JSDOM(html,{url}).window.document;
   validateDiscovery(doc,url,commercialXml);
+  if(doc.querySelector('[data-commercial-tool]')){
+    const toolMetrics=[...doc.querySelectorAll('script[type=module]')].find(script=>/\/assets\/commercialMetrics-.*\.js$/.test(script.getAttribute('src')??''));
+    assert(toolMetrics,'Missing commercial calculator measurement module: '+url);
+    await access(new URL(toolMetrics.getAttribute('src').slice(1),dist));
+  }
   assertPublicFooter(doc,lang,url);
   assert.equal(doc.querySelectorAll('main h1').length,1,url);
   assert(doc.querySelector('main article.resource-story'),url);
-  assert(!doc.querySelector('script[type=module]:not([src="/commercial-calculators.mjs"])'),url);
+  const moduleScripts=[...doc.querySelectorAll('script[type=module]')].map(script=>script.getAttribute('src'));
+  if(doc.querySelector('[data-commercial-tool]')){
+    assert.equal(moduleScripts.length,2,url);
+    assert(moduleScripts.includes('/commercial-calculators.mjs')&&moduleScripts.some(src=>/\/assets\/commercialMetrics-.*\.js$/.test(src)),url);
+  }else assert.equal(moduleScripts.length,0,url);
   assert(doc.querySelector('main header a[href^="/'+lang+'/#"]'),url);
   const entries=[...doc.querySelectorAll('script[type="application/ld+json"]')].map(node=>JSON.parse(node.textContent));
   assert(entries.some(entry=>entry['@type']==='BreadcrumbList'),url);
