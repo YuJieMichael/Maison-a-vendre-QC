@@ -354,3 +354,10 @@ html body .site-header.public-site-header .dock-search :focus-visible { outline:
   position: absolute; inset-inline-end: 0; z-index: 1; top: 100%; width: max-content;
   display: grid; gap: .4rem; padding: .75rem; background: var(--site-navy); border: 1px solid var(--site-line);
 }
+
+/* Use direct destinations in the touch menu. */
+html body .site-header.public-site-header .main-nav > .mobile-resource-link { display: none; }
+@media (max-width: 900px) {
+  html body .site-header.public-site-header .main-nav > .mobile-resource-link { display: inline-flex; }
+  .public-site-header .main-nav > .resources-menu { display: none; }
+}
