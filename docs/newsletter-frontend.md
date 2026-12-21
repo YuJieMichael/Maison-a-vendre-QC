@@ -1,24 +1,24 @@
 # Property alerts frontend
 
-The property-alerts modal appears after 60 seconds in a visible tab. The clock survives internal navigation, and the modal waits for eligible public routes and for active forms, menus and dialogs to clear. Dismissal suppresses it for seven days. The first-month-free offer is still available through its embedded placements and listing flow.
+The property-alerts modal appears after 60 seconds in a visible tab when the Maison newsletter service reports that subscriptions are available. The clock survives internal navigation, and the modal waits for eligible public routes and for active forms, menus and dialogs to clear. Dismissal suppresses it for seven days. The first-month-free offer is still available through its embedded placements and listing flow.
 
-The newsletter module and stylesheet are lazy. The responsive AVIF photo is preloaded when a visible, eligible visit reaches 55 seconds. WebP is the fallback and loads through the picture element. The newsletter image is decorative and serves from the site's own assets.
+The newsletter module, stylesheet and responsive AVIF image load only for an eligible visit after the service capability check. WebP is the fallback and loads through the picture element. The newsletter image is decorative and served from the site's own assets.
 
 ## Connecting the backend
 
-`NewsletterGate` accepts an optional `subscribe: NewsletterSubscribe` prop. Implement the adapter separately and pass it from the gate's caller. The form passes a normalized lowercase email, the visitor's language, explicit consent, `sourceWebsite` (the origin), `page` (the pathname, without query or hash) and `source: 'buyer_banner'`.
+The production gate uses the Maison newsletter Edge Function and accepts an optional `subscribe: NewsletterSubscribe` override for isolated testing. The form supplies the visitor's normalized email, language and explicit consent. The production adapter transmits those three fields and the signup action only. The service exposes the verified sender identity, mailing address and contact for display before consent.
 
 | Adapter response | Frontend behaviour |
 | --- | --- |
-| `{subscribed: true}` | Confirms the completed subscription, clears the input and permanently suppresses the modal on the device. Return this only after the service verifies a completed subscription. |
-| `{status: 'pending'}` | Asks the visitor to check their inbox. Return this only when the service sent a confirmation email. |
-| `{status: 'already-subscribed'}` | Shows that the address was already enrolled. |
-| `{status: 'unavailable'}` | Shows the localized unavailable notice and keeps the entered email in the form. |
+| `{subscribed: true}` | For an adapter that verifies completed subscription in the current session, confirms the subscription, clears the input and suppresses the modal. |
+| `{status: 'pending'}` | Asks the visitor to check their inbox if confirmation is required. The production response is also used for existing subscriptions to protect their privacy. |
+| `{status: 'already-subscribed'}` | Available to an isolated adapter with authorized subscriber context. The public production adapter uses the generic pending response. |
+| `{status: 'unavailable'}` | Keeps the entered email in the form and reports the localized unavailable notice. |
 | `{status: 'error'}` or rejected promise | Shows a retryable error and keeps the entered email in the form. |
 
-Pending and already-subscribed responses do not create a permanent browser suppression. Without an adapter, validation works and a valid submission displays the localized unavailable notice. The frontend has no subscription network calls or local email persistence. Existing consent-aware analytics keep view, dismiss, attempted submit, error and confirmed success events free of form values.
+The production double opt-in link opens a localized page that requires the visitor to explicitly confirm. Unsubscribe links remain valid even when signup is disabled. No email addresses are persisted in browser storage. Existing approved analytics count signup attempts without form values, and confirmed subscriptions are counted from the authoritative database transaction. Pending responses do not permanently suppress the modal.
 
-Before connecting delivery, supply the verified legal sender identity and postal address, update the privacy notice to match actual processing, and implement server validation, rate limiting, subscriber protection, confirmation and unsubscribe handling.
+The verified production sender settings and mail provider need to be configured before users can subscribe. See [newsletter consent setup](../supabase/docs/newsletter-consent.md).
 
 ## Development preview
 

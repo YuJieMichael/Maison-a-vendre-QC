@@ -83,7 +83,7 @@ function collectionSchema({language,path,edition,crumbs,page,children,listings})
     }))}}:{})}];
 }
 
-export async function writeCommercialPages({output,template,items,resources,existingPaths,navMarkup,footerMarkup,previewCards,pages,reportFile=process.env.SEO_COMMERCIAL_REPORT}){
+export async function writeCommercialPages({output,template,items,resources,existingPaths,navMarkup,footerMarkup,previewCards,pages,toolMetricsScript,reportFile=process.env.SEO_COMMERCIAL_REPORT}){
   const plan=commercialPlan(items,resources,pages,{existingPaths});
   const cleanTemplate=template.replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/g,'')
     .replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g,'')
@@ -130,7 +130,7 @@ export async function writeCommercialPages({output,template,items,resources,exis
         .replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(meta.title)}</title>`)
         .replace(/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${esc(meta.description)}">`)
         .replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${origin+path}">\n<meta name="robots" content="${indexable?'index,follow':'noindex,follow'}">\n${indexable?htmlAlternates(alternates):`<meta name="commercial-index-status" content="${page.review==='editorial-ready'?'inventory-below-threshold':'editorial-review'}">`}`)
-        .replace('</head>',()=>social+'\n'+schema+'\n<link rel="stylesheet" href="/commercial-page.css">'+(page.kind==='tool'?'<script type="module" src="/commercial-calculators.mjs"></script>':'')+'</head>')
+        .replace('</head>',()=>social+'\n'+schema+'\n<link rel="stylesheet" href="/commercial-page.css">'+(page.kind==='tool'?'<script type="module" src="/commercial-calculators.mjs"></script>'+ (toolMetricsScript?'<script type="module" src="/'+esc(toolMetricsScript)+'"></script>':''):'')+'</head>')
         .replace('<div id="root"></div>',()=>`<div id="root"><a class="commercial-skip" href="#commercial-content">${esc(t.skip)}</a><header class="static-page static-public-header">${navMarkup(language,locale=>alternates[locale])}</header>${body}${footerMarkup(language,alternates)}</div>`);
       const file=join(output,path,'index.html');
       await mkdir(dirname(file),{recursive:true});

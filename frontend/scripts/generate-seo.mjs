@@ -33,7 +33,7 @@ import {virtualTour} from '../src/lib/virtual-tour.ts';
 import {hasSearchFilters} from '../src/lib/seo-policy.mjs';
 import {htmlAlternates,sitemapIndex,sitemapXml} from './seo-xml.mjs';
 import {catalogueRevision} from './catalogue-revision.mjs';
-import {readCatalogueSnapshot} from '../src/lib/public-catalogue-request.mjs';
+import {readCatalogueSnapshot,requireProductionCatalogue} from '../src/lib/public-catalogue-request.mjs';
 import {writeCommercialPages} from './commercial-pages.mjs';
 
 const frontend=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -45,6 +45,7 @@ let rows=[];
 if(env.VITE_LISTING_PUBLICATION_ENABLED==='true'){
   rows=await readCatalogueSnapshot(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY);
 } else console.warn('Public catalogue disabled: generating language entry pages only.');
+requireProductionCatalogue(env,rows);
 await writeFile(path.join(output,'seo-catalogue-revision.json'),JSON.stringify({revision:catalogueRevision(rows),count:rows.length}));
 // Use the same public location fields as the browser catalogue. A listing's
 // title can be an address; its actual neighbourhood is stored separately.
@@ -60,7 +61,9 @@ const items=await Promise.all(rows.sort(compareNewest).map(async row=>{
   const coverSources=thumbnail&&await assetExists(thumbnail)?sources:{};
   const heroPhoto = image && homeHeroCover({reference:String(row.listing_number||row.id),image,photos:(row.photo_paths??[]).filter(isImportedPhotoPath).map(versionedListingPhoto)});
   const heroImage = heroPhoto && (heroPhoto===image || await assetExists(heroPhoto)) ? heroPhoto : image;
-  return {...row.property,id:row.id,district:row.property.title||row.property.district,neighbourhood:row.property.district,reference:String(row.listing_number||row.id),publishedAt:row.published_at,image,galleryCount:new Set(row.photo_paths||[]).size,heroImage,coverSources,real:true,property:row.property};
+  const approvedPhotos=row.property.confidential===true||row.property.source?.placeholder===true?[]:[...new Set(row.photo_paths.filter(isImportedPhotoPath))];
+  const galleryImages=(await Promise.all(approvedPhotos.map(async photo=>await assetExists(photo)?photo:null))).filter(Boolean);
+  return {...row.property,id:row.id,district:row.property.title||row.property.district,neighbourhood:row.property.district,reference:String(row.listing_number||row.id),publishedAt:row.published_at,updatedAt:row.updated_at,image,galleryImages,galleryCount:new Set(row.photo_paths||[]).size,heroImage,coverSources,real:true,property:row.property};
 }));
 const cities=cityPages(items);
 const resourceIndex=JSON.parse(await readFile(path.join(output,'ressources/index.json'),'utf8'));
@@ -76,6 +79,21 @@ const rentalSeed=rentalCards.length&&rentalCards.every(item=>item.image&&!item.c
 const preparedRentals=new Map();
 const taxPages=new Map();
 const manifest=JSON.parse(await readFile(path.join(output,'.vite/manifest.json'),'utf8'));
+function routePreloads(entry){
+  const seen=new Set(),preloads=[];
+  function visit(key){
+    if(seen.has(key))return;
+    seen.add(key);
+    const chunk=manifest[key];
+    if(!chunk)return;
+    if(chunk.file&&!template.includes('/'+chunk.file))preloads.push('<link rel="modulepreload" crossorigin href="/'+escape(chunk.file)+'">');
+    for(const dependency of chunk.imports??[])visit(dependency);
+  }
+  visit(entry);
+  return preloads.join('');
+}
+const taxPreloads=routePreloads('src/welcome-tax.tsx');
+const cataloguePreloads=routePreloads('src/listings.tsx');
 const taxStyles=(manifest['src/welcome-tax.tsx']?.css||[]).map(css=>`<link rel="stylesheet" href="/${escape(css)}">`).join('');
 if(!taxStyles)throw Error('Missing calculator styles');
 const rentalPreloads=new Map();
@@ -134,7 +152,7 @@ function propertyPreview(item,lang,title){
   if(item.confidential)return `<p class="static-property-withheld">${escape(commercialIntakeCopy[lang].withheld)}</p>`;
   // Use only reviewed, permanent images already included in the public build.
   if(!item.image)return '';
-  const illustration=item.source?.placeholder===true;
+  const illustration=listingCardMedia(item)==='illustration';
   const sizes=galleryPhotoSizes(item.galleryCount);
   const {srcSet}=item.coverSources;
   const {width,height}=listingPhotoDimensions(item.image);
@@ -273,20 +291,20 @@ async function generate(lang,kind,item,type,city){
   const homeSeed=kind==='home'?`<script type="application/json" id="home-editorial-seed">${JSON.stringify({lang,articles:homeArticles,cities:footerCities}).replaceAll('<','\\u003c')}</script>`:'';
   const rentSeed=kind==='home'&&rentalSeed?homeCardCss+`<script type="application/json" id="home-rentals-seed">${JSON.stringify(rentalSeed).replaceAll('<','\\u003c')}</script>`:'';
   const html=template.replace(/<html lang="[^"]*"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
-    .replace('<head>',()=>'<head>'+(kind==='home'?rentalPreloads.get(lang)||'':kind==='welcome-tax'?taxStyles:''))
+    .replace('<head>',()=>'<head>'+(kind==='home'?rentalPreloads.get(lang)||'':kind==='welcome-tax'?taxStyles+taxPreloads:isProperty||isCatalogue?cataloguePreloads:''))
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${escape(meta.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/,`<meta name="description" content="${escape(meta.description)}" />`)
     .replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${origin}${route(lang)}" />\n<meta name="robots" content="index,follow" />\n${alternates}`)
     .replace('</head>',()=>`${socialTags}\n${jsonLd}\n${homeSeed}${rentSeed}${isCatalogue?catalogueFilterMarker:''}</head>`)
     .replace('<div id="root"></div>',()=>`<div id="root"><header class="static-page static-public-header">${nav}</header><main class="static-page${previewKind?` static-${previewKind}`:''}${kind==='home'&&rentalSeed?' marketplace-page':''}">${isProperty?`<div class="static-property-content">${body}</div>`:body}</main>${footer}</div>`);
   const file=path.join(output,route(lang),'index.html');await mkdir(path.dirname(file),{recursive:true});await writeFile(file,html);
-  paths.push({path:route(lang),alternates:localizedPaths,images:propertyImage?[propertyImage]:[]});
+  paths.push({path:route(lang),alternates:localizedPaths,...(isProperty?{lastmod:new Date(item.updatedAt).toISOString(),images:propertyImage?item.galleryImages:[]}:{} )});
   if(lang==='fr'&&kind==='home')await writeFile(path.join(output,'index.html'),html);
 }
 for(const lang of languages){await generate(lang,'home');await generate(lang,'welcome-tax');await generate(lang,'catalogue');for(const type of categories)await generate(lang,'catalogue',undefined,type);for(const city of cities)await generate(lang,'city',undefined,undefined,city);for(const item of items)await generate(lang,'property',item);}
 await writeFile(path.join(output,'sitemap.xml'),sitemapXml(paths));
 const commercial=await writeCommercialPages({output,template,items,resources:resourceIndex,existingPaths:paths.map(entry=>entry.path),
-  navMarkup,footerMarkup,previewCards});
+  navMarkup,footerMarkup,previewCards,toolMetricsScript:manifest['src/commercial-tool-metrics.ts']?.file});
 await writeFile(path.join(output,'sitemap-index.xml'),sitemapIndex(['/sitemap.xml','/resources-sitemap.xml','/commercial-sitemap.xml']));
 const trainingRules=env.SEO_ALLOW_GPTBOT==='true'?'':'\nUser-agent: GPTBot\nDisallow: /\n';
 await writeFile(path.join(output,'robots.txt'),`User-agent: *\nAllow: /\n${trainingRules}\nSitemap: ${origin}/sitemap-index.xml\n`);

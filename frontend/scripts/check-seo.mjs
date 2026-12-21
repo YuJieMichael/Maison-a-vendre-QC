@@ -54,6 +54,20 @@ function validateDiscovery(doc,url,source){
 }
 const xmlDocument=value=>new JSDOM(value,{contentType:'text/xml'}).window.document;
 const coreXml=xmlDocument(sitemap),resourcesXml=xmlDocument(resourcesSitemap),commercialXml=xmlDocument(commercialSitemap);
+async function sitemapImages(source,url){
+  const entry=[...source.querySelectorAll('urlset > url')].find(node=>node.querySelector('loc')?.textContent===url);
+  assert(entry,url);
+  const lastmod=entry.querySelector('lastmod')?.textContent;
+  assert(lastmod&&Number.isFinite(Date.parse(lastmod))&&Date.parse(lastmod)<=Date.now(),`Missing or invalid lastmod: ${url}`);
+  const images=[...entry.getElementsByTagNameNS('http://www.google.com/schemas/sitemap-image/1.1','loc')].map(node=>node.textContent);
+  assert.equal(new Set(images).size,images.length,`Duplicate sitemap image: ${url}`);
+  for(const image of images){
+    const target=new URL(image);
+    assert(target.origin===productionOrigin&&!target.search&&!target.hash,`Unstable sitemap image: ${url}`);
+    await access(new URL(target.pathname.slice(1),dist));
+  }
+  return images;
+}
 function assertPublicFooter(doc,lang,page){
   const footer=doc.querySelector('#root > .home-editorial-footer');
   assert(footer?.querySelector('.home-footer-landscape img[srcset*="footer-landscape-1536.webp"]'),`Missing footer photo: ${page}`);
@@ -81,6 +95,7 @@ for(const url of urls){
   const lang=/^\/(en|fr|zh)\//.exec(route)?.[1];assert(lang);
   assertPublicFooter(doc,lang,url);
   const reference=/\/proprietes\/(\d+)\/$/.exec(route)?.[1];
+  if(route.includes('/taxe-de-bienvenue/'))assert([...doc.querySelectorAll('link[rel=modulepreload]')].some(link=>/\/assets\/welcome-tax-.*\.js$/.test(link.getAttribute('href'))),'Missing calculator module preload '+url);
   const own=reference?`social/properties/${reference}-${lang}.jpg`:'';
   const hasOwn=own&&await readFile(new URL(own,dist)).then(jpeg=>{assertShareJpeg(jpeg,own);return true;},()=>false);
   const image=hasOwn?`https://maisonavendreqc.ca/${own}`:`https://maisonavendreqc.ca/social/og-${lang}.png`;
@@ -216,6 +231,12 @@ for(const url of urls){
       assert.equal(params.get('placement'),index===0?'top':'final');
     }
     const previewImage=preview.querySelector('.static-property-media img');
+    const galleryImages=await sitemapImages(coreXml,url);
+    if(previewImage&&!previewImage.closest('.property-media-illustration')){
+      assert(galleryImages.includes(productionOrigin+publicPhotoPath(previewImage.getAttribute('src'),url)),`Missing approved listing cover sitemap image: ${url}`);
+      for(const image of galleryImages)assert(isImportedPhotoPath(new URL(image).pathname),`Unapproved gallery sitemap image: ${url}`);
+    }else assert.equal(galleryImages.length,0,`Private or illustrative media was indexed: ${url}`);
+
     if(previewImage){
       const src=previewImage.getAttribute('src');
       assert(!preview.querySelector('.static-property-withheld'),`Unexpected confidential preview image: ${url}`);
@@ -264,6 +285,12 @@ for(const url of resourceUrls){
   const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
   const doc=new JSDOM(html,{url}).window.document;
   validateDiscovery(doc,url,resourcesXml);
+  if(route.startsWith('/ressources/')&&route!==sellerGuidePath(lang)){
+    const cover=doc.querySelector('main article.resource-story > img');
+    assert(cover,'Missing article cover: '+url);
+    assert.deepEqual(await sitemapImages(resourcesXml,url),[new URL(cover.getAttribute('src'),url).href],url);
+  }
+
   assert.equal(doc.querySelectorAll('meta[property="og:image"]').length,1,url);
   assert(doc.querySelector('meta[property="og:image"]').content.startsWith(productionOrigin+'/'),url);
   assert(doc.querySelector('script[type="application/ld+json"]'),url);
@@ -283,10 +310,19 @@ for(const url of commercialUrls){
   const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
   const doc=new JSDOM(html,{url}).window.document;
   validateDiscovery(doc,url,commercialXml);
+  if(doc.querySelector('[data-commercial-tool]')){
+    const toolMetrics=[...doc.querySelectorAll('script[type=module]')].find(script=>/\/assets\/commercialMetrics-.*\.js$/.test(script.getAttribute('src')??''));
+    assert(toolMetrics,'Missing commercial calculator measurement module: '+url);
+    await access(new URL(toolMetrics.getAttribute('src').slice(1),dist));
+  }
   assertPublicFooter(doc,lang,url);
   assert.equal(doc.querySelectorAll('main h1').length,1,url);
   assert(doc.querySelector('main article.resource-story'),url);
-  assert(!doc.querySelector('script[type=module]:not([src="/commercial-calculators.mjs"])'),url);
+  const moduleScripts=[...doc.querySelectorAll('script[type=module]')].map(script=>script.getAttribute('src'));
+  if(doc.querySelector('[data-commercial-tool]')){
+    assert.equal(moduleScripts.length,2,url);
+    assert(moduleScripts.includes('/commercial-calculators.mjs')&&moduleScripts.some(src=>/\/assets\/commercialMetrics-.*\.js$/.test(src)),url);
+  }else assert.equal(moduleScripts.length,0,url);
   assert(doc.querySelector('main header a[href^="/'+lang+'/#"]'),url);
   const entries=[...doc.querySelectorAll('script[type="application/ld+json"]')].map(node=>JSON.parse(node.textContent));
   assert(entries.some(entry=>entry['@type']==='BreadcrumbList'),url);
