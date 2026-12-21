@@ -8,7 +8,7 @@
     "repeatedOpeningPassages": 0
   },
   "method": "Static corpus scan. Reused headings, sources and sensitivity flags are triage signals. Optional citation probes verify public HTTP availability only. Review source applicability, dates, translations and factual claims independently.",
-  "citationProbeAt": "2026-12-21T07:25:56.650Z",
+  "citationProbeAt": "2026-12-21T07:57:22.117Z",
   "sourceAvailability": [
     {
       "url": "https://educaloi.qc.ca/capsules/le-bail/",
@@ -82,8 +82,18 @@
         "/ressources/loyer-et-electricite/fr/",
         "/ressources/loyer-et-electricite/zh/"
       ],
-      "status": null,
-      "error": "TimeoutError"
+      "status": 200,
+      "finalUrl": "https://www.artm.quebec/tarification/"
+    },
+    {
+      "url": "https://www.artm.quebec/zones-tarifaires/",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/fr/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.artm.quebec/zones-tarifaires/"
     },
     {
       "url": "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/due-diligence-when-buying-business-checklist",
@@ -343,6 +353,16 @@
       "finalUrl": "https://www.quebec.ca/tourisme-loisirs-sport/hebergement-touristique/enregistrement"
     },
     {
+      "url": "https://www.quebec.ca/transports/routier-passagers/transport-en-commun",
+      "citedBy": [
+        "/ressources/loyer-et-electricite/en/",
+        "/ressources/loyer-et-electricite/fr/",
+        "/ressources/loyer-et-electricite/zh/"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.quebec.ca/transports/routier-passagers/transport-en-commun"
+    },
+    {
       "url": "https://www.tal.gouv.qc.ca/fr/droit-du-locateur-de-mettre-fin-au-bail/reprise-de-logement",
       "citedBy": [
         "/ressources/plex-occupation-revenus/en/",
@@ -374,10 +394,10 @@
         "www.quebec.ca"
       ],
       "headings": 14,
-      "textUnits": 2234,
+      "textUnits": 2443,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
-      "illustrativeAmounts": false,
+      "illustrativeAmounts": true,
       "sharedTemplateHeadings": 0,
       "sharedOpeningPassages": 0
     },
@@ -395,7 +415,7 @@
         "www.quebec.ca"
       ],
       "headings": 14,
-      "textUnits": 2224,
+      "textUnits": 2467,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
@@ -416,7 +436,7 @@
         "www.quebec.ca"
       ],
       "headings": 14,
-      "textUnits": 3909,
+      "textUnits": 4312,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,

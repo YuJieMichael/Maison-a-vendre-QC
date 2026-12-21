@@ -215,7 +215,7 @@ export function AuthPage({ lang }: { lang: Language }) {
     }
     finally { passwordSubmitting.current = false; setBusy(false); }
   };
-  return <main className="auth-page">
+  return <div className="auth-page">
     <section className="auth-story">
       <span className="auth-eyebrow">{c.eyebrow}</span>
       <div className="auth-story-title">{c.title.split("\n").map((line, index) => <span key={index}>{line}</span>)}</div>
@@ -276,5 +276,5 @@ export function AuthPage({ lang }: { lang: Language }) {
       </>}
       <a className="auth-home" href="#top">{c.home}</a>
     </section>
-  </main>;
+  </div>;
 }

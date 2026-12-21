@@ -39,7 +39,7 @@ export function PropertyGallery({photos, title, lang, illustration=false,onVideo
       </button>)}
       <div className="gallery-media-actions">
         {onVideo&&<button type="button" className="gallery-video" aria-controls="property-tour" onClick={onVideo}><Play aria-hidden="true"/>{{fr:'Vidéo',en:'Video tour',zh:'视频看房'}[lang]}</button>}
-        <button type="button" className="gallery-all" aria-label={`${onVideo?c.photos:c.open} ${images.length}`} onClick={event=>open(0,event.currentTarget)}><Grid2X2 aria-hidden="true"/>{onVideo?c.photos:c.open}<span>{images.length}</span></button>
+        <button type="button" className="gallery-all" onClick={event=>open(0,event.currentTarget)}><Grid2X2 aria-hidden="true"/>{onVideo?c.photos:c.open}{' '}<span>{images.length}</span></button>
       </div>
     </section>
     {illustration&&<p className="listing-photo-note">{listingPhotoWithheld[lang]}</p>}

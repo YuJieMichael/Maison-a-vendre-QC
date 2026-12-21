@@ -64,7 +64,7 @@ export function HomeListingBackdrop({lang, loadingPreview, transaction=''}: {lan
     <div className="home-listing-frame" ref={show.host} data-running={show.running}
       onFocus={e=>{if(e.target.matches(':focus-visible'))show.pause()}}
       onMouseEnter={()=>show.hover(true)} onMouseLeave={()=>show.hover(false)}>
-      <a className="home-listing-photo" {...show.touch} href={propertyPath(lang, item.reference || item.id)+(rental?'?transaction=rent':'')} aria-label={`${propertyHeading(lang, item)} · ${item.city} · ${listingPrice(item,lang,rental?'rent':undefined)}`}>
+      <a className="home-listing-photo" {...show.touch} href={propertyPath(lang, item.reference || item.id)+(rental?'?transaction=rent':'')} aria-label={`${item.city} ${listingPrice(item,lang,rental?'rent':undefined)} · ${propertyHeading(lang, item)}`}>
         <span className="show-window">
           {[item].map(photo=>{
             const lead=homeHeroCover(photo) ?? photo.image;
@@ -81,7 +81,7 @@ export function HomeListingBackdrop({lang, loadingPreview, transaction=''}: {lan
             </picture>;
           })}
         </span>
-        <span className="home-listing-caption" key={item.id}><span>{item.city}</span><strong>{listingPrice(item,lang,rental?'rent':undefined)}</strong></span>
+        <span className="home-listing-caption" key={item.id}><span>{item.city}</span>{' '}<strong>{listingPrice(item,lang,rental?'rent':undefined)}</strong></span>
       </a>
       {count>1&&<ShowcaseProgress show={show}/>}
       {count > 1 ? <div className="home-listing-indicators" role="group" aria-label={t.listings}>
