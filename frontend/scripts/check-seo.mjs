@@ -242,7 +242,7 @@ for(const lang of ['en','fr','zh']){
   assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
 }
 const redirects=(await readFile(new URL('_redirects',dist),'utf8')).trim().split(/\r?\n/);
-assert.deepEqual(redirects,[...['en','fr','zh'].map(lang=>`/${lang}/proprietes/07427f6d-a560-5b37-9bd4-b0fe0644dc7f/ /${lang}/proprietes/100011/ 301`),...['en','fr','zh'].flatMap(lang=>['/',''].map(suffix=>`/${lang}/taxe-de-bienvenue${suffix} /${lang}/proprietes/ 301`))]);
+assert.deepEqual(redirects,[...['en','fr','zh'].map(lang=>`/${lang}/proprietes/07427f6d-a560-5b37-9bd4-b0fe0644dc7f/ /${lang}/proprietes/100011/ 301`)]);
 for(const rule of redirects){
   const [source,target,status]=rule.split(/\s+/);
   assert(source.startsWith('/')&&!source.startsWith('//'));
@@ -257,12 +257,15 @@ for(const url of resourceUrls){
   const html=await readFile(new URL(route.slice(1)+'index.html',dist),'utf8');
   const doc=new JSDOM(html,{url}).window.document;
   validateDiscovery(doc,url,resourcesXml);
+  assert.equal(doc.querySelectorAll('meta[property="og:image"]').length,1,url);
+  assert(doc.querySelector('meta[property="og:image"]').content.startsWith(productionOrigin+'/'),url);
+  assert(doc.querySelector('script[type="application/ld+json"]'),url);
   assertPublicFooter(doc,lang,url);
   for(const anchor of doc.querySelectorAll('main a[href]')){
     const target=new URL(anchor.getAttribute('href'),url);
     if(target.origin!==productionOrigin)continue;
-    const legacyTax=/\/(?:en|fr|zh)\/taxe-de-bienvenue\/$/.test(target.pathname);
-    assert(publicPaths.has(target.pathname)||legacyTax,`Invalid resource link: ${url} -> ${target.pathname}`);
+
+    assert(publicPaths.has(target.pathname),`Invalid resource link: ${url} -> ${target.pathname}`);
   }
 }
 for(const url of commercialUrls){

@@ -14,12 +14,17 @@ afterEach(async()=>{await act(async()=>root.unmount());host.remove();});
 
 describe('transfer duty scales',()=>{
   it('matches the worked example published by the City of Montréal',()=>{
-    expect(welcomeTax(700000,'montreal').total).toBe(9349);
+    expect(welcomeTax(700000,'montreal',2026).total).toBe(9349);
+  });
+  it('matches the published 2027 example and updated provincial thresholds',()=>{
+    expect(welcomeTax(700000,'montreal',2027).total).toBe(9303.5);
+    expect(welcomeTax(1000000,'quebec',2027).total).toBe(19315);
+    expect(welcomeTax(1000000,'provincial',2027).total).toBe(13065);
   });
   it('applies the Québec City and provincial brackets',()=>{
     // 314.50 + 2521 + 2775 + 6250 + 7500
-    expect(welcomeTax(1000000,'quebec').total).toBe(19360.5);
-    expect(welcomeTax(1000000,'provincial').total).toBe(13110.5);
+    expect(welcomeTax(1000000,'quebec',2026).total).toBe(19360.5);
+    expect(welcomeTax(1000000,'provincial',2026).total).toBe(13110.5);
     expect(welcomeTax(50000,'montreal')).toEqual({lines:[{from:0,to:50000,rate:0.005,amount:250}],total:250});
     expect(welcomeTax(0,'montreal').total).toBe(0);
   });
@@ -32,9 +37,10 @@ describe('transfer duty scales',()=>{
 });
 
 describe('welcome tax pages',()=>{
-  it('retires the calculator route to the property catalogue without carrying estimate inputs',()=>{
-    expect(routeHash('/fr/taxe-de-bienvenue/','?prix=500000')).toBe('#proprietes');
-    expect(languageHref('zh','/fr/taxe-de-bienvenue/','?prix=500000')).toBe('/zh/proprietes/');
+  it('keeps the calculator and estimate inputs on localized and legacy routes',()=>{
+    expect(routeHash('/fr/taxe-de-bienvenue/','?prix=500000')).toBe('#taxe-de-bienvenue?prix=500000');
+    expect(languageHref('zh','/fr/taxe-de-bienvenue/','?prix=500000')).toBe('/zh/taxe-de-bienvenue/?prix=500000');
+    expect(routeHash('/fr/','','#taxe-de-bienvenue?prix=700000&ville=montreal')).toBe('#taxe-de-bienvenue?prix=700000&ville=montreal');
   });
   it('shows the estimate only when asked, with a link to the calculator',async()=>{
     await act(async()=>root.render(<WelcomeTaxCard item={listing()} lang="fr"/>));
@@ -51,7 +57,7 @@ describe('welcome tax pages',()=>{
     expect(host.innerHTML).toBe('');
   });
   it('recalculates when the price or municipality changes',async()=>{
-    await act(async()=>root.render(<WelcomeTaxPage lang="en" hash="#taxe-de-bienvenue?prix=700000&ville=montreal"/>));
+    await act(async()=>root.render(<WelcomeTaxPage lang="en" hash="#taxe-de-bienvenue?prix=700000&ville=montreal&annee=2026"/>));
     const result=()=>host.querySelector('.welcome-tax-result strong')?.textContent?.replace(/\s/g,'');
     expect(result()).toBe('$9,349.00');
     const input=host.querySelector('input[inputmode]') as HTMLInputElement;

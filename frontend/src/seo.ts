@@ -24,9 +24,9 @@ export function catalogueHref(lang: SeoLanguage, search = '') {
 export const propertyPath = (lang: SeoLanguage, id: string) => `${cataloguePath(lang)}${encodeURIComponent(id)}/`;
 export const welcomeTaxPath = (lang: SeoLanguage) => `/${lang}/taxe-de-bienvenue/`;
 export const welcomeTaxSeo = {
-  en: {title: 'Québec welcome tax calculator 2026 | Maison à vendre QC', description: 'Estimate Québec property transfer duties (welcome tax) with the 2026 brackets for Montréal, Québec City and the provincial minimum, bracket by bracket.', heading: 'Québec welcome tax calculator'},
-  fr: {title: 'Calculateur de taxe de bienvenue 2026 au Québec | Maison à vendre QC', description: 'Estimez les droits de mutation (taxe de bienvenue) avec les tranches 2026 de Montréal, de la Ville de Québec et le barème provincial minimal.', heading: 'Calculateur de taxe de bienvenue au Québec'},
-  zh: {title: '2026 魁北克欢迎税计算器 | Maison à vendre QC', description: '按蒙特利尔、魁北克市 2026 年分档税率和全省最低税率，逐档估算魁北克房产过户税（欢迎税）。', heading: '魁北克欢迎税计算器'},
+  en: {title: 'Québec welcome tax calculator 2026–2027 | Maison à vendre QC', description: 'Estimate Québec property transfer duties (welcome tax) with the 2026 and 2027 brackets for Montréal, Québec City and the provincial minimum, bracket by bracket.', heading: 'Québec welcome tax calculator'},
+  fr: {title: 'Calculateur de taxe de bienvenue 2026–2027 au Québec | Maison à vendre QC', description: 'Estimez les droits de mutation (taxe de bienvenue) avec les tranches 2026 et 2027 de Montréal, de la Ville de Québec et le barème provincial minimal.', heading: 'Calculateur de taxe de bienvenue au Québec'},
+  zh: {title: '2026–2027 魁北克欢迎税计算器 | Maison à vendre QC', description: '按蒙特利尔、魁北克市 2026 年和 2027 年分档税率和全省最低税率，逐档估算魁北克房产过户税（欢迎税）。', heading: '魁北克欢迎税计算器'},
 };
 const resourcePath = /^\/ressources\/([a-z0-9-]+)\/(en|fr|zh)\/(?:index\.html)?$/;
 export function pathLanguage(path: string): SeoLanguage {
@@ -37,7 +37,8 @@ export function pathLanguage(path: string): SeoLanguage {
 import {faqPath,faqRoute} from './faq-data.ts';
 export function routeHash(path: string, search = '', hash = '') {
   if (faqRoute.test(path) && (!hash || /^#(?:questions|(?:faq|topic)-[a-z0-9-]+)$/.test(hash))) return '#faq';
-  if (hash.startsWith('#taxe-de-bienvenue') || /^\/(en|fr|zh)\/taxe-de-bienvenue\/?$/.test(path)) return '#proprietes';
+  if (/^#taxe-de-bienvenue(?:\?|$)/.test(hash)) return hash;
+  if (/^\/(en|fr|zh)\/taxe-de-bienvenue\/?$/.test(path)) return '#taxe-de-bienvenue' + search;
   if (/^#(?:read-\d+|faq-article-\d+)$/.test(hash) && resourcePath.test(path)) return '#ressources/'+resourcePath.exec(path)![1];
   if (hash && hash !== '#top') return hash;
   const resource = resourcePath.exec(path);
@@ -353,7 +354,9 @@ export function structuredData(lang: SeoLanguage, page: {kind: 'home'} | {kind: 
       {'@context':'https://schema.org','@type':'CollectionPage','@id':absolute(path)+'#page',url:absolute(path),
         name:pageSeo(lang,'catalogue',undefined,page.type).title,inLanguage:languageTag(lang),isPartOf:{'@id':websiteId}}];
   }
-  if (page.kind === 'welcome-tax') return [breadcrumbs([home, [welcomeTaxSeo[lang].heading, welcomeTaxPath(lang)]])];
+  if (page.kind === 'welcome-tax') return [breadcrumbs([home, [welcomeTaxSeo[lang].heading, welcomeTaxPath(lang)]]),
+    {'@context':'https://schema.org','@type':'WebPage','@id':absolute(welcomeTaxPath(lang))+'#page',url:absolute(welcomeTaxPath(lang)),
+      name:welcomeTaxSeo[lang].title,description:welcomeTaxSeo[lang].description,inLanguage:languageTag(lang),isPartOf:{'@id':websiteId}}];
   if (page.kind === 'commercial') return [breadcrumbs(page.crumbs)];
   if (page.kind === 'city') return [breadcrumbs([home, catalogue, [cityCopy(lang, page.city).title, cityPath(lang, page.city.slug)]])];
   const item = page.item;
