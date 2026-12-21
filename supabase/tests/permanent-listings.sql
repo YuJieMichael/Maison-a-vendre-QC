@@ -75,4 +75,37 @@ reset role;
 do $$ begin
   if not exists(select 1 from public.listing_submissions where id='00000000-0000-4000-8000-000000002001' and permanent_publication and status='published' and expires_at is null) then raise exception 'republication lost protection'; end if;
 end $$;
+-- The entitlement exists for the unconfirmed account, but cannot be exercised yet.
+do $$ begin
+  begin
+    perform public.reserve_authenticated_listing('00000000-0000-4000-8000-000000002006',repeat('b',64),
+      '{"title":"Unverified"}','{"email":"unconfirmed@example.test"}',
+      array['00000000-0000-4000-8000-000000002006/0.png'],repeat('b',64),'00000000-0000-4000-8000-000000001003');
+    raise exception 'unverified reservation accepted';
+  exception when insufficient_privilege then null; end;
+  if exists(select 1 from public.listing_submissions where id='00000000-0000-4000-8000-000000002006') then raise exception 'unverified reservation persisted'; end if;
+end $$;
+
+-- A failed publication leaves the permanent submission pending and preserves its revision.
+select public.reserve_authenticated_listing('00000000-0000-4000-8000-000000002007',repeat('b',64),
+  '{"title":"Failed publication fixture"}','{"email":"client@example.test"}',
+  array['00000000-0000-4000-8000-000000002007/0.png'],repeat('b',64),'00000000-0000-4000-8000-000000001002');
+update public.listing_submissions set status='pending' where id='00000000-0000-4000-8000-000000002007';
+set local role authenticated;
+select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000001001","aal":"aal1"}',true);
+do $$ begin
+  begin
+    perform public.review_listing('00000000-0000-4000-8000-000000002007',0,'published','');
+    raise exception 'missing gallery was published';
+  exception when others then
+    if sqlerrm<>'photos_missing' then raise; end if;
+  end;
+end $$;
+reset role;
+do $$ begin
+  if not exists(select 1 from public.listing_submissions where id='00000000-0000-4000-8000-000000002007' and status='pending' and revision=0 and permanent_publication)
+    or exists(select 1 from public.published_listings where id='00000000-0000-4000-8000-000000002007')
+    or exists(select 1 from public.audit_events where metadata->>'listing_id'='00000000-0000-4000-8000-000000002007' and action='listing_published')
+  then raise exception 'failed publication was not atomic'; end if;
+end $$;
 rollback;

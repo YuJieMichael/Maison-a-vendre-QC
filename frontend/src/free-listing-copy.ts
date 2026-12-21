@@ -106,3 +106,18 @@ export const permanentListingCopy: Record<Language,{title:string;description:str
     savedNote: '审核通过后，您的房源将持续展示，直至获得授权后下架。',
   },
 };
+
+export const publicationPendingCopy: Record<Language,{title:string;description:string}> = {
+  fr: {
+    title: 'Publication après examen',
+    description: 'Les conditions de publication applicables à votre compte sont confirmées lors de la soumission.',
+  },
+  en: {
+    title: 'Publication after review',
+    description: 'The publication terms applicable to your account are confirmed when you submit.',
+  },
+  zh: {
+    title: '审核后发布',
+    description: '适用于您账户的发布条件将在提交时确认。',
+  },
+};
