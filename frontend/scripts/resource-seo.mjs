@@ -44,7 +44,7 @@ export function decorateArticle(html,post,lang){
  const organization={'@type':'Organization','@id':origin+'/#organization',name:'Maison à vendre QC',url:origin+'/'};
  const image=new URL(e.image??'thumbnail.webp',url).href;
  const graph=[organization,{'@type':'BlogPosting','@id':url+'#article',headline:e.title,description:e.summary,datePublished:post.date,...(post.updated?{dateModified:post.updated}:{}),inLanguage:lang,image,mainEntityOfPage:url,publisher:{'@id':organization['@id']}},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:title[lang],item:origin+hub(lang)},{'@type':'ListItem',position:2,name:e.title,item:url}]}];
- return html.replace(/<html lang="[^"]+"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
+ return html.replace(/<aside>/g,'<section class="resource-related">').replace(/<\/aside>/g,'</section>').replace(/<html lang="[^"]+"/,'<html lang="'+(lang==='zh'?'zh-Hans':lang)+'"')
   .replace(/(<article class="resource-story"[\s\S]*?<img)(\s[^>]+)>/i,(element,lead,attrs)=>
     /\bfetchpriority=/.test(attrs)?element:lead+attrs+' fetchpriority="high">')
   .replace(/(href=")(\.\.\/\.\.\/[a-z0-9-]+\/(?:en|fr|zh)\/)index\.html(?="|#)/g,'$1$2')

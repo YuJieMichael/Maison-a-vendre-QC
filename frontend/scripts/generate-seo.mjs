@@ -3,7 +3,7 @@ import {propertyHighlights} from '../src/property-highlights.ts';
 import {propertyActionCopy,propertyEnquiryHref,viewingLabel} from '../src/property-actions.ts';
 import {SpecializedLinks} from '../src/specialized-links.ts';
 import {DescriptionLayout} from '../src/description-layout.ts';
-import {homeHeroCover,selectHomeHeroListings,selectHomeLatestListings,selectFeaturedRentals,homeLifestyleTitle,homeSearchIntro,homeRentalCopy,homeSaleTitle,isRental} from '../src/home-lifestyle.ts';
+import {homeHeroCover,selectHomeHeroListings,selectHomeLatestListings,selectFeaturedRentals,homeLifestyleTitle,homeSearchIntro,homeSaleBrowseLabel,homeRentalCopy,homeSaleTitle,isRental} from '../src/home-lifestyle.ts';
 import {createElement} from 'react';
 import {renderToStaticMarkup,renderToString} from 'react-dom/server';
 import {HomeEditorial,HomeOfferAnnouncement,SiteFooter} from '../src/home-editorial.ts';
@@ -182,7 +182,7 @@ function homePreview(lang,articles){
   const backdrop=cover&&card
     ? `<div class="home-listing-backdrop static-home-mosaic"><div class="home-listing-frame"><a class="home-listing-photo" href="${escape(propertyPath(lang,cover.reference)+(isRental(cover)?'?transaction=rent':''))}" aria-label="${escape(propertyHeading(lang,cover)+' · '+cover.city+' · '+card.price+(card.suffix?' '+card.suffix:''))}"><picture><source media="${desktopHomePhotoMedia}" srcset="${escape(heroSources||cover.heroImage)}"${heroSources?` sizes="${homePhotoSizes}"`:''}/><img class="home-listing-image" alt="" fetchpriority="high" /></picture><span class="home-listing-caption">${heading('span',cover.city)}${heading('strong',card.price+(card.suffix?' '+card.suffix:''))}</span></a></div></div>`
     : '';
-  const hero=`<section class="search-home"><div class="home-lifestyle-bar"><div class="home-lifestyle-inner"><div class="home-market-copy">${heading('h1',homeLifestyleTitle[lang])}<p class="home-market-intro">${escape(homeSearchIntro[lang])}</p><a class="home-lifestyle-browse" href="${escape(cataloguePath(lang))}">${escape(c.viewAll)}</a>${renderToStaticMarkup(createElement(SpecializedLinks,{lang}))}</div><div class="home-search-top">${backdrop}</div></div></div></section>`;
+  const hero=`<section class="search-home"><div class="home-lifestyle-bar"><div class="home-lifestyle-inner"><div class="home-market-copy">${heading('h1',homeLifestyleTitle[lang])}<p class="home-market-intro">${escape(homeSearchIntro[lang])}</p><a class="home-lifestyle-browse" href="${escape(cataloguePath(lang))}">${escape(c.viewAll)}</a><a class="home-sale-shortcut" href="${escape(saleHref)}">${escape(homeSaleBrowseLabel[lang])}</a>${renderToStaticMarkup(createElement(SpecializedLinks,{lang}))}</div><div class="home-search-top">${backdrop}</div></div></div></section>`;
   const rentals=preparedRentals.get(lang)??`<section id="locations" class="static-home-featured static-catalogue featured-rentals"><div class="static-listing-section-heading">${heading('h2',rentalCopy.title)}${link(rentalHref,rentalCopy.browse)}</div>${rentalCards.length?previewCards(lang,rentalCards,'rent',true):heading('p',rentalCopy.empty)}</section>`;
   const featured=`<section id="proprietes" class="static-home-featured static-catalogue"><div class="static-listing-section-heading">${heading('h2',homeSaleTitle[lang])}${link(saleHref,c.viewAll)}</div>${previewCards(lang,selectHomeLatestListings(items.filter(item=>item.transaction!=='rent')),undefined,true)}</section>`;
   const guide=renderToStaticMarkup(createElement(HomeEditorial,{lang,articles}));

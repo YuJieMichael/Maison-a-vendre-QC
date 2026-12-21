@@ -101,6 +101,7 @@ for(const url of urls){
   }
   if(/^\/(en|fr|zh)\/$/.test(route)){
     assert(doc.querySelector('main.static-home .search-home h1')&&doc.querySelector('.static-home-featured'),`Missing homepage preview: ${url}`);
+    assert.equal(doc.querySelector('.home-sale-shortcut')?.getAttribute('href'),`/${lang}/proprietes/?transaction=sale`,url);
     const rentalHost=doc.querySelector('[data-home-rentals]');
     if(rentalHost){
       const rentalSeed=JSON.parse(doc.getElementById('home-rentals-seed').textContent);
@@ -260,6 +261,7 @@ for(const url of resourceUrls){
   assert.equal(doc.querySelectorAll('meta[property="og:image"]').length,1,url);
   assert(doc.querySelector('meta[property="og:image"]').content.startsWith(productionOrigin+'/'),url);
   assert(doc.querySelector('script[type="application/ld+json"]'),url);
+  assert(!doc.querySelector('main article aside'),'Nested complementary landmark: '+url);
   assertPublicFooter(doc,lang,url);
   for(const anchor of doc.querySelectorAll('main a[href]')){
     const target=new URL(anchor.getAttribute('href'),url);
