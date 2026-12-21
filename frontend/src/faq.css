@@ -73,3 +73,35 @@
   .faq-topic-nav { position: static; border: 0; padding: 0; }
   .faq-topic-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
 }
+
+
+/* Wrap long topic names and question text under text-only enlargement.
+   Native select controls can otherwise contribute their full intrinsic option width. */
+.faq-hub .faq-filters, .faq-hub .faq-topic-layout,
+.faq-hub .faq-filters label, .faq-hub .faq-topic,
+.faq-hub .faq-topic-nav, .faq-hub .faq-topic-nav ul,
+.faq-hub .faq-topic-nav li, .faq-hub details,
+.faq-hub details > summary, .faq-answer-links {
+  min-width: 0;
+  max-width: 100%;
+}
+.faq-hub .faq-filters input, .faq-hub .faq-filters select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.faq-hub .faq-topic-nav a, .faq-hub details > summary > span,
+.faq-hub .faq-answer-links a, .faq-related a {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .site-faq.faq-hub .faq-filters, .site-faq.faq-hub .faq-topic-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faq-hub .faq-filters label { flex-basis: auto; }
+}

@@ -62,6 +62,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const browser=await webkit.launch();
 let visits=0;
+const failures=[];
 try{
  for(const lang of languages){
   const hub=lang==='fr'?'ressources':'resources';
@@ -82,6 +83,7 @@ try{
    const page=await context.newPage();
    try{
     for(const route of routes){
+     try{
      const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
      if(response)assert.equal(response.status(),200,route);
      else assert.equal(new URL(page.url()).pathname,new URL(origin+route).pathname,route);
@@ -97,16 +99,19 @@ try{
       return {adjust:style.getPropertyValue('-webkit-text-size-adjust')||style.getPropertyValue('text-size-adjust'),viewport:document.querySelector('meta[name="viewport"]')?.content,
        brandFits:!outer||!inner||inner.top>=outer.top-2&&inner.bottom<=outer.bottom+2,
        width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
+       outside:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&(r.right>document.documentElement.clientWidth+3||r.left< -3)}).slice(0,8).map(e=>({class:String(e.className).slice(0,100),text:e.textContent.trim().slice(0,100),width:Math.round(e.getBoundingClientRect().width)})),
        app:!!header||!!document.querySelector('.static-public-header,.site-header,.account-page')};
      });
      if(metrics.adjust)assert.equal(metrics.adjust,'100%',site+' '+route+' '+width+' text inflation');
      assert.ok(metrics.brandFits,site+' '+route+' '+width+' clipped wordmark');
-     assert.ok(metrics.scroll<=metrics.width+3,site+' '+route+' '+width+' horizontal overflow '+metrics.scroll+'/'+metrics.width);
+     assert.ok(metrics.scroll<=metrics.width+3,site+' '+route+' '+width+' horizontal overflow '+metrics.scroll+'/'+metrics.width+' '+JSON.stringify(metrics.outside));
      assert.ok(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:[,\s]|$)/i.test(metrics.viewport||''),route+' zoom restricted');
      visits++;
+     }catch(error){failures.push({route,width,error:error.message});console.error(JSON.stringify(failures.at(-1)));}
     }
    }finally{await context.close();}
   }
  }
+ assert.equal(failures.length,0,JSON.stringify(failures));
  console.log('WebKit compatibility: '+visits+' localized template visits and '+pages.length+' generated documents verified.');
 }finally{await browser.close();server.close();}
