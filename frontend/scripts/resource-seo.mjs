@@ -54,5 +54,5 @@ export function decorateArticle(html,post,lang){
 }
 export function resourceSitemap(posts){
  const generate = (pathFor,lastmod) => locales.map(l=>({path:pathFor(l),alternates:editionPaths(pathFor),lastmod}));
- return sitemapXml([...generate(hub),...generate(faqPath),...generate(sellerGuidePath),...posts.flatMap(post=>generate(l=>article(post.slug,l),post.updated||post.date))]);
+ return sitemapXml([...generate(hub),...generate(faqPath),...generate(sellerGuidePath),...posts.flatMap(post=>locales.map(l=>({path:article(post.slug,l),alternates:editionPaths(language=>article(post.slug,language)),lastmod:post.updated||post.date,images:[article(post.slug,l)+(post.editions[l].image??'thumbnail.webp')]})))]);
 }

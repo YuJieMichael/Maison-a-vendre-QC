@@ -4,8 +4,9 @@ import {monitor,retry} from './seo-monitor.mjs';
 import {canonicalProductionUrl,indexNow,searchConsole,sitemapUrl} from './seo-search-services.mjs';
 import {checkCatalogueBuild} from './seo-rebuild.mjs';
 import {catalogueRevision} from '../frontend/scripts/catalogue-revision.mjs';
-import {publishedReferenceExists} from '../frontend/src/lib/public-catalogue-request.mjs';
+import {publishedReferenceExists,readCatalogueSnapshot,requireProductionCatalogue} from '../frontend/src/lib/public-catalogue-request.mjs';
 
+const catalogueFixture={id:'00000000-0000-4000-8000-000000000007',listing_number:7,published_at:'2026-12-15T00:00:00Z',updated_at:'2026-12-16T00:00:00Z',photo_paths:[],property:{title:'Fixture',city:'Québec',type:'house',price:1000}};
 const origin='https://maisonavendreqc.ca';
 const home=origin+'/fr/';
 const listing=origin+'/fr/proprietes/100013/';
@@ -170,7 +171,7 @@ test('rebuild hook requires an authorized apply, stable diff, and cooldown',asyn
   let posts=0;
   const request=async (url,options)=>{
     if(String(url).endsWith('/seo-catalogue-revision.json'))return json({revision:catalogueRevision([]),count:0});
-    if(String(url).startsWith(settings.SEO_PUBLIC_CATALOGUE_URL))return json([{id:'7',listing_number:7,property:{price:1000}}]);
+    if(String(url).startsWith(settings.SEO_PUBLIC_CATALOGUE_URL))return json([catalogueFixture]);
     if(String(url)===settings.SEO_DEPLOY_HOOK_URL&&options.method==='POST'){posts++;return json({success:true});}
     throw Error('Unexpected endpoint');
   };
@@ -181,4 +182,17 @@ test('rebuild hook requires an authorized apply, stable diff, and cooldown',asyn
   assert.equal(triggered.status,'rebuild-requested');
   assert.equal((await checkCatalogueBuild(triggered,settings,true,request,epoch+2000)).status,'waiting-for-deployment');
   assert.equal(posts,1);
+});
+
+test('catalogue snapshot rejects malformed, duplicate and truncated rows before production generation',async()=>{
+ const url='https://test.supabase.co',key='sb_publishable_example';
+ assert.deepEqual(await readCatalogueSnapshot(url,key,async()=>new Response(JSON.stringify([catalogueFixture]),{headers:{'Content-Range':'0-0/1'}})),[catalogueFixture]);
+ for(const rows of [[{...catalogueFixture,property:{price:1000}}],[catalogueFixture,catalogueFixture],[{...catalogueFixture,updated_at:'unknown'}]]){
+   await assert.rejects(readCatalogueSnapshot(url,key,async()=>json(rows)),/Malformed, duplicate/);
+ }
+ await assert.rejects(readCatalogueSnapshot(url,key,async()=>new Response(JSON.stringify([catalogueFixture]),{headers:{'Content-Range':'0-0/2'}})),/truncated/);
+ assert.throws(()=>requireProductionCatalogue({WORKERS_CI:'1',WORKERS_CI_BRANCH:'main'},[]),/Production requires/);
+ assert.throws(()=>requireProductionCatalogue({VITE_LISTING_PUBLICATION_ENABLED:'true'},[]),/empty/);
+ assert.doesNotThrow(()=>requireProductionCatalogue({},[]));
+ assert.doesNotThrow(()=>requireProductionCatalogue({VITE_LISTING_PUBLICATION_ENABLED:'true'},[catalogueFixture]));
 });
