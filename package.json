@@ -13,7 +13,7 @@
     "test:functions": "node --test supabase/functions/_shared/invitation.test.ts supabase/functions/_shared/staff-email.test.ts supabase/functions/_shared/enquiry.test.ts supabase/functions/_shared/traffic-metrics.test.ts supabase/functions/_shared/listing-notice.test.ts",
     "test:merge-count": "node --test .github/tests/merge-count.test.mjs",
     "test:backend": "npm --prefix backend test",
-    "test:domains": "node --test scripts/domain-migration.test.mjs scripts/seo-monitor.test.mjs frontend/tests/resources-static.node.mjs frontend/tests/commercial-pages.node.mjs",
+    "test:domains": "node --test scripts/domain-migration.test.mjs scripts/seo-monitor.test.mjs frontend/tests/resources-static.node.mjs frontend/tests/resource-publication-pipeline.node.mjs frontend/tests/commercial-pages.node.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:monitor": "node scripts/run-seo-monitor.mjs"
   },
