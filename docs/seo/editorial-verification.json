@@ -3,12 +3,12 @@
     "editions": 75,
     "topics": 25,
     "noExternalSourceLinks": 0,
-    "sensitivePassageFlags": 39,
+    "sensitivePassageFlags": 44,
     "repeatedHeadingPatterns": 72,
     "repeatedOpeningPassages": 0
   },
   "method": "Static corpus scan. Reused headings, sources and sensitivity flags are triage signals. Optional citation probes verify public HTTP availability only. Review source applicability, dates, translations and factual claims independently.",
-  "citationProbeAt": "2026-12-15T14:25:59.983Z",
+  "citationProbeAt": "2026-12-21T07:25:56.650Z",
   "sourceAvailability": [
     {
       "url": "https://educaloi.qc.ca/capsules/le-bail/",
@@ -82,8 +82,8 @@
         "/ressources/loyer-et-electricite/fr/",
         "/ressources/loyer-et-electricite/zh/"
       ],
-      "status": 200,
-      "finalUrl": "https://www.artm.quebec/tarification/"
+      "status": null,
+      "error": "TimeoutError"
     },
     {
       "url": "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/due-diligence-when-buying-business-checklist",
@@ -431,12 +431,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2071,
+      "headings": 12,
+      "textUnits": 1259,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -447,12 +447,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2303,
+      "headings": 12,
+      "textUnits": 1434,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -463,12 +463,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 3367,
+      "headings": 12,
+      "textUnits": 2052,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -479,12 +479,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2085,
+      "headings": 12,
+      "textUnits": 1276,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -495,12 +495,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2298,
+      "headings": 12,
+      "textUnits": 1430,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -511,12 +511,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 3385,
+      "headings": 12,
+      "textUnits": 2080,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -527,12 +527,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2079,
+      "headings": 12,
+      "textUnits": 1280,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -543,12 +543,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2305,
+      "headings": 12,
+      "textUnits": 1420,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -559,12 +559,12 @@
         "www.hydroquebec.com",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 3366,
+      "headings": 12,
+      "textUnits": 2056,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -575,12 +575,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2069,
+      "headings": 12,
+      "textUnits": 1255,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -591,12 +591,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2284,
+      "headings": 12,
+      "textUnits": 1401,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -607,12 +607,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 3369,
+      "headings": 12,
+      "textUnits": 2038,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -623,12 +623,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2068,
+      "headings": 12,
+      "textUnits": 1259,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -639,12 +639,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2262,
+      "headings": 12,
+      "textUnits": 1389,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -655,12 +655,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 3317,
+      "headings": 12,
+      "textUnits": 2009,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -671,12 +671,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2079,
+      "headings": 12,
+      "textUnits": 1277,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -687,12 +687,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 2294,
+      "headings": 12,
+      "textUnits": 1403,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -703,12 +703,12 @@
         "educaloi.qc.ca",
         "www.oaciq.com"
       ],
-      "headings": 14,
-      "textUnits": 3347,
+      "headings": 12,
+      "textUnits": 2038,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -720,12 +720,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2084,
+      "headings": 12,
+      "textUnits": 1270,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -737,12 +737,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2330,
+      "headings": 12,
+      "textUnits": 1445,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -754,12 +754,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 3416,
+      "headings": 12,
+      "textUnits": 2084,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -771,12 +771,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2060,
+      "headings": 12,
+      "textUnits": 1247,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -788,12 +788,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2281,
+      "headings": 12,
+      "textUnits": 1412,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -805,12 +805,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 3318,
+      "headings": 12,
+      "textUnits": 2004,
       "unit": "Han characters",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -822,12 +822,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2098,
+      "headings": 12,
+      "textUnits": 1276,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -839,12 +839,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2311,
+      "headings": 12,
+      "textUnits": 1414,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -856,12 +856,12 @@
         "www.hydroquebec.com",
         "www.tal.gouv.qc.ca"
       ],
-      "headings": 14,
-      "textUnits": 3344,
+      "headings": 12,
+      "textUnits": 2012,
       "unit": "Han characters",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -871,12 +871,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2058,
+      "headings": 12,
+      "textUnits": 1247,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -886,12 +886,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2315,
+      "headings": 12,
+      "textUnits": 1434,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -901,12 +901,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3296,
+      "headings": 12,
+      "textUnits": 1981,
       "unit": "Han characters",
-      "sensitivityReviewRecommended": false,
+      "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -916,12 +916,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2050,
+      "headings": 12,
+      "textUnits": 1248,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -931,12 +931,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2270,
+      "headings": 12,
+      "textUnits": 1417,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -946,12 +946,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3249,
+      "headings": 12,
+      "textUnits": 1959,
       "unit": "Han characters",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -961,12 +961,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2060,
+      "headings": 12,
+      "textUnits": 1259,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -976,12 +976,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2304,
+      "headings": 12,
+      "textUnits": 1416,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -991,12 +991,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3313,
+      "headings": 12,
+      "textUnits": 1994,
       "unit": "Han characters",
-      "sensitivityReviewRecommended": false,
+      "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1007,12 +1007,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2072,
+      "headings": 12,
+      "textUnits": 1244,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1023,12 +1023,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2288,
+      "headings": 12,
+      "textUnits": 1393,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1039,12 +1039,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3357,
+      "headings": 12,
+      "textUnits": 2010,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1055,12 +1055,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2036,
+      "headings": 12,
+      "textUnits": 1233,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1071,12 +1071,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2252,
+      "headings": 12,
+      "textUnits": 1384,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1087,12 +1087,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3295,
+      "headings": 12,
+      "textUnits": 1981,
       "unit": "Han characters",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1103,12 +1103,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2094,
+      "headings": 12,
+      "textUnits": 1276,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1119,12 +1119,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2299,
+      "headings": 12,
+      "textUnits": 1408,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1135,12 +1135,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3362,
+      "headings": 12,
+      "textUnits": 2036,
       "unit": "Han characters",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1150,12 +1150,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2015,
+      "headings": 12,
+      "textUnits": 1201,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1165,12 +1165,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2265,
+      "headings": 12,
+      "textUnits": 1388,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1180,12 +1180,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3330,
+      "headings": 12,
+      "textUnits": 2002,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1195,12 +1195,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2029,
+      "headings": 12,
+      "textUnits": 1232,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1210,12 +1210,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2265,
+      "headings": 12,
+      "textUnits": 1402,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1225,12 +1225,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3333,
+      "headings": 12,
+      "textUnits": 2025,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1240,12 +1240,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2041,
+      "headings": 12,
+      "textUnits": 1237,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1255,12 +1255,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2268,
+      "headings": 12,
+      "textUnits": 1385,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1270,12 +1270,12 @@
       "sourceHosts": [
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3311,
+      "headings": 12,
+      "textUnits": 1998,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1285,12 +1285,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2066,
+      "headings": 12,
+      "textUnits": 1247,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1300,12 +1300,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2293,
+      "headings": 12,
+      "textUnits": 1405,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1315,12 +1315,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 3345,
+      "headings": 12,
+      "textUnits": 1995,
       "unit": "Han characters",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1330,12 +1330,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2070,
+      "headings": 12,
+      "textUnits": 1267,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1345,12 +1345,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2258,
+      "headings": 12,
+      "textUnits": 1387,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1360,12 +1360,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 3324,
+      "headings": 12,
+      "textUnits": 2027,
       "unit": "Han characters",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1375,12 +1375,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2077,
+      "headings": 12,
+      "textUnits": 1267,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1390,12 +1390,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 2292,
+      "headings": 12,
+      "textUnits": 1406,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1405,12 +1405,12 @@
       "sourceHosts": [
         "www.bdc.ca"
       ],
-      "headings": 14,
-      "textUnits": 3319,
+      "headings": 12,
+      "textUnits": 2022,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1421,12 +1421,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2067,
+      "headings": 12,
+      "textUnits": 1248,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1437,12 +1437,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2299,
+      "headings": 12,
+      "textUnits": 1416,
       "unit": "word tokens",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1453,12 +1453,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3348,
+      "headings": 12,
+      "textUnits": 2008,
       "unit": "Han characters",
       "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1469,12 +1469,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2045,
+      "headings": 12,
+      "textUnits": 1240,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1485,12 +1485,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2260,
+      "headings": 12,
+      "textUnits": 1396,
       "unit": "word tokens",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1501,12 +1501,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3326,
+      "headings": 12,
+      "textUnits": 2012,
       "unit": "Han characters",
       "sensitivityReviewRecommended": false,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1517,12 +1517,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2058,
+      "headings": 12,
+      "textUnits": 1252,
       "unit": "word tokens",
-      "sensitivityReviewRecommended": false,
+      "sensitivityReviewRecommended": true,
       "illustrativeAmounts": false,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1533,12 +1533,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 2288,
+      "headings": 12,
+      "textUnits": 1402,
       "unit": "word tokens",
-      "sensitivityReviewRecommended": false,
+      "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     },
     {
@@ -1549,12 +1549,12 @@
         "www.bdc.ca",
         "www.quebec.ca"
       ],
-      "headings": 14,
-      "textUnits": 3336,
+      "headings": 12,
+      "textUnits": 2036,
       "unit": "Han characters",
-      "sensitivityReviewRecommended": false,
+      "sensitivityReviewRecommended": true,
       "illustrativeAmounts": true,
-      "sharedTemplateHeadings": 12,
+      "sharedTemplateHeadings": 10,
       "sharedOpeningPassages": 0
     }
   ]

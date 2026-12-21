@@ -21,3 +21,11 @@
 .resource-story h2[id] { scroll-margin-top: 8rem; }
 .article-contents { margin: 1rem 0; padding: .75rem 1rem; background: #f2f6f2; }
 .article-contents summary { cursor: pointer; font-weight: 600; }
+
+.resource-table-scroll { overflow-x: auto; margin: 1.2rem 0; }
+.resource-table-scroll:focus-visible { outline: 2px solid #27623e; outline-offset: 3px; }
+.resource-story table { border-collapse: collapse; width: 100%; min-width: 31rem; font-size: .95rem; line-height: 1.5; }
+.resource-story caption { text-align: start; font-weight: 700; padding-block: .6rem; }
+.resource-story :is(th,td) { border: 1px solid #d0ddd3; padding: .75rem; text-align: start; vertical-align: top; }
+.resource-story thead { background: #e8f0e9; }
+.resource-story tbody th { background: #f5f8f5; font-weight: 600; }

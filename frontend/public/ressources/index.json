@@ -27,6 +27,7 @@
         "slug":  "fenetres-maison",
         "propertyType":  "house",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Avant d’acheter une maison, combien de fenêtres faut-il vraiment remplacer?",
@@ -52,6 +53,7 @@
         "slug":  "maison-chauffee-hiver",
         "propertyType":  "house",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Louer une maison chauffée à l’électricité : budgéter le premier hiver",
@@ -77,6 +79,7 @@
         "slug":  "preparer-maison-vente",
         "propertyType":  "house",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Préparer une maison à vendre : quels travaux de peinture retenir?",
@@ -102,6 +105,7 @@
         "slug":  "charges-condo-comparer",
         "propertyType":  "condo",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Comparer deux condos : que couvrent les charges mensuelles?",
@@ -127,6 +131,7 @@
         "slug":  "condo-demenagement-ascenseur",
         "propertyType":  "condo",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Louer un condo : planifier le déménagement avec un ascenseur réservé",
@@ -152,6 +157,7 @@
         "slug":  "vendre-condo-stationnement",
         "propertyType":  "condo",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Vendre un condo : comment présenter une place de stationnement louée?",
@@ -177,6 +183,7 @@
         "slug":  "plex-occupation-revenus",
         "propertyType":  "plex",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Acheter un duplex pour y habiter : établir deux budgets d’occupation",
@@ -202,6 +209,7 @@
         "slug":  "plex-compteur-commun",
         "propertyType":  "plex",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Plex locatif : séparer l’électricité des parties communes des comptes privés",
@@ -227,6 +235,7 @@
         "slug":  "vendre-plex-etat-locatif",
         "propertyType":  "plex",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Vendre un triplex : rapprocher l’état locatif des encaissements",
@@ -252,6 +261,7 @@
         "slug":  "terrain-branchement",
         "propertyType":  "land",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Acheter un terrain : chiffrer le raccordement jusqu’à la maison",
@@ -277,6 +287,7 @@
         "slug":  "terrain-acces-hiver",
         "propertyType":  "land",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Terrain de villégiature : comparer les coûts d’accès en hiver",
@@ -302,6 +313,7 @@
         "slug":  "vendre-terrain-etudes",
         "propertyType":  "land",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Vendre un terrain : organiser les études de site avant la mise en marché",
@@ -327,6 +339,7 @@
         "slug":  "motel-nuitees",
         "propertyType":  "hotel-motel",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Acheter un motel : vérifier les nuitées vendues en basse saison",
@@ -352,6 +365,7 @@
         "slug":  "hotel-lingerie",
         "propertyType":  "hotel-motel",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Exploiter un petit hôtel : comparer deux offres de blanchisserie",
@@ -377,6 +391,7 @@
         "slug":  "vendre-hotel-chambres",
         "propertyType":  "hotel-motel",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Vendre un hôtel : documenter les chambres rénovées et celles à reprendre",
@@ -402,6 +417,7 @@
         "slug":  "garderie-repas",
         "propertyType":  "daycare",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Acheter une garderie : rapprocher les repas commandés de la fréquentation",
@@ -427,6 +443,7 @@
         "slug":  "garderie-amenagement",
         "propertyType":  "daycare",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Louer un local pour garderie : chiffrer l’aménagement avant de s’engager",
@@ -452,6 +469,7 @@
         "slug":  "vendre-garderie-inventaire",
         "propertyType":  "daycare",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Vendre une garderie : inventorier le matériel qui accompagne la transaction",
@@ -477,6 +495,7 @@
         "slug":  "acheter-commerce-stock",
         "propertyType":  "business",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Acheter un commerce : vérifier le stock qui entre dans le prix",
@@ -502,6 +521,7 @@
         "slug":  "entreprise-passation",
         "propertyType":  "business",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Reprendre une entreprise : budgéter les heures de passation avec le vendeur",
@@ -527,6 +547,7 @@
         "slug":  "vendre-commerce-abonnements",
         "propertyType":  "business",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Vendre son commerce : expliquer les abonnements logiciels à l’acquéreur",
@@ -552,6 +573,7 @@
         "slug":  "local-commercial-loyer-additionnel",
         "propertyType":  "commercial",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Louer un local commercial : lire le loyer additionnel au pied carré",
@@ -577,6 +599,7 @@
         "slug":  "entrepot-livraisons",
         "propertyType":  "commercial",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Choisir un entrepôt : mesurer le coût des livraisons au quai",
@@ -602,6 +625,7 @@
         "slug":  "immeuble-commercial-vacance",
         "propertyType":  "commercial",
         "date":  "2026-12-10",
+        "updated":  "2026-12-21",
         "editions":  {
                          "fr":  {
                                     "title":  "Vendre un immeuble commercial : expliquer le coût d’une suite vacante",
