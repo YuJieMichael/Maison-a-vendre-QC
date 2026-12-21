@@ -137,7 +137,7 @@ function propertyPreview(item,lang,title){
   if(item.confidential)return `<p class="static-property-withheld">${escape(commercialIntakeCopy[lang].withheld)}</p>`;
   // Use only reviewed, permanent images already included in the public build.
   if(!item.image)return '';
-  const illustration=item.source?.placeholder===true;
+  const illustration=listingCardMedia(item)==='illustration';
   const sizes=galleryPhotoSizes(item.galleryCount);
   const {srcSet}=item.coverSources;
   const {width,height}=listingPhotoDimensions(item.image);
