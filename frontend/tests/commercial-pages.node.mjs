@@ -34,6 +34,11 @@ test('removing inventory closes only the corresponding transactional index gate'
   assert(current.get('commercial-hub').indexable);
 });
 
+test('every approved commercial guide, collection and calculator has a direct hub link',()=>{
+  const hub=commercialPages.find(page=>page.id==='commercial-hub');
+  assert.deepEqual([...hub.related].sort(),commercialPages.filter(page=>page.id!==hub.id).map(page=>page.id).sort());
+});
+
 test('publication gate rejects conflicts, incomplete localizations and undiscoverable pages',()=>{
   const fixture=structuredClone(commercialPages);
   fixture.find(page=>page.id==='commercial-hub').related=fixture[0].related.filter(id=>id!=='income-properties'&&id!=='commercial-building');

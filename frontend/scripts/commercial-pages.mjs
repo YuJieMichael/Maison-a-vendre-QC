@@ -12,6 +12,22 @@ import {commercialPlan} from './commercial-plan.mjs';
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const anchor=(href,label)=>`<a href="${esc(href)}">${esc(label)}</a>`;
 const list=links=>'<ul>'+links.map(link=>'<li>'+link+'</li>').join('')+'</ul>';
+const commercialHubGroups = [
+  {sectors:['hotel-motel'],category:'hotel-motel',label:{en:'Hotels and motels',fr:'Hôtels et motels',zh:'酒店与汽车旅馆'}},
+  {sectors:['restaurant'],label:{en:'Restaurants',fr:'Restaurants',zh:'餐饮业'}},
+  {sectors:['daycare'],category:'daycare',label:{en:'Daycares',fr:'Garderies',zh:'托儿机构'}},
+  {sectors:['business','commercial','plex','land'],category:'business',label:{en:'Businesses and commercial properties',fr:'Entreprises et immeubles commerciaux',zh:'企业与商业物业'}},
+];
+
+function relatedHubSections(related,language){
+  return commercialHubGroups.map(group=>{
+    const links=related.filter(entry=>group.sectors.includes(entry.page.sector))
+      .map(entry=>anchor(entry.alternates[language],entry.page.editions[language].title));
+    if(group.category)links.unshift(anchor(categoryPath(language,group.category),categoryCopy(language,group.category).title));
+    return links.length?'<section class="commercial-related"><h2>'+esc(group.label[language])+'</h2>'+list(links)+'</section>':'';
+  }).join('');
+}
+
 const sourceTitles={
   diligence:{en:'BDC business due diligence guide',fr:'BDC, la vérification diligente',zh:'加拿大商业发展银行：企业尽调指南'},
   purchase:{en:'BDC business purchase guide',fr:'BDC, les étapes d’un achat d’entreprise',zh:'加拿大商业发展银行：购买企业指南'},
@@ -90,9 +106,7 @@ export async function writeCommercialPages({output,template,items,resources,exis
       const relatedLinks=related.map(entry=>anchor(entry.alternates[language],entry.page.editions[language].title));
       const category=page.existingCategory&&categories.includes(page.existingCategory)?anchor(categoryPath(language,page.existingCategory),categoryCopy(language,page.existingCategory).title):'';
       if(category)relatedLinks.unshift(category);
-      if(page.kind==='hub'){
-        for(const type of ['hotel-motel','daycare','business'])relatedLinks.push(anchor(categoryPath(language,type),categoryCopy(language,type).title));
-      }
+      const relatedBlock=page.kind==='hub'?relatedHubSections(related,language):relatedLinks.length?'<section class="commercial-related"><h2>'+esc(t.other)+'</h2>'+list(relatedLinks)+'</section>':'';
       const offer=freeListingCopy[language];
       const disclosure=page.kind==='seller'?`<div class="commercial-offer"><p>${esc(offer.bannerText)} ${esc(offer.bannerReminder)}</p>${anchor(homePath(language)+'#terms',t.terms)} · ${anchor(sellerGuidePath(language),t.checklist)}</div>`:'';
       const body=`<main id="commercial-content" class="static-page commercial-page"><nav class="commercial-breadcrumb" aria-label="${esc(t.breadcrumb)}">${crumbs.slice(0,-1).map(([name,href])=>anchor(href,name)).join(' / ')} / <span aria-current="page">${esc(edition.title)}</span></nav>
@@ -101,7 +115,7 @@ export async function writeCommercialPages({output,template,items,resources,exis
         ${disclosure}${selection?`<section class="commercial-inventory"><h2>${esc(t.inventory)}</h2>${indexable?previewCards(language,active,'sale'):('<p>'+esc(t.empty)+'</p>'+anchor(cataloguePath(language),t.browse))}</section>`:''}
         ${page.kind==='tool'?calculator(language,page.id):''}${sections}
         ${edition.sections.some(section=>section[2])?`<p class="commercial-print-note">${esc(t.print)}</p>`:''}
-        ${relatedLinks.length?`<section class="commercial-related"><h2>${esc(t.other)}</h2>${list(relatedLinks)}</section>`:''}
+        ${relatedBlock}
         ${resourcesBlock}<section><h2>${esc(t.sources)}</h2>${list(page.sources.map(source=>anchor(commercialSources[source],sourceTitles[source][language])))}</section>
         </article></main>`;
       const meta={title:edition.title+' | Maison à vendre QC',description:edition.intro};
