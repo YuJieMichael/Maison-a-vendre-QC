@@ -30,7 +30,11 @@ export function ResourcesMenu({lang,active,onNavigate}:{lang:Language;active:boo
   };
  },[open]);
  const close=()=>{setOpen(false);onNavigate();};
- return <details ref={ref} open={open} className={`resources-menu${active?' is-current':''}`}
+ return <>
+  <a className="mobile-resource-link" href={resourceHubPath(lang)} onClick={onNavigate}>{labels[lang]}</a>
+  <a className="mobile-resource-link" href={faqPath(lang)} onClick={onNavigate}>{lang==='zh' ? faqLabel[lang] : 'FAQ'}</a>
+  <a className="mobile-resource-link" href={welcomeTaxPath(lang)} onClick={onNavigate}>{welcomeTaxSeo[lang].heading}</a>
+  <details ref={ref} open={open} className={`resources-menu${active?' is-current':''}`}
   onPointerEnter={event=>{if(event.pointerType==='mouse'&&matchMedia('(min-width: 901px) and (hover: hover)').matches)setOpen(true);}}
   onPointerLeave={event=>{
    if(event.pointerType==='mouse'&&matchMedia('(min-width: 901px) and (hover: hover)').matches
@@ -44,5 +48,5 @@ export function ResourcesMenu({lang,active,onNavigate}:{lang:Language;active:boo
    <a href={faqPath(lang)} onClick={close}>{faqLabel[lang]}</a>
    <a href={welcomeTaxPath(lang)} onClick={close}>{welcomeTaxSeo[lang].heading}</a>
   </div>
- </details>;
+ </details></>;
 }

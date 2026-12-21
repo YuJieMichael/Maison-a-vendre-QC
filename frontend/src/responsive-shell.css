@@ -28,7 +28,7 @@ html body .site-header.public-site-header .nav-home {
 #root .public-page-content .enquiry-shell > * { max-inline-size: 55rem; }
 #root .public-page-content .enquiry-shell > p,
 #root .public-page-content .legal-page > * { max-inline-size: var(--site-reading); }
-#root .public-page-content .welcome-tax-shell { margin-inline: 0 auto; }
+#root .public-page-content .welcome-tax-shell { margin-inline: auto; }
 #root .public-page-content .auth-card { box-sizing: border-box; width: 100%; max-inline-size: 36rem; }
 
 .public-site-header .nav-brand-name { white-space: normal; line-height: 1.12; }
