@@ -81,3 +81,23 @@ test('HTTP on the canonical domain upgrades to HTTPS with its path and query', a
   assert.equal(response.status, 301);
   assert.equal(response.headers.get('location'), 'https://maisonavendreqc.ca/zh/proprietes/100024/?source=qr');
 });
+
+test('canonical document security headers preserve asset MIME, cache and preview behavior',async()=>{
+  const headers={'content-type':'text/html','cache-control':'public, max-age=0'};
+  const env={ASSETS:{fetch:()=>new Response('<html>Fixture</html>',{headers})}};
+  const production=await worker.fetch(new Request('https://maisonavendreqc.ca/fr/'),env);
+  assert.equal(production.headers.get('content-type'),'text/html; charset=utf-8');
+  assert.equal(production.headers.get('cache-control'),headers['cache-control']);
+  assert.equal(production.headers.get('x-content-type-options'),'nosniff');
+  assert.match(production.headers.get('strict-transport-security'),/max-age=\d+/);
+  assert.match(production.headers.get('content-security-policy'),/frame-ancestors 'self'/);
+  assert.equal(production.headers.get('x-frame-options'),'SAMEORIGIN');
+  assert.match(production.headers.get('permissions-policy'),/geolocation=\(self\)/);
+  const preview=await worker.fetch(new Request('https://preview.workers.dev/fr/'),env);
+  assert.equal(preview.headers.get('strict-transport-security'),null);
+  assert.equal(preview.headers.get('x-frame-options'),null);
+  assert.equal(preview.headers.get('x-robots-tag'),'noindex, follow');
+  const asset=await worker.fetch(new Request('https://maisonavendreqc.ca/assets/app.js'),{ASSETS:{fetch:()=>new Response('export {}',{headers:{'content-type':'application/javascript','cache-control':'public, max-age=31536000, immutable'}})}});
+  assert.equal(asset.headers.get('content-type'),'application/javascript');
+  assert.equal(asset.headers.get('cache-control'),'public, max-age=31536000, immutable');
+});

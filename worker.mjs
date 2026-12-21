@@ -6,6 +6,22 @@ const redirectedHosts = new Set([
   'www.maisonavendreqc.ca',
 ]);
 
+function secureResponse(response,production){
+  const secured=new Response(response.body,response);
+  secured.headers.set('X-Content-Type-Options','nosniff');
+  secured.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
+  if(production)secured.headers.set('Strict-Transport-Security','max-age=15552000');
+  if(/^text\/html(?:;|$)/i.test(secured.headers.get('content-type')??'')){
+    secured.headers.set('Content-Type','text/html; charset=utf-8');
+    secured.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=(self)');
+    if(production){
+      secured.headers.set('X-Frame-Options','SAMEORIGIN');
+      secured.headers.set('Content-Security-Policy',"frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
+    }
+  }
+  return secured;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -26,7 +42,7 @@ export default {
         headers:{'content-type':'text/plain; charset=utf-8','cache-control':'public, max-age=300'},
       });
     }
-    const response = await env.ASSETS.fetch(request);
+    const response = secureResponse(await env.ASSETS.fetch(request),!nonProduction);
     const filtered = isCataloguePath(url.pathname) && hasSearchFilters(url.searchParams);
     const listing = /^\/(?:en|fr|zh)\/proprietes\/(\d+)\/$/.exec(url.pathname);
     if (!nonProduction&&listing&&response.status===200&&(env.SEO_PUBLIC_CATALOGUE_URL||env.SEO_PUBLIC_CATALOGUE_KEY)) {
@@ -34,12 +50,12 @@ export default {
       try {
         active=await publishedReferenceExists(env.SEO_PUBLIC_CATALOGUE_URL,env.SEO_PUBLIC_CATALOGUE_KEY,listing[1]);
       } catch {
-        return new Response(null,{status:503,headers:{'cache-control':'no-store','retry-after':'60'}});
+        return secureResponse(new Response(null,{status:503,headers:{'cache-control':'no-store','retry-after':'60'}}),true);
       }
       if (!active) {
         const unavailable=await env.ASSETS.fetch(new Request(new URL('/404.html',url),{method:request.method}));
-        return new Response(unavailable.status===200?unavailable.body:null,{status:404,
-          headers:{'x-robots-tag':'noindex, follow','cache-control':'no-store','content-type':'text/html; charset=utf-8'}});
+        return secureResponse(new Response(unavailable.status===200?unavailable.body:null,{status:404,
+          headers:{'x-robots-tag':'noindex, follow','cache-control':'no-store','content-type':'text/html; charset=utf-8'}}),true);
       }
     }
     if (!nonProduction && !filtered && response.status !== 404 && response.status !== 410 && url.pathname!=='/seo-catalogue-revision.json') return response;

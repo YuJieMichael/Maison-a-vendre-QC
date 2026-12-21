@@ -21,7 +21,7 @@
 @media(prefers-reduced-motion:no-preference){
  .home-listing-frame .home-listing-caption > * { animation:price-arrive .36s ease-out both; }
  .home-listing-frame .home-listing-caption strong { animation-delay:65ms; }
- @keyframes price-arrive { from {opacity:.35;translate:0 4px} }
+ @keyframes price-arrive { from {translate:0 4px} }
  #root .home-collection-link img { transition:transform .45s cubic-bezier(.2,.72,.25,1); }
  #root .home-collection-link:is(:focus-visible,:active) img {transform:scale(1.055)}
  #root .home-collection-link:active .home-collection-title { color:var(--site-blue); }
