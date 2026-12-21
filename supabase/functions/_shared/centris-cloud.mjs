@@ -3,17 +3,34 @@ export const CENTRIS_ISSUER='https://token.actions.githubusercontent.com';
 export const CENTRIS_REPOSITORY='YuJieMichael/Maison-a-vendre-QC';
 const ownerId='107652194';
 const repositoryId='1381834923';
+// Repository display names can retain their previous value during a GitHub rename.
+// The signed immutable repository and owner IDs are required for every alias.
+const repositoryAliases=[CENTRIS_REPOSITORY,'YuJieMichael/Propriete-En-Vente'];
+const workflowSuffix='/.github/workflows/centris-sync.yml@refs/heads/main';
+const subjectSuffix=':ref:refs/heads/main';
+const subjectAliases=repositoryAliases.flatMap(repository=>{
+  const [owner,name]=repository.split('/');
+  return [repository,owner+'@'+ownerId+'/'+name+'@'+repositoryId];
+});
+const allowedName=(value,aliases)=>typeof value==='string'&&aliases.some(alias=>alias.toLowerCase()===value.toLowerCase());
+function allowedWorkflow(value){
+  return typeof value==='string'&&value.endsWith(workflowSuffix)&&
+    allowedName(value.slice(0,-workflowSuffix.length),repositoryAliases);
+}
+function allowedSubject(value){
+  return typeof value==='string'&&value.startsWith('repo:')&&value.endsWith(subjectSuffix)&&
+    allowedName(value.slice(5,-subjectSuffix.length),subjectAliases);
+}
 export function assertCloudClaims(c){
-  const [owner,name]=CENTRIS_REPOSITORY.split('/');
-  const subjects=[`repo:${CENTRIS_REPOSITORY}:ref:refs/heads/main`,`repo:${owner}@${ownerId}/${name}@${repositoryId}:ref:refs/heads/main`];
-  const expected={repository:CENTRIS_REPOSITORY,repository_id:repositoryId,repository_owner_id:ownerId,ref:'refs/heads/main',ref_type:'branch',runner_environment:'github-hosted',workflow_ref:`${CENTRIS_REPOSITORY}/.github/workflows/centris-sync.yml@refs/heads/main`};
-  for(const [key,value] of Object.entries(expected))if(c[key]!==value)throw Error(`Untrusted workflow claim: ${key}`);
+  const expected={repository_id:repositoryId,repository_owner_id:ownerId,ref:'refs/heads/main',ref_type:'branch',runner_environment:'github-hosted'};
+  for(const [key,value] of Object.entries(expected))if(c[key]!==value)throw Error('Untrusted workflow claim: '+key);
+  if(!allowedName(c.repository,repositoryAliases))throw Error('Untrusted workflow claim: repository');
+  if(!allowedWorkflow(c.workflow_ref))throw Error('Untrusted workflow claim: workflow_ref');
   if(!['schedule','workflow_dispatch'].includes(c.event_name))throw Error('Untrusted workflow claim: event_name');
-  if(!subjects.includes(c.sub))throw Error('Untrusted workflow claim: sub');
-  // GitHub also supplies this for direct jobs. Only our exact main workflow is trusted.
-  if(c.job_workflow_ref!==undefined&&c.job_workflow_ref!==expected.workflow_ref)throw Error('Untrusted workflow claim: job_workflow_ref');
-  if(!/^\d+$/.test(c.run_id)||!/^\d+$/.test(c.run_attempt))throw Error('Untrusted workflow run identity');
-  return `${c.run_id}-${c.run_attempt}`;
+  if(!allowedSubject(c.sub))throw Error('Untrusted workflow claim: sub');
+  if(c.job_workflow_ref!==undefined&&!allowedWorkflow(c.job_workflow_ref))throw Error('Untrusted workflow claim: job_workflow_ref');
+  if(typeof c.run_id!=='string'||typeof c.run_attempt!=='string'||!/^\d+$/.test(c.run_id)||!/^\d+$/.test(c.run_attempt))throw Error('Untrusted workflow run identity');
+  return c.run_id+'-'+c.run_attempt;
 }
 export function validateSnapshot(s){
   if(!s||s.brokerId!=='e6356'||s.complete!==true||!Array.isArray(s.cards)||s.total!==s.cards.length||s.total<1||s.total>200

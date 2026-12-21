@@ -4,14 +4,21 @@ import {assertCloudClaims,validateSnapshot} from '../supabase/functions/_shared/
 import {parseCards,parseDetail} from './centris-source.mjs';
 import {prepareSnapshot} from './centris-plan.mjs';
 const claims={repository:'YuJieMichael/Maison-a-vendre-QC',repository_id:'1381834923',repository_owner_id:'107652194',ref:'refs/heads/main',ref_type:'branch',runner_environment:'github-hosted',workflow_ref:'YuJieMichael/Maison-a-vendre-QC/.github/workflows/centris-sync.yml@refs/heads/main',event_name:'schedule',sub:'repo:YuJieMichael@107652194/Maison-a-vendre-QC@1381834923:ref:refs/heads/main',run_id:'123',run_attempt:'1'};
-test('cloud identity is limited to the exact repository, workflow, branch and event',()=>{
+test('cloud identity is limited to known signed repository aliases, workflow, branch and event',()=>{
   assert.equal(assertCloudClaims(claims),'123-1');
   assert.equal(assertCloudClaims({...claims,sub:'repo:YuJieMichael/Maison-a-vendre-QC:ref:refs/heads/main',event_name:'workflow_dispatch'}),'123-1');
   assert.equal(assertCloudClaims({...claims,job_workflow_ref:claims.workflow_ref}),'123-1');
+  const legacy={...claims,repository:'YuJieMichael/Propriete-En-Vente',workflow_ref:claims.workflow_ref.replace('Maison-a-vendre-QC','Propriete-En-Vente'),sub:claims.sub.replace('Maison-a-vendre-QC','Propriete-En-Vente')};
+  assert.equal(assertCloudClaims(legacy),'123-1');
+  assert.equal(assertCloudClaims({...legacy,repository:legacy.repository.toLowerCase(),workflow_ref:claims.workflow_ref,job_workflow_ref:legacy.workflow_ref}),'123-1');
+  assert.throws(()=>assertCloudClaims({...legacy,repository_id:'9'}));
+  assert.throws(()=>assertCloudClaims({...legacy,repository_owner_id:'9'}));
   assert.throws(()=>assertCloudClaims({...claims,job_workflow_ref:claims.workflow_ref.replace('main','evil')}));
+  assert.throws(()=>assertCloudClaims({...claims,workflow_ref:claims.workflow_ref.replace('centris-sync','elsewhere')}));
+  assert.throws(()=>assertCloudClaims({...claims,workflow_ref:claims.workflow_ref.replace('main','MAIN')}));
+  assert.throws(()=>assertCloudClaims({...claims,sub:claims.sub.replace('main','MAIN')}));
   assert.throws(()=>assertCloudClaims({...claims,sub:'repo:YuJieMichael@107652194/Maison-a-vendre-QC@9:ref:refs/heads/main'}));
-  assert.throws(()=>assertCloudClaims({...claims,repository:'YuJieMichael/Propriete-En-Vente',workflow_ref:claims.workflow_ref.replace('Maison-a-vendre-QC','Propriete-En-Vente'),sub:claims.sub.replace('Maison-a-vendre-QC','Propriete-En-Vente')}));
-  for(const [key,value] of Object.entries({repository:'YuJieMichael/Propriete-En-Vente',repository_id:'9',repository_owner_id:'9',ref:'refs/heads/evil',ref_type:'tag',workflow_ref:'other',event_name:'pull_request',runner_environment:'self-hosted',sub:'wrong',job_workflow_ref:'reusable',run_id:'wrong',run_attempt:'wrong'}))assert.throws(()=>assertCloudClaims({...claims,[key]:value}));
+  for(const [key,value] of Object.entries({repository:'YuJieMichael/Other',repository_id:'9',repository_owner_id:'9',ref:'refs/heads/evil',ref_type:'tag',workflow_ref:'other',event_name:'pull_request',runner_environment:'self-hosted',sub:'wrong',job_workflow_ref:'reusable',run_id:'wrong',run_attempt:'wrong'}))assert.throws(()=>assertCloudClaims({...claims,[key]:value}));
 });
 const card={sourceId:'12345678',url:'https://www.centris.ca/fr/maison~a-vendre~test/12345678',title:'123, Rue Test',city:'Montréal',category:'Maison à vendre',transaction:'sale',price:500000,rentPrice:null,taxExtra:false};
 const snapshot=cards=>({brokerId:'e6356',capturedAt:new Date().toISOString(),total:cards.length,complete:true,cards});
