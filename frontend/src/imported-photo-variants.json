@@ -1,1 +1,112 @@
-{}
+{
+  "/centris/19049540/001.webp": {
+    "version": "c482a5f24de3",
+    "width": 1260,
+    "height": 626,
+    "variants": [
+      {
+        "url": "/listing-media/19049540-001-480w-e20c4eb803ed.webp",
+        "width": 480
+      },
+      {
+        "url": "/listing-media/19049540-001-768w-405bf2e353cc.webp",
+        "width": 768
+      },
+      {
+        "url": "/listing-media/19049540-001-960w-27a8a0d0eef4.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/centris/20947886/001.webp": {
+    "version": "af15249fe443",
+    "width": 1260,
+    "height": 626,
+    "variants": [
+      {
+        "url": "/listing-media/20947886-001-480w-22a19077b0b3.webp",
+        "width": 480
+      },
+      {
+        "url": "/listing-media/20947886-001-768w-7bdf775b2b38.webp",
+        "width": 768
+      },
+      {
+        "url": "/listing-media/20947886-001-960w-c5b591ca3695.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/centris/16087463/001.webp": {
+    "version": "c482a5f24de3",
+    "width": 1260,
+    "height": 626,
+    "variants": [
+      {
+        "url": "/listing-media/16087463-001-480w-e20c4eb803ed.webp",
+        "width": 480
+      },
+      {
+        "url": "/listing-media/16087463-001-768w-405bf2e353cc.webp",
+        "width": 768
+      },
+      {
+        "url": "/listing-media/16087463-001-960w-27a8a0d0eef4.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/centris/27451734/001.webp": {
+    "version": "9154725a09a3",
+    "width": 1260,
+    "height": 626,
+    "variants": [
+      {
+        "url": "/listing-media/27451734-001-480w-1466076da2c9.webp",
+        "width": 480
+      },
+      {
+        "url": "/listing-media/27451734-001-768w-45f42da2f48b.webp",
+        "width": 768
+      },
+      {
+        "url": "/listing-media/27451734-001-960w-0af1d029310d.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/centris/21198556/001.webp": {
+    "version": "05ff2b298346",
+    "width": 904,
+    "height": 600,
+    "variants": [
+      {
+        "url": "/listing-media/21198556-001-480w-3fec6a0ec625.webp",
+        "width": 480
+      },
+      {
+        "url": "/listing-media/21198556-001-768w-5945fd2e3b6d.webp",
+        "width": 768
+      }
+    ]
+  },
+  "/centris/19296607/001.webp": {
+    "version": "2939662076a7",
+    "width": 1260,
+    "height": 840,
+    "variants": [
+      {
+        "url": "/listing-media/19296607-001-480w-101af2269029.webp",
+        "width": 480
+      },
+      {
+        "url": "/listing-media/19296607-001-768w-a86a5326ae6b.webp",
+        "width": 768
+      },
+      {
+        "url": "/listing-media/19296607-001-960w-f5eda12fe1b6.webp",
+        "width": 960
+      }
+    ]
+  }
+}
